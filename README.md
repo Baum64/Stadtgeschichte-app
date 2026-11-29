@@ -1,8 +1,9 @@
 # Stadtgeschichte
 
-Streamlit-App, die die Geschichte einer Stadt in **Deutschland oder Österreich** als
+Streamlit-App, die die Geschichte einer Stadt in **Deutschland, Österreich oder der Türkei** als
 Zeitstrahl zeigt – mit Fakten aus [Wikidata](https://www.wikidata.org/). Jeder Eintrag
-verlinkt auf den passenden Wikipedia-Artikel (deutsch, sonst englisch, sonst Wikidata).
+verlinkt auf den passenden Wikipedia-Artikel (deutsch, sonst englisch, sonst türkisch, sonst
+Wikidata).
 Ist ein Datum nur auf Jahrzehnt oder Jahrhundert genau bekannt, erscheint der Eintrag als
 Zeitintervall statt als Punkt.
 
@@ -41,15 +42,34 @@ dauerhaften Betrieb bitte eine echte Kontakt-URL oder E-Mail eintragen.
 ## Bedienung
 
 - **Suche**: Name eingeben (Vorschläge über `wbsearchentities`, gefiltert auf Siedlungen in
-  DE/AT) oder direkt eine QID wie `Q4122`. Die Auswahl landet in der URL (`?qid=…`) und ist
+  den erlaubten Ländern) oder direkt eine QID wie `Q4122`. Die Auswahl landet in der URL (`?qid=…`) und ist
   damit teilbar.
-- **Zeitstrahl**: Spuren *Zugehörigkeit*, *Bürgermeister*, *Ereignisse*, *Bauwerke &
+- **Zeitstrahl**: Spuren *Zugehörigkeit*, *Bürgermeister*, *Personen*, *Ereignisse*, *Bauwerke &
   Institutionen*. Punkte = Tag/Monat/Jahr; Balken = Zeitraum; hell und gestrichelt = nur
-  Jahrzehnt/Jahrhundert bekannt; nach rechts ausgeblendet = bis heute. Ziehen verschiebt,
-  **Strg + Mausrad** zoomt, das Mausrad allein blättert vertikal. Klick zeigt Details.
-- **Einwohner**: Liniendiagramm, standardmäßig auf denselben Zeitraum wie der Zeitstrahl
+  Jahrzehnt/Jahrhundert bekannt; nach rechts ausgeblendet = bis heute. **Mausrad zoomt** –
+  über den Einträgen und direkt auf der Zeitachse (nach oben hinein, nach unten heraus).
+  Ziehen verschiebt seitlich bzw. blättert hoch/runter. Klick zeigt Details.
+  **Wiederkehrende Sportereignisse** (z. B. Braunschweig Women's Open 2009, 2010, …) erscheinen
+  als ein Balken von der ersten bis zur letzten Ausgabe; die Jahre stehen in der Beschreibung.
+  Alle Einträge haben kompakte Zeilen (12 px Schrift, ~24 px Zeilenhöhe). **W↗** am Eintrag
+  öffnet den Wikipedia-Artikel (deutsch, sonst englisch, sonst türkisch) in einem neuen Tab, sofern es
+  einen gibt.
+- **Personen**: Balken = Zeit am Wohn- oder Wirkungsort, wenn Wikidata einen Zeitraum kennt,
+  sonst die Lebensdaten; Lebende (ohne Sterbedatum, jünger als 110 Jahre) „geb. …“ bis heute.
+  Der Bezug zur Stadt (geboren hier, gestorben hier, Wohnort, Wirkungsort) steht als Typ.
+- **Höhe sparen** (Sidebar): Regler „Personen: die bekanntesten“ (Standard 30 von bis zu 100,
+  sortiert nach Zahl der Wikipedia-Sprachversionen) und „Bauwerke kompakt“ (Standard an):
+  Bauwerke als Punkt beim Gründungsjahr statt als Balken bis heute, weil vis-timeline jedem
+  Balken über seine ganze Dauer eine eigene Zeile gibt. Tooltip, Details und Tabelle zeigen
+  weiter den ganzen Zeitraum; nur auf Jahrzehnt/Jahrhundert genaue Bauwerke bleiben Balken.
+- **Einwohner**: Messwerte als Punkte, dazwischen monoton kubisch interpoliert (PCHIP:
+  glatt, aber ohne Über- oder Unterschwingen zwischen zwei Messwerten), standardmäßig auf denselben Zeitraum wie der Zeitstrahl
   (Schalter zum Zoomen auf die vorhandenen Daten).
-- **Tabelle**: alle Einträge chronologisch, Zeile anklicken für Details.
+- **Details**: Datum mit Genauigkeit, Beschreibung, Wikipedia, Wikidata und bei Stadt,
+  Bauwerken und Personen (Personen-Spur und Bürgermeister) die **Archive** Europeana und Deutsche Digitale
+  Bibliothek (siehe unten).
+- **Tabelle**: alle Einträge chronologisch, Zeile anklicken für Details. Spalten Europeana
+  und DDB enthalten nur direkte Einträge.
 - **Sidebar**: Kategorien, „nur Einträge mit Wikipedia-Artikel“, Zeitraum. Die Filter gelten
   für Zeitstrahl, Einwohnerkurve, Tabelle und Export.
 - **TimelineJS-Export**: die gefilterten Einträge als JSON im TimelineJS3-Format
@@ -77,17 +97,53 @@ erscheint eine Warnung für diese Kategorie, der Rest wird angezeigt. Dasselbe I
 |---|---|---|
 | Stammdaten | `stammdaten.rq` | P17 Staat, P131 Verwaltungseinheit, P18 Bild, P373 Commons-Kategorie, P625 Koordinate, P2184 Geschichtsartikel, P571 Gründung, P1249 Ersterwähnung |
 | Ereignisse an der Stadt | `ereignisse_an.rq` | P793 signifikantes Ereignis mit Qualifikatoren P585/P580/P582; sonst Datum am Ereignis-Item (P585, P580/P582, P571) |
-| Ereignisse in der Stadt | `ereignisse_in.rq` | Items mit P276 Ort, P131 oder P1001 Zuständigkeit = Stadt und P585/P580/P582; ohne Personen (Q5) und ohne wissenschaftliche Konferenzen/Workshops (Q2020153, Q40444998 samt Unterklassen) |
+| Ereignisse in der Stadt | `ereignisse_in.rq` | Items mit P276 Ort, P131 oder P1001 Zuständigkeit = Stadt und P585/P580/P582; ohne Personen (Q5) und ohne wissenschaftliche Konferenzen/Workshops (Q2020153, Q40444998 samt Unterklassen). Sport (P641) und Serie (P179, P3450) für das Zusammenfassen wiederkehrender Sportereignisse |
+| Serien | `serien.rq` | Folgeabfrage per `VALUES` für die P31-/P179-/P3450-Ziele von Sportereignissen: Label und Wikipedia-Artikel der Serie |
 | Bauwerke & Institutionen | `bauwerke.rq` | Items mit P131 = Stadt und P571 Gründung/Bau und/oder P576 Auflösung/Abriss; ohne Personen |
 | Zugehörigkeit | `zugehoerigkeit.rq` | P131 und P17 der Stadt, P1376 „Hauptstadt von“ und umgekehrt P36, jeweils mit P580/P582 |
 | Bürgermeister | `buergermeister.rq` | P6 der Stadt, oder P39 bei Personen, deren Position P1001 = Stadt hat und Unterklasse von Bürgermeister (Q30185) ist; mit P580/P582 |
 | Einwohner | `einwohner.rq` | P1082 mit Stichtag P585 |
-| Suche | `suche.rq` | P17 ∈ {Q183 Deutschland, Q40 Österreich} (bester Rang, ohne P582), P31/P279* Q486972 menschliche Siedlung |
+| Personen | `personen.rq` | Menschen (Q5) mit P19 Geburtsort, P20 Sterbeort, P551 Wohnsitz oder P937 Wirkungsort = Stadt; die 100 mit den meisten Wikipedia-Sprachversionen (`wikibase:sitelinks`); Lebensdaten P569/P570, Zeitraum P580/P582 an P551/P937 |
+| Archive (Stadt, Bauwerke, Personen, Bürgermeister) | `stammdaten.rq`, `bauwerke.rq`, `personen.rq`, `buergermeister.rq` | P7704 Europeana-Entität, P13049 DDB-Person (GND), P13081 DDB-Institution |
+| Suche | `suche.rq` | P17 ∈ erlaubte Länder, Standard {Q183 Deutschland, Q40 Österreich, Q43 Türkei} (bester Rang, ohne P582), P31/P279* Q486972 menschliche Siedlung |
 
 Datumswerte kommen immer über den vollen Wertknoten (`psv:`/`pqv:` → `wikibase:timeValue`
 und `wikibase:timePrecision`), nie über `wdt:`. Deprecated Statements werden ignoriert, an
-Ereignis- und Bauwerk-Items zählt nur der beste Rang. Labels: deutsch, sonst `mul`, sonst
-englisch, sonst die QID.
+Ereignis- und Bauwerk-Items zählt nur der beste Rang. Labels und Beschreibungen: deutsch, sonst `mul`, sonst
+englisch, sonst türkisch, sonst die QID. Wikipedia-Artikel: deutsch, englisch, türkisch.
+
+## Länder
+
+Erlaubt sind standardmäßig Deutschland (Q183), Österreich (Q40) und die Türkei (Q43)
+(`COUNTRIES` in `stadtgeschichte/wikidata.py`). Abweichend in `.streamlit/secrets.toml`:
+
+```toml
+[wikidata]
+countries = ["Q183", "Q40"]   # z. B. nur Deutschland und Österreich
+```
+
+Ein weiteres Land braucht nur einen Eintrag in `COUNTRIES` (Name für die Texte, mit Artikel
+wo nötig). Für die Türkei kommen türkische Wikipedia-Artikel und Labels als Rückfall hinzu:
+Bei Izmir verlinken so 51 von 280 Einträgen auf tr.wikipedia statt auf Wikidata.
+
+## Europeana und Deutsche Digitale Bibliothek
+
+Direkte Links nur, wenn Wikidata die ID kennt, gebildet mit den offiziellen Formatter-URLs
+(P1630) der Properties:
+
+| Property | Link |
+|---|---|
+| P7704 Europeana-Entität | `https://data.europeana.eu/<id>` (leitet auf die Sammlungsseite weiter) |
+| P13049 DDB-Person (GND) | `https://www.deutsche-digitale-bibliothek.de/person/gnd/<id>` |
+| P13081 DDB-Institution | `https://www.deutsche-digitale-bibliothek.de/organization/<id>` |
+
+Diese IDs sind selten (Wolfenbüttel: Stadt → Europeana, Herzog August Bibliothek →
+Europeana und DDB). Sonst gibt es eine als „Suche“ gekennzeichnete Volltextsuche nach dem
+Namen in Anführungszeichen, bei Bauwerken ergänzt um den Ortsnamen
+(`"Große Schule" Wolfenbüttel`). Die DDB-Suche erscheint nur für Städte in Deutschland und
+Österreich (`DDB_COUNTRIES`); direkte DDB-Einträge immer. Die GND (P227) wäre häufiger vorhanden, aber dass die DDB
+für eine GND eine Seite hat, garantiert nur P13049; daher keine selbst gebauten
+GND-Links. Ereignisse bekommen nur Wikipedia-Links.
 
 ## Datumsgenauigkeit
 
@@ -146,8 +202,10 @@ Daten (Stand 29.11.2026, siehe „Datenlage“ in der App):
   Geschichte“ zeigt deshalb auf den Abschnitt *Geschichte* im Stadtartikel.
 - **Residenz bis 1753**: P1376 und P36 zwischen Wolfenbüttel und dem Fürstentum
   Braunschweig-Wolfenbüttel haben kein Datum und erscheinen nicht.
-- **Lessing** ist nur über P485 („Archiv bei“ Herzog August Bibliothek) verknüpft, ohne
-  Datum. Personen sind ohnehin keine eigene Kategorie.
+- **Lessing** hat Wolfenbüttel als Wirkungsort (P937), aber ohne Zeitraum; er erscheint
+  deshalb mit seinen Lebensdaten (1729–1781), nicht „ab 1770“.
+- **Personen**: nur die 100 bekanntesten je Stadt (nach Sprachversionen); Personen aus
+  Ortsteilen fehlen. Ein Wirkungsort ohne Ende wird bis zum Tod gezeichnet.
 - **Einwohnerzahlen** gibt es meist nur für die letzten Jahre (Wolfenbüttel 2013–2025).
 - **Bürgermeister** sind lückenhaft (Wolfenbüttel: einer mit Datum).
 - Kleinere Orte (Steyr, Hallstatt) haben meist keine datierte Zugehörigkeit.
@@ -156,6 +214,12 @@ Abfragen und Darstellung:
 
 - Nur Items mit P131 bzw. P276 **direkt** = Stadt; Items in Ortsteilen fehlen.
 - `LIMIT 300` je Abfrage: Bei Großstädten ist die Auswahl unvollständig und zufällig.
+- **Sportserien** werden am Namen erkannt: Items mit Sport (P641), deren Name vor der
+  Jahreszahl gleich ist („Deutsche Badmintonmeisterschaft 1980 – Herreneinzel“ →
+  „Deutsche Badmintonmeisterschaft“), ab zwei Items. Eine Ausgabe = ein Jahr; Disziplinen
+  zählen als eine Ausgabe. Wikidatas Serienmodell ist uneinheitlich (P179, P3450 oder
+  „Ausgabe ist Instanz der Serie“, Serien teils als Klassen), deshalb dieser Weg. Andere
+  wiederkehrende Ereignisse (Wahlen, Feste) werden nicht zusammengefasst.
 - „Bauwerke & Institutionen“ enthält alles mit P131 und P571, also auch Vereine,
   Kunstwerke oder Kirchenausstattung.
 - Große Städte brauchen beim ersten Aufruf auf WDQS bis zu ~30 s pro Abfrage, danach

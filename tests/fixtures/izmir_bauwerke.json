@@ -1,0 +1,4315 @@
+{
+ "head": {
+  "vars": [
+   "item",
+   "itemLabel",
+   "itemDescription",
+   "type",
+   "typeLabel",
+   "p571",
+   "p571p",
+   "p576",
+   "p576p",
+   "dewiki",
+   "enwiki",
+   "trwiki",
+   "europeana",
+   "ddbPerson",
+   "ddbOrg"
+  ]
+ },
+ "results": {
+  "bindings": [
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q5415753"
+    },
+    "enwiki": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/Evangelical_School_of_Smyrna"
+    },
+    "dewiki": {
+     "type": "uri",
+     "value": "https://de.wikipedia.org/wiki/Evangelische_Schule_von_Smyrna"
+    },
+    "type": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q2385804"
+    },
+    "p571": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1733-01-01T00:00:00Z"
+    },
+    "p571p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "9"
+    },
+    "typeLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Bildungseinrichtung"
+    },
+    "itemLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Evangelische Schule von Smyrna"
+    },
+    "itemDescription": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "ehemalige Bildungseinrichtung, die 1733 in Izmir, ursprünglich Smyrna, im Osmanischen Reich gegründet wurde"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q6081475"
+    },
+    "type": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q423208"
+    },
+    "p571": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1950-01-01T00:00:00Z"
+    },
+    "p571p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "9"
+    },
+    "typeLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Privatschule"
+    },
+    "itemLabel": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "İzmir Özel Türk Koleji"
+    },
+    "itemDescription": {
+     "xml:lang": "tr",
+     "type": "literal",
+     "value": "Kolej"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q12812848"
+    },
+    "enwiki": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/Private_Ege_High_School"
+    },
+    "type": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q159334"
+    },
+    "p571": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1987-01-01T00:00:00Z"
+    },
+    "p571p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "9"
+    },
+    "typeLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "weiterführende Schule"
+    },
+    "itemLabel": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "Özel Ege Lisesi"
+    },
+    "itemDescription": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "weiterführende Schule in der Türkei"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q13053819"
+    },
+    "type": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q3914"
+    },
+    "p571": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1838-01-01T00:00:00Z"
+    },
+    "p571p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "9"
+    },
+    "typeLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Schule"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q20511966"
+    },
+    "type": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q3914"
+    },
+    "p571": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1799-01-01T00:00:00Z"
+    },
+    "p571p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "9"
+    },
+    "typeLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Schule"
+    },
+    "itemLabel": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "Armenian Mesrobian School"
+    },
+    "itemDescription": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Schule in der Türkei"
+    },
+    "p576": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1922-01-01T00:00:00Z"
+    },
+    "p576p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "9"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q23908657"
+    },
+    "type": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q6498663"
+    },
+    "p571": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1880-01-01T00:00:00Z"
+    },
+    "p571p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "9"
+    },
+    "typeLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Feuerwehr"
+    },
+    "itemLabel": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "İzmir Fire Department"
+    },
+    "itemDescription": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "fire department in İzmir, Turkey"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q24174937"
+    },
+    "type": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q847017"
+    },
+    "p571": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1954-01-01T00:00:00Z"
+    },
+    "p571p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "9"
+    },
+    "typeLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Sportverein"
+    },
+    "itemLabel": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "Bostanlıspor"
+    },
+    "itemDescription": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "multi-sports club from İzmir, Turkey"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q28220102"
+    },
+    "enwiki": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/%C4%B0zmir_Commodity_Exchange"
+    },
+    "type": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q11691"
+    },
+    "p571": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1891-01-01T00:00:00Z"
+    },
+    "p571p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "9"
+    },
+    "typeLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Wertpapierbörse"
+    },
+    "itemLabel": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "İzmir Commodity Exchange"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q30263540"
+    },
+    "type": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q2385804"
+    },
+    "p571": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "2004-01-01T00:00:00Z"
+    },
+    "p571p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "9"
+    },
+    "typeLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Bildungseinrichtung"
+    },
+    "itemLabel": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "MEF International School"
+    },
+    "itemDescription": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "education organization in Izmir, Turkey"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q30280365"
+    },
+    "type": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q4284971"
+    },
+    "p571": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "2004-01-01T00:00:00Z"
+    },
+    "p571p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "9"
+    },
+    "typeLabel": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "private hospital"
+    },
+    "itemLabel": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "Kent Hastanesi"
+    },
+    "itemDescription": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "hospital and former healthcare organization in Izmir, Turkey"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q30280365"
+    },
+    "type": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q4287745"
+    },
+    "p571": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "2004-01-01T00:00:00Z"
+    },
+    "p571p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "9"
+    },
+    "typeLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Gesundheitsorganisation"
+    },
+    "itemLabel": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "Kent Hastanesi"
+    },
+    "itemDescription": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "hospital and former healthcare organization in Izmir, Turkey"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q67080459"
+    },
+    "type": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q483453"
+    },
+    "p571": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1876-01-01T00:00:00Z"
+    },
+    "p571p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "9"
+    },
+    "typeLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Zierbrunnen"
+    },
+    "itemLabel": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "Hatuniye Çeşmesi"
+    },
+    "itemDescription": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "fountain in Bergama, İzmir, western Turkey"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q68973941"
+    },
+    "type": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q32815"
+    },
+    "p571": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1963-01-01T00:00:00Z"
+    },
+    "p571p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "9"
+    },
+    "typeLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Moschee"
+    },
+    "itemLabel": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "Kadifekale Mosque"
+    },
+    "itemDescription": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "mosque in İzmir, western Turkey"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q77548753"
+    },
+    "type": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q4303352"
+    },
+    "p571": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "2001-05-06T00:00:00Z"
+    },
+    "p571p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "11"
+    },
+    "typeLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Passagierterminal"
+    },
+    "itemLabel": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "Bayraklı Ferry Terminal"
+    },
+    "itemDescription": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "ferry terminal in İzmir, western Turkey"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q78903970"
+    },
+    "type": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q267596"
+    },
+    "p571": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "-0001-01-01T00:00:00Z"
+    },
+    "p571p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "6"
+    },
+    "typeLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Griechischer Tempel"
+    },
+    "itemLabel": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "Temple of Athena (Izmir)"
+    },
+    "itemDescription": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "ancient Greek temple in Izmir/Smyrna"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q78903970"
+    },
+    "type": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q839954"
+    },
+    "p571": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "-0001-01-01T00:00:00Z"
+    },
+    "p571p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "6"
+    },
+    "typeLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Archäologische Stätte"
+    },
+    "itemLabel": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "Temple of Athena (Izmir)"
+    },
+    "itemDescription": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "ancient Greek temple in Izmir/Smyrna"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q112146321"
+    },
+    "type": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q281460"
+    },
+    "p571": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1929-01-01T00:00:00Z"
+    },
+    "p571p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "9"
+    },
+    "typeLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Orgel"
+    },
+    "itemLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Mascioni opus 422"
+    },
+    "itemDescription": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "pipe organ"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q117845738"
+    },
+    "type": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q12973014"
+    },
+    "p571": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1991-01-01T00:00:00Z"
+    },
+    "p571p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "9"
+    },
+    "typeLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Sportteam"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q131391572"
+    },
+    "type": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q838159"
+    },
+    "p571": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1522-01-01T00:00:00Z"
+    },
+    "p571p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "9"
+    },
+    "typeLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Türbe"
+    },
+    "itemLabel": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "Tomb of Hamza Baba"
+    },
+    "itemDescription": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "tomb in Kemalpaşa District"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q140391686"
+    },
+    "type": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q27686"
+    },
+    "p571": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "2025-12-31T00:00:00Z"
+    },
+    "p571p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "11"
+    },
+    "typeLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Hotel"
+    },
+    "itemLabel": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "Canopy by Hilton Izmir Bomonti"
+    },
+    "itemDescription": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "hotel in Izmir, Turkey"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q1235258"
+    },
+    "trwiki": {
+     "type": "uri",
+     "value": "https://tr.wikipedia.org/wiki/Dokuz_Eyl%C3%BCl_%C3%9Cniversitesi"
+    },
+    "enwiki": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/Dokuz_Eyl%C3%BCl_University"
+    },
+    "dewiki": {
+     "type": "uri",
+     "value": "https://de.wikipedia.org/wiki/Dokuz_Eyl%C3%BCl_%C3%9Cniversitesi"
+    },
+    "type": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q875538"
+    },
+    "p571": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1982-07-20T00:00:00Z"
+    },
+    "p571p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "11"
+    },
+    "typeLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "staatliche Universität"
+    },
+    "itemLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Dokuz Eylül Üniversitesi"
+    },
+    "itemDescription": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Universität in der Türkei"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q1235258"
+    },
+    "trwiki": {
+     "type": "uri",
+     "value": "https://tr.wikipedia.org/wiki/Dokuz_Eyl%C3%BCl_%C3%9Cniversitesi"
+    },
+    "enwiki": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/Dokuz_Eyl%C3%BCl_University"
+    },
+    "dewiki": {
+     "type": "uri",
+     "value": "https://de.wikipedia.org/wiki/Dokuz_Eyl%C3%BCl_%C3%9Cniversitesi"
+    },
+    "type": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q45400320"
+    },
+    "p571": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1982-07-20T00:00:00Z"
+    },
+    "p571p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "11"
+    },
+    "typeLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Open-Access-Herausgeber"
+    },
+    "itemLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Dokuz Eylül Üniversitesi"
+    },
+    "itemDescription": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Universität in der Türkei"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q1297001"
+    },
+    "trwiki": {
+     "type": "uri",
+     "value": "https://tr.wikipedia.org/wiki/Ege_%C3%9Cniversitesi"
+    },
+    "enwiki": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/Ege_University"
+    },
+    "dewiki": {
+     "type": "uri",
+     "value": "https://de.wikipedia.org/wiki/Ege_%C3%9Cniversitesi"
+    },
+    "type": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q875538"
+    },
+    "p571": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1955-01-01T00:00:00Z"
+    },
+    "p571p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "9"
+    },
+    "typeLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "staatliche Universität"
+    },
+    "itemLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Ege Üniversitesi"
+    },
+    "itemDescription": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Universität in Izmir, Türkei"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q1297001"
+    },
+    "trwiki": {
+     "type": "uri",
+     "value": "https://tr.wikipedia.org/wiki/Ege_%C3%9Cniversitesi"
+    },
+    "enwiki": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/Ege_University"
+    },
+    "dewiki": {
+     "type": "uri",
+     "value": "https://de.wikipedia.org/wiki/Ege_%C3%9Cniversitesi"
+    },
+    "type": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q45400320"
+    },
+    "p571": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1955-01-01T00:00:00Z"
+    },
+    "p571p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "9"
+    },
+    "typeLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Open-Access-Herausgeber"
+    },
+    "itemLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Ege Üniversitesi"
+    },
+    "itemDescription": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Universität in Izmir, Türkei"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q1493667"
+    },
+    "trwiki": {
+     "type": "uri",
+     "value": "https://tr.wikipedia.org/wiki/Gant"
+    },
+    "enwiki": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/Gant_(company)"
+    },
+    "dewiki": {
+     "type": "uri",
+     "value": "https://de.wikipedia.org/wiki/Gant_(Bekleidungsmarke)"
+    },
+    "type": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q213441"
+    },
+    "p571": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1949-01-01T00:00:00Z"
+    },
+    "p571p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "9"
+    },
+    "typeLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Laden"
+    },
+    "itemLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "GANT"
+    },
+    "itemDescription": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Marke der Maus Frères Holding (Schweiz)"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q1493667"
+    },
+    "trwiki": {
+     "type": "uri",
+     "value": "https://tr.wikipedia.org/wiki/Gant"
+    },
+    "enwiki": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/Gant_(company)"
+    },
+    "dewiki": {
+     "type": "uri",
+     "value": "https://de.wikipedia.org/wiki/Gant_(Bekleidungsmarke)"
+    },
+    "type": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q726870"
+    },
+    "p571": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1949-01-01T00:00:00Z"
+    },
+    "p571p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "9"
+    },
+    "typeLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Stationärer Handel"
+    },
+    "itemLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "GANT"
+    },
+    "itemDescription": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Marke der Maus Frères Holding (Schweiz)"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q1493667"
+    },
+    "trwiki": {
+     "type": "uri",
+     "value": "https://tr.wikipedia.org/wiki/Gant"
+    },
+    "enwiki": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/Gant_(company)"
+    },
+    "dewiki": {
+     "type": "uri",
+     "value": "https://de.wikipedia.org/wiki/Gant_(Bekleidungsmarke)"
+    },
+    "type": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q4830453"
+    },
+    "p571": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1949-01-01T00:00:00Z"
+    },
+    "p571p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "9"
+    },
+    "typeLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Gewerbebetrieb"
+    },
+    "itemLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "GANT"
+    },
+    "itemDescription": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Marke der Maus Frères Holding (Schweiz)"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q1493667"
+    },
+    "trwiki": {
+     "type": "uri",
+     "value": "https://tr.wikipedia.org/wiki/Gant"
+    },
+    "enwiki": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/Gant_(company)"
+    },
+    "dewiki": {
+     "type": "uri",
+     "value": "https://de.wikipedia.org/wiki/Gant_(Bekleidungsmarke)"
+    },
+    "type": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q6881511"
+    },
+    "p571": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1949-01-01T00:00:00Z"
+    },
+    "p571p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "9"
+    },
+    "typeLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Unternehmen"
+    },
+    "itemLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "GANT"
+    },
+    "itemDescription": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Marke der Maus Frères Holding (Schweiz)"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q3492563"
+    },
+    "trwiki": {
+     "type": "uri",
+     "value": "https://tr.wikipedia.org/wiki/Uzay_Kamp%C4%B1_T%C3%BCrkiye"
+    },
+    "enwiki": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/Space_Camp_Turkey"
+    },
+    "type": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q876852"
+    },
+    "p571": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "2000-06-12T00:00:00Z"
+    },
+    "p571p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "11"
+    },
+    "typeLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Ferienlager"
+    },
+    "itemLabel": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "Space Camp Turkey"
+    },
+    "itemDescription": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "educational camp in İzmir, Turkey"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q3696052"
+    },
+    "trwiki": {
+     "type": "uri",
+     "value": "https://tr.wikipedia.org/wiki/%C4%B0zmir_Saat_Kulesi"
+    },
+    "enwiki": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/%C4%B0zmir_Clock_Tower"
+    },
+    "dewiki": {
+     "type": "uri",
+     "value": "https://de.wikipedia.org/wiki/Uhrturm_von_Izmir"
+    },
+    "type": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q853854"
+    },
+    "p571": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1901-08-01T00:00:00Z"
+    },
+    "p571p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "10"
+    },
+    "typeLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Uhrturm"
+    },
+    "itemLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Uhrturm von Izmir"
+    },
+    "itemDescription": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Uhrenturm in Izmir, Türkei"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q4743485"
+    },
+    "trwiki": {
+     "type": "uri",
+     "value": "https://tr.wikipedia.org/wiki/%C3%96zel_%C4%B0zmir_Amerikan_Koleji"
+    },
+    "enwiki": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/American_Collegiate_Institute"
+    },
+    "dewiki": {
+     "type": "uri",
+     "value": "https://de.wikipedia.org/wiki/%C3%96zel_%C4%B0zmir_Amerikan_Koleji"
+    },
+    "type": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q159334"
+    },
+    "p571": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1878-01-01T00:00:00Z"
+    },
+    "p571p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "9"
+    },
+    "typeLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "weiterführende Schule"
+    },
+    "itemLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Özel İzmir Amerikan Koleji"
+    },
+    "itemDescription": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "weiterführende Schule in der Türkei"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q4822444"
+    },
+    "trwiki": {
+     "type": "uri",
+     "value": "https://tr.wikipedia.org/wiki/%C4%B0zmir_Ekonomi_%C3%9Cniversitesi"
+    },
+    "enwiki": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/%C4%B0zmir_University_of_Economics"
+    },
+    "type": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q902104"
+    },
+    "p571": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "2001-01-01T00:00:00Z"
+    },
+    "p571p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "9"
+    },
+    "typeLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Privatuniversität"
+    },
+    "itemLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Wirtschaftsuniversität Izmir"
+    },
+    "itemDescription": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Universität in der Türkei"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q5772358"
+    },
+    "trwiki": {
+     "type": "uri",
+     "value": "https://tr.wikipedia.org/wiki/Hisar_Camii"
+    },
+    "enwiki": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/Hisar_Mosque"
+    },
+    "dewiki": {
+     "type": "uri",
+     "value": "https://de.wikipedia.org/wiki/Hisar-Moschee"
+    },
+    "type": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q32815"
+    },
+    "p571": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1597-01-01T00:00:00Z"
+    },
+    "p571p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "9"
+    },
+    "typeLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Moschee"
+    },
+    "itemLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Hisar-Moschee"
+    },
+    "itemDescription": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Moschee in der Türkei"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q5992142"
+    },
+    "trwiki": {
+     "type": "uri",
+     "value": "https://tr.wikipedia.org/wiki/%C4%B0zmir_%C4%B0l_K%C3%BClt%C3%BCr_ve_Turizm_M%C3%BCd%C3%BCrl%C3%BC%C4%9F%C3%BC_Binas%C4%B1"
+    },
+    "type": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q41176"
+    },
+    "p571": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1891-01-01T00:00:00Z"
+    },
+    "p571p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "9"
+    },
+    "typeLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Gebäude"
+    },
+    "itemLabel": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "İzmir Provincial Culture and Tourism Directorate Building"
+    },
+    "itemDescription": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "building in İzmir, Turkey"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q5994823"
+    },
+    "trwiki": {
+     "type": "uri",
+     "value": "https://tr.wikipedia.org/wiki/Abac%C4%B1o%C4%9Flu_Han%C4%B1"
+    },
+    "type": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q811979"
+    },
+    "p571": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1800-01-01T00:00:00Z"
+    },
+    "p571p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "7"
+    },
+    "typeLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Bauwerk"
+    },
+    "itemLabel": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "Abacıoğlu Han"
+    },
+    "itemDescription": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Bauwerk in der Türkei"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q17021192"
+    },
+    "trwiki": {
+     "type": "uri",
+     "value": "https://tr.wikipedia.org/wiki/Aziz_Yuhanna_Kilisesi"
+    },
+    "enwiki": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/St._John_the_Evangelist%27s_Anglican_Church,_%C4%B0zmir"
+    },
+    "dewiki": {
+     "type": "uri",
+     "value": "https://de.wikipedia.org/wiki/St._Johannes_der_Evangelist_(Izmir)"
+    },
+    "type": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q56242045"
+    },
+    "p571": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1625-01-01T00:00:00Z"
+    },
+    "p571p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "9"
+    },
+    "typeLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Anglikanisches Kirchengebäude"
+    },
+    "itemLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "St. Johannes der Evangelist"
+    },
+    "itemDescription": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "historische anglikanische Kirche im Stadtteil Alsancak der westtürkischen Hafenstadt Izmir"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q18165078"
+    },
+    "trwiki": {
+     "type": "uri",
+     "value": "https://tr.wikipedia.org/wiki/Konak_Vapur_%C4%B0skelesi"
+    },
+    "enwiki": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/Konak_Ferry_Terminal"
+    },
+    "type": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q4303352"
+    },
+    "p571": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1938-04-14T00:00:00Z"
+    },
+    "p571p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "11"
+    },
+    "typeLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Passagierterminal"
+    },
+    "itemLabel": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "Konak Ferry Terminal"
+    },
+    "itemDescription": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "ferry terminal in İzmir, western Turkey"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q18209626"
+    },
+    "trwiki": {
+     "type": "uri",
+     "value": "https://tr.wikipedia.org/wiki/Pasaport_Vapur_%C4%B0skelesi"
+    },
+    "enwiki": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/Pasaport_Ferry_Terminal"
+    },
+    "type": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q4303352"
+    },
+    "p571": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1884-01-01T00:00:00Z"
+    },
+    "p571p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "9"
+    },
+    "typeLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Passagierterminal"
+    },
+    "itemLabel": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "Pasaport Ferry Terminal"
+    },
+    "itemDescription": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "ferry terminal in İzmir, western Turkey"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q19613831"
+    },
+    "trwiki": {
+     "type": "uri",
+     "value": "https://tr.wikipedia.org/wiki/%C4%B0zmir_Konak_Meslek_Y%C3%BCksekokulu"
+    },
+    "type": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q3918"
+    },
+    "p571": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "2008-01-01T00:00:00Z"
+    },
+    "p571p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "9"
+    },
+    "typeLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Universität"
+    },
+    "itemLabel": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "İzmir Konak Vocational School"
+    },
+    "itemDescription": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Universität in der Türkei"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q20477164"
+    },
+    "trwiki": {
+     "type": "uri",
+     "value": "https://tr.wikipedia.org/wiki/%C4%B0zmir_Onur_Y%C3%BCr%C3%BCy%C3%BC%C5%9F%C3%BC"
+    },
+    "enwiki": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/%C4%B0zmir_Pride"
+    },
+    "type": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q51404"
+    },
+    "p571": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "2013-01-01T00:00:00Z"
+    },
+    "p571p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "9"
+    },
+    "typeLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Pride-Parade"
+    },
+    "itemLabel": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "İzmir Pride"
+    },
+    "itemDescription": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "LGBTQ event in İzmir, Turkey"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q20949105"
+    },
+    "trwiki": {
+     "type": "uri",
+     "value": "https://tr.wikipedia.org/wiki/Bostanl%C4%B1_A%C3%A7%C4%B1k_Hava_Arkeoloji_M%C3%BCzesi"
+    },
+    "enwiki": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/Bostanl%C4%B1_Open-air_Archaeological_Museum"
+    },
+    "type": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q33506"
+    },
+    "p571": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1987-01-01T00:00:00Z"
+    },
+    "p571p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "9"
+    },
+    "typeLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Museum"
+    },
+    "itemLabel": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "Bostanlı Open-air Archaeological Museum"
+    },
+    "itemDescription": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "archäologisches Museum in der Türkei"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q20949105"
+    },
+    "trwiki": {
+     "type": "uri",
+     "value": "https://tr.wikipedia.org/wiki/Bostanl%C4%B1_A%C3%A7%C4%B1k_Hava_Arkeoloji_M%C3%BCzesi"
+    },
+    "enwiki": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/Bostanl%C4%B1_Open-air_Archaeological_Museum"
+    },
+    "type": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q756102"
+    },
+    "p571": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1987-01-01T00:00:00Z"
+    },
+    "p571p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "9"
+    },
+    "typeLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Freilichtmuseum"
+    },
+    "itemLabel": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "Bostanlı Open-air Archaeological Museum"
+    },
+    "itemDescription": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "archäologisches Museum in der Türkei"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q20949105"
+    },
+    "trwiki": {
+     "type": "uri",
+     "value": "https://tr.wikipedia.org/wiki/Bostanl%C4%B1_A%C3%A7%C4%B1k_Hava_Arkeoloji_M%C3%BCzesi"
+    },
+    "enwiki": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/Bostanl%C4%B1_Open-air_Archaeological_Museum"
+    },
+    "type": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q3329412"
+    },
+    "p571": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1987-01-01T00:00:00Z"
+    },
+    "p571p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "9"
+    },
+    "typeLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "archäologisches Museum"
+    },
+    "itemLabel": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "Bostanlı Open-air Archaeological Museum"
+    },
+    "itemDescription": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "archäologisches Museum in der Türkei"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q21600725"
+    },
+    "trwiki": {
+     "type": "uri",
+     "value": "https://tr.wikipedia.org/wiki/Point_Bornova"
+    },
+    "type": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q11303"
+    },
+    "p571": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "2015-11-27T00:00:00Z"
+    },
+    "p571p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "11"
+    },
+    "typeLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Wolkenkratzer"
+    },
+    "itemLabel": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "Point Bornova"
+    },
+    "itemDescription": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Einkaufszentrum in der Türkei"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q21600725"
+    },
+    "trwiki": {
+     "type": "uri",
+     "value": "https://tr.wikipedia.org/wiki/Point_Bornova"
+    },
+    "type": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q11315"
+    },
+    "p571": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "2015-11-27T00:00:00Z"
+    },
+    "p571p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "11"
+    },
+    "typeLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Einkaufszentrum"
+    },
+    "itemLabel": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "Point Bornova"
+    },
+    "itemDescription": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Einkaufszentrum in der Türkei"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q21600725"
+    },
+    "trwiki": {
+     "type": "uri",
+     "value": "https://tr.wikipedia.org/wiki/Point_Bornova"
+    },
+    "type": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q11755880"
+    },
+    "p571": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "2015-11-27T00:00:00Z"
+    },
+    "p571p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "11"
+    },
+    "typeLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Wohngebäude"
+    },
+    "itemLabel": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "Point Bornova"
+    },
+    "itemDescription": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Einkaufszentrum in der Türkei"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q25473722"
+    },
+    "trwiki": {
+     "type": "uri",
+     "value": "https://tr.wikipedia.org/wiki/%C4%B0zmir_Optimum"
+    },
+    "type": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q11315"
+    },
+    "p571": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "2012-03-30T00:00:00Z"
+    },
+    "p571p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "11"
+    },
+    "typeLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Einkaufszentrum"
+    },
+    "itemLabel": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "İzmir Optimum"
+    },
+    "itemDescription": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Einkaufszentrum in der Türkei"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q25477747"
+    },
+    "trwiki": {
+     "type": "uri",
+     "value": "https://tr.wikipedia.org/wiki/Konak_Sahnesi"
+    },
+    "type": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q41176"
+    },
+    "p571": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1927-01-01T00:00:00Z"
+    },
+    "p571p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "9"
+    },
+    "typeLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Gebäude"
+    },
+    "itemLabel": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "İzmir State Theatre Konak Stage"
+    },
+    "itemDescription": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "building in İzmir, Turkey"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q28054180"
+    },
+    "trwiki": {
+     "type": "uri",
+     "value": "https://tr.wikipedia.org/wiki/%C4%B0zmir_Bak%C4%B1r%C3%A7ay_%C3%9Cniversitesi"
+    },
+    "enwiki": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/%C4%B0zmir_Bak%C4%B1r%C3%A7ay_University"
+    },
+    "type": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q875538"
+    },
+    "p571": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "2016-08-20T00:00:00Z"
+    },
+    "p571p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "11"
+    },
+    "typeLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "staatliche Universität"
+    },
+    "itemLabel": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "İzmir Bakırçay University"
+    },
+    "itemDescription": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "public university in İzmir, Turkey"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q28220848"
+    },
+    "trwiki": {
+     "type": "uri",
+     "value": "https://tr.wikipedia.org/wiki/Kar%C5%9F%C4%B1yaka_Vapur_%C4%B0skelesi"
+    },
+    "enwiki": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/Kar%C5%9F%C4%B1yaka_Ferry_Terminal"
+    },
+    "type": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q4303352"
+    },
+    "p571": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1884-01-01T00:00:00Z"
+    },
+    "p571p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "9"
+    },
+    "typeLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Passagierterminal"
+    },
+    "itemLabel": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "Karşıyaka Ferry Terminal"
+    },
+    "itemDescription": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "ferry terminal in İzmir, western Turkey"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q52162244"
+    },
+    "trwiki": {
+     "type": "uri",
+     "value": "https://tr.wikipedia.org/wiki/%C4%B0zmir_T%C4%B1naztepe_%C3%9Cniversitesi"
+    },
+    "enwiki": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/%C4%B0zmir_T%C4%B1naztepe_University"
+    },
+    "type": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q902104"
+    },
+    "p571": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "2018-05-18T00:00:00Z"
+    },
+    "p571p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "11"
+    },
+    "typeLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Privatuniversität"
+    },
+    "itemLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "İzmir Tınaztepe University"
+    },
+    "itemDescription": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Privatuniversität in Izmir, Türkei"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q53844808"
+    },
+    "trwiki": {
+     "type": "uri",
+     "value": "https://tr.wikipedia.org/wiki/Tarih%C3%AE_Havagaz%C4%B1_Fabrikas%C4%B1"
+    },
+    "type": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q1495738"
+    },
+    "p571": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1864-01-01T00:00:00Z"
+    },
+    "p571p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "9"
+    },
+    "typeLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Gaswerk"
+    },
+    "itemLabel": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "Historical Coal Gas Factory"
+    },
+    "itemDescription": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "cultural center in İzmir, Turkey"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q53844808"
+    },
+    "trwiki": {
+     "type": "uri",
+     "value": "https://tr.wikipedia.org/wiki/Tarih%C3%AE_Havagaz%C4%B1_Fabrikas%C4%B1"
+    },
+    "type": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q1329623"
+    },
+    "p571": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1864-01-01T00:00:00Z"
+    },
+    "p571p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "9"
+    },
+    "typeLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Kulturzentrum"
+    },
+    "itemLabel": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "Historical Coal Gas Factory"
+    },
+    "itemDescription": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "cultural center in İzmir, Turkey"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q54659522"
+    },
+    "trwiki": {
+     "type": "uri",
+     "value": "https://tr.wikipedia.org/wiki/%C3%87atalkaya_Han%C4%B1"
+    },
+    "type": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q41176"
+    },
+    "p571": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1931-01-01T00:00:00Z"
+    },
+    "p571p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "9"
+    },
+    "typeLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Gebäude"
+    },
+    "itemLabel": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "Çatalkaya Hanı"
+    },
+    "itemDescription": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "building in İzmir, Turkey"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q54659522"
+    },
+    "trwiki": {
+     "type": "uri",
+     "value": "https://tr.wikipedia.org/wiki/%C3%87atalkaya_Han%C4%B1"
+    },
+    "type": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q18761864"
+    },
+    "p571": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1931-01-01T00:00:00Z"
+    },
+    "p571p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "9"
+    },
+    "typeLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Bankgebäude"
+    },
+    "itemLabel": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "Çatalkaya Hanı"
+    },
+    "itemDescription": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "building in İzmir, Turkey"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q55613155"
+    },
+    "trwiki": {
+     "type": "uri",
+     "value": "https://tr.wikipedia.org/wiki/G%C3%B6ztepe_Vapur_%C4%B0skelesi"
+    },
+    "enwiki": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/G%C3%B6ztepe_Pier"
+    },
+    "type": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q4303352"
+    },
+    "p571": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1884-01-01T00:00:00Z"
+    },
+    "p571p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "9"
+    },
+    "typeLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Passagierterminal"
+    },
+    "itemLabel": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "Göztepe Pier"
+    },
+    "itemDescription": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "ferry terminal in İzmir, western Turkey"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q55808191"
+    },
+    "trwiki": {
+     "type": "uri",
+     "value": "https://tr.wikipedia.org/wiki/Bostanl%C4%B1_Vapur_%C4%B0skelesi"
+    },
+    "type": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q4303352"
+    },
+    "p571": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1993-11-11T00:00:00Z"
+    },
+    "p571p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "11"
+    },
+    "typeLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Passagierterminal"
+    },
+    "itemLabel": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "Bostanlı Ferry Terminal"
+    },
+    "itemDescription": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "ferry terminal in İzmir, western Turkey"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q55808401"
+    },
+    "trwiki": {
+     "type": "uri",
+     "value": "https://tr.wikipedia.org/wiki/Alsancak_Vapur_%C4%B0skelesi"
+    },
+    "enwiki": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/Alsancak_Ferry_Terminal"
+    },
+    "type": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q4303352"
+    },
+    "p571": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1950-01-01T00:00:00Z"
+    },
+    "p571p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "9"
+    },
+    "typeLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Passagierterminal"
+    },
+    "itemLabel": {
+     "xml:lang": "mul",
+     "type": "literal",
+     "value": "Alsancak Vapur İskelesi"
+    },
+    "itemDescription": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "ferry terminal in İzmir, western Turkey"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q55808512"
+    },
+    "trwiki": {
+     "type": "uri",
+     "value": "https://tr.wikipedia.org/wiki/G%C3%BCzelbah%C3%A7e_Vapur_%C4%B0skelesi"
+    },
+    "type": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q4303352"
+    },
+    "p571": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "2003-01-01T00:00:00Z"
+    },
+    "p571p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "9"
+    },
+    "typeLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Passagierterminal"
+    },
+    "itemLabel": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "Güzelbahçe Ferry Terminal"
+    },
+    "itemDescription": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "ferry terminal in İzmir, western Turkey"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q107985570"
+    },
+    "trwiki": {
+     "type": "uri",
+     "value": "https://tr.wikipedia.org/wiki/%C4%B0zmir_Barosu"
+    },
+    "type": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q1865205"
+    },
+    "p571": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1908-01-01T00:00:00Z"
+    },
+    "p571p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "9"
+    },
+    "typeLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Rechtsanwaltskammer"
+    },
+    "itemLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Anwaltskammer Izmir"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q116749697"
+    },
+    "trwiki": {
+     "type": "uri",
+     "value": "https://tr.wikipedia.org/wiki/Bergama_(vapur)"
+    },
+    "type": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q2055880"
+    },
+    "p571": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1951-01-01T00:00:00Z"
+    },
+    "p571p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "9"
+    },
+    "typeLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Passagierschiff"
+    },
+    "itemLabel": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "Bergama"
+    },
+    "itemDescription": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "historical passenger ship of Gulf of Izmir"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q5994904"
+    },
+    "trwiki": {
+     "type": "uri",
+     "value": "https://tr.wikipedia.org/wiki/%C4%B0zmir_Ticaret_Odas%C4%B1"
+    },
+    "type": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q897399"
+    },
+    "p571": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1885-01-01T00:00:00Z"
+    },
+    "p571p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "9"
+    },
+    "typeLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Industrie- und Handelskammer"
+    },
+    "itemLabel": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "İzmir Chamber of Commerce"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q5995516"
+    },
+    "trwiki": {
+     "type": "uri",
+     "value": "https://tr.wikipedia.org/wiki/Latife_Han%C4%B1m_K%C3%B6%C5%9Fk%C3%BC_An%C4%B1_Evi"
+    },
+    "type": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q33506"
+    },
+    "p571": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1860-01-01T00:00:00Z"
+    },
+    "p571p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "8"
+    },
+    "typeLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Museum"
+    },
+    "itemLabel": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "Latife Hanım Memorial House"
+    },
+    "itemDescription": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Museum in der Türkei"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q5995516"
+    },
+    "trwiki": {
+     "type": "uri",
+     "value": "https://tr.wikipedia.org/wiki/Latife_Han%C4%B1m_K%C3%B6%C5%9Fk%C3%BC_An%C4%B1_Evi"
+    },
+    "type": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q522124"
+    },
+    "p571": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1860-01-01T00:00:00Z"
+    },
+    "p571p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "8"
+    },
+    "typeLabel": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "konak"
+    },
+    "itemLabel": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "Latife Hanım Memorial House"
+    },
+    "itemDescription": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Museum in der Türkei"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q5995605"
+    },
+    "trwiki": {
+     "type": "uri",
+     "value": "https://tr.wikipedia.org/wiki/U%C5%9Fakizade_K%C3%B6%C5%9Fk%C3%BC"
+    },
+    "type": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q522124"
+    },
+    "p571": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1860-01-01T00:00:00Z"
+    },
+    "p571p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "9"
+    },
+    "typeLabel": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "konak"
+    },
+    "itemLabel": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "Uşakizade Mansion"
+    },
+    "itemDescription": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Schulgebäude in der Türkei"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q5995605"
+    },
+    "trwiki": {
+     "type": "uri",
+     "value": "https://tr.wikipedia.org/wiki/U%C5%9Fakizade_K%C3%B6%C5%9Fk%C3%BC"
+    },
+    "type": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q2087181"
+    },
+    "p571": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1860-01-01T00:00:00Z"
+    },
+    "p571p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "9"
+    },
+    "typeLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Museumshaus"
+    },
+    "itemLabel": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "Uşakizade Mansion"
+    },
+    "itemDescription": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Schulgebäude in der Türkei"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q5995605"
+    },
+    "trwiki": {
+     "type": "uri",
+     "value": "https://tr.wikipedia.org/wiki/U%C5%9Fakizade_K%C3%B6%C5%9Fk%C3%BC"
+    },
+    "type": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q1244442"
+    },
+    "p571": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1860-01-01T00:00:00Z"
+    },
+    "p571p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "9"
+    },
+    "typeLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Schulgebäude"
+    },
+    "itemLabel": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "Uşakizade Mansion"
+    },
+    "itemDescription": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Schulgebäude in der Türkei"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q5995605"
+    },
+    "trwiki": {
+     "type": "uri",
+     "value": "https://tr.wikipedia.org/wiki/U%C5%9Fakizade_K%C3%B6%C5%9Fk%C3%BC"
+    },
+    "type": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q35112127"
+    },
+    "p571": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1860-01-01T00:00:00Z"
+    },
+    "p571p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "9"
+    },
+    "typeLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "historisches Gebäude"
+    },
+    "itemLabel": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "Uşakizade Mansion"
+    },
+    "itemDescription": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Schulgebäude in der Türkei"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q6001913"
+    },
+    "trwiki": {
+     "type": "uri",
+     "value": "https://tr.wikipedia.org/wiki/G%C3%BCrsel_Aksel_Spor_Salonu"
+    },
+    "type": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q1076486"
+    },
+    "p571": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "2005-01-01T00:00:00Z"
+    },
+    "p571p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "9"
+    },
+    "typeLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Sportstätte"
+    },
+    "itemLabel": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "Gürsel Aksel Sports Hall"
+    },
+    "itemDescription": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "sports hall in Turkey"
+    },
+    "p576": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "2015-12-01T00:00:00Z"
+    },
+    "p576p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "10"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q6014895"
+    },
+    "trwiki": {
+     "type": "uri",
+     "value": "https://tr.wikipedia.org/wiki/Hava_Astsubay_Meslek_Y%C3%BCksekokulu"
+    },
+    "type": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q38723"
+    },
+    "p571": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "2003-01-01T00:00:00Z"
+    },
+    "p571p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "9"
+    },
+    "typeLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Hochschule"
+    },
+    "itemLabel": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "National Defense University Air NCO Higher Vocational School"
+    },
+    "itemDescription": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Hochschule in der Türkei"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q6024135"
+    },
+    "trwiki": {
+     "type": "uri",
+     "value": "https://tr.wikipedia.org/wiki/Uluslararas%C4%B1_%C4%B0zmir_Festivali"
+    },
+    "type": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q4801521"
+    },
+    "p571": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1987-01-01T00:00:00Z"
+    },
+    "p571p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "9"
+    },
+    "typeLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Kunstfestival"
+    },
+    "itemLabel": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "International İzmir Festival"
+    },
+    "itemDescription": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "annual arts festival held in İzmir, Turkey"
+    },
+    "enwiki": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/International_Izmir_Festival"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q6024513"
+    },
+    "trwiki": {
+     "type": "uri",
+     "value": "https://tr.wikipedia.org/wiki/Tarih%C3%AE_Elektrik_Fabrikas%C4%B1"
+    },
+    "type": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q159719"
+    },
+    "p571": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1928-10-18T00:00:00Z"
+    },
+    "p571p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "11"
+    },
+    "typeLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Kraftwerk"
+    },
+    "itemLabel": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "İzmir Historical Electricity Power Plant"
+    },
+    "itemDescription": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "building in İzmir, Turkey"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q6024789"
+    },
+    "trwiki": {
+     "type": "uri",
+     "value": "https://tr.wikipedia.org/wiki/Karata%C5%9F_Yahudi_Hastanesi"
+    },
+    "type": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q4284971"
+    },
+    "p571": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1827-01-01T00:00:00Z"
+    },
+    "p571p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "9"
+    },
+    "typeLabel": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "private hospital"
+    },
+    "itemLabel": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "Karataş Jewish Hospital"
+    },
+    "itemDescription": {
+     "xml:lang": "tr",
+     "type": "literal",
+     "value": "Konak'ta hastane"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q6026408"
+    },
+    "trwiki": {
+     "type": "uri",
+     "value": "https://tr.wikipedia.org/wiki/Ege_Palas"
+    },
+    "type": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q18142"
+    },
+    "p571": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1993-01-01T00:00:00Z"
+    },
+    "p571p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "9"
+    },
+    "typeLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Hochhaus"
+    },
+    "itemLabel": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "Ege Palas"
+    },
+    "itemDescription": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Hotel in der Türkei"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q6026408"
+    },
+    "trwiki": {
+     "type": "uri",
+     "value": "https://tr.wikipedia.org/wiki/Ege_Palas"
+    },
+    "type": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q27686"
+    },
+    "p571": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1993-01-01T00:00:00Z"
+    },
+    "p571p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "9"
+    },
+    "typeLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Hotel"
+    },
+    "itemLabel": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "Ege Palas"
+    },
+    "itemDescription": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Hotel in der Türkei"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q6031301"
+    },
+    "trwiki": {
+     "type": "uri",
+     "value": "https://tr.wikipedia.org/wiki/%C4%B0zmir_Kitap_Fuar%C4%B1"
+    },
+    "type": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q998672"
+    },
+    "p571": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1996-01-01T00:00:00Z"
+    },
+    "p571p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "9"
+    },
+    "typeLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Buchmesse"
+    },
+    "itemLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Buchmesse Izmir"
+    },
+    "itemDescription": {
+     "xml:lang": "tr",
+     "type": "literal",
+     "value": "İzmir'de kitap fuarı"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q6036769"
+    },
+    "trwiki": {
+     "type": "uri",
+     "value": "https://tr.wikipedia.org/wiki/%C4%B0zmir_Devlet_Opera_ve_Balesi"
+    },
+    "type": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q805233"
+    },
+    "p571": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1982-01-01T00:00:00Z"
+    },
+    "p571p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "9"
+    },
+    "typeLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Ballettkompanie"
+    },
+    "itemLabel": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "İzmir State Opera and Ballet"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q6036769"
+    },
+    "trwiki": {
+     "type": "uri",
+     "value": "https://tr.wikipedia.org/wiki/%C4%B0zmir_Devlet_Opera_ve_Balesi"
+    },
+    "type": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q2659904"
+    },
+    "p571": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1982-01-01T00:00:00Z"
+    },
+    "p571p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "9"
+    },
+    "typeLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "staatliche Organisation"
+    },
+    "itemLabel": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "İzmir State Opera and Ballet"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q6036826"
+    },
+    "trwiki": {
+     "type": "uri",
+     "value": "https://tr.wikipedia.org/wiki/Konak_T%C3%BCneli"
+    },
+    "type": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q2354973"
+    },
+    "p571": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "2015-05-24T00:00:00Z"
+    },
+    "p571p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "11"
+    },
+    "typeLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Straßentunnel"
+    },
+    "itemLabel": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "Konak Tunnel"
+    },
+    "itemDescription": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "tunnel in İzmir, Turkey"
+    },
+    "enwiki": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/Konak_Tunnel"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q6038976"
+    },
+    "trwiki": {
+     "type": "uri",
+     "value": "https://tr.wikipedia.org/wiki/Elhamra_Sinemas%C4%B1_(%C4%B0zmir)"
+    },
+    "type": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q41253"
+    },
+    "p571": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1926-01-01T00:00:00Z"
+    },
+    "p571p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "9"
+    },
+    "typeLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Kino"
+    },
+    "itemLabel": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "Elhamra Theater"
+    },
+    "itemDescription": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Kino in der Türkei"
+    },
+    "enwiki": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/Elhamra_Theater"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q6038976"
+    },
+    "trwiki": {
+     "type": "uri",
+     "value": "https://tr.wikipedia.org/wiki/Elhamra_Sinemas%C4%B1_(%C4%B0zmir)"
+    },
+    "type": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q35112127"
+    },
+    "p571": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1926-01-01T00:00:00Z"
+    },
+    "p571p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "9"
+    },
+    "typeLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "historisches Gebäude"
+    },
+    "itemLabel": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "Elhamra Theater"
+    },
+    "itemDescription": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Kino in der Türkei"
+    },
+    "enwiki": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/Elhamra_Theater"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q6050520"
+    },
+    "trwiki": {
+     "type": "uri",
+     "value": "https://tr.wikipedia.org/wiki/%C4%B0zmir_Borsa_Saray%C4%B1"
+    },
+    "type": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q11691"
+    },
+    "p571": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1928-01-01T00:00:00Z"
+    },
+    "p571p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "9"
+    },
+    "typeLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Wertpapierbörse"
+    },
+    "itemLabel": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "İzmir Stock Exchange Palace"
+    },
+    "itemDescription": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "building in İzmir, Turkey"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q6050520"
+    },
+    "trwiki": {
+     "type": "uri",
+     "value": "https://tr.wikipedia.org/wiki/%C4%B0zmir_Borsa_Saray%C4%B1"
+    },
+    "type": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q35112127"
+    },
+    "p571": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1928-01-01T00:00:00Z"
+    },
+    "p571p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "9"
+    },
+    "typeLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "historisches Gebäude"
+    },
+    "itemLabel": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "İzmir Stock Exchange Palace"
+    },
+    "itemDescription": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "building in İzmir, Turkey"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q6051238"
+    },
+    "trwiki": {
+     "type": "uri",
+     "value": "https://tr.wikipedia.org/wiki/Bisim"
+    },
+    "type": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q1358919"
+    },
+    "p571": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "2014-01-18T00:00:00Z"
+    },
+    "p571p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "11"
+    },
+    "typeLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Fahrradverleihsystem"
+    },
+    "itemLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Bisim"
+    },
+    "itemDescription": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "bicycle-sharing system in İzmir, Turkey"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q6055960"
+    },
+    "trwiki": {
+     "type": "uri",
+     "value": "https://tr.wikipedia.org/wiki/Forum_Bornova"
+    },
+    "type": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q11315"
+    },
+    "p571": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "2006-10-12T00:00:00Z"
+    },
+    "p571p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "11"
+    },
+    "typeLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Einkaufszentrum"
+    },
+    "itemLabel": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "Forum Bornova"
+    },
+    "itemDescription": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Einkaufszentrum in der Türkei"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q6058600"
+    },
+    "trwiki": {
+     "type": "uri",
+     "value": "https://tr.wikipedia.org/wiki/%C4%B0lk_Kur%C5%9Fun_An%C4%B1t%C4%B1"
+    },
+    "type": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q179700"
+    },
+    "p571": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1974-05-15T00:00:00Z"
+    },
+    "p571p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "11"
+    },
+    "typeLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Statue"
+    },
+    "itemLabel": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "First Bullet Monument"
+    },
+    "itemDescription": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Denkmal in der Türkei"
+    },
+    "enwiki": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/First_Bullet_Monument"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q6058600"
+    },
+    "trwiki": {
+     "type": "uri",
+     "value": "https://tr.wikipedia.org/wiki/%C4%B0lk_Kur%C5%9Fun_An%C4%B1t%C4%B1"
+    },
+    "type": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q4989906"
+    },
+    "p571": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1974-05-15T00:00:00Z"
+    },
+    "p571p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "11"
+    },
+    "typeLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Denkmal"
+    },
+    "itemLabel": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "First Bullet Monument"
+    },
+    "itemDescription": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Denkmal in der Türkei"
+    },
+    "enwiki": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/First_Bullet_Monument"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q6059641"
+    },
+    "trwiki": {
+     "type": "uri",
+     "value": "https://tr.wikipedia.org/wiki/%C3%9Cmran_Baradan_Oyun_ve_Oyuncak_M%C3%BCzesi"
+    },
+    "type": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q2310465"
+    },
+    "p571": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "2010-01-01T00:00:00Z"
+    },
+    "p571p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "9"
+    },
+    "typeLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Spielzeugmuseum"
+    },
+    "itemLabel": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "İzmir Toy Museum"
+    },
+    "itemDescription": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Museum in der Türkei"
+    },
+    "enwiki": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/%C4%B0zmir_Toy_Museum"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q6069115"
+    },
+    "trwiki": {
+     "type": "uri",
+     "value": "https://tr.wikipedia.org/wiki/Kar%C5%9F%C4%B1yaka_Lisesi"
+    },
+    "type": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q159334"
+    },
+    "p571": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1945-01-01T00:00:00Z"
+    },
+    "p571p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "9"
+    },
+    "typeLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "weiterführende Schule"
+    },
+    "itemLabel": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "İzmir Karşıyaka Lisesi"
+    },
+    "itemDescription": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "weiterführende Schule in der Türkei"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q6079323"
+    },
+    "trwiki": {
+     "type": "uri",
+     "value": "https://tr.wikipedia.org/wiki/%C5%9Ead%C4%B1rvanalt%C4%B1_Camii"
+    },
+    "type": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q32815"
+    },
+    "p571": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1636-01-01T00:00:00Z"
+    },
+    "p571p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "9"
+    },
+    "typeLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Moschee"
+    },
+    "itemLabel": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "Şadırvanaltı Mosque"
+    },
+    "itemDescription": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Moschee in der Türkei"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q6099023"
+    },
+    "trwiki": {
+     "type": "uri",
+     "value": "https://tr.wikipedia.org/wiki/Gediz_%C3%9Cniversitesi"
+    },
+    "type": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q902104"
+    },
+    "p571": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "2008-01-01T00:00:00Z"
+    },
+    "p571p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "9"
+    },
+    "typeLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Privatuniversität"
+    },
+    "itemLabel": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "Gediz University"
+    },
+    "itemDescription": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "university in Turkey"
+    },
+    "p576": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "2016-07-23T00:00:00Z"
+    },
+    "p576p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "11"
+    },
+    "enwiki": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/Gediz_University"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q6101106"
+    },
+    "trwiki": {
+     "type": "uri",
+     "value": "https://tr.wikipedia.org/wiki/%C4%B0zmir_Atat%C3%BCrk_Lisesi"
+    },
+    "type": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q159334"
+    },
+    "p571": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1888-01-01T00:00:00Z"
+    },
+    "p571p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "9"
+    },
+    "typeLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "weiterführende Schule"
+    },
+    "itemLabel": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "İzmir Atatürk High School"
+    },
+    "itemDescription": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "weiterführende Schule in der Türkei"
+    },
+    "enwiki": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/%C4%B0zmir_Atat%C3%BCrk_High_School"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q6102069"
+    },
+    "trwiki": {
+     "type": "uri",
+     "value": "https://tr.wikipedia.org/wiki/%C4%B0zmir_Arkeoloji_M%C3%BCzesi"
+    },
+    "type": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q33506"
+    },
+    "p571": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1924-01-01T00:00:00Z"
+    },
+    "p571p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "9"
+    },
+    "typeLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Museum"
+    },
+    "itemLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Archäologisches Museum Izmir"
+    },
+    "itemDescription": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "archäologisches Museum in der Türkei"
+    },
+    "enwiki": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/%C4%B0zmir_Archaeological_Museum"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q6102069"
+    },
+    "trwiki": {
+     "type": "uri",
+     "value": "https://tr.wikipedia.org/wiki/%C4%B0zmir_Arkeoloji_M%C3%BCzesi"
+    },
+    "type": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q3329412"
+    },
+    "p571": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1924-01-01T00:00:00Z"
+    },
+    "p571p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "9"
+    },
+    "typeLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "archäologisches Museum"
+    },
+    "itemLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Archäologisches Museum Izmir"
+    },
+    "itemDescription": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "archäologisches Museum in der Türkei"
+    },
+    "enwiki": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/%C4%B0zmir_Archaeological_Museum"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q6102077"
+    },
+    "trwiki": {
+     "type": "uri",
+     "value": "https://tr.wikipedia.org/wiki/Nam%C4%B1k_Kemal_Lisesi_(%C4%B0zmir)"
+    },
+    "type": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q159334"
+    },
+    "p571": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1922-01-01T00:00:00Z"
+    },
+    "p571p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "9"
+    },
+    "typeLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "weiterführende Schule"
+    },
+    "itemLabel": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "Namık Kemal High School"
+    },
+    "itemDescription": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "weiterführende Schule in der Türkei"
+    },
+    "enwiki": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/Nam%C4%B1k_Kemal_High_School"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q6102082"
+    },
+    "trwiki": {
+     "type": "uri",
+     "value": "https://tr.wikipedia.org/wiki/%C4%B0zmir_Enternasyonal_Fuar%C4%B1"
+    },
+    "type": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q288514"
+    },
+    "p571": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1927-01-01T00:00:00Z"
+    },
+    "p571p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "9"
+    },
+    "typeLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Jahrmarkt"
+    },
+    "itemLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Internationale Messe Izmir"
+    },
+    "itemDescription": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "fair in İzmir, Turkey"
+    },
+    "enwiki": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/%C4%B0zmir_International_Fair"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q6102082"
+    },
+    "trwiki": {
+     "type": "uri",
+     "value": "https://tr.wikipedia.org/wiki/%C4%B0zmir_Enternasyonal_Fuar%C4%B1"
+    },
+    "type": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q15275719"
+    },
+    "p571": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1927-01-01T00:00:00Z"
+    },
+    "p571p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "9"
+    },
+    "typeLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "wiederkehrendes Ereignis"
+    },
+    "itemLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Internationale Messe Izmir"
+    },
+    "itemDescription": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "fair in İzmir, Turkey"
+    },
+    "enwiki": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/%C4%B0zmir_International_Fair"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q6104013"
+    },
+    "trwiki": {
+     "type": "uri",
+     "value": "https://tr.wikipedia.org/wiki/%C3%87i%C4%9Fli_Fen_Lisesi"
+    },
+    "type": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q159334"
+    },
+    "p571": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1995-01-01T00:00:00Z"
+    },
+    "p571p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "9"
+    },
+    "typeLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "weiterführende Schule"
+    },
+    "itemLabel": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "Çiğli Fen Lisesi"
+    },
+    "itemDescription": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "weiterführende Schule in der Türkei"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q6418951"
+    },
+    "trwiki": {
+     "type": "uri",
+     "value": "https://tr.wikipedia.org/wiki/Aziz_Yuhanna_Katedrali"
+    },
+    "type": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q2977"
+    },
+    "p571": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1862-01-01T00:00:00Z"
+    },
+    "p571p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "9"
+    },
+    "typeLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Kathedrale"
+    },
+    "itemLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "St.-Johannes-Kathedrale"
+    },
+    "itemDescription": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Kathedrale in der Türkei"
+    },
+    "enwiki": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/St._John%27s_Cathedral_(%C4%B0zmir)"
+    },
+    "dewiki": {
+     "type": "uri",
+     "value": "https://de.wikipedia.org/wiki/St.-Johannes-Kathedrale_(Izmir)"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q8050681"
+    },
+    "trwiki": {
+     "type": "uri",
+     "value": "https://tr.wikipedia.org/wiki/Ya%C5%9Far_%C3%9Cniversitesi"
+    },
+    "type": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q902104"
+    },
+    "p571": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "2001-01-01T00:00:00Z"
+    },
+    "p571p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "9"
+    },
+    "typeLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Privatuniversität"
+    },
+    "itemLabel": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "Yaşar University"
+    },
+    "itemDescription": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "private university in İzmir, Turkey"
+    },
+    "enwiki": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/Ya%C5%9Far_University"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q8080262"
+    },
+    "trwiki": {
+     "type": "uri",
+     "value": "https://tr.wikipedia.org/wiki/%C4%B0zmir_B%C3%BCy%C3%BCk%C5%9Fehir_Belediyespor"
+    },
+    "type": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q476028"
+    },
+    "p571": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1979-01-01T00:00:00Z"
+    },
+    "p571p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "9"
+    },
+    "typeLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Fußballverein"
+    },
+    "itemLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Izmir BSB SK"
+    },
+    "itemDescription": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "türkischer Sportverein"
+    },
+    "enwiki": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/%C4%B0zmir_B%C3%BCy%C3%BCk%C5%9Fehir_Belediyesi_GSK"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q8080262"
+    },
+    "trwiki": {
+     "type": "uri",
+     "value": "https://tr.wikipedia.org/wiki/%C4%B0zmir_B%C3%BCy%C3%BCk%C5%9Fehir_Belediyespor"
+    },
+    "type": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q847017"
+    },
+    "p571": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1979-01-01T00:00:00Z"
+    },
+    "p571p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "9"
+    },
+    "typeLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Sportverein"
+    },
+    "itemLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Izmir BSB SK"
+    },
+    "itemDescription": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "türkischer Sportverein"
+    },
+    "enwiki": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/%C4%B0zmir_B%C3%BCy%C3%BCk%C5%9Fehir_Belediyesi_GSK"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q8080262"
+    },
+    "trwiki": {
+     "type": "uri",
+     "value": "https://tr.wikipedia.org/wiki/%C4%B0zmir_B%C3%BCy%C3%BCk%C5%9Fehir_Belediyespor"
+    },
+    "type": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q10517054"
+    },
+    "p571": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1979-01-01T00:00:00Z"
+    },
+    "p571p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "9"
+    },
+    "typeLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Handballmannschaft"
+    },
+    "itemLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Izmir BSB SK"
+    },
+    "itemDescription": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "türkischer Sportverein"
+    },
+    "enwiki": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/%C4%B0zmir_B%C3%BCy%C3%BCk%C5%9Fehir_Belediyesi_GSK"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q8080266"
+    },
+    "trwiki": {
+     "type": "uri",
+     "value": "https://tr.wikipedia.org/wiki/%C4%B0zmir_Avrupa_Caz_Festivali"
+    },
+    "type": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q868557"
+    },
+    "p571": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1994-01-01T00:00:00Z"
+    },
+    "p571p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "9"
+    },
+    "typeLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Musikfestival"
+    },
+    "itemLabel": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "İzmir European Jazz Festival"
+    },
+    "enwiki": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/%C4%B0zmir_European_Jazz_Festival"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q16850737"
+    },
+    "trwiki": {
+     "type": "uri",
+     "value": "https://tr.wikipedia.org/wiki/%C4%B0zmir_K%C3%A2tip_%C3%87elebi_%C3%9Cniversitesi"
+    },
+    "type": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q875538"
+    },
+    "p571": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "2010-01-01T00:00:00Z"
+    },
+    "p571p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "9"
+    },
+    "typeLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "staatliche Universität"
+    },
+    "itemLabel": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "İzmir Kâtip Çelebi University"
+    },
+    "itemDescription": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "public university in İzmir, Turkey"
+    },
+    "enwiki": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/%C4%B0zmir_K%C3%A2tip_%C3%87elebi_University"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q16850737"
+    },
+    "trwiki": {
+     "type": "uri",
+     "value": "https://tr.wikipedia.org/wiki/%C4%B0zmir_K%C3%A2tip_%C3%87elebi_%C3%9Cniversitesi"
+    },
+    "type": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q45400320"
+    },
+    "p571": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "2010-01-01T00:00:00Z"
+    },
+    "p571p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "9"
+    },
+    "typeLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Open-Access-Herausgeber"
+    },
+    "itemLabel": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "İzmir Kâtip Çelebi University"
+    },
+    "itemDescription": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "public university in İzmir, Turkey"
+    },
+    "enwiki": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/%C4%B0zmir_K%C3%A2tip_%C3%87elebi_University"
+    }
+   }
+  ]
+ }
+}

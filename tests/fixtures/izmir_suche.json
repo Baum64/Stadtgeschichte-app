@@ -1,0 +1,80 @@
+{
+ "head": {
+  "vars": [
+   "item",
+   "itemLabel",
+   "itemDescription",
+   "country",
+   "countryLabel",
+   "admin",
+   "adminLabel"
+  ]
+ },
+ "results": {
+  "bindings": [
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q35997"
+    },
+    "country": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q43"
+    },
+    "admin": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q344490"
+    },
+    "itemLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Izmir"
+    },
+    "itemDescription": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Stadt in der Türkei"
+    },
+    "adminLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Provinz Izmir"
+    },
+    "countryLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Türkei"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q6102213"
+    },
+    "country": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q43"
+    },
+    "admin": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q344490"
+    },
+    "itemLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "İzmir Büyükşehir Belediyesi"
+    },
+    "adminLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Provinz Izmir"
+    },
+    "countryLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Türkei"
+    }
+   }
+  ]
+ }
+}

@@ -6,7 +6,7 @@
 # (Getestet: Die Alternative "wdt: + psv: mit gleichem timeValue" ist auf QLever schneller,
 # auf WDQS aber deutlich langsamer bis zum Timeout, z. B. Leipzig.)
 SELECT ?item ?itemLabel ?itemDescription ?type ?typeLabel
-       ?p585 ?p585p ?p580 ?p580p ?p582 ?p582p ?dewiki ?enwiki WHERE {
+       ?p585 ?p585p ?p580 ?p580p ?p582 ?p582p ?dewiki ?enwiki ?trwiki ?sport ?series WHERE {
   {
     SELECT DISTINCT ?item WHERE {
       { ?item wdt:P276 wd:{qid} . } UNION { ?item wdt:P131 wd:{qid} . } UNION { ?item wdt:P1001 wd:{qid} . }
@@ -29,10 +29,19 @@ SELECT ?item ?itemLabel ?itemDescription ?type ?typeLabel
   OPTIONAL { ?item rdfs:label ?l_de . FILTER(LANG(?l_de) = "de") }
   OPTIONAL { ?item rdfs:label ?l_mul . FILTER(LANG(?l_mul) = "mul") }
   OPTIONAL { ?item rdfs:label ?l_en . FILTER(LANG(?l_en) = "en") }
+  OPTIONAL { ?item rdfs:label ?l_tr . FILTER(LANG(?l_tr) = "tr") }
   OPTIONAL { ?item schema:description ?d_de . FILTER(LANG(?d_de) = "de") }
   OPTIONAL { ?item schema:description ?d_en . FILTER(LANG(?d_en) = "en") }
-  BIND(COALESCE(?l_de, ?l_mul, ?l_en) AS ?itemLabel)
-  BIND(COALESCE(?d_de, ?d_en) AS ?itemDescription)
+  OPTIONAL { ?item schema:description ?d_tr . FILTER(LANG(?d_tr) = "tr") }
+  BIND(COALESCE(?l_de, ?l_mul, ?l_en, ?l_tr) AS ?itemLabel)
+  BIND(COALESCE(?d_de, ?d_en, ?d_tr) AS ?itemDescription)
+  # Für wiederkehrende Sportereignisse (werden zu einem Balken je Serie zusammengefasst):
+  # Sport (P641) und Serie (P179 Teil der Serie, P3450 Saison von). Das häufigere Muster
+  # "Ausgabe ist Instanz (P31) der Serie" steckt in ?type; Details zu den Serien holt
+  # serien.rq. Nur am Item verankert, sonst laufen WDQS und QLever in Timeouts.
+  OPTIONAL { ?item wdt:P641 ?sport . }
+  OPTIONAL { ?item wdt:P179|wdt:P3450 ?series . }
   OPTIONAL { ?dewiki schema:about ?item ; schema:isPartOf <https://de.wikipedia.org/> . }
   OPTIONAL { ?enwiki schema:about ?item ; schema:isPartOf <https://en.wikipedia.org/> . }
+  OPTIONAL { ?trwiki schema:about ?item ; schema:isPartOf <https://tr.wikipedia.org/> . }
 }

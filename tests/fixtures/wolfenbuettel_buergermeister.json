@@ -11,7 +11,11 @@
    "end",
    "endp",
    "dewiki",
-   "enwiki"
+   "enwiki",
+   "trwiki",
+   "europeana",
+   "ddbPerson",
+   "ddbOrg"
   ]
  },
  "results": {

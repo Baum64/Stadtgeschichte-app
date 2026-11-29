@@ -1,0 +1,44 @@
+# Kategorie 8: Personen mit Bezug zur Stadt {qid}: geboren (P19), gestorben (P20),
+# Wohnsitz (P551) oder Wirkungsort (P937) = Stadt. Nur Menschen (Q5).
+# Auswahl: die 100 bekanntesten nach Zahl der Wikipedia-Sprachversionen (wikibase:sitelinks),
+# sonst würden Großstädte (Berlin: zehntausende Geburten) den Zeitstrahl sprengen.
+# Lebensdaten P569/P570 mit Genauigkeit (bester Rang); Wohnsitz/Wirkungsort mit P580/P582.
+SELECT ?item ?itemLabel ?itemDescription ?sitelinks ?born ?died ?lived ?worked
+       ?birth ?birthp ?death ?deathp ?rstart ?rstartp ?rend ?rendp ?wstart ?wstartp ?wend ?wendp
+       ?dewiki ?enwiki ?trwiki ?europeana ?ddbPerson ?ddbOrg WHERE {
+  {
+    SELECT ?item (MAX(?sl) AS ?sitelinks) WHERE {
+      { ?item wdt:P19 wd:{qid} . } UNION { ?item wdt:P20 wd:{qid} . }
+      UNION { ?item wdt:P551 wd:{qid} . } UNION { ?item wdt:P937 wd:{qid} . }
+      ?item wdt:P31 wd:Q5 ; wikibase:sitelinks ?sl .
+    } GROUP BY ?item ORDER BY DESC(?sitelinks) LIMIT 100
+  }
+  OPTIONAL { ?item wdt:P19 wd:{qid} . BIND("1" AS ?born) }
+  OPTIONAL { ?item wdt:P20 wd:{qid} . BIND("1" AS ?died) }
+  OPTIONAL { ?item p:P551 ?rs . ?rs ps:P551 wd:{qid} . BIND("1" AS ?lived)
+             OPTIONAL { ?rs pqv:P580 ?rv1 . ?rv1 wikibase:timeValue ?rstart ; wikibase:timePrecision ?rstartp . }
+             OPTIONAL { ?rs pqv:P582 ?rv2 . ?rv2 wikibase:timeValue ?rend ; wikibase:timePrecision ?rendp . } }
+  OPTIONAL { ?item p:P937 ?ws . ?ws ps:P937 wd:{qid} . BIND("1" AS ?worked)
+             OPTIONAL { ?ws pqv:P580 ?wv1 . ?wv1 wikibase:timeValue ?wstart ; wikibase:timePrecision ?wstartp . }
+             OPTIONAL { ?ws pqv:P582 ?wv2 . ?wv2 wikibase:timeValue ?wend ; wikibase:timePrecision ?wendp . } }
+  OPTIONAL { ?item p:P569 ?s1 . ?s1 a wikibase:BestRank ; psv:P569 ?v1 .
+             ?v1 wikibase:timeValue ?birth ; wikibase:timePrecision ?birthp . }
+  OPTIONAL { ?item p:P570 ?s2 . ?s2 a wikibase:BestRank ; psv:P570 ?v2 .
+             ?v2 wikibase:timeValue ?death ; wikibase:timePrecision ?deathp . }
+  OPTIONAL { ?item rdfs:label ?l_de . FILTER(LANG(?l_de) = "de") }
+  OPTIONAL { ?item rdfs:label ?l_mul . FILTER(LANG(?l_mul) = "mul") }
+  OPTIONAL { ?item rdfs:label ?l_en . FILTER(LANG(?l_en) = "en") }
+  OPTIONAL { ?item rdfs:label ?l_tr . FILTER(LANG(?l_tr) = "tr") }
+  OPTIONAL { ?item schema:description ?d_de . FILTER(LANG(?d_de) = "de") }
+  OPTIONAL { ?item schema:description ?d_en . FILTER(LANG(?d_en) = "en") }
+  OPTIONAL { ?item schema:description ?d_tr . FILTER(LANG(?d_tr) = "tr") }
+  BIND(COALESCE(?l_de, ?l_mul, ?l_en, ?l_tr) AS ?itemLabel)
+  BIND(COALESCE(?d_de, ?d_en, ?d_tr) AS ?itemDescription)
+  # Archiv-IDs: Europeana-Entität (P7704), DDB-Person (P13049), DDB-Institution (P13081)
+  OPTIONAL { ?item wdt:P7704 ?europeana . }
+  OPTIONAL { ?item wdt:P13049 ?ddbPerson . }
+  OPTIONAL { ?item wdt:P13081 ?ddbOrg . }
+  OPTIONAL { ?dewiki schema:about ?item ; schema:isPartOf <https://de.wikipedia.org/> . }
+  OPTIONAL { ?enwiki schema:about ?item ; schema:isPartOf <https://en.wikipedia.org/> . }
+  OPTIONAL { ?trwiki schema:about ?item ; schema:isPartOf <https://tr.wikipedia.org/> . }
+}

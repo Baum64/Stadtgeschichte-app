@@ -9,7 +9,7 @@
 SELECT ?stmt ?item ?itemLabel ?itemDescription
        ?q585 ?q585p ?q580 ?q580p ?q582 ?q582p
        ?i585 ?i585p ?i580 ?i580p ?i582 ?i582p ?i571 ?i571p
-       ?dewiki ?enwiki WHERE {
+       ?dewiki ?enwiki ?trwiki WHERE {
   wd:{qid} p:P793 ?stmt .
   ?stmt ps:P793 ?item ; wikibase:rank ?rank .
   FILTER(?rank != wikibase:DeprecatedRank)
@@ -27,10 +27,13 @@ SELECT ?stmt ?item ?itemLabel ?itemDescription
   OPTIONAL { ?item rdfs:label ?l_de . FILTER(LANG(?l_de) = "de") }
   OPTIONAL { ?item rdfs:label ?l_mul . FILTER(LANG(?l_mul) = "mul") }
   OPTIONAL { ?item rdfs:label ?l_en . FILTER(LANG(?l_en) = "en") }
+  OPTIONAL { ?item rdfs:label ?l_tr . FILTER(LANG(?l_tr) = "tr") }
   OPTIONAL { ?item schema:description ?d_de . FILTER(LANG(?d_de) = "de") }
   OPTIONAL { ?item schema:description ?d_en . FILTER(LANG(?d_en) = "en") }
-  BIND(COALESCE(?l_de, ?l_mul, ?l_en) AS ?itemLabel)
-  BIND(COALESCE(?d_de, ?d_en) AS ?itemDescription)
+  OPTIONAL { ?item schema:description ?d_tr . FILTER(LANG(?d_tr) = "tr") }
+  BIND(COALESCE(?l_de, ?l_mul, ?l_en, ?l_tr) AS ?itemLabel)
+  BIND(COALESCE(?d_de, ?d_en, ?d_tr) AS ?itemDescription)
   OPTIONAL { ?dewiki schema:about ?item ; schema:isPartOf <https://de.wikipedia.org/> . }
   OPTIONAL { ?enwiki schema:about ?item ; schema:isPartOf <https://en.wikipedia.org/> . }
+  OPTIONAL { ?trwiki schema:about ?item ; schema:isPartOf <https://tr.wikipedia.org/> . }
 }

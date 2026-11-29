@@ -1,0 +1,5817 @@
+{
+ "head": {
+  "vars": [
+   "item",
+   "itemLabel",
+   "itemDescription",
+   "sitelinks",
+   "born",
+   "died",
+   "lived",
+   "worked",
+   "birth",
+   "birthp",
+   "death",
+   "deathp",
+   "rstart",
+   "rstartp",
+   "rend",
+   "rendp",
+   "wstart",
+   "wstartp",
+   "wend",
+   "wendp",
+   "dewiki",
+   "enwiki",
+   "trwiki",
+   "europeana",
+   "ddbPerson",
+   "ddbOrg"
+  ]
+ },
+ "results": {
+  "bindings": [
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q12959"
+    },
+    "trwiki": {
+     "type": "uri",
+     "value": "https://tr.wikipedia.org/wiki/%C3%89douard_Balladur"
+    },
+    "enwiki": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/%C3%89douard_Balladur"
+    },
+    "dewiki": {
+     "type": "uri",
+     "value": "https://de.wikipedia.org/wiki/%C3%89douard_Balladur"
+    },
+    "death": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "2026-08-31T00:00:00Z"
+    },
+    "deathp": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "11"
+    },
+    "birth": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1929-05-02T00:00:00Z"
+    },
+    "birthp": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "11"
+    },
+    "sitelinks": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "52"
+    },
+    "born": {
+     "type": "literal",
+     "value": "1"
+    },
+    "itemLabel": {
+     "xml:lang": "mul",
+     "type": "literal",
+     "value": "Édouard Balladur"
+    },
+    "itemDescription": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "französischer Politiker"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q64445"
+    },
+    "trwiki": {
+     "type": "uri",
+     "value": "https://tr.wikipedia.org/wiki/Carl_Humann"
+    },
+    "enwiki": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/Carl_Humann"
+    },
+    "dewiki": {
+     "type": "uri",
+     "value": "https://de.wikipedia.org/wiki/Carl_Humann"
+    },
+    "death": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1896-04-12T00:00:00Z"
+    },
+    "deathp": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "11"
+    },
+    "birth": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1839-01-04T00:00:00Z"
+    },
+    "birthp": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "11"
+    },
+    "sitelinks": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "19"
+    },
+    "itemLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Carl Humann"
+    },
+    "itemDescription": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "deutscher Bauforscher, Ingenieur, Architekt und Archäologe"
+    },
+    "ddbPerson": {
+     "type": "literal",
+     "value": "118708058"
+    },
+    "europeana": {
+     "type": "literal",
+     "value": "agent/base/165276"
+    },
+    "died": {
+     "type": "literal",
+     "value": "1"
+    },
+    "lived": {
+     "type": "literal",
+     "value": "1"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q180455"
+    },
+    "trwiki": {
+     "type": "uri",
+     "value": "https://tr.wikipedia.org/wiki/Aristotle_Onassis"
+    },
+    "enwiki": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/Aristotle_Onassis"
+    },
+    "dewiki": {
+     "type": "uri",
+     "value": "https://de.wikipedia.org/wiki/Aristoteles_Onassis"
+    },
+    "death": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1975-03-15T00:00:00Z"
+    },
+    "deathp": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "11"
+    },
+    "birth": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1906-01-15T00:00:00Z"
+    },
+    "birthp": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "11"
+    },
+    "sitelinks": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "84"
+    },
+    "born": {
+     "type": "literal",
+     "value": "1"
+    },
+    "itemLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Aristoteles Onassis"
+    },
+    "itemDescription": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "griechischer Reeder (1906–1975)"
+    },
+    "ddbPerson": {
+     "type": "literal",
+     "value": "118589989"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q182123"
+    },
+    "trwiki": {
+     "type": "uri",
+     "value": "https://tr.wikipedia.org/wiki/%C4%B0rinaios"
+    },
+    "enwiki": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/Irenaeus"
+    },
+    "dewiki": {
+     "type": "uri",
+     "value": "https://de.wikipedia.org/wiki/Iren%C3%A4us_von_Lyon"
+    },
+    "death": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "0202-01-01T00:00:00Z"
+    },
+    "deathp": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "9"
+    },
+    "birth": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "0130-01-01T00:00:00Z"
+    },
+    "birthp": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "9"
+    },
+    "sitelinks": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "78"
+    },
+    "born": {
+     "type": "literal",
+     "value": "1"
+    },
+    "itemLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Irenäus von Lyon"
+    },
+    "itemDescription": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Bischof in Lugdunum in Gallien"
+    },
+    "ddbPerson": {
+     "type": "literal",
+     "value": "118555766"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q165823"
+    },
+    "trwiki": {
+     "type": "uri",
+     "value": "https://tr.wikipedia.org/wiki/Yorgos_Seferis"
+    },
+    "enwiki": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/Giorgos_Seferis"
+    },
+    "dewiki": {
+     "type": "uri",
+     "value": "https://de.wikipedia.org/wiki/Giorgos_Seferis"
+    },
+    "death": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1971-09-20T00:00:00Z"
+    },
+    "deathp": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "11"
+    },
+    "birth": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1900-03-13T00:00:00Z"
+    },
+    "birthp": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "11"
+    },
+    "sitelinks": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "95"
+    },
+    "born": {
+     "type": "literal",
+     "value": "1"
+    },
+    "itemLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Giorgos Seferis"
+    },
+    "itemDescription": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "griechischer Schriftsteller und Diplomat; Nobelpreisträger für Literatur (1963)"
+    },
+    "ddbPerson": {
+     "type": "literal",
+     "value": "118764632"
+    },
+    "europeana": {
+     "type": "literal",
+     "value": "agent/base/61291"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q167451"
+    },
+    "trwiki": {
+     "type": "uri",
+     "value": "https://tr.wikipedia.org/wiki/Aristidis_Moraitinis"
+    },
+    "enwiki": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/Aristeidis_Moraitinis"
+    },
+    "dewiki": {
+     "type": "uri",
+     "value": "https://de.wikipedia.org/wiki/Aristidis_Moraitinis"
+    },
+    "death": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1875-01-01T00:00:00Z"
+    },
+    "deathp": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "9"
+    },
+    "birth": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1806-01-01T00:00:00Z"
+    },
+    "birthp": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "9"
+    },
+    "sitelinks": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "19"
+    },
+    "born": {
+     "type": "literal",
+     "value": "1"
+    },
+    "itemLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Aristidis Moraitinis"
+    },
+    "itemDescription": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "griechischer Politiker und Ministerpräsident"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q183297"
+    },
+    "trwiki": {
+     "type": "uri",
+     "value": "https://tr.wikipedia.org/wiki/%C4%B0smet_%C4%B0n%C3%B6n%C3%BC"
+    },
+    "enwiki": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/%C4%B0smet_%C4%B0n%C3%B6n%C3%BC"
+    },
+    "dewiki": {
+     "type": "uri",
+     "value": "https://de.wikipedia.org/wiki/%C4%B0smet_%C4%B0n%C3%B6n%C3%BC"
+    },
+    "death": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1973-12-25T00:00:00Z"
+    },
+    "deathp": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "11"
+    },
+    "birth": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1884-09-24T00:00:00Z"
+    },
+    "birthp": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "11"
+    },
+    "sitelinks": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "86"
+    },
+    "born": {
+     "type": "literal",
+     "value": "1"
+    },
+    "itemLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "İsmet İnönü"
+    },
+    "itemDescription": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "General der Osmanischen Armee, Staatspräsident und Ministerpräsident der Türkei"
+    },
+    "ddbPerson": {
+     "type": "literal",
+     "value": "118896067"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q192371"
+    },
+    "trwiki": {
+     "type": "uri",
+     "value": "https://tr.wikipedia.org/wiki/Polikarp"
+    },
+    "enwiki": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/Polycarp"
+    },
+    "dewiki": {
+     "type": "uri",
+     "value": "https://de.wikipedia.org/wiki/Polykarp_von_Smyrna"
+    },
+    "death": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "0155-02-22T00:00:00Z"
+    },
+    "deathp": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "11"
+    },
+    "birth": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "0069-01-01T00:00:00Z"
+    },
+    "birthp": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "9"
+    },
+    "sitelinks": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "64"
+    },
+    "born": {
+     "type": "literal",
+     "value": "1"
+    },
+    "itemLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Polykarp von Smyrna"
+    },
+    "itemDescription": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Bischof von Smyrna in Kleinasien"
+    },
+    "ddbPerson": {
+     "type": "literal",
+     "value": "11859558X"
+    },
+    "died": {
+     "type": "literal",
+     "value": "1"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q192371"
+    },
+    "trwiki": {
+     "type": "uri",
+     "value": "https://tr.wikipedia.org/wiki/Polikarp"
+    },
+    "enwiki": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/Polycarp"
+    },
+    "dewiki": {
+     "type": "uri",
+     "value": "https://de.wikipedia.org/wiki/Polykarp_von_Smyrna"
+    },
+    "death": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "0155-02-22T00:00:00Z"
+    },
+    "deathp": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "11"
+    },
+    "birth": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "0070-01-01T00:00:00Z"
+    },
+    "birthp": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "9"
+    },
+    "sitelinks": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "64"
+    },
+    "born": {
+     "type": "literal",
+     "value": "1"
+    },
+    "itemLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Polykarp von Smyrna"
+    },
+    "itemDescription": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Bischof von Smyrna in Kleinasien"
+    },
+    "ddbPerson": {
+     "type": "literal",
+     "value": "11859558X"
+    },
+    "died": {
+     "type": "literal",
+     "value": "1"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q390725"
+    },
+    "trwiki": {
+     "type": "uri",
+     "value": "https://tr.wikipedia.org/wiki/%C5%9E%C3%BCkr%C3%BC_Saraco%C4%9Flu"
+    },
+    "enwiki": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/%C5%9E%C3%BCkr%C3%BC_Saraco%C4%9Flu"
+    },
+    "dewiki": {
+     "type": "uri",
+     "value": "https://de.wikipedia.org/wiki/%C5%9E%C3%BCkr%C3%BC_Saraco%C4%9Flu"
+    },
+    "death": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1953-12-27T00:00:00Z"
+    },
+    "deathp": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "11"
+    },
+    "birth": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1887-06-17T00:00:00Z"
+    },
+    "birthp": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "11"
+    },
+    "sitelinks": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "30"
+    },
+    "born": {
+     "type": "literal",
+     "value": "1"
+    },
+    "itemLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Şükrü Saracoğlu"
+    },
+    "itemDescription": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "türkischer Politiker"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q395348"
+    },
+    "trwiki": {
+     "type": "uri",
+     "value": "https://tr.wikipedia.org/wiki/G%C3%BCll%C3%BC_Agop"
+    },
+    "enwiki": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/G%C3%BCll%C3%BC_Agop"
+    },
+    "dewiki": {
+     "type": "uri",
+     "value": "https://de.wikipedia.org/wiki/Agop_G%C3%BCll%C3%BC"
+    },
+    "death": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1898-01-01T00:00:00Z"
+    },
+    "deathp": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "9"
+    },
+    "birth": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1830-08-18T00:00:00Z"
+    },
+    "birthp": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "11"
+    },
+    "sitelinks": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "14"
+    },
+    "itemLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Agop Güllü"
+    },
+    "itemDescription": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "armenischer Theaterregisseur"
+    },
+    "lived": {
+     "type": "literal",
+     "value": "1"
+    },
+    "rstart": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1863-01-01T00:00:00Z"
+    },
+    "rstartp": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "9"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q401118"
+    },
+    "trwiki": {
+     "type": "uri",
+     "value": "https://tr.wikipedia.org/wiki/Ahmet_Adnan_Saygun"
+    },
+    "enwiki": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/Ahmet_Adnan_Saygun"
+    },
+    "dewiki": {
+     "type": "uri",
+     "value": "https://de.wikipedia.org/wiki/Ahmed_Adnan_Saygun"
+    },
+    "death": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1991-01-06T00:00:00Z"
+    },
+    "deathp": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "11"
+    },
+    "birth": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1907-09-07T00:00:00Z"
+    },
+    "birthp": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "11"
+    },
+    "sitelinks": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "24"
+    },
+    "born": {
+     "type": "literal",
+     "value": "1"
+    },
+    "itemLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Ahmed Adnan Saygun"
+    },
+    "itemDescription": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "türkischer Komponist"
+    },
+    "ddbPerson": {
+     "type": "literal",
+     "value": "119084341"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q457634"
+    },
+    "trwiki": {
+     "type": "uri",
+     "value": "https://tr.wikipedia.org/wiki/Alec_Issigonis"
+    },
+    "enwiki": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/Alec_Issigonis"
+    },
+    "dewiki": {
+     "type": "uri",
+     "value": "https://de.wikipedia.org/wiki/Alec_Issigonis"
+    },
+    "death": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1988-10-02T00:00:00Z"
+    },
+    "deathp": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "11"
+    },
+    "birth": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1906-11-18T00:00:00Z"
+    },
+    "birthp": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "11"
+    },
+    "sitelinks": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "27"
+    },
+    "born": {
+     "type": "literal",
+     "value": "1"
+    },
+    "itemLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Alec Issigonis"
+    },
+    "itemDescription": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "britischer Automobilkonstrukteur"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q462737"
+    },
+    "trwiki": {
+     "type": "uri",
+     "value": "https://tr.wikipedia.org/wiki/H%C3%BCsamettin_Cindoruk"
+    },
+    "enwiki": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/H%C3%BCsamettin_Cindoruk"
+    },
+    "dewiki": {
+     "type": "uri",
+     "value": "https://de.wikipedia.org/wiki/H%C3%BCsamettin_Cindoruk"
+    },
+    "death": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "2026-04-11T00:00:00Z"
+    },
+    "deathp": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "11"
+    },
+    "birth": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1933-06-08T00:00:00Z"
+    },
+    "birthp": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "11"
+    },
+    "sitelinks": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "18"
+    },
+    "born": {
+     "type": "literal",
+     "value": "1"
+    },
+    "itemLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Hüsamettin Cindoruk"
+    },
+    "itemDescription": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "türkischer Rechtsanwalt und Politiker"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q464678"
+    },
+    "trwiki": {
+     "type": "uri",
+     "value": "https://tr.wikipedia.org/wiki/Ay%C5%9Fe_%C5%9Ean"
+    },
+    "enwiki": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/Ay%C5%9Fe_%C5%9Ean"
+    },
+    "dewiki": {
+     "type": "uri",
+     "value": "https://de.wikipedia.org/wiki/Ey%C5%9Fe_%C5%9Ean"
+    },
+    "death": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1996-12-18T00:00:00Z"
+    },
+    "deathp": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "11"
+    },
+    "birth": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1938-01-01T00:00:00Z"
+    },
+    "birthp": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "9"
+    },
+    "sitelinks": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "14"
+    },
+    "itemLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Eyşe Şan"
+    },
+    "itemDescription": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "kurdische Musikerin"
+    },
+    "europeana": {
+     "type": "literal",
+     "value": "agent/base/51536"
+    },
+    "died": {
+     "type": "literal",
+     "value": "1"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q435749"
+    },
+    "trwiki": {
+     "type": "uri",
+     "value": "https://tr.wikipedia.org/wiki/Alpay_%C3%96zalan"
+    },
+    "enwiki": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/Alpay_%C3%96zalan"
+    },
+    "dewiki": {
+     "type": "uri",
+     "value": "https://de.wikipedia.org/wiki/Alpay_%C3%96zalan"
+    },
+    "birth": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1973-05-29T00:00:00Z"
+    },
+    "birthp": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "11"
+    },
+    "sitelinks": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "52"
+    },
+    "born": {
+     "type": "literal",
+     "value": "1"
+    },
+    "itemLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Alpay Özalan"
+    },
+    "itemDescription": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "türkischer Fußballspieler"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q448164"
+    },
+    "trwiki": {
+     "type": "uri",
+     "value": "https://tr.wikipedia.org/wiki/Meltem_Cumbul"
+    },
+    "enwiki": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/Meltem_Cumbul"
+    },
+    "dewiki": {
+     "type": "uri",
+     "value": "https://de.wikipedia.org/wiki/Meltem_Cumbul"
+    },
+    "birth": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1969-11-05T00:00:00Z"
+    },
+    "birthp": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "11"
+    },
+    "sitelinks": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "24"
+    },
+    "born": {
+     "type": "literal",
+     "value": "1"
+    },
+    "itemLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Meltem Cumbul"
+    },
+    "itemDescription": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "türkische Schauspielerin"
+    },
+    "ddbPerson": {
+     "type": "literal",
+     "value": "141146427"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q298139"
+    },
+    "trwiki": {
+     "type": "uri",
+     "value": "https://tr.wikipedia.org/wiki/Sezen_Aksu"
+    },
+    "enwiki": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/Sezen_Aksu"
+    },
+    "dewiki": {
+     "type": "uri",
+     "value": "https://de.wikipedia.org/wiki/Sezen_Aksu"
+    },
+    "birth": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1954-07-13T00:00:00Z"
+    },
+    "birthp": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "11"
+    },
+    "sitelinks": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "53"
+    },
+    "itemLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Sezen Aksu"
+    },
+    "itemDescription": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "türkische Pop-Sängerin"
+    },
+    "europeana": {
+     "type": "literal",
+     "value": "agent/base/66869"
+    },
+    "worked": {
+     "type": "literal",
+     "value": "1"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q299215"
+    },
+    "trwiki": {
+     "type": "uri",
+     "value": "https://tr.wikipedia.org/wiki/Sabatay_Sevi"
+    },
+    "enwiki": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/Sabbatai_Zevi"
+    },
+    "dewiki": {
+     "type": "uri",
+     "value": "https://de.wikipedia.org/wiki/Schabbtai_Zvi"
+    },
+    "birth": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1626-07-23T00:00:00Z"
+    },
+    "birthp": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "11"
+    },
+    "sitelinks": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "47"
+    },
+    "itemLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Schabbtai Zvi"
+    },
+    "itemDescription": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "smyrnatischer jüdischer Religionsgelehrter und Pseudomessias"
+    },
+    "death": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1676-09-17T00:00:00Z"
+    },
+    "deathp": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "11"
+    },
+    "born": {
+     "type": "literal",
+     "value": "1"
+    },
+    "ddbPerson": {
+     "type": "literal",
+     "value": "118793926"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q319635"
+    },
+    "trwiki": {
+     "type": "uri",
+     "value": "https://tr.wikipedia.org/wiki/Adamantios_Korais"
+    },
+    "enwiki": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/Adamantios_Korais"
+    },
+    "dewiki": {
+     "type": "uri",
+     "value": "https://de.wikipedia.org/wiki/Adamantios_Korais"
+    },
+    "birth": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1748-04-27T00:00:00Z"
+    },
+    "birthp": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "11"
+    },
+    "sitelinks": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "43"
+    },
+    "itemLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Adamantios Korais"
+    },
+    "itemDescription": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "griechisch-französischer Gelehrter und Schriftsteller"
+    },
+    "europeana": {
+     "type": "literal",
+     "value": "agent/base/145591"
+    },
+    "death": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1833-04-06T00:00:00Z"
+    },
+    "deathp": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "11"
+    },
+    "born": {
+     "type": "literal",
+     "value": "1"
+    },
+    "ddbPerson": {
+     "type": "literal",
+     "value": "118565346"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q319907"
+    },
+    "trwiki": {
+     "type": "uri",
+     "value": "https://tr.wikipedia.org/wiki/Can_Bonomo"
+    },
+    "enwiki": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/Can_Bonomo"
+    },
+    "dewiki": {
+     "type": "uri",
+     "value": "https://de.wikipedia.org/wiki/Can_Bonomo"
+    },
+    "birth": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1987-05-16T00:00:00Z"
+    },
+    "birthp": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "11"
+    },
+    "sitelinks": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "37"
+    },
+    "itemLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Can Bonomo"
+    },
+    "itemDescription": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "türkischer Sänger"
+    },
+    "europeana": {
+     "type": "literal",
+     "value": "agent/base/132149"
+    },
+    "born": {
+     "type": "literal",
+     "value": "1"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q378275"
+    },
+    "trwiki": {
+     "type": "uri",
+     "value": "https://tr.wikipedia.org/wiki/Semih_%C5%9Eent%C3%BCrk"
+    },
+    "enwiki": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/Semih_%C5%9Eent%C3%BCrk"
+    },
+    "dewiki": {
+     "type": "uri",
+     "value": "https://de.wikipedia.org/wiki/Semih_%C5%9Eent%C3%BCrk"
+    },
+    "birth": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1983-04-29T00:00:00Z"
+    },
+    "birthp": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "11"
+    },
+    "sitelinks": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "44"
+    },
+    "itemLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Semih Şentürk"
+    },
+    "itemDescription": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "türkischer Fußballspieler"
+    },
+    "born": {
+     "type": "literal",
+     "value": "1"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q388027"
+    },
+    "trwiki": {
+     "type": "uri",
+     "value": "https://tr.wikipedia.org/wiki/%C5%9Eahan_G%C3%B6kbakar"
+    },
+    "enwiki": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/%C5%9Eahan_G%C3%B6kbakar"
+    },
+    "dewiki": {
+     "type": "uri",
+     "value": "https://de.wikipedia.org/wiki/%C5%9Eahan_G%C3%B6kbakar"
+    },
+    "birth": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1980-10-22T00:00:00Z"
+    },
+    "birthp": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "11"
+    },
+    "sitelinks": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "14"
+    },
+    "itemLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Şahan Gökbakar"
+    },
+    "itemDescription": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "türkischer Comedian"
+    },
+    "born": {
+     "type": "literal",
+     "value": "1"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q85974935"
+    },
+    "trwiki": {
+     "type": "uri",
+     "value": "https://tr.wikipedia.org/wiki/Sinem_%C3%9Cnsal"
+    },
+    "enwiki": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/Sinem_%C3%9Cnsal"
+    },
+    "dewiki": {
+     "type": "uri",
+     "value": "https://de.wikipedia.org/wiki/Sinem_%C3%9Cnsal"
+    },
+    "birth": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1993-06-21T00:00:00Z"
+    },
+    "birthp": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "11"
+    },
+    "sitelinks": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "17"
+    },
+    "born": {
+     "type": "literal",
+     "value": "1"
+    },
+    "itemLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Sinem Ünsal"
+    },
+    "itemDescription": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "türkische Schauspielerin"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q107463107"
+    },
+    "trwiki": {
+     "type": "uri",
+     "value": "https://tr.wikipedia.org/wiki/Cemre_Baysel"
+    },
+    "enwiki": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/Cemre_Baysel"
+    },
+    "dewiki": {
+     "type": "uri",
+     "value": "https://de.wikipedia.org/wiki/Cemre_Baysel"
+    },
+    "birth": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1999-02-05T00:00:00Z"
+    },
+    "birthp": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "11"
+    },
+    "sitelinks": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "16"
+    },
+    "born": {
+     "type": "literal",
+     "value": "1"
+    },
+    "itemLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Cemre Baysel"
+    },
+    "itemDescription": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "türkische Schauspielerin"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q262935"
+    },
+    "trwiki": {
+     "type": "uri",
+     "value": "https://tr.wikipedia.org/wiki/Mehmet_Batdal"
+    },
+    "enwiki": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/Mehmet_Batdal"
+    },
+    "dewiki": {
+     "type": "uri",
+     "value": "https://de.wikipedia.org/wiki/Mehmet_Batdal"
+    },
+    "birth": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1986-02-24T00:00:00Z"
+    },
+    "birthp": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "11"
+    },
+    "sitelinks": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "15"
+    },
+    "born": {
+     "type": "literal",
+     "value": "1"
+    },
+    "itemLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Mehmet Batdal"
+    },
+    "itemDescription": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "türkischer Fußballspieler"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q266190"
+    },
+    "trwiki": {
+     "type": "uri",
+     "value": "https://tr.wikipedia.org/wiki/Magali_No%C3%ABl"
+    },
+    "enwiki": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/Magali_No%C3%ABl"
+    },
+    "dewiki": {
+     "type": "uri",
+     "value": "https://de.wikipedia.org/wiki/Magali_No%C3%ABl"
+    },
+    "birth": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1931-06-27T00:00:00Z"
+    },
+    "birthp": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "11"
+    },
+    "sitelinks": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "24"
+    },
+    "born": {
+     "type": "literal",
+     "value": "1"
+    },
+    "itemLabel": {
+     "xml:lang": "mul",
+     "type": "literal",
+     "value": "Magali Noël"
+    },
+    "itemDescription": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "französische Schauspielerin"
+    },
+    "death": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "2015-06-23T00:00:00Z"
+    },
+    "deathp": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "11"
+    },
+    "ddbPerson": {
+     "type": "literal",
+     "value": "173527140"
+    },
+    "europeana": {
+     "type": "literal",
+     "value": "agent/base/57760"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q272334"
+    },
+    "trwiki": {
+     "type": "uri",
+     "value": "https://tr.wikipedia.org/wiki/%C3%87aka_Bey"
+    },
+    "enwiki": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/Chaka_Bey"
+    },
+    "dewiki": {
+     "type": "uri",
+     "value": "https://de.wikipedia.org/wiki/%C3%87aka_Bey"
+    },
+    "birth": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1100-01-01T00:00:00Z"
+    },
+    "birthp": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "7"
+    },
+    "sitelinks": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "22"
+    },
+    "itemLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Çaka Bey"
+    },
+    "itemDescription": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "seldschukischer Emir und Pirat"
+    },
+    "death": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1092-01-01T00:00:00Z"
+    },
+    "deathp": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "9"
+    },
+    "worked": {
+     "type": "literal",
+     "value": "1"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q272334"
+    },
+    "trwiki": {
+     "type": "uri",
+     "value": "https://tr.wikipedia.org/wiki/%C3%87aka_Bey"
+    },
+    "enwiki": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/Chaka_Bey"
+    },
+    "dewiki": {
+     "type": "uri",
+     "value": "https://de.wikipedia.org/wiki/%C3%87aka_Bey"
+    },
+    "birth": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1100-01-01T00:00:00Z"
+    },
+    "birthp": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "7"
+    },
+    "sitelinks": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "22"
+    },
+    "itemLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Çaka Bey"
+    },
+    "itemDescription": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "seldschukischer Emir und Pirat"
+    },
+    "death": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1095-01-01T00:00:00Z"
+    },
+    "deathp": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "9"
+    },
+    "worked": {
+     "type": "literal",
+     "value": "1"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q272732"
+    },
+    "trwiki": {
+     "type": "uri",
+     "value": "https://tr.wikipedia.org/wiki/%C3%87a%C4%9Fla_Kubat"
+    },
+    "enwiki": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/%C3%87a%C4%9Fla_Kubat"
+    },
+    "dewiki": {
+     "type": "uri",
+     "value": "https://de.wikipedia.org/wiki/%C3%87a%C4%9Fla_Kubat"
+    },
+    "birth": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1979-11-16T00:00:00Z"
+    },
+    "birthp": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "11"
+    },
+    "sitelinks": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "19"
+    },
+    "born": {
+     "type": "literal",
+     "value": "1"
+    },
+    "itemLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Çağla Kubat"
+    },
+    "itemDescription": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "türkisches Model, Schauspielerin und Windsurferin"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q273053"
+    },
+    "trwiki": {
+     "type": "uri",
+     "value": "https://tr.wikipedia.org/wiki/Hierapolisli_Papias"
+    },
+    "enwiki": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/Papias_of_Hierapolis"
+    },
+    "dewiki": {
+     "type": "uri",
+     "value": "https://de.wikipedia.org/wiki/Papias_von_Hierapolis"
+    },
+    "birth": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "0060-01-01T00:00:00Z"
+    },
+    "birthp": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "9"
+    },
+    "sitelinks": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "43"
+    },
+    "itemLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Papias von Hierapolis"
+    },
+    "itemDescription": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Kirchenvater, Bischof und Theologe in Hierapolis"
+    },
+    "death": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "0150-01-01T00:00:00Z"
+    },
+    "deathp": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "7"
+    },
+    "ddbPerson": {
+     "type": "literal",
+     "value": "102401527"
+    },
+    "died": {
+     "type": "literal",
+     "value": "1"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q273053"
+    },
+    "trwiki": {
+     "type": "uri",
+     "value": "https://tr.wikipedia.org/wiki/Hierapolisli_Papias"
+    },
+    "enwiki": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/Papias_of_Hierapolis"
+    },
+    "dewiki": {
+     "type": "uri",
+     "value": "https://de.wikipedia.org/wiki/Papias_von_Hierapolis"
+    },
+    "birth": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "0060-01-01T00:00:00Z"
+    },
+    "birthp": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "9"
+    },
+    "sitelinks": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "43"
+    },
+    "itemLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Papias von Hierapolis"
+    },
+    "itemDescription": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Kirchenvater, Bischof und Theologe in Hierapolis"
+    },
+    "death": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "0140-01-01T00:00:00Z"
+    },
+    "deathp": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "9"
+    },
+    "ddbPerson": {
+     "type": "literal",
+     "value": "102401527"
+    },
+    "died": {
+     "type": "literal",
+     "value": "1"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q297657"
+    },
+    "trwiki": {
+     "type": "uri",
+     "value": "https://tr.wikipedia.org/wiki/I._Aleksandros_(Seleukos_imparatoru)"
+    },
+    "enwiki": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/Alexander_Balas"
+    },
+    "dewiki": {
+     "type": "uri",
+     "value": "https://de.wikipedia.org/wiki/Alexander_I._Balas"
+    },
+    "birth": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "-0150-01-01T00:00:00Z"
+    },
+    "birthp": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "7"
+    },
+    "sitelinks": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "36"
+    },
+    "born": {
+     "type": "literal",
+     "value": "1"
+    },
+    "itemLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Alexander I. Balas"
+    },
+    "itemDescription": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Regent des Seleukidenreichs"
+    },
+    "death": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "-0144-01-01T00:00:00Z"
+    },
+    "deathp": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "9"
+    },
+    "ddbPerson": {
+     "type": "literal",
+     "value": "120527839"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q2594185"
+    },
+    "trwiki": {
+     "type": "uri",
+     "value": "https://tr.wikipedia.org/wiki/Muhsin_Ertu%C4%9Frul"
+    },
+    "enwiki": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/Muhsin_Ertu%C4%9Frul"
+    },
+    "dewiki": {
+     "type": "uri",
+     "value": "https://de.wikipedia.org/wiki/Muhsin_Ertu%C4%9Frul"
+    },
+    "death": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1979-04-29T00:00:00Z"
+    },
+    "deathp": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "11"
+    },
+    "birth": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1892-03-07T00:00:00Z"
+    },
+    "birthp": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "11"
+    },
+    "sitelinks": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "16"
+    },
+    "itemLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Muhsin Ertuğrul"
+    },
+    "itemDescription": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "türkischer Theater- und Filmpionier (1892-1979)"
+    },
+    "died": {
+     "type": "literal",
+     "value": "1"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q2827697"
+    },
+    "trwiki": {
+     "type": "uri",
+     "value": "https://tr.wikipedia.org/wiki/Ahmet_Ali_%C3%87elikten"
+    },
+    "enwiki": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/Ahmet_Ali_%C3%87elikten"
+    },
+    "dewiki": {
+     "type": "uri",
+     "value": "https://de.wikipedia.org/wiki/Ahmet_Ali_%C3%87elikten"
+    },
+    "death": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1969-06-24T00:00:00Z"
+    },
+    "deathp": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "11"
+    },
+    "birth": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1883-01-01T00:00:00Z"
+    },
+    "birthp": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "9"
+    },
+    "sitelinks": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "22"
+    },
+    "itemLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Ahmet Ali Çelikten"
+    },
+    "itemDescription": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "türkischer Militärpilot im Osmanischen Reich"
+    },
+    "died": {
+     "type": "literal",
+     "value": "1"
+    },
+    "born": {
+     "type": "literal",
+     "value": "1"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q3394737"
+    },
+    "trwiki": {
+     "type": "uri",
+     "value": "https://tr.wikipedia.org/wiki/Nehir_Erdo%C4%9Fan"
+    },
+    "enwiki": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/Nehir_Erdo%C4%9Fan"
+    },
+    "dewiki": {
+     "type": "uri",
+     "value": "https://de.wikipedia.org/wiki/Nehir_Erdo%C4%9Fan"
+    },
+    "birth": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1980-06-16T00:00:00Z"
+    },
+    "birthp": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "11"
+    },
+    "sitelinks": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "15"
+    },
+    "itemLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Nehir Erdoğan"
+    },
+    "itemDescription": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "türkische Schauspielerin"
+    },
+    "born": {
+     "type": "literal",
+     "value": "1"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q3447475"
+    },
+    "trwiki": {
+     "type": "uri",
+     "value": "https://tr.wikipedia.org/wiki/Vahide_Per%C3%A7in"
+    },
+    "enwiki": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/Vahide_Per%C3%A7in"
+    },
+    "birth": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1965-06-13T00:00:00Z"
+    },
+    "birthp": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "11"
+    },
+    "sitelinks": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "30"
+    },
+    "itemLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Vahide Perçin"
+    },
+    "itemDescription": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "türkische Schauspielerin"
+    },
+    "born": {
+     "type": "literal",
+     "value": "1"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q3622237"
+    },
+    "trwiki": {
+     "type": "uri",
+     "value": "https://tr.wikipedia.org/wiki/Selen_Soyder"
+    },
+    "enwiki": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/Selen_Soyder"
+    },
+    "dewiki": {
+     "type": "uri",
+     "value": "https://de.wikipedia.org/wiki/Selen_Soyder"
+    },
+    "birth": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1986-12-26T00:00:00Z"
+    },
+    "birthp": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "11"
+    },
+    "sitelinks": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "21"
+    },
+    "itemLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Selen Soyder"
+    },
+    "itemDescription": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "türkische Schauspielerin und Model; Miss Turkey 2007"
+    },
+    "born": {
+     "type": "literal",
+     "value": "1"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q4413538"
+    },
+    "trwiki": {
+     "type": "uri",
+     "value": "https://tr.wikipedia.org/wiki/Selen_%C3%96zt%C3%BCrk"
+    },
+    "enwiki": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/Selen_%C3%96zt%C3%BCrk"
+    },
+    "dewiki": {
+     "type": "uri",
+     "value": "https://de.wikipedia.org/wiki/Selen_%C3%96zt%C3%BCrk"
+    },
+    "birth": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1980-07-23T00:00:00Z"
+    },
+    "birthp": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "11"
+    },
+    "sitelinks": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "14"
+    },
+    "itemLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Selen Oztürk"
+    },
+    "itemDescription": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "türkische Schauspielerin"
+    },
+    "born": {
+     "type": "literal",
+     "value": "1"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q6062210"
+    },
+    "trwiki": {
+     "type": "uri",
+     "value": "https://tr.wikipedia.org/wiki/Leman_Bozkurt_Alt%C4%B1n%C3%A7eki%C3%A7"
+    },
+    "enwiki": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/Leman_Alt%C4%B1n%C3%A7eki%C3%A7"
+    },
+    "death": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "2001-05-04T00:00:00Z"
+    },
+    "deathp": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "11"
+    },
+    "birth": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1932-01-01T00:00:00Z"
+    },
+    "birthp": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "9"
+    },
+    "sitelinks": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "16"
+    },
+    "itemLabel": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "Leman Bozkurt Altınçekiç"
+    },
+    "itemDescription": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "first female jet pilot in Turkey"
+    },
+    "died": {
+     "type": "literal",
+     "value": "1"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q464994"
+    },
+    "trwiki": {
+     "type": "uri",
+     "value": "https://tr.wikipedia.org/wiki/Latife_U%C5%9F%C5%9Fak%C3%AE"
+    },
+    "enwiki": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/Latife_U%C5%9F%C5%9Faki"
+    },
+    "dewiki": {
+     "type": "uri",
+     "value": "https://de.wikipedia.org/wiki/Latife_U%C5%9F%C5%9Faki"
+    },
+    "death": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1975-07-12T00:00:00Z"
+    },
+    "deathp": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "11"
+    },
+    "birth": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1898-06-17T00:00:00Z"
+    },
+    "birthp": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "11"
+    },
+    "sitelinks": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "33"
+    },
+    "born": {
+     "type": "literal",
+     "value": "1"
+    },
+    "itemLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Latife Uşşaki"
+    },
+    "itemDescription": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Ehefrau von Mustafa Kemal Atatürk und First Lady der Türkei (1898-1975)"
+    },
+    "ddbPerson": {
+     "type": "literal",
+     "value": "124965245"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q470210"
+    },
+    "trwiki": {
+     "type": "uri",
+     "value": "https://tr.wikipedia.org/wiki/Haluk_Bilginer"
+    },
+    "enwiki": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/Haluk_Bilginer"
+    },
+    "dewiki": {
+     "type": "uri",
+     "value": "https://de.wikipedia.org/wiki/Haluk_Bilginer"
+    },
+    "birth": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1954-06-05T00:00:00Z"
+    },
+    "birthp": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "11"
+    },
+    "sitelinks": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "48"
+    },
+    "born": {
+     "type": "literal",
+     "value": "1"
+    },
+    "itemLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Haluk Bilginer"
+    },
+    "itemDescription": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "türkischer Schauspieler"
+    },
+    "ddbPerson": {
+     "type": "literal",
+     "value": "142886807"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q546028"
+    },
+    "trwiki": {
+     "type": "uri",
+     "value": "https://tr.wikipedia.org/wiki/M%C3%BCzeyyen_Senar"
+    },
+    "enwiki": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/M%C3%BCzeyyen_Senar"
+    },
+    "dewiki": {
+     "type": "uri",
+     "value": "https://de.wikipedia.org/wiki/M%C3%BCzeyyen_Senar"
+    },
+    "death": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "2015-02-08T00:00:00Z"
+    },
+    "deathp": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "11"
+    },
+    "birth": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1918-07-16T00:00:00Z"
+    },
+    "birthp": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "11"
+    },
+    "sitelinks": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "19"
+    },
+    "itemLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Müzeyyen Senar"
+    },
+    "itemDescription": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "türkische Sängerin"
+    },
+    "died": {
+     "type": "literal",
+     "value": "1"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q595285"
+    },
+    "trwiki": {
+     "type": "uri",
+     "value": "https://tr.wikipedia.org/wiki/Nubar_Pa%C5%9Fa"
+    },
+    "enwiki": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/Nubar_Pasha"
+    },
+    "dewiki": {
+     "type": "uri",
+     "value": "https://de.wikipedia.org/wiki/Nubar_Pascha"
+    },
+    "death": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1899-01-14T00:00:00Z"
+    },
+    "deathp": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "11"
+    },
+    "birth": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1825-01-01T00:00:00Z"
+    },
+    "birthp": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "10"
+    },
+    "sitelinks": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "29"
+    },
+    "born": {
+     "type": "literal",
+     "value": "1"
+    },
+    "itemLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Nubar Pascha"
+    },
+    "itemDescription": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "ägyptischer Politiker, erster Premierminister Ägyptens"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q642529"
+    },
+    "trwiki": {
+     "type": "uri",
+     "value": "https://tr.wikipedia.org/wiki/H%C3%BCseyin_Be%C5%9Fok"
+    },
+    "enwiki": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/H%C3%BCseyin_Be%C5%9Fok"
+    },
+    "dewiki": {
+     "type": "uri",
+     "value": "https://de.wikipedia.org/wiki/H%C3%BCseyin_Be%C5%9Fok"
+    },
+    "birth": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1975-02-08T00:00:00Z"
+    },
+    "birthp": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "11"
+    },
+    "sitelinks": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "15"
+    },
+    "born": {
+     "type": "literal",
+     "value": "1"
+    },
+    "itemLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Hüseyin Beşok"
+    },
+    "itemDescription": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "türkischer Basketballspieler"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q642529"
+    },
+    "trwiki": {
+     "type": "uri",
+     "value": "https://tr.wikipedia.org/wiki/H%C3%BCseyin_Be%C5%9Fok"
+    },
+    "enwiki": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/H%C3%BCseyin_Be%C5%9Fok"
+    },
+    "dewiki": {
+     "type": "uri",
+     "value": "https://de.wikipedia.org/wiki/H%C3%BCseyin_Be%C5%9Fok"
+    },
+    "birth": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1975-08-02T00:00:00Z"
+    },
+    "birthp": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "11"
+    },
+    "sitelinks": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "15"
+    },
+    "born": {
+     "type": "literal",
+     "value": "1"
+    },
+    "itemLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Hüseyin Beşok"
+    },
+    "itemDescription": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "türkischer Basketballspieler"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q6067762"
+    },
+    "trwiki": {
+     "type": "uri",
+     "value": "https://tr.wikipedia.org/wiki/I%C5%9F%C4%B1lay_Sayg%C4%B1n"
+    },
+    "enwiki": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/I%C5%9F%C4%B1lay_Sayg%C4%B1n"
+    },
+    "dewiki": {
+     "type": "uri",
+     "value": "https://de.wikipedia.org/wiki/I%C5%9F%C4%B1lay_Sayg%C4%B1n"
+    },
+    "death": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "2019-07-27T00:00:00Z"
+    },
+    "deathp": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "11"
+    },
+    "birth": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1947-04-04T00:00:00Z"
+    },
+    "birthp": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "11"
+    },
+    "sitelinks": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "13"
+    },
+    "itemLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Işılay Saygın"
+    },
+    "itemDescription": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Türkische Politikerin"
+    },
+    "died": {
+     "type": "literal",
+     "value": "1"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q6085605"
+    },
+    "trwiki": {
+     "type": "uri",
+     "value": "https://tr.wikipedia.org/wiki/Kaan_Urganc%C4%B1o%C4%9Flu"
+    },
+    "enwiki": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/Kaan_Urganc%C4%B1o%C4%9Flu"
+    },
+    "dewiki": {
+     "type": "uri",
+     "value": "https://de.wikipedia.org/wiki/Kaan_Urganc%C4%B1o%C4%9Flu"
+    },
+    "birth": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1981-05-08T00:00:00Z"
+    },
+    "birthp": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "11"
+    },
+    "sitelinks": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "20"
+    },
+    "itemLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Kaan Urgancıoğlu"
+    },
+    "itemDescription": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "türkischer Schauspieler"
+    },
+    "born": {
+     "type": "literal",
+     "value": "1"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q6093684"
+    },
+    "trwiki": {
+     "type": "uri",
+     "value": "https://tr.wikipedia.org/wiki/Ece_Temelkuran"
+    },
+    "enwiki": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/Ece_Temelkuran"
+    },
+    "dewiki": {
+     "type": "uri",
+     "value": "https://de.wikipedia.org/wiki/Ece_Temelkuran"
+    },
+    "birth": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1973-07-22T00:00:00Z"
+    },
+    "birthp": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "11"
+    },
+    "sitelinks": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "17"
+    },
+    "itemLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Ece Temelkuran"
+    },
+    "itemDescription": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "türkische Juristin, Journalistin und Schriftstellerin"
+    },
+    "born": {
+     "type": "literal",
+     "value": "1"
+    },
+    "ddbPerson": {
+     "type": "literal",
+     "value": "132194147"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q6096461"
+    },
+    "trwiki": {
+     "type": "uri",
+     "value": "https://tr.wikipedia.org/wiki/Dilhan_Eryurt"
+    },
+    "enwiki": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/Dilhan_Eryurt"
+    },
+    "dewiki": {
+     "type": "uri",
+     "value": "https://de.wikipedia.org/wiki/Dilhan_Eryurt"
+    },
+    "death": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "2012-09-13T00:00:00Z"
+    },
+    "deathp": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "11"
+    },
+    "birth": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1926-11-29T00:00:00Z"
+    },
+    "birthp": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "11"
+    },
+    "sitelinks": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "27"
+    },
+    "itemLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Dilhan Eryurt"
+    },
+    "itemDescription": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "türkische Astrophysikerin und Hochschullehrerin an der Technische Universität des Nahen Ostens in Ankara"
+    },
+    "born": {
+     "type": "literal",
+     "value": "1"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q6933074"
+    },
+    "trwiki": {
+     "type": "uri",
+     "value": "https://tr.wikipedia.org/wiki/Muhlis_Tayfur"
+    },
+    "enwiki": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/Muhlis_Tayfur"
+    },
+    "dewiki": {
+     "type": "uri",
+     "value": "https://de.wikipedia.org/wiki/Muhlis_Tayfur"
+    },
+    "death": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "2008-07-21T00:00:00Z"
+    },
+    "deathp": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "11"
+    },
+    "birth": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1922-01-01T00:00:00Z"
+    },
+    "birthp": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "9"
+    },
+    "sitelinks": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "13"
+    },
+    "itemLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Muhlis Tayfur"
+    },
+    "itemDescription": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "türkischer Ringer und -trainer"
+    },
+    "died": {
+     "type": "literal",
+     "value": "1"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q8077778"
+    },
+    "trwiki": {
+     "type": "uri",
+     "value": "https://tr.wikipedia.org/wiki/%C3%87olpan_%C4%B0lhan"
+    },
+    "enwiki": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/%C3%87olpan_%C4%B0lhan"
+    },
+    "death": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "2014-07-25T00:00:00Z"
+    },
+    "deathp": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "11"
+    },
+    "birth": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1926-08-25T00:00:00Z"
+    },
+    "birthp": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "11"
+    },
+    "sitelinks": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "15"
+    },
+    "born": {
+     "type": "literal",
+     "value": "1"
+    },
+    "itemLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Çolpan İlhan"
+    },
+    "itemDescription": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "türkische Schauspielerin"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q8077778"
+    },
+    "trwiki": {
+     "type": "uri",
+     "value": "https://tr.wikipedia.org/wiki/%C3%87olpan_%C4%B0lhan"
+    },
+    "enwiki": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/%C3%87olpan_%C4%B0lhan"
+    },
+    "death": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "2014-07-25T00:00:00Z"
+    },
+    "deathp": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "11"
+    },
+    "birth": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1936-08-08T00:00:00Z"
+    },
+    "birthp": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "11"
+    },
+    "sitelinks": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "15"
+    },
+    "born": {
+     "type": "literal",
+     "value": "1"
+    },
+    "itemLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Çolpan İlhan"
+    },
+    "itemDescription": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "türkische Schauspielerin"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q12809520"
+    },
+    "trwiki": {
+     "type": "uri",
+     "value": "https://tr.wikipedia.org/wiki/Fatma_Ulviye_Sultan"
+    },
+    "enwiki": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/Ulviye_Sultan"
+    },
+    "death": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1967-01-25T00:00:00Z"
+    },
+    "deathp": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "11"
+    },
+    "birth": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1892-09-11T00:00:00Z"
+    },
+    "birthp": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "11"
+    },
+    "sitelinks": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "15"
+    },
+    "itemLabel": {
+     "xml:lang": "mul",
+     "type": "literal",
+     "value": "Ulviye Sultan"
+    },
+    "itemDescription": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "Ottoman noble (1892–1967)"
+    },
+    "died": {
+     "type": "literal",
+     "value": "1"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q16123660"
+    },
+    "trwiki": {
+     "type": "uri",
+     "value": "https://tr.wikipedia.org/wiki/%C5%9E%C3%BCkr%C3%BC_%C3%96zy%C4%B1ld%C4%B1z"
+    },
+    "enwiki": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/%C5%9E%C3%BCkr%C3%BC_%C3%96zy%C4%B1ld%C4%B1z"
+    },
+    "birth": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1988-02-18T00:00:00Z"
+    },
+    "birthp": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "11"
+    },
+    "sitelinks": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "16"
+    },
+    "born": {
+     "type": "literal",
+     "value": "1"
+    },
+    "itemLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Şükrü Özyıldız"
+    },
+    "itemDescription": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "türkischer Schauspieler"
+    },
+    "dewiki": {
+     "type": "uri",
+     "value": "https://de.wikipedia.org/wiki/%C5%9E%C3%BCkr%C3%BC_%C3%96zy%C4%B1ld%C4%B1z"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q16535532"
+    },
+    "trwiki": {
+     "type": "uri",
+     "value": "https://tr.wikipedia.org/wiki/Cansu_%C3%96zbay"
+    },
+    "enwiki": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/Cansu_%C3%96zbay"
+    },
+    "birth": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1996-10-17T00:00:00Z"
+    },
+    "birthp": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "11"
+    },
+    "sitelinks": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "17"
+    },
+    "born": {
+     "type": "literal",
+     "value": "1"
+    },
+    "itemLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Cansu Özbay"
+    },
+    "itemDescription": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "türkische Volleyballspielerin"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q17430684"
+    },
+    "trwiki": {
+     "type": "uri",
+     "value": "https://tr.wikipedia.org/wiki/Fatih_Portakal"
+    },
+    "enwiki": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/Fatih_Portakal"
+    },
+    "birth": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1967-02-02T00:00:00Z"
+    },
+    "birthp": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "11"
+    },
+    "sitelinks": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "26"
+    },
+    "itemLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Fatih Portakal"
+    },
+    "itemDescription": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "türkischer Journalist"
+    },
+    "dewiki": {
+     "type": "uri",
+     "value": "https://de.wikipedia.org/wiki/Fatih_Portakal"
+    },
+    "lived": {
+     "type": "literal",
+     "value": "1"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q19612578"
+    },
+    "trwiki": {
+     "type": "uri",
+     "value": "https://tr.wikipedia.org/wiki/%C3%87a%C4%9Flar_S%C3%B6y%C3%BCnc%C3%BC"
+    },
+    "enwiki": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/%C3%87a%C4%9Flar_S%C3%B6y%C3%BCnc%C3%BC"
+    },
+    "birth": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1996-05-23T00:00:00Z"
+    },
+    "birthp": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "11"
+    },
+    "sitelinks": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "38"
+    },
+    "born": {
+     "type": "literal",
+     "value": "1"
+    },
+    "itemLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Çağlar Söyüncü"
+    },
+    "itemDescription": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "türkischer Fußballspieler"
+    },
+    "dewiki": {
+     "type": "uri",
+     "value": "https://de.wikipedia.org/wiki/%C3%87a%C4%9Flar_S%C3%B6y%C3%BCnc%C3%BC"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q20470945"
+    },
+    "trwiki": {
+     "type": "uri",
+     "value": "https://tr.wikipedia.org/wiki/El%C3%A7in_Sangu"
+    },
+    "enwiki": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/El%C3%A7in_Sangu"
+    },
+    "birth": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1985-08-13T00:00:00Z"
+    },
+    "birthp": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "11"
+    },
+    "sitelinks": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "28"
+    },
+    "born": {
+     "type": "literal",
+     "value": "1"
+    },
+    "itemLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Elçin Sangu"
+    },
+    "itemDescription": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "türkische Schauspielerin"
+    },
+    "dewiki": {
+     "type": "uri",
+     "value": "https://de.wikipedia.org/wiki/El%C3%A7in_Sangu"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q20988308"
+    },
+    "trwiki": {
+     "type": "uri",
+     "value": "https://tr.wikipedia.org/wiki/Yasemin_Ecem_Anag%C3%B6z"
+    },
+    "enwiki": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/Yasemin_Anag%C3%B6z"
+    },
+    "birth": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1998-10-14T00:00:00Z"
+    },
+    "birthp": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "11"
+    },
+    "sitelinks": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "22"
+    },
+    "born": {
+     "type": "literal",
+     "value": "1"
+    },
+    "itemLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Yasemin Ecem Anagöz"
+    },
+    "itemDescription": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "türkische Bogenschützin"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q23921031"
+    },
+    "trwiki": {
+     "type": "uri",
+     "value": "https://tr.wikipedia.org/wiki/Buse_Tosun_%C3%87avu%C5%9Fo%C4%9Flu"
+    },
+    "enwiki": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/Buse_Tosun_%C3%87avu%C5%9Fo%C4%9Flu"
+    },
+    "birth": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1995-05-12T00:00:00Z"
+    },
+    "birthp": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "11"
+    },
+    "sitelinks": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "17"
+    },
+    "born": {
+     "type": "literal",
+     "value": "1"
+    },
+    "itemLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Buse Tosun Çavuşoğlu"
+    },
+    "itemDescription": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "türkische Ringerin"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q26234867"
+    },
+    "trwiki": {
+     "type": "uri",
+     "value": "https://tr.wikipedia.org/wiki/Merve_Dizdar"
+    },
+    "enwiki": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/Merve_Dizdar"
+    },
+    "dewiki": {
+     "type": "uri",
+     "value": "https://de.wikipedia.org/wiki/Merve_Dizdar"
+    },
+    "birth": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1986-06-25T00:00:00Z"
+    },
+    "birthp": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "11"
+    },
+    "sitelinks": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "22"
+    },
+    "born": {
+     "type": "literal",
+     "value": "1"
+    },
+    "itemLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Merve Dizdar"
+    },
+    "itemDescription": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "türkische Schauspielerin"
+    },
+    "ddbPerson": {
+     "type": "literal",
+     "value": "1137217138"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q29515786"
+    },
+    "trwiki": {
+     "type": "uri",
+     "value": "https://tr.wikipedia.org/wiki/Saadet_%C3%96zkan"
+    },
+    "enwiki": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/Saadet_%C3%96zkan"
+    },
+    "birth": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1978-06-15T00:00:00Z"
+    },
+    "birthp": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "11"
+    },
+    "sitelinks": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "23"
+    },
+    "born": {
+     "type": "literal",
+     "value": "1"
+    },
+    "itemLabel": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "Saadet Özkan"
+    },
+    "itemDescription": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "Turkish activist for victims of child abuse"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q31191868"
+    },
+    "trwiki": {
+     "type": "uri",
+     "value": "https://tr.wikipedia.org/wiki/Deniz_Tekin"
+    },
+    "enwiki": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/Deniz_Tekin"
+    },
+    "dewiki": {
+     "type": "uri",
+     "value": "https://de.wikipedia.org/wiki/Deniz_Tekin"
+    },
+    "birth": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1997-06-07T00:00:00Z"
+    },
+    "birthp": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "11"
+    },
+    "sitelinks": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "17"
+    },
+    "born": {
+     "type": "literal",
+     "value": "1"
+    },
+    "itemLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Deniz Tekin"
+    },
+    "itemDescription": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "türkische Sängerin und Songwriterin"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q33528589"
+    },
+    "trwiki": {
+     "type": "uri",
+     "value": "https://tr.wikipedia.org/wiki/Emre_Sakc%C4%B1"
+    },
+    "enwiki": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/Emre_Sak%C3%A7%C4%B1"
+    },
+    "birth": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1997-11-15T00:00:00Z"
+    },
+    "birthp": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "11"
+    },
+    "sitelinks": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "15"
+    },
+    "born": {
+     "type": "literal",
+     "value": "1"
+    },
+    "itemLabel": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "Emre Sakcı"
+    },
+    "itemDescription": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "Turkish swimmer (born 1997)"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q43374020"
+    },
+    "trwiki": {
+     "type": "uri",
+     "value": "https://tr.wikipedia.org/wiki/Beyza_Ar%C4%B1c%C4%B1"
+    },
+    "enwiki": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/Beyza_Ar%C4%B1c%C4%B1"
+    },
+    "birth": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1995-07-27T00:00:00Z"
+    },
+    "birthp": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "11"
+    },
+    "sitelinks": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "15"
+    },
+    "born": {
+     "type": "literal",
+     "value": "1"
+    },
+    "itemLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Beyza Arıcı"
+    },
+    "itemDescription": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "türkische Volleyballspielerin"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q65219989"
+    },
+    "trwiki": {
+     "type": "uri",
+     "value": "https://tr.wikipedia.org/wiki/Hilal_Alt%C4%B1nbilek"
+    },
+    "enwiki": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/Hilal_Alt%C4%B1nbilek"
+    },
+    "dewiki": {
+     "type": "uri",
+     "value": "https://de.wikipedia.org/wiki/Hilal_Alt%C4%B1nbilek"
+    },
+    "birth": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1991-02-11T00:00:00Z"
+    },
+    "birthp": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "11"
+    },
+    "sitelinks": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "23"
+    },
+    "born": {
+     "type": "literal",
+     "value": "1"
+    },
+    "itemLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Hilal Altınbilek"
+    },
+    "itemDescription": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "türkische Schauspielerin und Model"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q432699"
+    },
+    "enwiki": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/Klara_Milch"
+    },
+    "dewiki": {
+     "type": "uri",
+     "value": "https://de.wikipedia.org/wiki/Klara_Milch"
+    },
+    "death": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1970-07-13T00:00:00Z"
+    },
+    "deathp": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "11"
+    },
+    "birth": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1891-05-24T00:00:00Z"
+    },
+    "birthp": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "11"
+    },
+    "sitelinks": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "15"
+    },
+    "born": {
+     "type": "literal",
+     "value": "1"
+    },
+    "itemLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Klara Milch"
+    },
+    "itemDescription": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "österreichische Schwimmerin"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q441442"
+    },
+    "enwiki": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/Georgios_Tsitas"
+    },
+    "dewiki": {
+     "type": "uri",
+     "value": "https://de.wikipedia.org/wiki/Georgios_Tsitas"
+    },
+    "death": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1940-01-01T00:00:00Z"
+    },
+    "deathp": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "8"
+    },
+    "birth": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1872-01-01T00:00:00Z"
+    },
+    "birthp": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "9"
+    },
+    "sitelinks": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "26"
+    },
+    "born": {
+     "type": "literal",
+     "value": "1"
+    },
+    "itemLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Georgios Tsitas"
+    },
+    "itemDescription": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "griechischer Ringer"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q463000"
+    },
+    "enwiki": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/Quintus_Servilius_Caepio_(consul_106_BC)"
+    },
+    "dewiki": {
+     "type": "uri",
+     "value": "https://de.wikipedia.org/wiki/Quintus_Servilius_Caepio_(Konsul_106_v._Chr.)"
+    },
+    "death": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "-0160-01-01T00:00:00Z"
+    },
+    "deathp": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "7"
+    },
+    "birth": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "-0149-01-01T00:00:00Z"
+    },
+    "birthp": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "9"
+    },
+    "sitelinks": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "24"
+    },
+    "itemLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Quintus Servilius Caepio"
+    },
+    "itemDescription": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "römischer Konsul im Jahr 106 v. Chr."
+    },
+    "died": {
+     "type": "literal",
+     "value": "1"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q463364"
+    },
+    "enwiki": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/Bion_of_Smyrna"
+    },
+    "dewiki": {
+     "type": "uri",
+     "value": "https://de.wikipedia.org/wiki/Bion_von_Smyrna"
+    },
+    "death": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "-0056-01-01T00:00:00Z"
+    },
+    "deathp": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "9"
+    },
+    "birth": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "-0119-01-01T00:00:00Z"
+    },
+    "birthp": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "9"
+    },
+    "sitelinks": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "36"
+    },
+    "born": {
+     "type": "literal",
+     "value": "1"
+    },
+    "itemLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Bion von Smyrna"
+    },
+    "itemDescription": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "hellenistischer Dichter"
+    },
+    "ddbPerson": {
+     "type": "literal",
+     "value": "118835874"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q471634"
+    },
+    "enwiki": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/Georgios_Orphanidis"
+    },
+    "dewiki": {
+     "type": "uri",
+     "value": "https://de.wikipedia.org/wiki/Georgios_Orfanidis"
+    },
+    "death": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1942-01-01T00:00:00Z"
+    },
+    "deathp": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "9"
+    },
+    "birth": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1859-01-01T00:00:00Z"
+    },
+    "birthp": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "9"
+    },
+    "sitelinks": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "24"
+    },
+    "born": {
+     "type": "literal",
+     "value": "1"
+    },
+    "itemLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Georgios Orfanidis"
+    },
+    "itemDescription": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "griechischer Sportschütze und Olympiasieger"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q510723"
+    },
+    "enwiki": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/Georgios_Jakobides"
+    },
+    "dewiki": {
+     "type": "uri",
+     "value": "https://de.wikipedia.org/wiki/Georgios_Jakobides"
+    },
+    "death": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1932-12-13T00:00:00Z"
+    },
+    "deathp": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "11"
+    },
+    "birth": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1853-01-11T00:00:00Z"
+    },
+    "birthp": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "11"
+    },
+    "sitelinks": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "14"
+    },
+    "itemLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Georgios Jakobides"
+    },
+    "itemDescription": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "griechischer Maler und Akademiker"
+    },
+    "ddbPerson": {
+     "type": "literal",
+     "value": "129941913"
+    },
+    "europeana": {
+     "type": "literal",
+     "value": "agent/base/98445"
+    },
+    "lived": {
+     "type": "literal",
+     "value": "1"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q657941"
+    },
+    "enwiki": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/Albinus_(philosopher)"
+    },
+    "dewiki": {
+     "type": "uri",
+     "value": "https://de.wikipedia.org/wiki/Albinos_(Philosoph)"
+    },
+    "death": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "0200-01-01T00:00:00Z"
+    },
+    "deathp": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "7"
+    },
+    "birth": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "0100-01-01T00:00:00Z"
+    },
+    "birthp": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "7"
+    },
+    "sitelinks": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "19"
+    },
+    "born": {
+     "type": "literal",
+     "value": "1"
+    },
+    "itemLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Albinos"
+    },
+    "itemDescription": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Philosoph der Antike"
+    },
+    "ddbPerson": {
+     "type": "literal",
+     "value": "118644319"
+    },
+    "lived": {
+     "type": "literal",
+     "value": "1"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q712762"
+    },
+    "enwiki": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/Manolis_Kalomiris"
+    },
+    "dewiki": {
+     "type": "uri",
+     "value": "https://de.wikipedia.org/wiki/Manolis_Kalomiris"
+    },
+    "death": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1962-04-03T00:00:00Z"
+    },
+    "deathp": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "11"
+    },
+    "birth": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1883-12-14T00:00:00Z"
+    },
+    "birthp": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "11"
+    },
+    "sitelinks": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "21"
+    },
+    "born": {
+     "type": "literal",
+     "value": "1"
+    },
+    "itemLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Manolis Kalomiris"
+    },
+    "itemDescription": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "griechischer Komponist"
+    },
+    "ddbPerson": {
+     "type": "literal",
+     "value": "118910566"
+    },
+    "europeana": {
+     "type": "literal",
+     "value": "agent/base/154763"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q720017"
+    },
+    "enwiki": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/Fredrik_Hasselqvist"
+    },
+    "dewiki": {
+     "type": "uri",
+     "value": "https://de.wikipedia.org/wiki/Fredrik_Hasselquist"
+    },
+    "death": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1752-02-09T00:00:00Z"
+    },
+    "deathp": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "11"
+    },
+    "birth": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1722-01-03T00:00:00Z"
+    },
+    "birthp": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "11"
+    },
+    "sitelinks": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "18"
+    },
+    "itemLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Fredrik Hasselquist"
+    },
+    "itemDescription": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "schwedischer Naturforscher"
+    },
+    "died": {
+     "type": "literal",
+     "value": "1"
+    },
+    "ddbPerson": {
+     "type": "literal",
+     "value": "117503355"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q981844"
+    },
+    "enwiki": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/Ebrahim_Yazdi"
+    },
+    "dewiki": {
+     "type": "uri",
+     "value": "https://de.wikipedia.org/wiki/Ebrahim_Yazdi"
+    },
+    "death": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "2017-08-27T00:00:00Z"
+    },
+    "deathp": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "11"
+    },
+    "birth": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1931-09-26T00:00:00Z"
+    },
+    "birthp": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "11"
+    },
+    "sitelinks": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "18"
+    },
+    "itemLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Ebrahim Yazdi"
+    },
+    "itemDescription": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "iranischer Politiker"
+    },
+    "died": {
+     "type": "literal",
+     "value": "1"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q981844"
+    },
+    "enwiki": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/Ebrahim_Yazdi"
+    },
+    "dewiki": {
+     "type": "uri",
+     "value": "https://de.wikipedia.org/wiki/Ebrahim_Yazdi"
+    },
+    "death": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "2017-08-27T00:00:00Z"
+    },
+    "deathp": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "11"
+    },
+    "birth": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1931-04-05T00:00:00Z"
+    },
+    "birthp": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "11"
+    },
+    "sitelinks": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "18"
+    },
+    "itemLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Ebrahim Yazdi"
+    },
+    "itemDescription": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "iranischer Politiker"
+    },
+    "died": {
+     "type": "literal",
+     "value": "1"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q1680654"
+    },
+    "enwiki": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/James_Justinian_Morier"
+    },
+    "dewiki": {
+     "type": "uri",
+     "value": "https://de.wikipedia.org/wiki/James_Justinian_Morier"
+    },
+    "death": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1849-03-19T00:00:00Z"
+    },
+    "deathp": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "11"
+    },
+    "birth": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1780-01-01T00:00:00Z"
+    },
+    "birthp": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "9"
+    },
+    "sitelinks": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "19"
+    },
+    "born": {
+     "type": "literal",
+     "value": "1"
+    },
+    "itemLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "James Justinian Morier"
+    },
+    "itemDescription": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "britischer Diplomat, Reisender und Schriftsteller"
+    },
+    "ddbPerson": {
+     "type": "literal",
+     "value": "115342419"
+    },
+    "europeana": {
+     "type": "literal",
+     "value": "agent/base/69053"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q1890921"
+    },
+    "enwiki": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/Pionius"
+    },
+    "dewiki": {
+     "type": "uri",
+     "value": "https://de.wikipedia.org/wiki/Pionius"
+    },
+    "death": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "0250-03-12T00:00:00Z"
+    },
+    "deathp": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "11"
+    },
+    "birth": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "0200-01-01T00:00:00Z"
+    },
+    "birthp": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "6"
+    },
+    "sitelinks": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "14"
+    },
+    "born": {
+     "type": "literal",
+     "value": "1"
+    },
+    "itemLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Pionius"
+    },
+    "itemDescription": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "christlicher Märtyrer und Heiliger"
+    },
+    "died": {
+     "type": "literal",
+     "value": "1"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q2343243"
+    },
+    "enwiki": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/St%C3%A9phan_Elmas"
+    },
+    "dewiki": {
+     "type": "uri",
+     "value": "https://de.wikipedia.org/wiki/St%C3%A9phan_Elmas"
+    },
+    "death": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1937-08-11T00:00:00Z"
+    },
+    "deathp": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "11"
+    },
+    "birth": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1864-12-24T00:00:00Z"
+    },
+    "birthp": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "11"
+    },
+    "sitelinks": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "14"
+    },
+    "born": {
+     "type": "literal",
+     "value": "1"
+    },
+    "itemLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Stephan Elmas"
+    },
+    "itemDescription": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "armenisch-schweizerischer Komponist und Pianist"
+    },
+    "europeana": {
+     "type": "literal",
+     "value": "agent/base/57024"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q2599204"
+    },
+    "enwiki": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/Anthimus_III_of_Constantinople"
+    },
+    "death": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1842-08-13T00:00:00Z"
+    },
+    "deathp": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "11"
+    },
+    "birth": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1762-01-01T00:00:00Z"
+    },
+    "birthp": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "9"
+    },
+    "sitelinks": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "15"
+    },
+    "itemLabel": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "Anthimus III, Patriarch of Constantinople"
+    },
+    "itemDescription": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "Ecumenical Patriarch in 1822–1824"
+    },
+    "died": {
+     "type": "literal",
+     "value": "1"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q2608229"
+    },
+    "enwiki": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/Ivan_Chemnitzer"
+    },
+    "dewiki": {
+     "type": "uri",
+     "value": "https://de.wikipedia.org/wiki/Iwan_Iwanowitsch_Chemnitzer"
+    },
+    "death": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1784-03-30T00:00:00Z"
+    },
+    "deathp": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "11"
+    },
+    "birth": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1745-01-16T00:00:00Z"
+    },
+    "birthp": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "11"
+    },
+    "sitelinks": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "17"
+    },
+    "itemLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Iwan Iwanowitsch Chemnitzer"
+    },
+    "itemDescription": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Markscheider, Dichter und Übersetzer"
+    },
+    "died": {
+     "type": "literal",
+     "value": "1"
+    },
+    "ddbPerson": {
+     "type": "literal",
+     "value": "118520288"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q2608229"
+    },
+    "enwiki": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/Ivan_Chemnitzer"
+    },
+    "dewiki": {
+     "type": "uri",
+     "value": "https://de.wikipedia.org/wiki/Iwan_Iwanowitsch_Chemnitzer"
+    },
+    "death": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1784-03-30T00:00:00Z"
+    },
+    "deathp": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "11"
+    },
+    "birth": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1745-01-16T00:00:00Z"
+    },
+    "birthp": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "11"
+    },
+    "sitelinks": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "17"
+    },
+    "itemLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Iwan Iwanowitsch Chemnitzer"
+    },
+    "itemDescription": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Markscheider, Dichter und Übersetzer"
+    },
+    "died": {
+     "type": "literal",
+     "value": "1"
+    },
+    "ddbPerson": {
+     "type": "literal",
+     "value": "118520288"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q3044668"
+    },
+    "enwiki": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/Neophytus_VII_of_Constantinople"
+    },
+    "birth": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1740-01-01T00:00:00Z"
+    },
+    "birthp": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "8"
+    },
+    "sitelinks": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "14"
+    },
+    "born": {
+     "type": "literal",
+     "value": "1"
+    },
+    "itemLabel": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "Neophytus VII of Constantinople"
+    },
+    "itemDescription": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "Ecumenical Patriarch of Constantinople during the periods 1789–1794 and 1798–1801"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q678483"
+    },
+    "trwiki": {
+     "type": "uri",
+     "value": "https://tr.wikipedia.org/wiki/Ekrem_Akurgal"
+    },
+    "enwiki": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/Ekrem_Akurgal"
+    },
+    "dewiki": {
+     "type": "uri",
+     "value": "https://de.wikipedia.org/wiki/Ekrem_Akurgal"
+    },
+    "death": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "2002-11-01T00:00:00Z"
+    },
+    "deathp": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "11"
+    },
+    "birth": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1911-03-30T00:00:00Z"
+    },
+    "birthp": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "11"
+    },
+    "sitelinks": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "15"
+    },
+    "itemLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Ekrem Akurgal"
+    },
+    "itemDescription": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "türkischer Archäologe"
+    },
+    "ddbPerson": {
+     "type": "literal",
+     "value": "118859358"
+    },
+    "died": {
+     "type": "literal",
+     "value": "1"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q705950"
+    },
+    "trwiki": {
+     "type": "uri",
+     "value": "https://tr.wikipedia.org/wiki/Smirnili_Theon"
+    },
+    "enwiki": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/Theon_of_Smyrna"
+    },
+    "dewiki": {
+     "type": "uri",
+     "value": "https://de.wikipedia.org/wiki/Theon_von_Smyrna"
+    },
+    "death": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "0135-01-01T00:00:00Z"
+    },
+    "deathp": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "9"
+    },
+    "birth": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "0070-01-01T00:00:00Z"
+    },
+    "birthp": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "9"
+    },
+    "sitelinks": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "24"
+    },
+    "itemLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Theon von Smyrna"
+    },
+    "itemDescription": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Platoniker, Mathematiker, Astronom"
+    },
+    "ddbPerson": {
+     "type": "literal",
+     "value": "100635520"
+    },
+    "born": {
+     "type": "literal",
+     "value": "1"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q717084"
+    },
+    "trwiki": {
+     "type": "uri",
+     "value": "https://tr.wikipedia.org/wiki/Umur_Bey"
+    },
+    "enwiki": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/Umur"
+    },
+    "dewiki": {
+     "type": "uri",
+     "value": "https://de.wikipedia.org/wiki/Umur_Bey"
+    },
+    "death": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1348-01-01T00:00:00Z"
+    },
+    "deathp": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "9"
+    },
+    "birth": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1309-01-01T00:00:00Z"
+    },
+    "birthp": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "9"
+    },
+    "sitelinks": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "17"
+    },
+    "itemLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Umur Beg"
+    },
+    "itemDescription": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Herrscher der Aydınoğlu"
+    },
+    "ddbPerson": {
+     "type": "literal",
+     "value": "123836662"
+    },
+    "died": {
+     "type": "literal",
+     "value": "1"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q745858"
+    },
+    "trwiki": {
+     "type": "uri",
+     "value": "https://tr.wikipedia.org/wiki/Henri_Langlois"
+    },
+    "enwiki": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/Henri_Langlois"
+    },
+    "dewiki": {
+     "type": "uri",
+     "value": "https://de.wikipedia.org/wiki/Henri_Langlois"
+    },
+    "death": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1977-01-13T00:00:00Z"
+    },
+    "deathp": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "11"
+    },
+    "birth": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1914-11-13T00:00:00Z"
+    },
+    "birthp": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "11"
+    },
+    "sitelinks": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "25"
+    },
+    "itemLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Henri Langlois"
+    },
+    "itemDescription": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "französischer Filmarchivar"
+    },
+    "born": {
+     "type": "literal",
+     "value": "1"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q787437"
+    },
+    "trwiki": {
+     "type": "uri",
+     "value": "https://tr.wikipedia.org/wiki/Necati_Ate%C5%9F"
+    },
+    "enwiki": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/Necati_Ate%C5%9F"
+    },
+    "dewiki": {
+     "type": "uri",
+     "value": "https://de.wikipedia.org/wiki/Necati_Ate%C5%9F"
+    },
+    "birth": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1980-01-03T00:00:00Z"
+    },
+    "birthp": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "11"
+    },
+    "sitelinks": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "18"
+    },
+    "itemLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Necati Ateş"
+    },
+    "itemDescription": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "türkischer Fußballspieler"
+    },
+    "born": {
+     "type": "literal",
+     "value": "1"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q819597"
+    },
+    "trwiki": {
+     "type": "uri",
+     "value": "https://tr.wikipedia.org/wiki/Ersen_Martin"
+    },
+    "enwiki": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/Ersen_Martin"
+    },
+    "dewiki": {
+     "type": "uri",
+     "value": "https://de.wikipedia.org/wiki/Ersen_Martin"
+    },
+    "death": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "2024-03-19T00:00:00Z"
+    },
+    "deathp": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "11"
+    },
+    "birth": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1979-05-23T00:00:00Z"
+    },
+    "birthp": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "11"
+    },
+    "sitelinks": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "16"
+    },
+    "itemLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Ersen Martin"
+    },
+    "itemDescription": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "deutscher Fußballspieler"
+    },
+    "died": {
+     "type": "literal",
+     "value": "1"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q872353"
+    },
+    "trwiki": {
+     "type": "uri",
+     "value": "https://tr.wikipedia.org/wiki/Ezgi_Asaro%C4%9Flu"
+    },
+    "enwiki": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/Ezgi_Asaro%C4%9Flu"
+    },
+    "dewiki": {
+     "type": "uri",
+     "value": "https://de.wikipedia.org/wiki/Ezgi_Asaro%C4%9Flu"
+    },
+    "birth": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1987-06-18T00:00:00Z"
+    },
+    "birthp": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "11"
+    },
+    "sitelinks": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "19"
+    },
+    "itemLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Ezgi Asaroğlu"
+    },
+    "itemDescription": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Türkische Schauspielerin"
+    },
+    "born": {
+     "type": "literal",
+     "value": "1"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q913571"
+    },
+    "trwiki": {
+     "type": "uri",
+     "value": "https://tr.wikipedia.org/wiki/Yi%C4%9Fit_%C3%96z%C5%9Fener"
+    },
+    "enwiki": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/Yi%C4%9Fit_%C3%96z%C5%9Fener"
+    },
+    "birth": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1972-04-06T00:00:00Z"
+    },
+    "birthp": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "11"
+    },
+    "sitelinks": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "16"
+    },
+    "itemLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Yiğit Özşener"
+    },
+    "itemDescription": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "türkischer Schauspieler"
+    },
+    "born": {
+     "type": "literal",
+     "value": "1"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q922153"
+    },
+    "trwiki": {
+     "type": "uri",
+     "value": "https://tr.wikipedia.org/wiki/Ruhi_Sar%C4%B1alp"
+    },
+    "enwiki": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/Ruhi_Sar%C4%B1alp"
+    },
+    "dewiki": {
+     "type": "uri",
+     "value": "https://de.wikipedia.org/wiki/Ruhi_Sar%C4%B1alp"
+    },
+    "death": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "2001-03-03T00:00:00Z"
+    },
+    "deathp": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "11"
+    },
+    "birth": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1924-12-15T00:00:00Z"
+    },
+    "birthp": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "11"
+    },
+    "sitelinks": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "23"
+    },
+    "itemLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Ruhi Sarıalp"
+    },
+    "itemDescription": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "türkischer Leichtathlet"
+    },
+    "died": {
+     "type": "literal",
+     "value": "1"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q951183"
+    },
+    "trwiki": {
+     "type": "uri",
+     "value": "https://tr.wikipedia.org/wiki/Hrisostomos_Kalafatis"
+    },
+    "enwiki": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/Chrysostomos_of_Smyrna"
+    },
+    "dewiki": {
+     "type": "uri",
+     "value": "https://de.wikipedia.org/wiki/Chrysostomos_Kalafatis"
+    },
+    "death": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1922-08-27T00:00:00Z"
+    },
+    "deathp": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "11"
+    },
+    "birth": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1867-01-08T00:00:00Z"
+    },
+    "birthp": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "11"
+    },
+    "sitelinks": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "15"
+    },
+    "itemLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Chrysostomos Kalafatis"
+    },
+    "itemDescription": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Hl. und Erzbischof von Smyrna"
+    },
+    "died": {
+     "type": "literal",
+     "value": "1"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q953972"
+    },
+    "trwiki": {
+     "type": "uri",
+     "value": "https://tr.wikipedia.org/wiki/Furkan_Aldemir"
+    },
+    "enwiki": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/Furkan_Aldemir"
+    },
+    "dewiki": {
+     "type": "uri",
+     "value": "https://de.wikipedia.org/wiki/Furkan_Aldemir"
+    },
+    "birth": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1991-08-09T00:00:00Z"
+    },
+    "birthp": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "11"
+    },
+    "sitelinks": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "20"
+    },
+    "itemLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Furkan Aldemir"
+    },
+    "itemDescription": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "türkischer Basketballspieler"
+    },
+    "born": {
+     "type": "literal",
+     "value": "1"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q1053402"
+    },
+    "trwiki": {
+     "type": "uri",
+     "value": "https://tr.wikipedia.org/wiki/Cenk_G%C3%B6nen"
+    },
+    "enwiki": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/Cenk_G%C3%B6nen"
+    },
+    "dewiki": {
+     "type": "uri",
+     "value": "https://de.wikipedia.org/wiki/Cenk_G%C3%B6nen"
+    },
+    "birth": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1988-02-21T00:00:00Z"
+    },
+    "birthp": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "11"
+    },
+    "sitelinks": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "16"
+    },
+    "itemLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Cenk Gönen"
+    },
+    "itemDescription": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "türkischer Fußballtorwart"
+    },
+    "born": {
+     "type": "literal",
+     "value": "1"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q1132888"
+    },
+    "trwiki": {
+     "type": "uri",
+     "value": "https://tr.wikipedia.org/wiki/Dimitrios_Tomprof"
+    },
+    "enwiki": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/Dimitrios_Tombrof"
+    },
+    "dewiki": {
+     "type": "uri",
+     "value": "https://de.wikipedia.org/wiki/Dimitrios_Tomprof"
+    },
+    "birth": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1878-03-05T00:00:00Z"
+    },
+    "birthp": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "11"
+    },
+    "sitelinks": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "14"
+    },
+    "itemLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Dimitrios Tomprof"
+    },
+    "itemDescription": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "griechischer Leichtathlet"
+    },
+    "born": {
+     "type": "literal",
+     "value": "1"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q1167073"
+    },
+    "trwiki": {
+     "type": "uri",
+     "value": "https://tr.wikipedia.org/wiki/Dario_Moreno"
+    },
+    "enwiki": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/Dario_Moreno"
+    },
+    "dewiki": {
+     "type": "uri",
+     "value": "https://de.wikipedia.org/wiki/Dario_Moreno"
+    },
+    "death": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1968-12-01T00:00:00Z"
+    },
+    "deathp": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "11"
+    },
+    "birth": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1921-04-03T00:00:00Z"
+    },
+    "birthp": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "11"
+    },
+    "sitelinks": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "20"
+    },
+    "itemLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Darío Moreno"
+    },
+    "itemDescription": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "jüdisch-türkischer Sänger und Schauspieler"
+    },
+    "born": {
+     "type": "literal",
+     "value": "1"
+    },
+    "europeana": {
+     "type": "literal",
+     "value": "agent/base/57857"
+    },
+    "lived": {
+     "type": "literal",
+     "value": "1"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q1300929"
+    },
+    "trwiki": {
+     "type": "uri",
+     "value": "https://tr.wikipedia.org/wiki/Metin_Oktay"
+    },
+    "enwiki": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/Metin_Oktay"
+    },
+    "dewiki": {
+     "type": "uri",
+     "value": "https://de.wikipedia.org/wiki/Metin_Oktay"
+    },
+    "death": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1991-09-13T00:00:00Z"
+    },
+    "deathp": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "11"
+    },
+    "birth": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1936-02-02T00:00:00Z"
+    },
+    "birthp": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "11"
+    },
+    "sitelinks": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "23"
+    },
+    "itemLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Metin Oktay"
+    },
+    "itemDescription": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "türkischer Fußballspieler"
+    },
+    "born": {
+     "type": "literal",
+     "value": "1"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q1347777"
+    },
+    "trwiki": {
+     "type": "uri",
+     "value": "https://tr.wikipedia.org/wiki/Kayahan"
+    },
+    "enwiki": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/Kayahan"
+    },
+    "dewiki": {
+     "type": "uri",
+     "value": "https://de.wikipedia.org/wiki/Kayahan_A%C3%A7ar"
+    },
+    "death": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "2015-04-03T00:00:00Z"
+    },
+    "deathp": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "11"
+    },
+    "birth": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1949-03-29T00:00:00Z"
+    },
+    "birthp": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "11"
+    },
+    "sitelinks": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "21"
+    },
+    "itemLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Kayahan Açar"
+    },
+    "itemDescription": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "türkischer Sänger"
+    },
+    "born": {
+     "type": "literal",
+     "value": "1"
+    },
+    "europeana": {
+     "type": "literal",
+     "value": "agent/base/61576"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q1362422"
+    },
+    "trwiki": {
+     "type": "uri",
+     "value": "https://tr.wikipedia.org/wiki/Ersun_Yanal"
+    },
+    "enwiki": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/Ersun_Yanal"
+    },
+    "dewiki": {
+     "type": "uri",
+     "value": "https://de.wikipedia.org/wiki/Ersun_Yanal"
+    },
+    "birth": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1961-12-17T00:00:00Z"
+    },
+    "birthp": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "11"
+    },
+    "sitelinks": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "17"
+    },
+    "itemLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Ersun Yanal"
+    },
+    "itemDescription": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "türkischer Fußballtrainer"
+    },
+    "born": {
+     "type": "literal",
+     "value": "1"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q1373349"
+    },
+    "trwiki": {
+     "type": "uri",
+     "value": "https://tr.wikipedia.org/wiki/Semih_Kaplano%C4%9Flu"
+    },
+    "enwiki": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/Semih_Kaplano%C4%9Flu"
+    },
+    "dewiki": {
+     "type": "uri",
+     "value": "https://de.wikipedia.org/wiki/Semih_Kaplano%C4%9Flu"
+    },
+    "birth": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1963-04-04T00:00:00Z"
+    },
+    "birthp": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "11"
+    },
+    "sitelinks": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "26"
+    },
+    "itemLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Semih Kaplanoğlu"
+    },
+    "itemDescription": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "türkischer Filmregisseur, Drehbuchautor und Filmproduzent"
+    },
+    "ddbPerson": {
+     "type": "literal",
+     "value": "140959211"
+    },
+    "born": {
+     "type": "literal",
+     "value": "1"
+    },
+    "europeana": {
+     "type": "literal",
+     "value": "agent/base/102950"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q1382028"
+    },
+    "trwiki": {
+     "type": "uri",
+     "value": "https://tr.wikipedia.org/wiki/Dikran_%C3%87uhac%C4%B1yan"
+    },
+    "enwiki": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/Tigran_Chukhajian"
+    },
+    "dewiki": {
+     "type": "uri",
+     "value": "https://de.wikipedia.org/wiki/Dikran_Tschuchadschjan"
+    },
+    "death": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1898-03-23T00:00:00Z"
+    },
+    "deathp": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "11"
+    },
+    "birth": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1837-01-01T00:00:00Z"
+    },
+    "birthp": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "9"
+    },
+    "sitelinks": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "21"
+    },
+    "itemLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Tigran Chukhajyan"
+    },
+    "itemDescription": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "armenischer Komponist"
+    },
+    "died": {
+     "type": "literal",
+     "value": "1"
+    },
+    "europeana": {
+     "type": "literal",
+     "value": "agent/base/13655"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q1387563"
+    },
+    "trwiki": {
+     "type": "uri",
+     "value": "https://tr.wikipedia.org/wiki/H%C3%BCseyin_bin_H%C3%BCseyin"
+    },
+    "enwiki": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/Hussein_Dey"
+    },
+    "dewiki": {
+     "type": "uri",
+     "value": "https://de.wikipedia.org/wiki/Hussein_Dey"
+    },
+    "death": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1838-10-30T00:00:00Z"
+    },
+    "deathp": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "11"
+    },
+    "birth": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1773-01-01T00:00:00Z"
+    },
+    "birthp": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "9"
+    },
+    "sitelinks": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "19"
+    },
+    "itemLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Hussein Dey"
+    },
+    "itemDescription": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "osmanischer Dey in Algerien"
+    },
+    "ddbPerson": {
+     "type": "literal",
+     "value": "1019745916"
+    },
+    "born": {
+     "type": "literal",
+     "value": "1"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q1569701"
+    },
+    "trwiki": {
+     "type": "uri",
+     "value": "https://tr.wikipedia.org/wiki/Julio_Murat"
+    },
+    "enwiki": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/Julio_Murat"
+    },
+    "dewiki": {
+     "type": "uri",
+     "value": "https://de.wikipedia.org/wiki/Julio_Murat"
+    },
+    "birth": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1961-08-18T00:00:00Z"
+    },
+    "birthp": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "11"
+    },
+    "sitelinks": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "15"
+    },
+    "itemLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Julio Murat"
+    },
+    "itemDescription": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "türkischer Geistlicher, vatikanischer Diplomat, römisch-katholischer Erzbischof"
+    },
+    "born": {
+     "type": "literal",
+     "value": "1"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q1653946"
+    },
+    "trwiki": {
+     "type": "uri",
+     "value": "https://tr.wikipedia.org/wiki/Ne%C5%9Fet_Erta%C5%9F"
+    },
+    "enwiki": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/Ne%C5%9Fet_Erta%C5%9F"
+    },
+    "dewiki": {
+     "type": "uri",
+     "value": "https://de.wikipedia.org/wiki/Ne%C5%9Fet_Erta%C5%9F"
+    },
+    "death": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "2012-09-25T00:00:00Z"
+    },
+    "deathp": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "11"
+    },
+    "birth": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1938-01-01T00:00:00Z"
+    },
+    "birthp": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "9"
+    },
+    "sitelinks": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "19"
+    },
+    "itemLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Neşet Ertaş"
+    },
+    "itemDescription": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "türkischer Sänger und Komponist"
+    },
+    "died": {
+     "type": "literal",
+     "value": "1"
+    },
+    "europeana": {
+     "type": "literal",
+     "value": "agent/base/48424"
+    }
+   }
+  ]
+ }
+}

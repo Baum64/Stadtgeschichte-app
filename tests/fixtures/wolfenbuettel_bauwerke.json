@@ -11,7 +11,11 @@
    "p576",
    "p576p",
    "dewiki",
-   "enwiki"
+   "enwiki",
+   "trwiki",
+   "europeana",
+   "ddbPerson",
+   "ddbOrg"
   ]
  },
  "results": {
@@ -31,7 +35,7 @@
     },
     "type": {
      "type": "uri",
-     "value": "http://www.wikidata.org/entity/Q4830453"
+     "value": "http://www.wikidata.org/entity/Q856584"
     },
     "p571": {
      "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
@@ -46,7 +50,7 @@
     "typeLabel": {
      "xml:lang": "de",
      "type": "literal",
-     "value": "Gewerbebetrieb"
+     "value": "Bibliotheksgebäude"
     },
     "itemLabel": {
      "xml:lang": "de",
@@ -57,49 +61,14 @@
      "xml:lang": "de",
      "type": "literal",
      "value": "Bibliothek und Forschungsstätte in Wolfenbüttel, vor allem für das Mittelalter und die frühe Neuzeit"
-    }
-   },
-   {
-    "item": {
-     "type": "uri",
-     "value": "http://www.wikidata.org/entity/Q663820"
     },
-    "enwiki": {
-     "type": "uri",
-     "value": "https://en.wikipedia.org/wiki/Herzog_August_Library"
-    },
-    "dewiki": {
-     "type": "uri",
-     "value": "https://de.wikipedia.org/wiki/Herzog_August_Bibliothek"
-    },
-    "type": {
-     "type": "uri",
-     "value": "http://www.wikidata.org/entity/Q2208411"
-    },
-    "p571": {
-     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+    "europeana": {
      "type": "literal",
-     "value": "1572-01-01T00:00:00Z"
+     "value": "organisation/4441"
     },
-    "p571p": {
-     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+    "ddbOrg": {
      "type": "literal",
-     "value": "9"
-    },
-    "typeLabel": {
-     "xml:lang": "en",
-     "type": "literal",
-     "value": "heritage library"
-    },
-    "itemLabel": {
-     "xml:lang": "de",
-     "type": "literal",
-     "value": "Herzog August Bibliothek"
-    },
-    "itemDescription": {
-     "xml:lang": "de",
-     "type": "literal",
-     "value": "Bibliothek und Forschungsstätte in Wolfenbüttel, vor allem für das Mittelalter und die frühe Neuzeit"
+     "value": "352XKS2HXYFRLY24AF5Q3N74AEAEAR4X"
     }
    },
    {
@@ -143,6 +112,14 @@
      "xml:lang": "de",
      "type": "literal",
      "value": "Bibliothek und Forschungsstätte in Wolfenbüttel, vor allem für das Mittelalter und die frühe Neuzeit"
+    },
+    "europeana": {
+     "type": "literal",
+     "value": "organisation/4441"
+    },
+    "ddbOrg": {
+     "type": "literal",
+     "value": "352XKS2HXYFRLY24AF5Q3N74AEAEAR4X"
     }
    },
    {
@@ -160,7 +137,58 @@
     },
     "type": {
      "type": "uri",
-     "value": "http://www.wikidata.org/entity/Q856584"
+     "value": "http://www.wikidata.org/entity/Q2208411"
+    },
+    "p571": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1572-01-01T00:00:00Z"
+    },
+    "p571p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "9"
+    },
+    "typeLabel": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "heritage library"
+    },
+    "itemLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Herzog August Bibliothek"
+    },
+    "itemDescription": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Bibliothek und Forschungsstätte in Wolfenbüttel, vor allem für das Mittelalter und die frühe Neuzeit"
+    },
+    "europeana": {
+     "type": "literal",
+     "value": "organisation/4441"
+    },
+    "ddbOrg": {
+     "type": "literal",
+     "value": "352XKS2HXYFRLY24AF5Q3N74AEAEAR4X"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q663820"
+    },
+    "enwiki": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/Herzog_August_Library"
+    },
+    "dewiki": {
+     "type": "uri",
+     "value": "https://de.wikipedia.org/wiki/Herzog_August_Bibliothek"
+    },
+    "type": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q4830453"
     },
     "p571": {
      "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
@@ -175,7 +203,7 @@
     "typeLabel": {
      "xml:lang": "de",
      "type": "literal",
-     "value": "Bibliotheksgebäude"
+     "value": "Gewerbebetrieb"
     },
     "itemLabel": {
      "xml:lang": "de",
@@ -186,307 +214,14 @@
      "xml:lang": "de",
      "type": "literal",
      "value": "Bibliothek und Forschungsstätte in Wolfenbüttel, vor allem für das Mittelalter und die frühe Neuzeit"
-    }
-   },
-   {
-    "item": {
-     "type": "uri",
-     "value": "http://www.wikidata.org/entity/Q1768197"
     },
-    "enwiki": {
-     "type": "uri",
-     "value": "https://en.wikipedia.org/wiki/Rudolph-Antoniana"
-    },
-    "dewiki": {
-     "type": "uri",
-     "value": "https://de.wikipedia.org/wiki/Rudolph-Antoniana"
-    },
-    "type": {
-     "type": "uri",
-     "value": "http://www.wikidata.org/entity/Q3914"
-    },
-    "p571": {
-     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+    "europeana": {
      "type": "literal",
-     "value": "1687-01-01T00:00:00Z"
+     "value": "organisation/4441"
     },
-    "p571p": {
-     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+    "ddbOrg": {
      "type": "literal",
-     "value": "9"
-    },
-    "typeLabel": {
-     "xml:lang": "de",
-     "type": "literal",
-     "value": "Schule"
-    },
-    "itemLabel": {
-     "xml:lang": "de",
-     "type": "literal",
-     "value": "Rudolph-Antoniana"
-    },
-    "itemDescription": {
-     "xml:lang": "de",
-     "type": "literal",
-     "value": "ehemalige Ritterakademie in Wolfenbüttel"
-    }
-   },
-   {
-    "item": {
-     "type": "uri",
-     "value": "http://www.wikidata.org/entity/Q1882012"
-    },
-    "enwiki": {
-     "type": "uri",
-     "value": "https://en.wikipedia.org/wiki/MTV_Wolfenb%C3%BCttel"
-    },
-    "dewiki": {
-     "type": "uri",
-     "value": "https://de.wikipedia.org/wiki/MTV_Wolfenb%C3%BCttel"
-    },
-    "type": {
-     "type": "uri",
-     "value": "http://www.wikidata.org/entity/Q28140340"
-    },
-    "p571": {
-     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
-     "type": "literal",
-     "value": "1848-01-01T00:00:00Z"
-    },
-    "p571p": {
-     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
-     "type": "literal",
-     "value": "9"
-    },
-    "typeLabel": {
-     "xml:lang": "de",
-     "type": "literal",
-     "value": "Frauenfußballmannschaft"
-    },
-    "itemLabel": {
-     "xml:lang": "de",
-     "type": "literal",
-     "value": "MTV Wolfenbüttel"
-    },
-    "itemDescription": {
-     "xml:lang": "de",
-     "type": "literal",
-     "value": "deutscher Breitensportverein"
-    }
-   },
-   {
-    "item": {
-     "type": "uri",
-     "value": "http://www.wikidata.org/entity/Q1882012"
-    },
-    "enwiki": {
-     "type": "uri",
-     "value": "https://en.wikipedia.org/wiki/MTV_Wolfenb%C3%BCttel"
-    },
-    "dewiki": {
-     "type": "uri",
-     "value": "https://de.wikipedia.org/wiki/MTV_Wolfenb%C3%BCttel"
-    },
-    "type": {
-     "type": "uri",
-     "value": "http://www.wikidata.org/entity/Q847017"
-    },
-    "p571": {
-     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
-     "type": "literal",
-     "value": "1848-01-01T00:00:00Z"
-    },
-    "p571p": {
-     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
-     "type": "literal",
-     "value": "9"
-    },
-    "typeLabel": {
-     "xml:lang": "de",
-     "type": "literal",
-     "value": "Sportverein"
-    },
-    "itemLabel": {
-     "xml:lang": "de",
-     "type": "literal",
-     "value": "MTV Wolfenbüttel"
-    },
-    "itemDescription": {
-     "xml:lang": "de",
-     "type": "literal",
-     "value": "deutscher Breitensportverein"
-    }
-   },
-   {
-    "item": {
-     "type": "uri",
-     "value": "http://www.wikidata.org/entity/Q2035460"
-    },
-    "enwiki": {
-     "type": "uri",
-     "value": "https://en.wikipedia.org/wiki/Ostfalia_University_of_Applied_Sciences"
-    },
-    "dewiki": {
-     "type": "uri",
-     "value": "https://de.wikipedia.org/wiki/Ostfalia_Hochschule_f%C3%BCr_angewandte_Wissenschaften"
-    },
-    "type": {
-     "type": "uri",
-     "value": "http://www.wikidata.org/entity/Q1365560"
-    },
-    "p571": {
-     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
-     "type": "literal",
-     "value": "1971-01-01T00:00:00Z"
-    },
-    "p571p": {
-     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
-     "type": "literal",
-     "value": "9"
-    },
-    "typeLabel": {
-     "xml:lang": "de",
-     "type": "literal",
-     "value": "Fachhochschule (Deutschland)"
-    },
-    "itemLabel": {
-     "xml:lang": "de",
-     "type": "literal",
-     "value": "Ostfalia Hochschule für angewandte Wissenschaften"
-    },
-    "itemDescription": {
-     "xml:lang": "de",
-     "type": "literal",
-     "value": "Fachhochschule im östlichen Niedersachsen"
-    }
-   },
-   {
-    "item": {
-     "type": "uri",
-     "value": "http://www.wikidata.org/entity/Q2035460"
-    },
-    "enwiki": {
-     "type": "uri",
-     "value": "https://en.wikipedia.org/wiki/Ostfalia_University_of_Applied_Sciences"
-    },
-    "dewiki": {
-     "type": "uri",
-     "value": "https://de.wikipedia.org/wiki/Ostfalia_Hochschule_f%C3%BCr_angewandte_Wissenschaften"
-    },
-    "type": {
-     "type": "uri",
-     "value": "http://www.wikidata.org/entity/Q875538"
-    },
-    "p571": {
-     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
-     "type": "literal",
-     "value": "1971-01-01T00:00:00Z"
-    },
-    "p571p": {
-     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
-     "type": "literal",
-     "value": "9"
-    },
-    "typeLabel": {
-     "xml:lang": "de",
-     "type": "literal",
-     "value": "staatliche Universität"
-    },
-    "itemLabel": {
-     "xml:lang": "de",
-     "type": "literal",
-     "value": "Ostfalia Hochschule für angewandte Wissenschaften"
-    },
-    "itemDescription": {
-     "xml:lang": "de",
-     "type": "literal",
-     "value": "Fachhochschule im östlichen Niedersachsen"
-    }
-   },
-   {
-    "item": {
-     "type": "uri",
-     "value": "http://www.wikidata.org/entity/Q2244232"
-    },
-    "enwiki": {
-     "type": "uri",
-     "value": "https://en.wikipedia.org/wiki/Schloss_Wolfenb%C3%BCttel"
-    },
-    "dewiki": {
-     "type": "uri",
-     "value": "https://de.wikipedia.org/wiki/Schloss_Wolfenb%C3%BCttel"
-    },
-    "type": {
-     "type": "uri",
-     "value": "http://www.wikidata.org/entity/Q53536964"
-    },
-    "p571": {
-     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
-     "type": "literal",
-     "value": "1283-01-01T00:00:00Z"
-    },
-    "p571p": {
-     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
-     "type": "literal",
-     "value": "9"
-    },
-    "typeLabel": {
-     "xml:lang": "de",
-     "type": "literal",
-     "value": "königlicher Palast"
-    },
-    "itemLabel": {
-     "xml:lang": "de",
-     "type": "literal",
-     "value": "Schloss Wolfenbüttel"
-    },
-    "itemDescription": {
-     "xml:lang": "de",
-     "type": "literal",
-     "value": "Schloss in Niedersachsen, heute Museum"
-    }
-   },
-   {
-    "item": {
-     "type": "uri",
-     "value": "http://www.wikidata.org/entity/Q2244232"
-    },
-    "enwiki": {
-     "type": "uri",
-     "value": "https://en.wikipedia.org/wiki/Schloss_Wolfenb%C3%BCttel"
-    },
-    "dewiki": {
-     "type": "uri",
-     "value": "https://de.wikipedia.org/wiki/Schloss_Wolfenb%C3%BCttel"
-    },
-    "type": {
-     "type": "uri",
-     "value": "http://www.wikidata.org/entity/Q751876"
-    },
-    "p571": {
-     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
-     "type": "literal",
-     "value": "1283-01-01T00:00:00Z"
-    },
-    "p571p": {
-     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
-     "type": "literal",
-     "value": "9"
-    },
-    "typeLabel": {
-     "xml:lang": "de",
-     "type": "literal",
-     "value": "Schloss"
-    },
-    "itemLabel": {
-     "xml:lang": "de",
-     "type": "literal",
-     "value": "Schloss Wolfenbüttel"
-    },
-    "itemDescription": {
-     "xml:lang": "de",
-     "type": "literal",
-     "value": "Schloss in Niedersachsen, heute Museum"
+     "value": "352XKS2HXYFRLY24AF5Q3N74AEAEAR4X"
     }
    },
    {
@@ -578,7 +313,7 @@
     },
     "type": {
      "type": "uri",
-     "value": "http://www.wikidata.org/entity/Q2385804"
+     "value": "http://www.wikidata.org/entity/Q163740"
     },
     "p571": {
      "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
@@ -593,7 +328,7 @@
     "typeLabel": {
      "xml:lang": "de",
      "type": "literal",
-     "value": "Bildungseinrichtung"
+     "value": "Non-Profit-Organisation"
     },
     "itemLabel": {
      "xml:lang": "de",
@@ -617,7 +352,7 @@
     },
     "type": {
      "type": "uri",
-     "value": "http://www.wikidata.org/entity/Q163740"
+     "value": "http://www.wikidata.org/entity/Q2385804"
     },
     "p571": {
      "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
@@ -632,7 +367,7 @@
     "typeLabel": {
      "xml:lang": "de",
      "type": "literal",
-     "value": "Non-Profit-Organisation"
+     "value": "Bildungseinrichtung"
     },
     "itemLabel": {
      "xml:lang": "de",
@@ -814,6 +549,49 @@
    {
     "item": {
      "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q1768197"
+    },
+    "enwiki": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/Rudolph-Antoniana"
+    },
+    "dewiki": {
+     "type": "uri",
+     "value": "https://de.wikipedia.org/wiki/Rudolph-Antoniana"
+    },
+    "type": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q3914"
+    },
+    "p571": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1687-01-01T00:00:00Z"
+    },
+    "p571p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "9"
+    },
+    "typeLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Schule"
+    },
+    "itemLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Rudolph-Antoniana"
+    },
+    "itemDescription": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "ehemalige Ritterakademie in Wolfenbüttel"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
      "value": "http://www.wikidata.org/entity/Q1784746"
     },
     "dewiki": {
@@ -822,7 +600,7 @@
     },
     "type": {
      "type": "uri",
-     "value": "http://www.wikidata.org/entity/Q2138319"
+     "value": "http://www.wikidata.org/entity/Q157031"
     },
     "p571": {
      "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
@@ -837,7 +615,7 @@
     "typeLabel": {
      "xml:lang": "de",
      "type": "literal",
-     "value": "regionales Wirtschaftsarchiv"
+     "value": "Stiftung"
     },
     "itemLabel": {
      "xml:lang": "de",
@@ -900,7 +678,7 @@
     },
     "type": {
      "type": "uri",
-     "value": "http://www.wikidata.org/entity/Q157031"
+     "value": "http://www.wikidata.org/entity/Q2138319"
     },
     "p571": {
      "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
@@ -915,7 +693,7 @@
     "typeLabel": {
      "xml:lang": "de",
      "type": "literal",
-     "value": "Stiftung"
+     "value": "regionales Wirtschaftsarchiv"
     },
     "itemLabel": {
      "xml:lang": "de",
@@ -1056,45 +834,6 @@
     },
     "type": {
      "type": "uri",
-     "value": "http://www.wikidata.org/entity/Q41176"
-    },
-    "p571": {
-     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
-     "type": "literal",
-     "value": "1733-01-01T00:00:00Z"
-    },
-    "p571p": {
-     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
-     "type": "literal",
-     "value": "9"
-    },
-    "typeLabel": {
-     "xml:lang": "de",
-     "type": "literal",
-     "value": "Gebäude"
-    },
-    "itemLabel": {
-     "xml:lang": "de",
-     "type": "literal",
-     "value": "Lessinghaus"
-    },
-    "itemDescription": {
-     "xml:lang": "de",
-     "type": "literal",
-     "value": "Museum in Wolfenbüttel"
-    }
-   },
-   {
-    "item": {
-     "type": "uri",
-     "value": "http://www.wikidata.org/entity/Q1820936"
-    },
-    "dewiki": {
-     "type": "uri",
-     "value": "https://de.wikipedia.org/wiki/Lessinghaus_(Wolfenb%C3%BCttel)"
-    },
-    "type": {
-     "type": "uri",
      "value": "http://www.wikidata.org/entity/Q33506"
     },
     "p571": {
@@ -1126,20 +865,20 @@
    {
     "item": {
      "type": "uri",
-     "value": "http://www.wikidata.org/entity/Q16061655"
+     "value": "http://www.wikidata.org/entity/Q1820936"
     },
     "dewiki": {
      "type": "uri",
-     "value": "https://de.wikipedia.org/wiki/Donnerburgbr%C3%BCcke"
+     "value": "https://de.wikipedia.org/wiki/Lessinghaus_(Wolfenb%C3%BCttel)"
     },
     "type": {
      "type": "uri",
-     "value": "http://www.wikidata.org/entity/Q18449828"
+     "value": "http://www.wikidata.org/entity/Q41176"
     },
     "p571": {
      "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
      "type": "literal",
-     "value": "1708-01-01T00:00:00Z"
+     "value": "1733-01-01T00:00:00Z"
     },
     "p571p": {
      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
@@ -1149,17 +888,275 @@
     "typeLabel": {
      "xml:lang": "de",
      "type": "literal",
-     "value": "Steinbogenbrücke"
+     "value": "Gebäude"
     },
     "itemLabel": {
      "xml:lang": "de",
      "type": "literal",
-     "value": "Donnerburgbrücke"
+     "value": "Lessinghaus"
     },
     "itemDescription": {
      "xml:lang": "de",
      "type": "literal",
-     "value": "Brücke in Denkte, Landkreis Wolfenbüttel,"
+     "value": "Museum in Wolfenbüttel"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q1882012"
+    },
+    "enwiki": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/MTV_Wolfenb%C3%BCttel"
+    },
+    "dewiki": {
+     "type": "uri",
+     "value": "https://de.wikipedia.org/wiki/MTV_Wolfenb%C3%BCttel"
+    },
+    "type": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q847017"
+    },
+    "p571": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1848-01-01T00:00:00Z"
+    },
+    "p571p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "9"
+    },
+    "typeLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Sportverein"
+    },
+    "itemLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "MTV Wolfenbüttel"
+    },
+    "itemDescription": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "deutscher Breitensportverein"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q1882012"
+    },
+    "enwiki": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/MTV_Wolfenb%C3%BCttel"
+    },
+    "dewiki": {
+     "type": "uri",
+     "value": "https://de.wikipedia.org/wiki/MTV_Wolfenb%C3%BCttel"
+    },
+    "type": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q28140340"
+    },
+    "p571": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1848-01-01T00:00:00Z"
+    },
+    "p571p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "9"
+    },
+    "typeLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Frauenfußballmannschaft"
+    },
+    "itemLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "MTV Wolfenbüttel"
+    },
+    "itemDescription": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "deutscher Breitensportverein"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q2035460"
+    },
+    "enwiki": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/Ostfalia_University_of_Applied_Sciences"
+    },
+    "dewiki": {
+     "type": "uri",
+     "value": "https://de.wikipedia.org/wiki/Ostfalia_Hochschule_f%C3%BCr_angewandte_Wissenschaften"
+    },
+    "type": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q875538"
+    },
+    "p571": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1971-01-01T00:00:00Z"
+    },
+    "p571p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "9"
+    },
+    "typeLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "staatliche Universität"
+    },
+    "itemLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Ostfalia Hochschule für angewandte Wissenschaften"
+    },
+    "itemDescription": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Fachhochschule im östlichen Niedersachsen"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q2035460"
+    },
+    "enwiki": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/Ostfalia_University_of_Applied_Sciences"
+    },
+    "dewiki": {
+     "type": "uri",
+     "value": "https://de.wikipedia.org/wiki/Ostfalia_Hochschule_f%C3%BCr_angewandte_Wissenschaften"
+    },
+    "type": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q1365560"
+    },
+    "p571": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1971-01-01T00:00:00Z"
+    },
+    "p571p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "9"
+    },
+    "typeLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Fachhochschule (Deutschland)"
+    },
+    "itemLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Ostfalia Hochschule für angewandte Wissenschaften"
+    },
+    "itemDescription": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Fachhochschule im östlichen Niedersachsen"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q2244232"
+    },
+    "enwiki": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/Schloss_Wolfenb%C3%BCttel"
+    },
+    "dewiki": {
+     "type": "uri",
+     "value": "https://de.wikipedia.org/wiki/Schloss_Wolfenb%C3%BCttel"
+    },
+    "type": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q751876"
+    },
+    "p571": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1283-01-01T00:00:00Z"
+    },
+    "p571p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "9"
+    },
+    "typeLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Schloss"
+    },
+    "itemLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Schloss Wolfenbüttel"
+    },
+    "itemDescription": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Schloss in Niedersachsen, heute Museum"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q2244232"
+    },
+    "enwiki": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/Schloss_Wolfenb%C3%BCttel"
+    },
+    "dewiki": {
+     "type": "uri",
+     "value": "https://de.wikipedia.org/wiki/Schloss_Wolfenb%C3%BCttel"
+    },
+    "type": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q53536964"
+    },
+    "p571": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1283-01-01T00:00:00Z"
+    },
+    "p571p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "9"
+    },
+    "typeLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "königlicher Palast"
+    },
+    "itemLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Schloss Wolfenbüttel"
+    },
+    "itemDescription": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Schloss in Niedersachsen, heute Museum"
     }
    },
    {
@@ -1189,6 +1186,45 @@
      "xml:lang": "de",
      "type": "literal",
      "value": "Straßenbrücke"
+    },
+    "itemLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Donnerburgbrücke"
+    },
+    "itemDescription": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Brücke in Denkte, Landkreis Wolfenbüttel,"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q16061655"
+    },
+    "dewiki": {
+     "type": "uri",
+     "value": "https://de.wikipedia.org/wiki/Donnerburgbr%C3%BCcke"
+    },
+    "type": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q18449828"
+    },
+    "p571": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1708-01-01T00:00:00Z"
+    },
+    "p571p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "9"
+    },
+    "typeLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Steinbogenbrücke"
     },
     "itemLabel": {
      "xml:lang": "de",
@@ -1247,7 +1283,7 @@
     },
     "type": {
      "type": "uri",
-     "value": "http://www.wikidata.org/entity/Q2742167"
+     "value": "http://www.wikidata.org/entity/Q44613"
     },
     "p571": {
      "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
@@ -1262,7 +1298,7 @@
     "typeLabel": {
      "xml:lang": "de",
      "type": "literal",
-     "value": "religiöse Gemeinschaft"
+     "value": "Kloster"
     },
     "itemLabel": {
      "xml:lang": "de",
@@ -1292,7 +1328,7 @@
     },
     "type": {
      "type": "uri",
-     "value": "http://www.wikidata.org/entity/Q44613"
+     "value": "http://www.wikidata.org/entity/Q2742167"
     },
     "p571": {
      "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
@@ -1307,7 +1343,7 @@
     "typeLabel": {
      "xml:lang": "de",
      "type": "literal",
-     "value": "Kloster"
+     "value": "religiöse Gemeinschaft"
     },
     "itemLabel": {
      "xml:lang": "de",
@@ -1536,7 +1572,7 @@
     },
     "type": {
      "type": "uri",
-     "value": "http://www.wikidata.org/entity/Q4989906"
+     "value": "http://www.wikidata.org/entity/Q860861"
     },
     "p571": {
      "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
@@ -1551,7 +1587,7 @@
     "typeLabel": {
      "xml:lang": "de",
      "type": "literal",
-     "value": "Denkmal"
+     "value": "Skulptur"
     },
     "itemLabel": {
      "xml:lang": "de",
@@ -1571,7 +1607,7 @@
     },
     "type": {
      "type": "uri",
-     "value": "http://www.wikidata.org/entity/Q860861"
+     "value": "http://www.wikidata.org/entity/Q4989906"
     },
     "p571": {
      "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
@@ -1586,7 +1622,7 @@
     "typeLabel": {
      "xml:lang": "de",
      "type": "literal",
-     "value": "Skulptur"
+     "value": "Denkmal"
     },
     "itemLabel": {
      "xml:lang": "de",
@@ -1676,7 +1712,7 @@
     },
     "type": {
      "type": "uri",
-     "value": "http://www.wikidata.org/entity/Q108047541"
+     "value": "http://www.wikidata.org/entity/Q106996250"
     },
     "p571": {
      "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
@@ -1691,7 +1727,7 @@
     "typeLabel": {
      "xml:lang": "de",
      "type": "literal",
-     "value": "Außendienststelle"
+     "value": "Ort des Gestapoterrors"
     },
     "itemLabel": {
      "xml:lang": "de",
@@ -1721,7 +1757,7 @@
     },
     "type": {
      "type": "uri",
-     "value": "http://www.wikidata.org/entity/Q106996250"
+     "value": "http://www.wikidata.org/entity/Q108047541"
     },
     "p571": {
      "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
@@ -1736,7 +1772,7 @@
     "typeLabel": {
      "xml:lang": "de",
      "type": "literal",
-     "value": "Ort des Gestapoterrors"
+     "value": "Außendienststelle"
     },
     "itemLabel": {
      "xml:lang": "de",
@@ -1840,7 +1876,7 @@
     },
     "type": {
      "type": "uri",
-     "value": "http://www.wikidata.org/entity/Q4989906"
+     "value": "http://www.wikidata.org/entity/Q179700"
     },
     "p571": {
      "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
@@ -1855,7 +1891,7 @@
     "typeLabel": {
      "xml:lang": "de",
      "type": "literal",
-     "value": "Denkmal"
+     "value": "Statue"
     },
     "itemLabel": {
      "xml:lang": "de",
@@ -1879,7 +1915,7 @@
     },
     "type": {
      "type": "uri",
-     "value": "http://www.wikidata.org/entity/Q179700"
+     "value": "http://www.wikidata.org/entity/Q4989906"
     },
     "p571": {
      "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
@@ -1894,7 +1930,7 @@
     "typeLabel": {
      "xml:lang": "de",
      "type": "literal",
-     "value": "Statue"
+     "value": "Denkmal"
     },
     "itemLabel": {
      "xml:lang": "de",
@@ -1988,45 +2024,6 @@
     },
     "type": {
      "type": "uri",
-     "value": "http://www.wikidata.org/entity/Q336371"
-    },
-    "p571": {
-     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
-     "type": "literal",
-     "value": "1598-01-01T00:00:00Z"
-    },
-    "p571p": {
-     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
-     "type": "literal",
-     "value": "9"
-    },
-    "typeLabel": {
-     "xml:lang": "de",
-     "type": "literal",
-     "value": "Stadtplan"
-    },
-    "itemLabel": {
-     "xml:lang": "de",
-     "type": "literal",
-     "value": "Klappriss von Pfalz, Dom und Burgplatz in Braunschweig"
-    },
-    "itemDescription": {
-     "xml:lang": "de",
-     "type": "literal",
-     "value": "zwischen 1598 und 1604 vermutlich durch den Geometer Johannes Krabbe angefertigter Klappriss, älteste zuverlässig erscheinende Ansicht der Bauten am Braunschweiger Burgplatz"
-    }
-   },
-   {
-    "item": {
-     "type": "uri",
-     "value": "http://www.wikidata.org/entity/Q125510086"
-    },
-    "dewiki": {
-     "type": "uri",
-     "value": "https://de.wikipedia.org/wiki/Klappriss_von_Pfalz,_Dom_und_Burgplatz_in_Braunschweig"
-    },
-    "type": {
-     "type": "uri",
      "value": "http://www.wikidata.org/entity/Q358"
     },
     "p571": {
@@ -2058,16 +2055,20 @@
    {
     "item": {
      "type": "uri",
-     "value": "http://www.wikidata.org/entity/Q131539003"
+     "value": "http://www.wikidata.org/entity/Q125510086"
+    },
+    "dewiki": {
+     "type": "uri",
+     "value": "https://de.wikipedia.org/wiki/Klappriss_von_Pfalz,_Dom_und_Burgplatz_in_Braunschweig"
     },
     "type": {
      "type": "uri",
-     "value": "http://www.wikidata.org/entity/Q6881511"
+     "value": "http://www.wikidata.org/entity/Q336371"
     },
     "p571": {
      "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
      "type": "literal",
-     "value": "1873-01-01T00:00:00Z"
+     "value": "1598-01-01T00:00:00Z"
     },
     "p571p": {
      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
@@ -2077,17 +2078,17 @@
     "typeLabel": {
      "xml:lang": "de",
      "type": "literal",
-     "value": "Unternehmen"
+     "value": "Stadtplan"
     },
     "itemLabel": {
      "xml:lang": "de",
      "type": "literal",
-     "value": "Busch, Barnewitz & Co."
+     "value": "Klappriss von Pfalz, Dom und Burgplatz in Braunschweig"
     },
     "itemDescription": {
      "xml:lang": "de",
      "type": "literal",
-     "value": "1873 in Wolfenbüttel gegründete, ehemalige Konservenfabrik"
+     "value": "zwischen 1598 und 1604 vermutlich durch den Geometer Johannes Krabbe angefertigter Klappriss, älteste zuverlässig erscheinende Ansicht der Bauten am Braunschweiger Burgplatz"
     }
    },
    {
@@ -2113,6 +2114,41 @@
      "xml:lang": "de",
      "type": "literal",
      "value": "Konservenfabrik"
+    },
+    "itemLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Busch, Barnewitz & Co."
+    },
+    "itemDescription": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "1873 in Wolfenbüttel gegründete, ehemalige Konservenfabrik"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q131539003"
+    },
+    "type": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q6881511"
+    },
+    "p571": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1873-01-01T00:00:00Z"
+    },
+    "p571p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "9"
+    },
+    "typeLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Unternehmen"
     },
     "itemLabel": {
      "xml:lang": "de",

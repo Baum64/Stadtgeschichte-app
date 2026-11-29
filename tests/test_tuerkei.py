@@ -1,0 +1,114 @@
+"""Türkei: Suche, türkische Wikipedia/Labels als Rückfall, keine DDB-Suche außerhalb DE/AT."""
+
+import json
+from pathlib import Path
+
+import pytest
+
+from stadtgeschichte.timeline import vis_items
+from stadtgeschichte.wikidata import (
+    COUNTRIES,
+    Config,
+    SparqlResult,
+    build_timeline,
+    countries_phrase,
+    search_cities,
+    wiki_url,
+)
+
+FIXTURES = Path(__file__).parent / "fixtures"
+
+
+def rows(name):
+    return json.loads((FIXTURES / f"{name}.json").read_text(encoding="utf-8"))["results"]["bindings"]
+
+
+def results(prefix):
+    return {p.stem[len(prefix) + 1:]: SparqlResult(rows(p.stem), "fixture")
+            for p in FIXTURES.glob(f"{prefix}_*.json") if not p.stem.endswith(("_suche", "_wbsearch", "_qlever"))}
+
+
+@pytest.fixture(scope="module")
+def izmir():
+    return build_timeline("Q35997", results("izmir"))
+
+
+class FakeClient:
+    config = Config()
+
+    def __init__(self, prefix):
+        self.prefix = prefix
+        self.queries = []
+
+    def search_entities(self, text, limit=20):
+        return json.loads((FIXTURES / f"{self.prefix}_wbsearch.json").read_text())["search"]
+
+    def sparql(self, query):
+        self.queries.append(query)
+        return SparqlResult(rows(f"{self.prefix}_suche"), "fixture")
+
+
+def test_search_finds_izmir_in_turkey():
+    client = FakeClient("izmir")
+    cities = search_cities("Izmir", client)
+    assert cities[0].qid == "Q35997"
+    assert (cities[0].country_qid, cities[0].country_label) == ("Q43", "Türkei")
+    # Die Provinz Izmir (Q344490) ist keine Siedlung
+    assert "Q344490" not in {c.qid for c in cities}
+    # Länderfilter kommt aus der Konfiguration
+    assert "VALUES ?country { wd:Q183 wd:Q40 wd:Q43 }" in client.queries[0]
+
+
+def test_country_config():
+    assert tuple(COUNTRIES) == ("Q183", "Q40", "Q43")
+    assert Config().countries == ("Q183", "Q40", "Q43")
+    assert Config.from_mapping({"countries": ["Q183", "q40", "kaputt"]}).countries == ("Q183", "Q40")
+    assert countries_phrase() == "Deutschland, Österreich oder der Türkei"
+    assert countries_phrase(conj="und") == "Deutschland, Österreich und der Türkei"
+    assert countries_phrase(["Q183"]) == "Deutschland"
+
+
+def test_wiki_url_order():
+    de, en, tr = "https://de.wikipedia.org/x", "https://en.wikipedia.org/x", "https://tr.wikipedia.org/x"
+    assert wiki_url(de, en, "Q1", tr) == de
+    assert wiki_url("", en, "Q1", tr) == en
+    assert wiki_url("", "", "Q1", tr) == tr
+    assert wiki_url("", "", "Q1", "") == "https://www.wikidata.org/wiki/Q1"
+
+
+def test_city_info(izmir):
+    c = izmir.city
+    assert (c.label, c.country_qid, c.country_label) == ("Izmir", "Q43", "Türkei")
+    assert c.wiki_url == "https://de.wikipedia.org/wiki/Izmir"
+    assert c.history_url == "https://en.wikipedia.org/wiki/History_of_%C4%B0zmir"  # P2184, nur englisch
+
+
+def test_turkish_wikipedia_as_fallback(izmir):
+    tr_only = [e for e in izmir.entries if e.wiki_url.startswith("https://tr.wikipedia.org/")]
+    assert len(tr_only) >= 40
+    assert all(e.has_wikipedia for e in tr_only)
+    item = next(i for i in vis_items(izmir.entries) if i["id"] == tr_only[0].id)
+    assert 'title="Wikipedia (türkisch)"' in item["content"]
+
+
+def test_no_ddb_search_outside_de_at(izmir):
+    assert not any(e.link("DDB-Suche") for e in izmir.entries)
+    assert not dict(izmir.city.links).get("DDB-Suche")
+    assert any(e.link("Europeana-Suche") for e in izmir.entries)
+    assert any(e.link("DDB") for e in izmir.entries)  # direkte DDB-Einträge bleiben
+
+
+def test_ddb_search_kept_in_germany():
+    tl = build_timeline("Q4122", results("wolfenbuettel"))
+    assert tl.city.country_qid == "Q183"
+    assert dict(tl.city.links).get("DDB-Suche")
+
+
+def test_ancient_dates(izmir):
+    founding = next(e for e in izmir.entries if e.label == "Gründung von Izmir")
+    assert founding.date_label == "4. Jahrtausend v. Chr." and founding.fuzzy and founding.shape == "range"
+
+
+def test_all_categories_have_data(izmir):
+    for name in ("ereignisse_an", "ereignisse_in", "bauwerke", "zugehoerigkeit", "buergermeister", "personen", "einwohner"):
+        assert izmir.stats[name].dated > 0, name

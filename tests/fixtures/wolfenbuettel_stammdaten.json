@@ -8,7 +8,11 @@
    "time",
    "prec",
    "dewiki",
-   "enwiki"
+   "enwiki",
+   "trwiki",
+   "europeana",
+   "ddbPerson",
+   "ddbOrg"
   ]
  },
  "results": {
@@ -16,63 +20,11 @@
    {
     "value": {
      "type": "uri",
-     "value": "http://www.wikidata.org/entity/Q4122"
-    },
-    "enwiki": {
-     "type": "uri",
-     "value": "https://en.wikipedia.org/wiki/Wolfenb%C3%BCttel"
-    },
-    "dewiki": {
-     "type": "uri",
-     "value": "https://de.wikipedia.org/wiki/Wolfenb%C3%BCttel"
-    },
-    "field": {
-     "type": "literal",
-     "value": "self"
-    },
-    "valueLabel": {
-     "xml:lang": "de",
-     "type": "literal",
-     "value": "Wolfenbüttel"
-    },
-    "valueDescription": {
-     "xml:lang": "de",
-     "type": "literal",
-     "value": "Stadt in Niedersachsen"
-    }
-   },
-   {
-    "value": {
-     "type": "uri",
-     "value": "http://www.wikidata.org/entity/Q6041"
-    },
-    "enwiki": {
-     "type": "uri",
-     "value": "https://en.wikipedia.org/wiki/Wolfenb%C3%BCttel_(district)"
-    },
-    "dewiki": {
-     "type": "uri",
-     "value": "https://de.wikipedia.org/wiki/Landkreis_Wolfenb%C3%BCttel"
-    },
-    "field": {
-     "type": "literal",
-     "value": "P131"
-    },
-    "valueLabel": {
-     "xml:lang": "de",
-     "type": "literal",
-     "value": "Landkreis Wolfenbüttel"
-    },
-    "valueDescription": {
-     "xml:lang": "de",
-     "type": "literal",
-     "value": "Landkreis in Niedersachsen"
-    }
-   },
-   {
-    "value": {
-     "type": "uri",
      "value": "http://www.wikidata.org/entity/Q183"
+    },
+    "trwiki": {
+     "type": "uri",
+     "value": "https://tr.wikipedia.org/wiki/Almanya"
     },
     "enwiki": {
      "type": "uri",
@@ -95,6 +47,38 @@
      "xml:lang": "de",
      "type": "literal",
      "value": "Staat in Mitteleuropa"
+    }
+   },
+   {
+    "value": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q6041"
+    },
+    "trwiki": {
+     "type": "uri",
+     "value": "https://tr.wikipedia.org/wiki/Wolfenb%C3%BCttel_(il%C3%A7e)"
+    },
+    "enwiki": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/Wolfenb%C3%BCttel_(district)"
+    },
+    "dewiki": {
+     "type": "uri",
+     "value": "https://de.wikipedia.org/wiki/Landkreis_Wolfenb%C3%BCttel"
+    },
+    "field": {
+     "type": "literal",
+     "value": "P131"
+    },
+    "valueLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Landkreis Wolfenbüttel"
+    },
+    "valueDescription": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Landkreis in Niedersachsen"
     }
    },
    {
@@ -126,6 +110,42 @@
     "field": {
      "type": "literal",
      "value": "P373"
+    }
+   },
+   {
+    "value": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q4122"
+    },
+    "trwiki": {
+     "type": "uri",
+     "value": "https://tr.wikipedia.org/wiki/Wolfenb%C3%BCttel"
+    },
+    "enwiki": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/Wolfenb%C3%BCttel"
+    },
+    "dewiki": {
+     "type": "uri",
+     "value": "https://de.wikipedia.org/wiki/Wolfenb%C3%BCttel"
+    },
+    "field": {
+     "type": "literal",
+     "value": "self"
+    },
+    "valueLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Wolfenbüttel"
+    },
+    "valueDescription": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Stadt in Niedersachsen"
+    },
+    "europeana": {
+     "type": "literal",
+     "value": "place/167"
     }
    }
   ]

@@ -3,7 +3,7 @@
 # Zweige sonst ohne gebundene Stadt über ganz Wikidata auswerten).
 # Bei Datumsfeldern ist ?value das Statement selbst, damit die OPTIONALs unten
 # immer ein gebundenes ?value haben.
-SELECT ?field ?value ?valueLabel ?valueDescription ?time ?prec ?dewiki ?enwiki WHERE {
+SELECT ?field ?value ?valueLabel ?valueDescription ?time ?prec ?dewiki ?enwiki ?trwiki ?europeana ?ddbPerson ?ddbOrg WHERE {
   {
     VALUES ?value { wd:{qid} } BIND("self" AS ?field)
   } UNION {
@@ -32,10 +32,17 @@ SELECT ?field ?value ?valueLabel ?valueDescription ?time ?prec ?dewiki ?enwiki W
   OPTIONAL { ?value rdfs:label ?l_de . FILTER(LANG(?l_de) = "de") }
   OPTIONAL { ?value rdfs:label ?l_mul . FILTER(LANG(?l_mul) = "mul") }
   OPTIONAL { ?value rdfs:label ?l_en . FILTER(LANG(?l_en) = "en") }
+  OPTIONAL { ?value rdfs:label ?l_tr . FILTER(LANG(?l_tr) = "tr") }
   OPTIONAL { ?value schema:description ?d_de . FILTER(LANG(?d_de) = "de") }
   OPTIONAL { ?value schema:description ?d_en . FILTER(LANG(?d_en) = "en") }
-  BIND(COALESCE(?l_de, ?l_mul, ?l_en) AS ?valueLabel)
-  BIND(COALESCE(?d_de, ?d_en) AS ?valueDescription)
+  OPTIONAL { ?value schema:description ?d_tr . FILTER(LANG(?d_tr) = "tr") }
+  BIND(COALESCE(?l_de, ?l_mul, ?l_en, ?l_tr) AS ?valueLabel)
+  BIND(COALESCE(?d_de, ?d_en, ?d_tr) AS ?valueDescription)
+  # Archiv-IDs: Europeana-Entität (P7704), DDB-Person (P13049), DDB-Institution (P13081)
+  OPTIONAL { ?value wdt:P7704 ?europeana . }
+  OPTIONAL { ?value wdt:P13049 ?ddbPerson . }
+  OPTIONAL { ?value wdt:P13081 ?ddbOrg . }
   OPTIONAL { ?dewiki schema:about ?value ; schema:isPartOf <https://de.wikipedia.org/> . }
   OPTIONAL { ?enwiki schema:about ?value ; schema:isPartOf <https://en.wikipedia.org/> . }
+  OPTIONAL { ?trwiki schema:about ?value ; schema:isPartOf <https://tr.wikipedia.org/> . }
 }

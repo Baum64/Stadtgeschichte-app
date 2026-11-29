@@ -13,7 +13,10 @@
    "p582",
    "p582p",
    "dewiki",
-   "enwiki"
+   "enwiki",
+   "trwiki",
+   "sport",
+   "series"
   ]
  },
  "results": {
@@ -23,13 +26,19 @@
      "type": "uri",
      "value": "http://www.wikidata.org/entity/Q1204049"
     },
-    "dewiki": {
-     "type": "uri",
-     "value": "https://de.wikipedia.org/wiki/Deutsche_Schwimmmeisterschaften_1953"
-    },
     "type": {
      "type": "uri",
      "value": "http://www.wikidata.org/entity/Q1203964"
+    },
+    "typeLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Deutsche Schwimmmeisterschaften"
+    },
+    "itemLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Deutsche Schwimmmeisterschaften 1953"
     },
     "p585": {
      "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
@@ -41,15 +50,9 @@
      "type": "literal",
      "value": "9"
     },
-    "typeLabel": {
-     "xml:lang": "de",
-     "type": "literal",
-     "value": "Deutsche Schwimmmeisterschaften"
-    },
-    "itemLabel": {
-     "xml:lang": "de",
-     "type": "literal",
-     "value": "Deutsche Schwimmmeisterschaften 1953"
+    "dewiki": {
+     "type": "uri",
+     "value": "https://de.wikipedia.org/wiki/Deutsche_Schwimmmeisterschaften_1953"
     },
     "p582": {
      "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
@@ -70,6 +73,49 @@
      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
      "type": "literal",
      "value": "9"
+    },
+    "sport": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q31920"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q10671411"
+    },
+    "type": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q178561"
+    },
+    "typeLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Schlacht"
+    },
+    "itemLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Schlacht bei Wolfenbüttel"
+    },
+    "p585": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1641-06-29T00:00:00Z"
+    },
+    "p585p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "11"
+    },
+    "enwiki": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/Battle_of_Wolfenb%C3%BCttel"
+    },
+    "itemDescription": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Schlacht des Dreißigjährigen Kriegs"
     }
    },
    {
@@ -81,16 +127,6 @@
      "type": "uri",
      "value": "http://www.wikidata.org/entity/Q868557"
     },
-    "p585": {
-     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
-     "type": "literal",
-     "value": "2018-06-09T00:00:00Z"
-    },
-    "p585p": {
-     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
-     "type": "literal",
-     "value": "11"
-    },
     "typeLabel": {
      "xml:lang": "de",
      "type": "literal",
@@ -100,6 +136,16 @@
      "xml:lang": "de",
      "type": "literal",
      "value": "Summertime Festival"
+    },
+    "p585": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "2018-06-09T00:00:00Z"
+    },
+    "p585p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "11"
     },
     "itemDescription": {
      "xml:lang": "de",
@@ -116,16 +162,6 @@
      "type": "uri",
      "value": "http://www.wikidata.org/entity/Q2571535"
     },
-    "p585": {
-     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
-     "type": "literal",
-     "value": "1932-01-28T00:00:00Z"
-    },
-    "p585p": {
-     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
-     "type": "literal",
-     "value": "11"
-    },
     "typeLabel": {
      "xml:lang": "de",
      "type": "literal",
@@ -135,6 +171,16 @@
      "xml:lang": "de",
      "type": "literal",
      "value": "Einschlagen auf Passanten durch die SA in Wolfenbüttel"
+    },
+    "p585": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1932-01-28T00:00:00Z"
+    },
+    "p585p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "11"
     },
     "itemDescription": {
      "xml:lang": "de",
@@ -151,16 +197,6 @@
      "type": "uri",
      "value": "http://www.wikidata.org/entity/Q1139665"
     },
-    "p585": {
-     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
-     "type": "literal",
-     "value": "1930-06-07T00:00:00Z"
-    },
-    "p585p": {
-     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
-     "type": "literal",
-     "value": "11"
-    },
     "typeLabel": {
      "xml:lang": "de",
      "type": "literal",
@@ -170,6 +206,16 @@
      "xml:lang": "de",
      "type": "literal",
      "value": "Tötung des Reichsbannermann Kückelhahn in Wolfenbüttel am 7. Juni 1930"
+    },
+    "p585": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1930-06-07T00:00:00Z"
+    },
+    "p585p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "11"
     },
     "itemDescription": {
      "xml:lang": "de",
@@ -215,6 +261,10 @@
      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
      "type": "literal",
      "value": "9"
+    },
+    "series": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q124738553"
     }
    },
    {
@@ -255,6 +305,10 @@
      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
      "type": "literal",
      "value": "9"
+    },
+    "series": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q124738553"
     }
    },
    {
@@ -266,16 +320,6 @@
      "type": "uri",
      "value": "http://www.wikidata.org/entity/Q136366337"
     },
-    "p585": {
-     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
-     "type": "literal",
-     "value": "2021-09-12T00:00:00Z"
-    },
-    "p585p": {
-     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
-     "type": "literal",
-     "value": "11"
-    },
     "typeLabel": {
      "xml:lang": "de",
      "type": "literal",
@@ -285,6 +329,16 @@
      "xml:lang": "de",
      "type": "literal",
      "value": "Bürgermeisterwahl in Wolfenbüttel 2021"
+    },
+    "p585": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "2021-09-12T00:00:00Z"
+    },
+    "p585p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "11"
     },
     "itemDescription": {
      "xml:lang": "de",
@@ -301,16 +355,6 @@
      "type": "uri",
      "value": "http://www.wikidata.org/entity/Q136366337"
     },
-    "p585": {
-     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
-     "type": "literal",
-     "value": "2021-09-26T00:00:00Z"
-    },
-    "p585p": {
-     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
-     "type": "literal",
-     "value": "11"
-    },
     "typeLabel": {
      "xml:lang": "de",
      "type": "literal",
@@ -320,6 +364,16 @@
      "xml:lang": "de",
      "type": "literal",
      "value": "Bürgermeisterwahl in Wolfenbüttel 2021"
+    },
+    "p585": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "2021-09-26T00:00:00Z"
+    },
+    "p585p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "11"
     },
     "itemDescription": {
      "xml:lang": "de",
@@ -336,16 +390,6 @@
      "type": "uri",
      "value": "http://www.wikidata.org/entity/Q136366337"
     },
-    "p585": {
-     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
-     "type": "literal",
-     "value": "2014-05-25T00:00:00Z"
-    },
-    "p585p": {
-     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
-     "type": "literal",
-     "value": "11"
-    },
     "typeLabel": {
      "xml:lang": "de",
      "type": "literal",
@@ -355,6 +399,16 @@
      "xml:lang": "de",
      "type": "literal",
      "value": "Bürgermeisterwahl in Wolfenbüttel 2014"
+    },
+    "p585": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "2014-05-25T00:00:00Z"
+    },
+    "p585p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "11"
     },
     "itemDescription": {
      "xml:lang": "de",
@@ -371,16 +425,6 @@
      "type": "uri",
      "value": "http://www.wikidata.org/entity/Q136366337"
     },
-    "p585": {
-     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
-     "type": "literal",
-     "value": "2006-09-10T00:00:00Z"
-    },
-    "p585p": {
-     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
-     "type": "literal",
-     "value": "11"
-    },
     "typeLabel": {
      "xml:lang": "de",
      "type": "literal",
@@ -390,6 +434,16 @@
      "xml:lang": "de",
      "type": "literal",
      "value": "Bürgermeisterwahl in Wolfenbüttel 2006"
+    },
+    "p585": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "2006-09-10T00:00:00Z"
+    },
+    "p585p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "11"
     },
     "itemDescription": {
      "xml:lang": "de",
@@ -406,16 +460,6 @@
      "type": "uri",
      "value": "http://www.wikidata.org/entity/Q136366337"
     },
-    "p585": {
-     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
-     "type": "literal",
-     "value": "2026-09-13T00:00:00Z"
-    },
-    "p585p": {
-     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
-     "type": "literal",
-     "value": "11"
-    },
     "typeLabel": {
      "xml:lang": "de",
      "type": "literal",
@@ -426,49 +470,20 @@
      "type": "literal",
      "value": "Bürgermeisterwahl in Wolfenbüttel 2026"
     },
-    "itemDescription": {
-     "xml:lang": "de",
-     "type": "literal",
-     "value": "Kommunalwahl in Niedersachsen"
-    }
-   },
-   {
-    "item": {
-     "type": "uri",
-     "value": "http://www.wikidata.org/entity/Q10671411"
-    },
-    "enwiki": {
-     "type": "uri",
-     "value": "https://en.wikipedia.org/wiki/Battle_of_Wolfenb%C3%BCttel"
-    },
-    "type": {
-     "type": "uri",
-     "value": "http://www.wikidata.org/entity/Q178561"
-    },
     "p585": {
      "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
      "type": "literal",
-     "value": "1641-06-29T00:00:00Z"
+     "value": "2026-09-13T00:00:00Z"
     },
     "p585p": {
      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
      "type": "literal",
      "value": "11"
     },
-    "typeLabel": {
-     "xml:lang": "de",
-     "type": "literal",
-     "value": "Schlacht"
-    },
-    "itemLabel": {
-     "xml:lang": "de",
-     "type": "literal",
-     "value": "Schlacht bei Wolfenbüttel"
-    },
     "itemDescription": {
      "xml:lang": "de",
      "type": "literal",
-     "value": "Schlacht des Dreißigjährigen Kriegs"
+     "value": "Kommunalwahl in Niedersachsen"
     }
    }
   ]

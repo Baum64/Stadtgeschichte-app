@@ -6,6 +6,7 @@ stabil, weil sie nur die gespeicherten Antworten lesen.
 """
 
 import json
+import math
 from pathlib import Path
 
 import pytest
@@ -13,6 +14,7 @@ import pytest
 from stadtgeschichte.timeline import vis_groups, vis_items
 from stadtgeschichte.wikidata import (
     CATEGORIES,
+    Config,
     SparqlResult,
     build_timeline,
     parse_einwohner,
@@ -175,7 +177,7 @@ def test_ids_unique_and_sorted(wolfenbuettel):
     assert len(ids) == len(set(ids))
     years = [e.start_year for e in wolfenbuettel.sorted_entries()]
     assert years == sorted(years)
-    assert wolfenbuettel.year_range()[0] == 1269
+    assert wolfenbuettel.year_range()[0] == math.floor(min(e.start_year for e in wolfenbuettel.entries))
 
 
 # --- Duplikate, Fehler ----------------------------------------------------------------
@@ -219,6 +221,8 @@ def test_broken_category_does_not_break_timeline():
 
 class FakeClient:
     """Liefert gespeicherte Antworten statt HTTP."""
+
+    config = Config()
 
     def search_entities(self, text, limit=20):
         return json.loads((FIXTURES / "wolfenbuettel_wbsearch.json").read_text())["search"]
@@ -279,7 +283,92 @@ def test_vis_items(wolfenbuettel):
     fuzzy = by_id["bauwerk:Q134703593"]
     assert "dashed" in fuzzy["style"]
     assert [g["id"] for g in vis_groups(wolfenbuettel.entries)] == [
-        "zugehoerigkeit", "buergermeister", "ereignisse", "bauwerke"]
+        "zugehoerigkeit", "buergermeister", "personen", "ereignisse", "bauwerke"]
+
+
+def test_all_items_use_compact_rows(wolfenbuettel):
+    for item in vis_items(wolfenbuettel.entries):
+        assert item["style"].endswith("font-size:12px; line-height:12px;")
+        assert "background-color" in item["style"] or item["type"] == "point"  # volle Balken
+
+
+def test_wikipedia_badge_only_with_article(wolfenbuettel):
+    items = {i["id"]: i for i in vis_items(wolfenbuettel.entries)}
+    assert 'href="https://de.wikipedia.org/wiki/Herzog_August_Bibliothek" target="_blank"' in items["bauwerk:Q663820"]["content"]
+    battle = items["ereignis_in:Q10671411"]  # nur englischer Artikel
+    assert 'href="https://en.wikipedia.org/' in battle["content"] and "Wikipedia (englisch)" in battle["content"]
+    no_article = next(e for e in wolfenbuettel.entries if not e.has_wikipedia)
+    assert "W↗" not in items[no_article.id]["content"]
+
+
+# --- Europeana / DDB ------------------------------------------------------------------
+
+
+def test_city_archive_links(wolfenbuettel):
+    links = dict(wolfenbuettel.city.links)
+    assert links["Europeana"] == "https://data.europeana.eu/place/167"
+    assert links["DDB-Suche"] == "https://www.deutsche-digitale-bibliothek.de/searchresults?query=%22Wolfenb%C3%BCttel%22"
+
+
+def test_building_archive_links(wolfenbuettel):
+    hab = by_label(wolfenbuettel, "Herzog August Bibliothek")
+    assert hab.link("Europeana") == "https://data.europeana.eu/organisation/4441"
+    assert hab.link("DDB") == "https://www.deutsche-digitale-bibliothek.de/organization/352XKS2HXYFRLY24AF5Q3N74AEAEAR4X"
+    schule = by_label(wolfenbuettel, "Große Schule")
+    # keine IDs -> Suche nach dem Namen plus Ort
+    assert schule.link("Europeana") == "" and schule.link("DDB") == ""
+    assert schule.link("DDB-Suche").endswith("query=%22Gro%C3%9Fe%20Schule%22%20Wolfenb%C3%BCttel")
+    # Ort schon im Namen -> nicht doppelt
+    schloss = by_label(wolfenbuettel, "Schloss Wolfenbüttel")
+    assert schloss.link("Europeana-Suche").endswith("query=%22Schloss%20Wolfenb%C3%BCttel%22")
+
+
+def test_persons_lane(wolfenbuettel):
+    persons = [e for e in wolfenbuettel.entries if e.group == "personen"]
+    assert len(persons) == 100
+    assert wolfenbuettel.stats["personen"].found == 100
+    lessing = by_label(wolfenbuettel, "Gotthold Ephraim Lessing")
+    # kein Zeitraum für den Wirkungsort -> Lebensdaten
+    assert (lessing.start, lessing.end, lessing.shape) == ("1729-01-22", "1781-02-15", "range")
+    assert lessing.date_label == "22. Januar 1729 – 15. Februar 1781"
+    assert lessing.type_label == "Wirkungsort"
+    assert lessing.link("Europeana") == "https://data.europeana.eu/agent/base/59996"
+    assert lessing.link("DDB") == "https://www.deutsche-digitale-bibliothek.de/person/gnd/118572121"
+    assert lessing.wiki_url.startswith("https://de.wikipedia.org/")
+    leibniz = by_label(wolfenbuettel, "Gottfried Wilhelm Leibniz")
+    # Wirkungsort ab 1690 (P937 mit P580), ohne Ende -> bis zum Tod
+    assert (leibniz.start, leibniz.end) == ("1690-01-01", "1716-11-14")
+    assert leibniz.date_label.startswith("Wirkungsort 1690 – ") and "Lebensdaten 1. Juli 1646" in leibniz.date_label
+    walbaum = by_label(wolfenbuettel, "Johann Julius Walbaum")
+    assert walbaum.type_label == "geboren hier, Wirkungsort"
+    # Bekanntheit = Wikipedia-Sprachversionen; Leibniz vor Lessing
+    top = sorted(persons, key=lambda e: -e.weight)
+    assert top[0].label == "Gottfried Wilhelm Leibniz" and leibniz.weight > lessing.weight > 0
+
+
+def test_living_person_open_end(wolfenbuettel):
+    alive = [e for e in wolfenbuettel.entries if e.group == "personen" and e.ongoing]
+    assert alive and all(e.date_label.startswith("geb. ") for e in alive)
+
+
+def test_person_archive_links(wolfenbuettel):
+    mayor = by_label(wolfenbuettel, "Ivica Lukanić")
+    assert [n for n, _ in mayor.links] == ["Europeana-Suche", "DDB-Suche"]
+    # Events bekommen keine Archiv-Links (nur Wikipedia)
+    assert by_label(wolfenbuettel, "Schlacht bei Wolfenbüttel").links == ()
+
+
+def test_archive_links_rules():
+    from stadtgeschichte.wikidata import archive_links
+    assert archive_links("Gotthold Ephraim Lessing", europeana="agent/base/59996", ddb_person="118572121") == (
+        ("Europeana", "https://data.europeana.eu/agent/base/59996"),
+        ("DDB", "https://www.deutsche-digitale-bibliothek.de/person/gnd/118572121"),
+    )
+    assert archive_links("Q123") == ()  # ohne Label keine Suche
+    assert archive_links("X", search=False) == ()
+    # ungültige IDs werden nicht in URLs eingesetzt
+    assert [n for n, _ in archive_links("X", europeana="javascript:alert(1)", ddb_org="../x")] == [
+        "Europeana-Suche", "DDB-Suche"]
 
 
 def test_vis_items_escape_html():

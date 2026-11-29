@@ -1,0 +1,474 @@
+{
+ "head": {
+  "vars": [
+   "stmt",
+   "prop",
+   "item",
+   "itemLabel",
+   "itemDescription",
+   "start",
+   "startp",
+   "end",
+   "endp",
+   "dewiki",
+   "enwiki",
+   "trwiki"
+  ]
+ },
+ "results": {
+  "bindings": [
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q43"
+    },
+    "trwiki": {
+     "type": "uri",
+     "value": "https://tr.wikipedia.org/wiki/T%C3%BCrkiye"
+    },
+    "enwiki": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/Turkey"
+    },
+    "dewiki": {
+     "type": "uri",
+     "value": "https://de.wikipedia.org/wiki/T%C3%BCrkei"
+    },
+    "stmt": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/statement/q35997-09AB9728-7C3D-4ABD-BF8E-8177AC6F497A"
+    },
+    "prop": {
+     "type": "literal",
+     "value": "P17"
+    },
+    "start": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1922-09-09T00:00:00Z"
+    },
+    "startp": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "11"
+    },
+    "itemLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Türkei"
+    },
+    "itemDescription": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Staat in Südosteuropa und Vorderasien"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q209065"
+    },
+    "trwiki": {
+     "type": "uri",
+     "value": "https://tr.wikipedia.org/wiki/Yunanistan_Krall%C4%B1%C4%9F%C4%B1"
+    },
+    "enwiki": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/Kingdom_of_Greece"
+    },
+    "dewiki": {
+     "type": "uri",
+     "value": "https://de.wikipedia.org/wiki/K%C3%B6nigreich_Griechenland"
+    },
+    "stmt": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/statement/Q35997-02f786f1-4690-d0b7-696c-8da77569b1c1"
+    },
+    "prop": {
+     "type": "literal",
+     "value": "P17"
+    },
+    "start": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1919-05-15T00:00:00Z"
+    },
+    "startp": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "11"
+    },
+    "itemLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Königreich Griechenland"
+    },
+    "itemDescription": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Staat in Südosteuropa (1832–1923; 1935–1973)"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q344490"
+    },
+    "trwiki": {
+     "type": "uri",
+     "value": "https://tr.wikipedia.org/wiki/%C4%B0zmir_(il)"
+    },
+    "enwiki": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/%C4%B0zmir_Province"
+    },
+    "dewiki": {
+     "type": "uri",
+     "value": "https://de.wikipedia.org/wiki/Izmir_(Provinz)"
+    },
+    "stmt": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/statement/Q344490-13659570-BD90-4357-8891-6A35329EB2B7"
+    },
+    "prop": {
+     "type": "literal",
+     "value": "P36"
+    },
+    "itemLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Provinz Izmir"
+    },
+    "itemDescription": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Provinz der Türkei"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q344490"
+    },
+    "trwiki": {
+     "type": "uri",
+     "value": "https://tr.wikipedia.org/wiki/%C4%B0zmir_(il)"
+    },
+    "enwiki": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/%C4%B0zmir_Province"
+    },
+    "dewiki": {
+     "type": "uri",
+     "value": "https://de.wikipedia.org/wiki/Izmir_(Provinz)"
+    },
+    "stmt": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/statement/q35997-25AEF0BA-2F3D-450A-ACF4-48F3FBC2E2D1"
+    },
+    "prop": {
+     "type": "literal",
+     "value": "P131"
+    },
+    "start": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1922-09-11T00:00:00Z"
+    },
+    "startp": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "11"
+    },
+    "itemLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Provinz Izmir"
+    },
+    "itemDescription": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Provinz der Türkei"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q344490"
+    },
+    "trwiki": {
+     "type": "uri",
+     "value": "https://tr.wikipedia.org/wiki/%C4%B0zmir_(il)"
+    },
+    "enwiki": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/%C4%B0zmir_Province"
+    },
+    "dewiki": {
+     "type": "uri",
+     "value": "https://de.wikipedia.org/wiki/Izmir_(Provinz)"
+    },
+    "stmt": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/statement/Q35997-2cb5850b-48dc-cd74-7c9b-db43b3d21802"
+    },
+    "prop": {
+     "type": "literal",
+     "value": "P1376"
+    },
+    "itemLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Provinz Izmir"
+    },
+    "itemDescription": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Provinz der Türkei"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q1550771"
+    },
+    "trwiki": {
+     "type": "uri",
+     "value": "https://tr.wikipedia.org/wiki/Ayd%C4%B1n_Vilayeti"
+    },
+    "enwiki": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/Aidin_vilayet"
+    },
+    "dewiki": {
+     "type": "uri",
+     "value": "https://de.wikipedia.org/wiki/Vil%C3%A2yet_Ayd%C4%B1n"
+    },
+    "stmt": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/statement/Q1550771-7a299717-4905-941c-5551-a2261546830c"
+    },
+    "prop": {
+     "type": "literal",
+     "value": "P36"
+    },
+    "itemLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Vilâyet Aydın"
+    },
+    "itemDescription": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "Ottoman province"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q3331869"
+    },
+    "trwiki": {
+     "type": "uri",
+     "value": "https://tr.wikipedia.org/wiki/Anadolu_(eyalet)"
+    },
+    "enwiki": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/Anatolia_Eyalet"
+    },
+    "dewiki": {
+     "type": "uri",
+     "value": "https://de.wikipedia.org/wiki/Ey%C3%A2let_Anatolien"
+    },
+    "stmt": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/statement/Q35997-80cf5788-4481-24b9-62d6-18124a7817a4"
+    },
+    "prop": {
+     "type": "literal",
+     "value": "P131"
+    },
+    "start": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1393-01-01T00:00:00Z"
+    },
+    "startp": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "9"
+    },
+    "itemLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Eyâlet Anatolien"
+    },
+    "itemDescription": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Provinz des Osmanischen Reichs"
+    },
+    "end": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1827-01-01T00:00:00Z"
+    },
+    "endp": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "9"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q3736243"
+    },
+    "trwiki": {
+     "type": "uri",
+     "value": "https://tr.wikipedia.org/wiki/Ayd%C4%B1n_(eyalet)"
+    },
+    "enwiki": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/Aidin_Eyalet"
+    },
+    "stmt": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/statement/Q35997-2ec2e1be-4917-1b72-4dd5-bd9fdaa8db6f"
+    },
+    "prop": {
+     "type": "literal",
+     "value": "P131"
+    },
+    "start": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1827-01-01T00:00:00Z"
+    },
+    "startp": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "9"
+    },
+    "itemLabel": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "Eyalet of Aidin"
+    },
+    "itemDescription": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "Ottoman province"
+    },
+    "end": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1867-01-01T00:00:00Z"
+    },
+    "endp": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "9"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q7418385"
+    },
+    "trwiki": {
+     "type": "uri",
+     "value": "https://tr.wikipedia.org/wiki/Sirem_Sanca%C4%9F%C4%B1"
+    },
+    "enwiki": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/Sanjak_of_Syrmia"
+    },
+    "stmt": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/statement/Q35997-211f1907-49c4-9f40-94b6-3c8e80009c83"
+    },
+    "prop": {
+     "type": "literal",
+     "value": "P131"
+    },
+    "start": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1867-01-01T00:00:00Z"
+    },
+    "startp": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "9"
+    },
+    "itemLabel": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "Sanjak of Syrmia"
+    },
+    "itemDescription": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "Ottoman subdivision"
+    },
+    "end": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1919-05-14T00:00:00Z"
+    },
+    "endp": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "11"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q12560"
+    },
+    "trwiki": {
+     "type": "uri",
+     "value": "https://tr.wikipedia.org/wiki/Osmanl%C4%B1_%C4%B0mparatorlu%C4%9Fu"
+    },
+    "enwiki": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/Ottoman_Empire"
+    },
+    "dewiki": {
+     "type": "uri",
+     "value": "https://de.wikipedia.org/wiki/Osmanisches_Reich"
+    },
+    "stmt": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/statement/Q35997-33b07c2b-4638-0a94-21d7-8e8bc90bd944"
+    },
+    "prop": {
+     "type": "literal",
+     "value": "P17"
+    },
+    "start": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1426-01-01T00:00:00Z"
+    },
+    "startp": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "9"
+    },
+    "itemLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Osmanisches Reich"
+    },
+    "itemDescription": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Reich der Dynastie der Osmanen bis 1922"
+    }
+   }
+  ]
+ }
+}

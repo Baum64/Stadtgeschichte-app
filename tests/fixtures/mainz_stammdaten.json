@@ -8,7 +8,11 @@
    "time",
    "prec",
    "dewiki",
-   "enwiki"
+   "enwiki",
+   "trwiki",
+   "europeana",
+   "ddbPerson",
+   "ddbOrg"
   ]
  },
  "results": {
@@ -17,6 +21,10 @@
     "value": {
      "type": "uri",
      "value": "http://www.wikidata.org/entity/Q183"
+    },
+    "trwiki": {
+     "type": "uri",
+     "value": "https://tr.wikipedia.org/wiki/Almanya"
     },
     "enwiki": {
      "type": "uri",
@@ -39,6 +47,74 @@
      "xml:lang": "de",
      "type": "literal",
      "value": "Staat in Mitteleuropa"
+    }
+   },
+   {
+    "value": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q1200"
+    },
+    "trwiki": {
+     "type": "uri",
+     "value": "https://tr.wikipedia.org/wiki/Renanya-Palatina"
+    },
+    "enwiki": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/Rhineland-Palatinate"
+    },
+    "dewiki": {
+     "type": "uri",
+     "value": "https://de.wikipedia.org/wiki/Rheinland-Pfalz"
+    },
+    "field": {
+     "type": "literal",
+     "value": "P131"
+    },
+    "valueLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Rheinland-Pfalz"
+    },
+    "valueDescription": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Land der Bundesrepublik Deutschland"
+    }
+   },
+   {
+    "value": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q1720"
+    },
+    "trwiki": {
+     "type": "uri",
+     "value": "https://tr.wikipedia.org/wiki/Mainz"
+    },
+    "enwiki": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/Mainz"
+    },
+    "dewiki": {
+     "type": "uri",
+     "value": "https://de.wikipedia.org/wiki/Mainz"
+    },
+    "field": {
+     "type": "literal",
+     "value": "self"
+    },
+    "valueLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Mainz"
+    },
+    "valueDescription": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "kreisfreie Landeshauptstadt von Rheinland-Pfalz, Deutschland"
+    },
+    "europeana": {
+     "type": "literal",
+     "value": "place/base/1334"
     }
    },
    {
@@ -86,62 +162,6 @@
      "xml:lang": "en",
      "type": "literal",
      "value": "timeline of Mainz"
-    }
-   },
-   {
-    "value": {
-     "type": "uri",
-     "value": "http://www.wikidata.org/entity/Q1720"
-    },
-    "enwiki": {
-     "type": "uri",
-     "value": "https://en.wikipedia.org/wiki/Mainz"
-    },
-    "dewiki": {
-     "type": "uri",
-     "value": "https://de.wikipedia.org/wiki/Mainz"
-    },
-    "field": {
-     "type": "literal",
-     "value": "self"
-    },
-    "valueLabel": {
-     "xml:lang": "de",
-     "type": "literal",
-     "value": "Mainz"
-    },
-    "valueDescription": {
-     "xml:lang": "de",
-     "type": "literal",
-     "value": "kreisfreie Landeshauptstadt von Rheinland-Pfalz, Deutschland"
-    }
-   },
-   {
-    "value": {
-     "type": "uri",
-     "value": "http://www.wikidata.org/entity/Q1200"
-    },
-    "enwiki": {
-     "type": "uri",
-     "value": "https://en.wikipedia.org/wiki/Rhineland-Palatinate"
-    },
-    "dewiki": {
-     "type": "uri",
-     "value": "https://de.wikipedia.org/wiki/Rheinland-Pfalz"
-    },
-    "field": {
-     "type": "literal",
-     "value": "P131"
-    },
-    "valueLabel": {
-     "xml:lang": "de",
-     "type": "literal",
-     "value": "Rheinland-Pfalz"
-    },
-    "valueDescription": {
-     "xml:lang": "de",
-     "type": "literal",
-     "value": "Land der Bundesrepublik Deutschland"
     }
    },
    {

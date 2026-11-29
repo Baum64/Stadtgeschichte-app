@@ -1,0 +1,510 @@
+{
+ "head": {
+  "vars": [
+   "series",
+   "seriesLabel",
+   "dewiki",
+   "enwiki",
+   "trwiki"
+  ]
+ },
+ "results": {
+  "bindings": [
+   {
+    "series": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q167170"
+    },
+    "trwiki": {
+     "type": "uri",
+     "value": "https://tr.wikipedia.org/wiki/%C3%87ok_sporlu_etkinlik"
+    },
+    "enwiki": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/Multi-sport_event"
+    },
+    "dewiki": {
+     "type": "uri",
+     "value": "https://de.wikipedia.org/wiki/Multisportveranstaltung"
+    },
+    "seriesLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Sportveranstaltung mit mehreren Disziplinen"
+    }
+   },
+   {
+    "series": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q6834"
+    },
+    "trwiki": {
+     "type": "uri",
+     "value": "https://tr.wikipedia.org/wiki/Avrupa_Erkekler_Voleybol_%C5%9Eampiyonas%C4%B1"
+    },
+    "enwiki": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/Men%27s_European_Volleyball_Championship"
+    },
+    "seriesLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Volleyball-Europameisterschaft der Männer"
+    }
+   },
+   {
+    "series": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q27020041"
+    },
+    "trwiki": {
+     "type": "uri",
+     "value": "https://tr.wikipedia.org/wiki/Sezon_(spor)"
+    },
+    "enwiki": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/Season_(sports)"
+    },
+    "dewiki": {
+     "type": "uri",
+     "value": "https://de.wikipedia.org/wiki/Regular_Season"
+    },
+    "seriesLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Sportsaison"
+    }
+   },
+   {
+    "series": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q118928452"
+    },
+    "trwiki": {
+     "type": "uri",
+     "value": "https://tr.wikipedia.org/wiki/Uluslararas%C4%B1_Ya%C5%9Far_Do%C4%9Fu_G%C3%BCre%C5%9F_Turnuvas%C4%B1"
+    },
+    "seriesLabel": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "Yaşar Doğu Tournament"
+    }
+   },
+   {
+    "series": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q2704778"
+    },
+    "trwiki": {
+     "type": "uri",
+     "value": "https://tr.wikipedia.org/wiki/FIBA_18_Ya%C5%9F_Alt%C4%B1_Avrupa_Basketbol_%C5%9Eampiyonas%C4%B1"
+    },
+    "enwiki": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/FIBA_U18_EuroBasket"
+    },
+    "seriesLabel": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "FIBA U18 EuroBasket"
+    }
+   },
+   {
+    "series": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q3805025"
+    },
+    "trwiki": {
+     "type": "uri",
+     "value": "https://tr.wikipedia.org/wiki/%C4%B0zmir_Cup"
+    },
+    "enwiki": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/T%C3%BCrk_Telecom_%C4%B0zmir_Cup"
+    },
+    "seriesLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "ATP Challenger Izmir"
+    },
+    "dewiki": {
+     "type": "uri",
+     "value": "https://de.wikipedia.org/wiki/ATP_Challenger_Izmir"
+    }
+   },
+   {
+    "series": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q3977848"
+    },
+    "trwiki": {
+     "type": "uri",
+     "value": "https://tr.wikipedia.org/wiki/Voleybol_Kad%C4%B1nlar_%C5%9Eampiyonlar_Kupas%C4%B1"
+    },
+    "enwiki": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/Turkish_Women%27s_Volleyball_Super_Cup"
+    },
+    "seriesLabel": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "Turkish Women's Volleyball Super Cup"
+    }
+   },
+   {
+    "series": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q772289"
+    },
+    "enwiki": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/P%C3%A9tanque_World_Championships"
+    },
+    "dewiki": {
+     "type": "uri",
+     "value": "https://de.wikipedia.org/wiki/P%C3%A9tanque-Weltmeisterschaft"
+    },
+    "seriesLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Pétanque-Weltmeisterschaft"
+    }
+   },
+   {
+    "series": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q2439675"
+    },
+    "enwiki": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/FIVB_Volleyball_Men%27s_U21_World_Championship"
+    },
+    "seriesLabel": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "Men's Junior Volleyball World Championship"
+    }
+   },
+   {
+    "series": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q2538512"
+    },
+    "enwiki": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/IIHF_World_Championship_Division_III"
+    },
+    "seriesLabel": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "IIHF World Championship Division III"
+    }
+   },
+   {
+    "series": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q2594601"
+    },
+    "enwiki": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/FIBA_U16_Women%27s_EuroBasket"
+    },
+    "seriesLabel": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "FIBA U16 Women's EuroBasket"
+    }
+   },
+   {
+    "series": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q3334741"
+    },
+    "enwiki": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/European_Masters_Athletics_Championships"
+    },
+    "seriesLabel": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "European Masters Athletics Championships"
+    }
+   },
+   {
+    "series": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q3654350"
+    },
+    "enwiki": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/World_Draughts_Championship"
+    },
+    "seriesLabel": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "Draughts World Championship"
+    }
+   },
+   {
+    "series": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q3817814"
+    },
+    "enwiki": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/K%C3%BClt%C3%BCrpark_Cup"
+    },
+    "seriesLabel": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "Kültürpark Cup"
+    }
+   },
+   {
+    "series": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q7885755"
+    }
+   },
+   {
+    "series": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q10387951"
+    },
+    "seriesLabel": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "Summer Universiade"
+    }
+   },
+   {
+    "series": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q16510064"
+    },
+    "enwiki": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/Sporting_event"
+    },
+    "seriesLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Sportwettbewerb"
+    }
+   },
+   {
+    "series": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q18664082"
+    },
+    "dewiki": {
+     "type": "uri",
+     "value": "https://de.wikipedia.org/wiki/Turkey_Juniors"
+    },
+    "seriesLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Turkey Juniors"
+    }
+   },
+   {
+    "series": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q44637051"
+    },
+    "seriesLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "internationaler Wettbewerb"
+    }
+   },
+   {
+    "series": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q47345468"
+    },
+    "seriesLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Tennisturnierauflage"
+    }
+   },
+   {
+    "series": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q51031626"
+    },
+    "seriesLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Sportart bei einer Multisport-Veranstaltung"
+    }
+   },
+   {
+    "series": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q55655722"
+    },
+    "seriesLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Dreibandturnier"
+    }
+   },
+   {
+    "series": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q57733494"
+    },
+    "seriesLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Badmintonwettbewerb"
+    }
+   },
+   {
+    "series": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q75694944"
+    },
+    "seriesLabel": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "event edition (by gender)"
+    }
+   },
+   {
+    "series": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q114609228"
+    },
+    "seriesLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Ausgabe einer wiederkehrenden Sportveranstaltung"
+    }
+   },
+   {
+    "series": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q118232743"
+    }
+   },
+   {
+    "series": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q272090"
+    },
+    "trwiki": {
+     "type": "uri",
+     "value": "https://tr.wikipedia.org/wiki/Akdeniz_Oyunlar%C4%B1"
+    },
+    "enwiki": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/Mediterranean_Games"
+    },
+    "dewiki": {
+     "type": "uri",
+     "value": "https://de.wikipedia.org/wiki/Mittelmeerspiele"
+    },
+    "seriesLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Mittelmeerspiele"
+    }
+   },
+   {
+    "series": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q913895"
+    },
+    "trwiki": {
+     "type": "uri",
+     "value": "https://tr.wikipedia.org/wiki/CEB_Avrupa_%C3%9C%C3%A7_Bant_%C5%9Eampiyonas%C4%B1"
+    },
+    "enwiki": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/CEB_European_Three-cushion_Championship"
+    },
+    "dewiki": {
+     "type": "uri",
+     "value": "https://de.wikipedia.org/wiki/Dreiband-Europameisterschaft"
+    },
+    "seriesLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Dreiband-Europameisterschaft"
+    }
+   },
+   {
+    "series": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q1344963"
+    },
+    "trwiki": {
+     "type": "uri",
+     "value": "https://tr.wikipedia.org/wiki/D%C3%BCnya_%C5%9Fampiyonas%C4%B1"
+    },
+    "enwiki": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/World_championship"
+    },
+    "dewiki": {
+     "type": "uri",
+     "value": "https://de.wikipedia.org/wiki/Weltmeisterschaft"
+    },
+    "seriesLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Weltmeisterschaft"
+    }
+   },
+   {
+    "series": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q1467808"
+    },
+    "trwiki": {
+     "type": "uri",
+     "value": "https://tr.wikipedia.org/wiki/Erkekler_Voleybol_Avrupa_Ligi"
+    },
+    "enwiki": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/Men%27s_European_Volleyball_League"
+    },
+    "dewiki": {
+     "type": "uri",
+     "value": "https://de.wikipedia.org/wiki/Volleyball-Europaliga"
+    },
+    "seriesLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Volleyball-Europaliga"
+    }
+   },
+   {
+    "series": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q2352567"
+    },
+    "trwiki": {
+     "type": "uri",
+     "value": "https://tr.wikipedia.org/wiki/Erkekler_T%C3%BCrkiye_Kupas%C4%B1_(basketbol)"
+    },
+    "enwiki": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/Turkish_Basketball_Cup"
+    },
+    "dewiki": {
+     "type": "uri",
+     "value": "https://de.wikipedia.org/wiki/T%C3%BCrkischer_Basketballpokal"
+    },
+    "seriesLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Türkischer Basketballpokal"
+    }
+   }
+  ]
+ }
+}

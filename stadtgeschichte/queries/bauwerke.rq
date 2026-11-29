@@ -4,7 +4,7 @@
 # (Getestet: Die Alternative "wdt: + psv: mit gleichem timeValue" ist auf QLever schneller,
 # auf WDQS aber deutlich langsamer bis zum Timeout, z. B. Leipzig.)
 SELECT ?item ?itemLabel ?itemDescription ?type ?typeLabel
-       ?p571 ?p571p ?p576 ?p576p ?dewiki ?enwiki WHERE {
+       ?p571 ?p571p ?p576 ?p576p ?dewiki ?enwiki ?trwiki ?europeana ?ddbPerson ?ddbOrg WHERE {
   {
     SELECT DISTINCT ?item WHERE {
       ?item wdt:P131 wd:{qid} .
@@ -23,10 +23,17 @@ SELECT ?item ?itemLabel ?itemDescription ?type ?typeLabel
   OPTIONAL { ?item rdfs:label ?l_de . FILTER(LANG(?l_de) = "de") }
   OPTIONAL { ?item rdfs:label ?l_mul . FILTER(LANG(?l_mul) = "mul") }
   OPTIONAL { ?item rdfs:label ?l_en . FILTER(LANG(?l_en) = "en") }
+  OPTIONAL { ?item rdfs:label ?l_tr . FILTER(LANG(?l_tr) = "tr") }
   OPTIONAL { ?item schema:description ?d_de . FILTER(LANG(?d_de) = "de") }
   OPTIONAL { ?item schema:description ?d_en . FILTER(LANG(?d_en) = "en") }
-  BIND(COALESCE(?l_de, ?l_mul, ?l_en) AS ?itemLabel)
-  BIND(COALESCE(?d_de, ?d_en) AS ?itemDescription)
+  OPTIONAL { ?item schema:description ?d_tr . FILTER(LANG(?d_tr) = "tr") }
+  BIND(COALESCE(?l_de, ?l_mul, ?l_en, ?l_tr) AS ?itemLabel)
+  BIND(COALESCE(?d_de, ?d_en, ?d_tr) AS ?itemDescription)
+  # Archiv-IDs: Europeana-Entität (P7704), DDB-Person (P13049), DDB-Institution (P13081)
+  OPTIONAL { ?item wdt:P7704 ?europeana . }
+  OPTIONAL { ?item wdt:P13049 ?ddbPerson . }
+  OPTIONAL { ?item wdt:P13081 ?ddbOrg . }
   OPTIONAL { ?dewiki schema:about ?item ; schema:isPartOf <https://de.wikipedia.org/> . }
   OPTIONAL { ?enwiki schema:about ?item ; schema:isPartOf <https://en.wikipedia.org/> . }
+  OPTIONAL { ?trwiki schema:about ?item ; schema:isPartOf <https://tr.wikipedia.org/> . }
 }

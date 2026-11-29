@@ -235,6 +235,51 @@ def iso_to_year(value: str, end_of_day: bool = False) -> float:
     return y + pos / length
 
 
+def cubic_interpolate(xs: list[float], ys: list[float], points: int = 300) -> tuple[list[float], list[float]]:
+    """Monotone kubische Hermite-Interpolation (PCHIP, Fritsch-Carlson).
+
+    Stückweise kubisch und stetig differenzierbar, aber ohne Überschwingen: Zwischen zwei
+    Messwerten liegt die Kurve immer zwischen ihnen (ein natürlicher kubischer Spline
+    würde bei ungleichmäßigen Stichtagen Werte erfinden). ``xs`` müssen streng steigen.
+    Liefert ``points`` Stützstellen über den ganzen Bereich plus alle Messpunkte.
+    """
+    n = len(xs)
+    if n != len(ys):
+        raise ValueError("xs und ys müssen gleich lang sein")
+    if n < 3:
+        return list(xs), list(ys)
+    h = [xs[i + 1] - xs[i] for i in range(n - 1)]
+    if any(d <= 0 for d in h):
+        raise ValueError("xs müssen streng steigen")
+    delta = [(ys[i + 1] - ys[i]) / h[i] for i in range(n - 1)]
+    m = [0.0] * n
+    for k in range(1, n - 1):
+        if delta[k - 1] * delta[k] > 0:
+            w1, w2 = 2 * h[k] + h[k - 1], h[k] + 2 * h[k - 1]
+            m[k] = (w1 + w2) / (w1 / delta[k - 1] + w2 / delta[k])
+    # Ränder: Drei-Punkte-Formel, auf monotones Verhalten begrenzt (wie scipy.PchipInterpolator)
+    for k, (h0, h1, d0, d1) in ((0, (h[0], h[1], delta[0], delta[1])), (n - 1, (h[-1], h[-2], delta[-1], delta[-2]))):
+        s = ((2 * h0 + h1) * d0 - h0 * d1) / (h0 + h1)
+        if s * d0 <= 0:
+            s = 0.0
+        elif d0 * d1 <= 0 and abs(s) > abs(3 * d0):
+            s = 3 * d0
+        m[k] = s
+    out_x, out_y = [], []
+    span = xs[-1] - xs[0]
+    for i in range(n - 1):
+        steps = max(2, int(points * h[i] / span))
+        for j in range(steps):
+            t = j / steps
+            t2, t3 = t * t, t * t * t
+            out_x.append(xs[i] + t * h[i])
+            out_y.append((2 * t3 - 3 * t2 + 1) * ys[i] + (t3 - 2 * t2 + t) * h[i] * m[i]
+                         + (-2 * t3 + 3 * t2) * ys[i + 1] + (t3 - t2) * h[i] * m[i + 1])
+    out_x.append(xs[-1])
+    out_y.append(ys[-1])
+    return out_x, out_y
+
+
 def today_iso() -> str:
     t = _dt.date.today()
     return iso(t.year, t.month, t.day)
@@ -250,6 +295,7 @@ def today_iso() -> str:
 GROUPS: dict[str, str] = {
     "zugehoerigkeit": "Zugehörigkeit",
     "buergermeister": "Bürgermeister",
+    "personen": "Personen",
     "ereignisse": "Ereignisse",
     "bauwerke": "Bauwerke & Institutionen",
 }
@@ -258,6 +304,7 @@ GROUPS: dict[str, str] = {
 GROUP_COLORS: dict[str, str] = {
     "zugehoerigkeit": "#7b5ea7",
     "buergermeister": "#c0504d",
+    "personen": "#c58a1f",
     "ereignisse": "#2f7ab9",
     "bauwerke": "#3f9b57",
 }
@@ -288,6 +335,15 @@ class Entry:
     shape: str = "point"
     type_label: str = ""
     has_wikipedia: bool = False
+    # Weitere Links als (Name, URL), z. B. ("Europeana", …), ("DDB-Suche", …)
+    links: tuple[tuple[str, str], ...] = ()
+    # Bekanntheit (Personen: Zahl der Wikipedia-Sprachversionen), zum Auswählen der Top N
+    weight: int = 0
+
+    def link(self, *names: str) -> str:
+        """Erste URL unter einem der Namen, sonst ""."""
+        found = dict(self.links)
+        return next((found[n] for n in names if n in found), "")
 
     @property
     def ongoing(self) -> bool:
@@ -342,6 +398,7 @@ def make_entry(
     open_end: bool = True,
     type_label: str = "",
     has_wikipedia: bool = False,
+    links: tuple[tuple[str, str], ...] = (),
 ) -> Entry | None:
     """Baut einen Eintrag aus Zeitpunkt oder Beginn/Ende.
 
@@ -354,7 +411,7 @@ def make_entry(
     common = dict(
         id=id, label=label, description=description, kind=kind, group=group,
         wiki_url=wiki_url, wikidata_url=wikidata_url, qid=qid,
-        type_label=type_label, has_wikipedia=has_wikipedia,
+        type_label=type_label, has_wikipedia=has_wikipedia, links=tuple(links),
     )
     if start is not None:
         s0, s1, s_label = start.interval()
@@ -391,6 +448,7 @@ class CityInfo:
     label: str
     description: str = ""
     country_label: str = ""
+    country_qid: str = ""
     admin_labels: list[str] = field(default_factory=list)
     image_file: str = ""
     commons_category: str = ""
@@ -398,6 +456,7 @@ class CityInfo:
     wiki_url: str = ""
     history_url: str = ""
     history_label: str = ""
+    links: tuple[tuple[str, str], ...] = ()  # Europeana/DDB, siehe wikidata.archive_links
 
     @property
     def wikidata_url(self) -> str:
@@ -490,7 +549,7 @@ class Timeline:
                 "text": {
                     "headline": _link(e.wiki_url, e.label),
                     "text": _p(e.description) + _p(f"Genauigkeit: {precision_word(e.precision)}")
-                    + _p(_link(e.wikidata_url, "Wikidata")),
+                    + _p(" · ".join([_link(e.wikidata_url, "Wikidata")] + [_link(u, n) for n, u in e.links])),
                 },
             }
             if end:
@@ -570,31 +629,58 @@ def vis_items(entries: list[Entry]) -> list[dict]:
             tooltip += f"<br><span style='color:#777'>{html.escape(e.type_label)}</span>"
         if e.description:
             tooltip += f"<br><i>{html.escape(e.description)}</i>"
+        tooltip += "<br><span style='color:#777'>Klick: Details und Links</span>"
         item = {
             "id": e.id,
             "group": e.group,
             "start": iso_to_ms(e.start),
             "title": tooltip,
         }
+        badge = _wiki_badge(e)
         if e.shape == "point":
             year = e.date_label if e.precision == PRECISION_YEAR else year_label(parse_iso(e.start)[0])
             content = label if year in e.label else f"{label} <span style='color:#888'>({html.escape(year)})</span>"
-            item.update(type="point", content=content)
-            item["style"] = f"color:#222; border-color:{color};"
+            item.update(type="point", content=content + badge)
+            item["style"] = f"color:#222; border-color:{color};" + COMPACT_STYLE
+            items.append(item)
+            continue
+        end_ms = now_ms if e.ongoing else iso_to_ms(e.end, end_of_day=True)
+        item.update(type="range", end=max(end_ms, item["start"] + MS_PER_DAY))
+        item["content"] = label + badge
+        if e.fuzzy:
+            # unscharf: hell und gestrichelt
+            style = f"background-color:{_rgba(color, 0.18)}; border:1px dashed {color}; color:#222;"
         else:
-            end_ms = now_ms if e.ongoing else iso_to_ms(e.end, end_of_day=True)
-            item.update(type="range", end=max(end_ms, item["start"] + MS_PER_DAY), content=label)
-            if e.fuzzy:
-                # unscharf: hell und gestrichelt
-                style = f"background-color:{_rgba(color, 0.18)}; border:1px dashed {color}; color:#222;"
-            else:
-                style = f"background-color:{_rgba(color, 0.55)}; border:1px solid {color}; color:#111;"
-            if e.ongoing:
-                style += (f"background-image:linear-gradient(to right, transparent 80%, "
-                          f"{_rgba('#ffffff', 0.7)}); border-right-style:dotted;")
-            item["style"] = style
+            style = f"background-color:{_rgba(color, 0.55)}; border:1px solid {color}; color:#111;"
+        if e.ongoing:
+            style += (f"background-image:linear-gradient(to right, transparent 80%, "
+                      f"{_rgba('#ffffff', 0.7)}); border-right-style:dotted;")
+        item["style"] = style + COMPACT_STYLE
         items.append(item)
     return items
+
+
+# Kompakte Zeilen: kleinere Schrift und Zeilenhöhe für alle Einträge (Inline-Style am Item,
+# wird an den Inhalt vererbt). Eine Zeile ist so ~24 px statt ~36 px hoch. Mehr geht nicht:
+# vis-timeline belegt für jeden Balken eine Zeile über seine ganze Dauer.
+COMPACT_STYLE = " font-size:12px; line-height:12px;"
+_WIKI_NAMES = {
+    "https://de.wikipedia.org/": "Wikipedia (deutsch)",
+    "https://en.wikipedia.org/": "Wikipedia (englisch)",
+    "https://tr.wikipedia.org/": "Wikipedia (türkisch)",
+}
+
+
+def _wiki_badge(e: Entry) -> str:
+    """Kleiner Link "W↗" zum Wikipedia-Artikel (öffnet in neuem Tab), nur wenn vorhanden."""
+    if not e.has_wikipedia:
+        return ""
+    name = next((n for prefix, n in _WIKI_NAMES.items() if e.wiki_url.startswith(prefix)), "Wikipedia")
+    return (
+        f' <a href="{html.escape(e.wiki_url, quote=True)}" target="_blank" rel="noopener"'
+        f' title="{name}" style="color:#1a5fb4; text-decoration:none; font-size:0.85em;'
+        f' font-weight:600; margin-left:3px">W↗</a>'
+    )
 
 
 def vis_groups(entries: list[Entry]) -> list[dict]:

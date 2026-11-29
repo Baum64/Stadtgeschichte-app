@@ -1,0 +1,263 @@
+{
+ "head": {
+  "vars": [
+   "series",
+   "seriesLabel",
+   "dewiki",
+   "enwiki",
+   "trwiki"
+  ]
+ },
+ "results": {
+  "bindings": [
+   {
+    "series": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q1630626"
+    },
+    "trwiki": {
+     "type": "uri",
+     "value": "https://tr.wikipedia.org/wiki/Avrupa_Atletizm_Tak%C4%B1mlar_%C5%9Eampiyonas%C4%B1"
+    },
+    "enwiki": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/European_Athletics_Team_Championships"
+    },
+    "dewiki": {
+     "type": "uri",
+     "value": "https://de.wikipedia.org/wiki/Leichtathletik-Team-Europameisterschaft"
+    },
+    "seriesLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Leichtathletik-Team-Europameisterschaft"
+    }
+   },
+   {
+    "series": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q27020041"
+    },
+    "trwiki": {
+     "type": "uri",
+     "value": "https://tr.wikipedia.org/wiki/Sezon_(spor)"
+    },
+    "enwiki": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/Season_(sports)"
+    },
+    "dewiki": {
+     "type": "uri",
+     "value": "https://de.wikipedia.org/wiki/Regular_Season"
+    },
+    "seriesLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Sportsaison"
+    }
+   },
+   {
+    "series": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q299252"
+    },
+    "enwiki": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/Brawo_Open"
+    },
+    "dewiki": {
+     "type": "uri",
+     "value": "https://de.wikipedia.org/wiki/ATP_Challenger_Braunschweig"
+    },
+    "seriesLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "ATP Challenger Braunschweig"
+    }
+   },
+   {
+    "series": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q320803"
+    },
+    "enwiki": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/German_Athletics_Championships"
+    },
+    "dewiki": {
+     "type": "uri",
+     "value": "https://de.wikipedia.org/wiki/Deutsche_Leichtathletik-Meisterschaften"
+    },
+    "seriesLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Deutsche Leichtathletik-Meisterschaften"
+    }
+   },
+   {
+    "series": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q1203123"
+    },
+    "dewiki": {
+     "type": "uri",
+     "value": "https://de.wikipedia.org/wiki/Deutsche_Hochschulmeisterschaft_(Badminton)"
+    },
+    "seriesLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Deutsche Badminton-Hochschulmeisterschaft"
+    }
+   },
+   {
+    "series": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q1203472"
+    },
+    "enwiki": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/German_National_Badminton_Championships"
+    },
+    "dewiki": {
+     "type": "uri",
+     "value": "https://de.wikipedia.org/wiki/Deutsche_Badmintonmeisterschaft"
+    },
+    "seriesLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Deutsche Badmintonmeisterschaft"
+    }
+   },
+   {
+    "series": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q1203964"
+    },
+    "dewiki": {
+     "type": "uri",
+     "value": "https://de.wikipedia.org/wiki/Deutsche_Schwimmmeisterschaften"
+    },
+    "seriesLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Deutsche Schwimmmeisterschaften"
+    }
+   },
+   {
+    "series": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q2657480"
+    },
+    "dewiki": {
+     "type": "uri",
+     "value": "https://de.wikipedia.org/wiki/Basketball-Supercup"
+    },
+    "seriesLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Basketball-Supercup"
+    }
+   },
+   {
+    "series": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q13406554"
+    },
+    "enwiki": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/Sports_competition"
+    },
+    "seriesLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Sportveranstaltung"
+    }
+   },
+   {
+    "series": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q47345468"
+    },
+    "seriesLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Tennisturnierauflage"
+    }
+   },
+   {
+    "series": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q50470306"
+    },
+    "seriesLabel": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "Braunschweig Women's Open"
+    }
+   },
+   {
+    "series": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q57733494"
+    },
+    "seriesLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Badmintonwettbewerb"
+    }
+   },
+   {
+    "series": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q68319658"
+    },
+    "seriesLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Cadreturnier"
+    }
+   },
+   {
+    "series": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q73933200"
+    },
+    "dewiki": {
+     "type": "uri",
+     "value": "https://de.wikipedia.org/wiki/Deutsche_Cadre-47/2-Meisterschaft"
+    },
+    "seriesLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Deutsche Cadre-47/2-Meisterschaft"
+    }
+   },
+   {
+    "series": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q76161101"
+    },
+    "dewiki": {
+     "type": "uri",
+     "value": "https://de.wikipedia.org/wiki/Deutsche_Meisterschaft"
+    },
+    "seriesLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "deutsche Meisterschaft"
+    }
+   },
+   {
+    "series": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q114609228"
+    },
+    "seriesLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Ausgabe einer wiederkehrenden Sportveranstaltung"
+    }
+   }
+  ]
+ }
+}

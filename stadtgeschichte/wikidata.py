@@ -7,6 +7,7 @@ offline gegen gespeicherte JSON-Antworten getestet.
 
 from __future__ import annotations
 
+import dataclasses
 import email.utils
 import logging
 import re
@@ -15,7 +16,7 @@ from collections import defaultdict
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Callable
-from urllib.parse import unquote, urlparse
+from urllib.parse import quote, unquote, urlparse
 
 import requests
 
@@ -23,12 +24,14 @@ from . import __version__
 from .timeline import (
     CategoryStats,
     CityInfo,
+    PRECISION_YEAR,
     DateValue,
     Entry,
     Timeline,
     iso_to_year,
     make_entry,
     merge_duplicates,
+    year_label,
 )
 
 log = logging.getLogger(__name__)
@@ -39,7 +42,18 @@ QLEVER = "https://qlever.dev/api/wikidata"
 API = "https://www.wikidata.org/w/api.php"
 ENTITY = "http://www.wikidata.org/entity/"
 
-GERMANY, AUSTRIA = "Q183", "Q40"
+# Erlaubte Länder (P17, bester Rang, ohne Enddatum) mit Namen für die Oberfläche.
+# Mit Artikel, wo das Deutsche ihn verlangt ("in der Türkei").
+COUNTRIES: dict[str, str] = {"Q183": "Deutschland", "Q40": "Österreich", "Q43": "der Türkei"}
+# Die Deutsche Digitale Bibliothek lohnt als Suche nur für diese Länder; direkte DDB-Einträge
+# (P13049/P13081) werden immer gezeigt.
+DDB_COUNTRIES = {"Q183", "Q40"}
+
+
+def countries_phrase(countries=None, conj: str = "oder") -> str:
+    """"Deutschland, Österreich oder der Türkei" für Texte wie "… in {phrase}"."""
+    names = [COUNTRIES.get(q, q) for q in (countries or COUNTRIES)]
+    return names[0] if len(names) == 1 else ", ".join(names[:-1]) + f" {conj} " + names[-1]
 QID_RE = re.compile(r"^[Qq][1-9]\d*$")
 
 # Abfragen (Dateiname ohne .rq) mit deutschem Titel, in Ladereihenfolge.
@@ -47,6 +61,7 @@ CATEGORIES: dict[str, str] = {
     "stammdaten": "Stammdaten",
     "zugehoerigkeit": "Zugehörigkeit",
     "buergermeister": "Bürgermeister",
+    "personen": "Personen",
     "ereignisse_an": "Ereignisse an der Stadt (P793)",
     "ereignisse_in": "Ereignisse in der Stadt",
     "bauwerke": "Bauwerke & Institutionen",
@@ -83,6 +98,7 @@ class Config:
     version: str = __version__
     contact: str = "https://example.org/stadtgeschichte-kontakt"
     sparql_endpoints: tuple[str, ...] = (WDQS, QLEVER)
+    countries: tuple[str, ...] = tuple(COUNTRIES)
     api_url: str = API
     timeout: float = 60.0
     # Retry-After bis zu dieser Länge wird abgewartet und dann genau einmal wiederholt.
@@ -112,6 +128,8 @@ class Config:
         if isinstance(fallbacks, str):
             fallbacks = [fallbacks]
         cfg.sparql_endpoints = tuple(dict.fromkeys([*endpoints, *[f for f in fallbacks if f]]))
+        if data.get("countries"):
+            cfg.countries = tuple(str(q).upper() for q in data["countries"] if QID_RE.match(str(q)))
         return cfg
 
 
@@ -275,9 +293,48 @@ def _latest(values) -> DateValue | None:
     return max(values, key=lambda d: (d.year, d.precision)) if values else None
 
 
-def wiki_url(dewiki: str, enwiki: str, qid: str) -> str:
-    """Wikipedia deutsch, sonst englisch, sonst die Wikidata-Seite."""
-    return dewiki or enwiki or f"https://www.wikidata.org/wiki/{qid}"
+def wiki_url(dewiki: str, enwiki: str, qid: str, trwiki: str = "") -> str:
+    """Wikipedia deutsch, sonst englisch, sonst türkisch, sonst die Wikidata-Seite."""
+    return dewiki or enwiki or trwiki or f"https://www.wikidata.org/wiki/{qid}"
+
+
+EUROPEANA_ENTITY = "https://data.europeana.eu/"  # Formatter-URL von P7704
+EUROPEANA_SEARCH = "https://www.europeana.eu/de/search?query="
+DDB = "https://www.deutsche-digitale-bibliothek.de"
+DDB_SEARCH = DDB + "/searchresults?query="
+
+
+def archive_links(
+    label: str,
+    *,
+    context: str = "",
+    europeana: str = "",
+    ddb_person: str = "",
+    ddb_org: str = "",
+    search: bool = True,
+) -> tuple[tuple[str, str], ...]:
+    """Links zu Europeana und Deutscher Digitaler Bibliothek.
+
+    Direkte Links nur, wenn Wikidata die ID kennt (Formatter-URLs der Properties):
+    P7704 -> ``data.europeana.eu/<id>``, P13049 -> ``/person/gnd/<id>``,
+    P13081 -> ``/organization/<id>``. Sonst (mit ``search``) eine Volltextsuche nach dem
+    Namen in Anführungszeichen, bei Bauwerken ergänzt um den Ortsnamen (``context``).
+    Namen sind "Europeana"/"DDB" für direkte Links und "Europeana-Suche"/"DDB-Suche".
+    """
+    links: list[tuple[str, str]] = []
+    query = f'"{label}"' + (f" {context}" if context and context not in label else "")
+    searchable = search and label and not QID_RE.match(label)
+    if europeana and re.fullmatch(r"[a-z]+(/[A-Za-z0-9_-]+)+", europeana):
+        links.append(("Europeana", EUROPEANA_ENTITY + europeana))
+    elif searchable:
+        links.append(("Europeana-Suche", EUROPEANA_SEARCH + quote(query)))
+    if ddb_org and re.fullmatch(r"[A-Z0-9]+", ddb_org):
+        links.append(("DDB", f"{DDB}/organization/{ddb_org}"))
+    elif ddb_person and re.fullmatch(r"[0-9X-]+", ddb_person, re.I):
+        links.append(("DDB", f"{DDB}/person/gnd/{ddb_person}"))
+    elif searchable:
+        links.append(("DDB-Suche", DDB_SEARCH + quote(query)))
+    return tuple(links)
 
 
 @dataclass
@@ -289,6 +346,7 @@ class _Item:
     description: str = ""
     dewiki: str = ""
     enwiki: str = ""
+    trwiki: str = ""
     types: list[str] = field(default_factory=list)
     dates: dict[str, set] = field(default_factory=lambda: defaultdict(set))
     extra: dict[str, str] = field(default_factory=dict)
@@ -299,6 +357,7 @@ class _Item:
         self.description = self.description or _v(row, desc_key)
         self.dewiki = self.dewiki or _v(row, "dewiki")
         self.enwiki = self.enwiki or _v(row, "enwiki")
+        self.trwiki = self.trwiki or _v(row, "trwiki")
         t = _v(row, "typeLabel")
         if t and t not in self.types:
             self.types.append(t)
@@ -306,16 +365,25 @@ class _Item:
             d = _date(row, col, col + "p")
             if d:
                 self.dates[col].add(d)
+        for col in ("europeana", "ddbPerson", "ddbOrg"):
+            if _v(row, col):
+                self.extra.setdefault(col, _v(row, col))
+
+    def archive_links(self, context: str = "") -> tuple[tuple[str, str], ...]:
+        return archive_links(
+            self.label or self.qid, context=context, europeana=self.extra.get("europeana", ""),
+            ddb_person=self.extra.get("ddbPerson", ""), ddb_org=self.extra.get("ddbOrg", ""),
+        )
 
     def entry_kwargs(self) -> dict:
         return dict(
             qid=self.qid,
             label=self.label or self.qid,
             description=self.description,
-            wiki_url=wiki_url(self.dewiki, self.enwiki, self.qid),
+            wiki_url=wiki_url(self.dewiki, self.enwiki, self.qid, self.trwiki),
             wikidata_url=f"https://www.wikidata.org/wiki/{self.qid}",
             type_label=", ".join(self.types[:3]),
-            has_wikipedia=bool(self.dewiki or self.enwiki),
+            has_wikipedia=bool(self.dewiki or self.enwiki or self.trwiki),
         )
 
 
@@ -357,16 +425,22 @@ def parse_stammdaten(rows: list[dict], qid: str) -> tuple[CityInfo, list[Entry],
     entries: list[Entry] = []
     admin: list[str] = []
     dates: dict[str, list[DateValue]] = defaultdict(list)
-    history_rank = 2
+    history_rank = 3
+    self_ids: dict[str, str] = {}
     for row in rows:
         f = _v(row, "field")
         value = _v(row, "value")
         if f == "self":
             city.label = _v(row, "valueLabel") or qid
             city.description = _v(row, "valueDescription")
-            city.wiki_url = _v(row, "dewiki") or _v(row, "enwiki")
+            city.wiki_url = _v(row, "dewiki") or _v(row, "enwiki") or _v(row, "trwiki")
+            for col in ("europeana", "ddbPerson", "ddbOrg"):
+                if _v(row, col):
+                    self_ids.setdefault(col, _v(row, col))
         elif f == "P17":
-            city.country_label = city.country_label or _v(row, "valueLabel")
+            if not city.country_qid or _qid(value) in COUNTRIES:
+                city.country_qid = _qid(value)
+                city.country_label = _v(row, "valueLabel")
         elif f == "P131":
             label = _v(row, "valueLabel")
             if label and label not in admin:
@@ -381,8 +455,8 @@ def parse_stammdaten(rows: list[dict], qid: str) -> tuple[CityInfo, list[Entry],
                 city.coord = (float(m.group(2)), float(m.group(1)))
         elif f == "P2184":
             # Mehrere Werte möglich (Mainz: "Geschichte der Stadt Mainz", "timeline of Mainz"):
-            # deutscher Artikel vor englischem.
-            for rank, url in ((0, _v(row, "dewiki")), (1, _v(row, "enwiki"))):
+            # deutscher Artikel vor englischem vor türkischem.
+            for rank, url in ((0, _v(row, "dewiki")), (1, _v(row, "enwiki")), (2, _v(row, "trwiki"))):
                 if url and rank < history_rank:
                     history_rank = rank
                     city.history_url = url
@@ -393,6 +467,11 @@ def parse_stammdaten(rows: list[dict], qid: str) -> tuple[CityInfo, list[Entry],
             if d:
                 dates[f].append(d)
     city.admin_labels = admin
+    if city.label != qid:
+        city.links = archive_links(
+            city.label, europeana=self_ids.get("europeana", ""),
+            ddb_person=self_ids.get("ddbPerson", ""), ddb_org=self_ids.get("ddbOrg", ""),
+        )
     if not city.history_url and city.wiki_url.startswith("https://de.wikipedia.org/"):
         # Kein Item "Geschichte von X" (P2184): Abschnitt "Geschichte" im Stadtartikel.
         city.history_url = city.wiki_url + "#Geschichte"
@@ -441,9 +520,64 @@ def parse_ereignisse_an(rows: list[dict]) -> tuple[list[Entry], CategoryStats]:
     return entries, _stats(rows, items)
 
 
-def parse_ereignisse_in(rows: list[dict]) -> tuple[list[Entry], CategoryStats]:
+_YEAR_RE = re.compile(r"\b(1[0-9]{3}|20[0-9]{2})\b")
+
+
+def series_stem(label: str) -> str:
+    """Serienname aus dem Namen einer Ausgabe: der Text vor der Jahreszahl.
+
+    "Braunschweig Women’s Open 2009" -> "Braunschweig Women’s Open",
+    "Deutsche Badmintonmeisterschaft 1980 – Herreneinzel" -> "Deutsche Badmintonmeisterschaft",
+    "2009 Braunschweig Open" -> "Braunschweig Open". Ohne Jahreszahl: "".
+    """
+    m = _YEAR_RE.search(label or "")
+    if not m:
+        return ""
+    before = label[:m.start()].strip(" ,–-:(")
+    if before:
+        return before
+    return re.split(r"\s[–-]\s", label[m.end():].strip(" ,–-:)"))[0].strip()
+
+
+def _norm(text: str) -> str:
+    return re.sub(r"\s+", " ", (text or "").replace("’", "'").replace("`", "'")).casefold().strip()
+
+
+def series_candidates(rows: list[dict], limit: int = 200) -> list[str]:
+    """QIDs, die als Serie von Sportereignissen in Frage kommen (P31-Typen, P179/P3450)."""
+    out: dict[str, None] = {}
+    for row in rows:
+        if not _v(row, "sport"):
+            continue
+        for col in ("series", "type"):
+            q = _qid(_v(row, col))
+            if QID_RE.match(q):
+                out.setdefault(q.upper())
+    return list(out)[:limit]
+
+
+def fetch_series(qids: list[str], client: WikidataClient | None = None) -> SparqlResult:
+    qids = [q for q in qids if QID_RE.match(q)]
+    if not qids:
+        return SparqlResult(rows=[], endpoint="")
+    client = client or WikidataClient()
+    return client.sparql(load_query("serien", values=" ".join(f"wd:{q}" for q in qids)))
+
+
+MIN_SERIES_EDITIONS = 2
+
+
+def parse_ereignisse_in(rows: list[dict], series_rows: list[dict] | None = None) -> tuple[list[Entry], CategoryStats]:
+    """Ereignisse in der Stadt.
+
+    Wiederkehrende Sportereignisse (Item mit Sport P641, mehrere Ausgaben mit gleichem
+    Seriennamen vor der Jahreszahl) werden zu einem Balken von der ersten bis zur letzten
+    Ausgabe zusammengefasst, statt jede Ausgabe einzeln einzutragen.
+    """
     items = _collect(rows, "item", ["p585", "p580", "p582"])
+    sporty = {_v(r, "item") for r in rows if _v(r, "sport")}
     entries = []
+    series: dict[str, list[tuple[_Item, Entry]]] = defaultdict(list)
     for key, it in items.items():
         d = it.dates
         point, start, end = _earliest(d["p585"]), _earliest(d["p580"]), _latest(d["p582"])
@@ -453,20 +587,77 @@ def parse_ereignisse_in(rows: list[dict]) -> tuple[list[Entry], CategoryStats]:
             id=f"ereignis_in:{it.qid}", kind="ereignis_in", group="ereignisse",
             point=point, start=start, end=end, **it.entry_kwargs(),
         )
-        if e:
+        if not e:
+            continue
+        stem = series_stem(it.label) if key in sporty else ""
+        if stem:
+            series[_norm(stem)].append((it, e))
+        else:
             entries.append(e)
+    known = _series_info(series_rows or [])
+    for norm, members in series.items():
+        if len(members) < MIN_SERIES_EDITIONS:
+            entries.extend(e for _, e in members)
+            continue
+        entries.append(_series_entry(members, known.get(norm)))
     return entries, _stats(rows, items)
 
 
-def parse_bauwerke(rows: list[dict]) -> tuple[list[Entry], CategoryStats]:
-    """Bauwerke/Institutionen als Intervall P571 bis P576 bzw. bis heute."""
+def _series_info(rows: list[dict]) -> dict[str, dict]:
+    """Serien-Items nach normalisiertem Namen: qid, Label, Wikipedia."""
+    out: dict[str, dict] = {}
+    for row in rows:
+        label = _v(row, "seriesLabel")
+        if not label:
+            continue
+        info = out.setdefault(_norm(label), {"qid": _qid(_v(row, "series")), "label": label,
+                                              "dewiki": "", "enwiki": "", "trwiki": ""})
+        info["dewiki"] = info["dewiki"] or _v(row, "dewiki")
+        info["enwiki"] = info["enwiki"] or _v(row, "enwiki")
+        info["trwiki"] = info["trwiki"] or _v(row, "trwiki")
+    return out
+
+
+def _series_entry(members: list[tuple[_Item, Entry]], info: dict | None) -> Entry:
+    members = sorted(members, key=lambda m: m[1].start_year)
+    first, last = members[0][1], max((m[1] for m in members), key=lambda e: e.end_year)
+    years = sorted({int(e.start_year) for _, e in members})
+    label = info["label"] if info else series_stem(members[0][0].label)
+    if info:
+        qid = info["qid"]
+        url = wiki_url(info["dewiki"], info["enwiki"], qid, info["trwiki"])
+        has_wp = bool(info["dewiki"] or info["enwiki"] or info["trwiki"])
+    else:  # kein Serien-Item gefunden: Link zur jüngsten Ausgabe
+        qid = last.qid
+        url, has_wp = last.wiki_url, last.has_wikipedia
+    # Ausgaben = verschiedene Jahre (Disziplinen wie "… 1980 – Herreneinzel" sind eigene Items)
+    shown = ", ".join(year_label(y) for y in years[:15]) + (" …" if len(years) > 15 else "")
+    items_note = f"; {len(members)} Einträge in Wikidata" if len(members) != len(years) else ""
+    if len(years) == 1:
+        label = f"{label} {year_label(years[0])}"
+    e = make_entry(
+        id=f"serie:{qid}", kind="serie", group="ereignisse", qid=qid,
+        label=label, description=f"{len(years)} Ausgabe(n): {shown}{items_note}",
+        start=DateValue(first.start, PRECISION_YEAR), end=DateValue(last.end or last.start, PRECISION_YEAR),
+        open_end=False, wiki_url=url, wikidata_url=f"https://www.wikidata.org/wiki/{qid}",
+        type_label=f"wiederkehrende Sportveranstaltung ({len(years)} Ausgaben)", has_wikipedia=has_wp,
+    )
+    assert e is not None
+    return e
+
+
+def parse_bauwerke(rows: list[dict], city_label: str = "") -> tuple[list[Entry], CategoryStats]:
+    """Bauwerke/Institutionen als Intervall P571 bis P576 bzw. bis heute.
+
+    ``city_label`` ergänzt die Europeana-/DDB-Suche (z. B. "Große Schule" Wolfenbüttel).
+    """
     items = _collect(rows, "item", ["p571", "p576"])
     entries = []
     for key, it in items.items():
         start, end = _earliest(it.dates["p571"]), _latest(it.dates["p576"])
         e = make_entry(
             id=f"bauwerk:{it.qid}", kind="bauwerk", group="bauwerke",
-            start=start, end=end, open_end=True, **it.entry_kwargs(),
+            start=start, end=end, open_end=True, links=it.archive_links(city_label), **it.entry_kwargs(),
         )
         if e:
             entries.append(e)
@@ -504,10 +695,69 @@ def parse_buergermeister(rows: list[dict]) -> tuple[list[Entry], CategoryStats]:
             continue
         e = make_entry(
             id=f"buergermeister:{_stmt_id(stmt)}", kind="buergermeister", group="buergermeister",
-            start=start, end=end, open_end=True, **it.entry_kwargs(),
+            start=start, end=end, open_end=True, links=it.archive_links(), **it.entry_kwargs(),
         )
         if e:
             entries.append(e)
+    return entries, _stats(rows, items)
+
+
+_PERSON_RELATIONS = {"born": "geboren hier", "died": "gestorben hier", "lived": "Wohnort", "worked": "Wirkungsort"}
+LIVING_MAX_AGE = 110  # ohne Sterbedatum und jünger: lebt vermutlich noch -> "geb. …"
+
+
+def parse_personen(rows: list[dict]) -> tuple[list[Entry], CategoryStats]:
+    """Personen mit Bezug zur Stadt.
+
+    Balken = Zeit in der Stadt, wenn Wohnsitz/Wirkungsort einen Zeitraum hat (P580/P582),
+    sonst die Lebensdaten (P569–P570). Ohne Sterbedatum: bei Geburt vor höchstens
+    ``LIVING_MAX_AGE`` Jahren bis heute ("geb. …"), sonst nur der Geburtszeitpunkt.
+    Der Bezug (geboren hier, Wirkungsort …) steht im Typ.
+    """
+    import datetime as _dt
+
+    items = _collect(rows, "item", ["birth", "death", "rstart", "rend", "wstart", "wend"])
+    flags: dict[str, set[str]] = defaultdict(set)
+    sitelinks: dict[str, int] = {}
+    for row in rows:
+        try:
+            sitelinks[_v(row, "item")] = int(float(_v(row, "sitelinks") or 0))
+        except ValueError:
+            pass
+        for f in _PERSON_RELATIONS:
+            if _v(row, f):
+                flags[_v(row, "item")].add(f)
+    now = _dt.date.today().year
+    entries = []
+    for key, it in items.items():
+        d = it.dates
+        birth, death = _earliest(d["birth"]), _latest(d["death"])
+        rel = [_PERSON_RELATIONS[f] for f in _PERSON_RELATIONS if f in flags[key]]
+        kw = it.entry_kwargs()
+        kw["type_label"] = ", ".join(rel)
+        life = ""
+        if birth or death:
+            b = birth.interval()[2] if birth else "?"
+            life = f"{b} – {death.interval()[2]}" if death else f"geb. {b}"
+        period_start = _earliest(d["wstart"] | d["rstart"])
+        period_end = _latest(d["wend"] | d["rend"])
+        if period_start or period_end:
+            e = make_entry(id=f"person:{it.qid}", kind="person", group="personen",
+                           start=period_start, end=period_end or death, open_end=not death,
+                           links=it.archive_links(), **kw)
+            if e and life:
+                where = " / ".join(r for r in rel if r in ("Wohnort", "Wirkungsort"))
+                e = dataclasses.replace(
+                    e, date_label=f"{where} {e.date_label} (Lebensdaten {life})".strip(),
+                )
+        else:
+            alive = birth is not None and death is None and birth.year > now - LIVING_MAX_AGE
+            e = make_entry(id=f"person:{it.qid}", kind="person", group="personen",
+                           start=birth, end=death, open_end=alive, links=it.archive_links(), **kw)
+            if e and life:
+                e = dataclasses.replace(e, date_label=life)
+        if e:
+            entries.append(dataclasses.replace(e, weight=sitelinks.get(key, 0)))
     return entries, _stats(rows, items)
 
 
@@ -590,10 +840,11 @@ def parse_search(rows: list[dict], order: list[str], hits: dict[str, dict] | Non
 
 
 def search_cities(text: str, client: WikidataClient | None = None) -> list[City]:
-    """Sucht Städte/Siedlungen in Deutschland oder Österreich.
+    """Sucht Städte/Siedlungen in den erlaubten Ländern (``Config.countries``).
 
     Freitext geht an ``wbsearchentities`` (de, 20 Treffer), die Treffer werden per SPARQL
-    auf P17 ∈ {Deutschland, Österreich} und P31/P279* menschliche Siedlung gefiltert.
+    auf P17 ∈ erlaubte Länder (Standard: Deutschland, Österreich, Türkei) und P31/P279*
+    menschliche Siedlung gefiltert.
     Eine QID (z. B. ``Q4122``) wird direkt geprüft.
     """
     text = (text or "").strip()
@@ -611,7 +862,8 @@ def search_cities(text: str, client: WikidataClient | None = None) -> list[City]
     if not order:
         return []
     values = " ".join(f"wd:{q}" for q in order)
-    result = client.sparql(load_query("suche", values=values))
+    countries = " ".join(f"wd:{q}" for q in client.config.countries if QID_RE.match(q))
+    result = client.sparql(load_query("suche", values=values, countries=countries))
     return parse_search(result.rows, order, hits)
 
 
@@ -633,12 +885,18 @@ def build_timeline(qid: str, results: dict[str, SparqlResult], errors: dict[str,
         "bauwerke": parse_bauwerke,
         "zugehoerigkeit": parse_zugehoerigkeit,
         "buergermeister": parse_buergermeister,
+        "personen": parse_personen,
     }
     for name, parser in parsers.items():
         if name not in rows:
             continue
         try:
-            found, stats[name] = parser(rows[name])
+            if name == "bauwerke":
+                found, stats[name] = parser(rows[name], city_label=city.label if city.label != qid else "")
+            elif name == "ereignisse_in":
+                found, stats[name] = parser(rows[name], rows.get("serien"))
+            else:
+                found, stats[name] = parser(rows[name])
         except Exception as e:  # Parsing-Fehler einer Kategorie darf nicht alles stoppen
             errors[name] = f"Antwort nicht auswertbar ({e.__class__.__name__}: {e})"
             continue
@@ -646,6 +904,12 @@ def build_timeline(qid: str, results: dict[str, SparqlResult], errors: dict[str,
     population: list = []
     if "einwohner" in rows:
         population, stats["einwohner"] = parse_einwohner(rows["einwohner"])
+    if city.country_qid and city.country_qid not in DDB_COUNTRIES:
+        # Außerhalb DE/AT findet die DDB-Volltextsuche kaum etwas; direkte Einträge bleiben.
+        def no_ddb_search(links):
+            return tuple(link for link in links if link[0] != "DDB-Suche")
+        city.links = no_ddb_search(city.links)
+        entries = [dataclasses.replace(e, links=no_ddb_search(e.links)) if e.links else e for e in entries]
     return Timeline(
         city=city,
         entries=merge_duplicates(entries),
@@ -682,4 +946,9 @@ def get_timeline(
             results[name] = fetch(qid, name)
         except WikidataError as e:
             errors[name] = str(e)
+    if "ereignisse_in" in results:
+        try:  # Folgeabfrage: Namen/Artikel der Serien wiederkehrender Sportereignisse
+            results["serien"] = fetch_series(series_candidates(results["ereignisse_in"].rows), client)
+        except WikidataError:
+            pass  # ohne Serien-Infos werden Serien trotzdem zusammengefasst, nur ohne Serienartikel
     return build_timeline(qid, results, errors)

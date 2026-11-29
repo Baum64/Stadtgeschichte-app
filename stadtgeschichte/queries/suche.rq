@@ -1,24 +1,28 @@
-# Stadtsuche: Kandidaten aus wbsearchentities ({values}) auf Siedlungen in DE/AT filtern.
+# Stadtsuche: Kandidaten aus wbsearchentities ({values}) auf Siedlungen in den erlaubten
+# Ländern ({countries}, Standard: Deutschland, Österreich, Türkei) filtern.
 # Land über das Statement mit bestem Rang und ohne Enddatum (P582), damit z. B. Breslau
 # (früher Deutschland, heute Polen) nicht als deutsche Stadt erscheint.
 SELECT DISTINCT ?item ?itemLabel ?itemDescription ?country ?countryLabel ?admin ?adminLabel WHERE {
   VALUES ?item { {values} }
   ?item p:P17 ?cs . ?cs ps:P17 ?country ; a wikibase:BestRank .
-  VALUES ?country { wd:Q183 wd:Q40 }
+  VALUES ?country { {countries} }
   MINUS { ?cs pq:P582 ?countryEnd . }
   ?item wdt:P31/wdt:P279* wd:Q486972 .
   OPTIONAL {
     ?item p:P131 ?as . ?as ps:P131 ?admin ; a wikibase:BestRank .
     OPTIONAL { ?admin rdfs:label ?al_de . FILTER(LANG(?al_de) = "de") }
+    OPTIONAL { ?admin rdfs:label ?al_en . FILTER(LANG(?al_en) = "en") }
+    OPTIONAL { ?admin rdfs:label ?al_tr . FILTER(LANG(?al_tr) = "tr") }
   }
   OPTIONAL { ?country rdfs:label ?cl_de . FILTER(LANG(?cl_de) = "de") }
   OPTIONAL { ?item rdfs:label ?l_de . FILTER(LANG(?l_de) = "de") }
   OPTIONAL { ?item rdfs:label ?l_mul . FILTER(LANG(?l_mul) = "mul") }
   OPTIONAL { ?item rdfs:label ?l_en . FILTER(LANG(?l_en) = "en") }
+  OPTIONAL { ?item rdfs:label ?l_tr . FILTER(LANG(?l_tr) = "tr") }
   OPTIONAL { ?item schema:description ?d_de . FILTER(LANG(?d_de) = "de") }
   OPTIONAL { ?item schema:description ?d_en . FILTER(LANG(?d_en) = "en") }
-  BIND(COALESCE(?l_de, ?l_mul, ?l_en) AS ?itemLabel)
+  BIND(COALESCE(?l_de, ?l_mul, ?l_en, ?l_tr) AS ?itemLabel)
   BIND(COALESCE(?d_de, ?d_en) AS ?itemDescription)
-  BIND(COALESCE(?al_de, "") AS ?adminLabel)
+  BIND(COALESCE(?al_de, ?al_en, ?al_tr, "") AS ?adminLabel)
   BIND(COALESCE(?cl_de, "") AS ?countryLabel)
 }

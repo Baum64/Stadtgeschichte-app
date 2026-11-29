@@ -11,7 +11,8 @@
    "end",
    "endp",
    "dewiki",
-   "enwiki"
+   "enwiki",
+   "trwiki"
   ]
  },
  "results": {
@@ -20,6 +21,10 @@
     "item": {
      "type": "uri",
      "value": "http://www.wikidata.org/entity/Q183"
+    },
+    "trwiki": {
+     "type": "uri",
+     "value": "https://tr.wikipedia.org/wiki/Almanya"
     },
     "enwiki": {
      "type": "uri",
@@ -52,6 +57,10 @@
     "item": {
      "type": "uri",
      "value": "http://www.wikidata.org/entity/Q326029"
+    },
+    "trwiki": {
+     "type": "uri",
+     "value": "https://tr.wikipedia.org/wiki/Braunschweig_D%C3%BCkal%C4%B1%C4%9F%C4%B1"
     },
     "enwiki": {
      "type": "uri",
@@ -103,51 +112,23 @@
    {
     "item": {
      "type": "uri",
-     "value": "http://www.wikidata.org/entity/Q830084"
+     "value": "http://www.wikidata.org/entity/Q6041"
+    },
+    "trwiki": {
+     "type": "uri",
+     "value": "https://tr.wikipedia.org/wiki/Wolfenb%C3%BCttel_(il%C3%A7e)"
     },
     "enwiki": {
      "type": "uri",
-     "value": "https://en.wikipedia.org/wiki/Principality_of_Brunswick-Wolfenb%C3%BCttel"
+     "value": "https://en.wikipedia.org/wiki/Wolfenb%C3%BCttel_(district)"
     },
     "dewiki": {
      "type": "uri",
-     "value": "https://de.wikipedia.org/wiki/F%C3%BCrstentum_Braunschweig-Wolfenb%C3%BCttel"
+     "value": "https://de.wikipedia.org/wiki/Landkreis_Wolfenb%C3%BCttel"
     },
     "stmt": {
      "type": "uri",
-     "value": "http://www.wikidata.org/entity/statement/Q830084-0a1dc00e-49c7-738e-3f75-6411c52b9178"
-    },
-    "prop": {
-     "type": "literal",
-     "value": "P36"
-    },
-    "itemLabel": {
-     "xml:lang": "de",
-     "type": "literal",
-     "value": "Fürstentum Braunschweig-Wolfenbüttel"
-    },
-    "itemDescription": {
-     "xml:lang": "de",
-     "type": "literal",
-     "value": "Teilfürstentum des Herzogtums Braunschweig-Lüneburg"
-    }
-   },
-   {
-    "item": {
-     "type": "uri",
-     "value": "http://www.wikidata.org/entity/Q830084"
-    },
-    "enwiki": {
-     "type": "uri",
-     "value": "https://en.wikipedia.org/wiki/Principality_of_Brunswick-Wolfenb%C3%BCttel"
-    },
-    "dewiki": {
-     "type": "uri",
-     "value": "https://de.wikipedia.org/wiki/F%C3%BCrstentum_Braunschweig-Wolfenb%C3%BCttel"
-    },
-    "stmt": {
-     "type": "uri",
-     "value": "http://www.wikidata.org/entity/statement/Q4122-ec711d63-4887-2457-3fd2-33d97c583092"
+     "value": "http://www.wikidata.org/entity/statement/Q4122-C091A5C2-0190-4F36-8D03-8960C17416ED"
     },
     "prop": {
      "type": "literal",
@@ -156,12 +137,94 @@
     "itemLabel": {
      "xml:lang": "de",
      "type": "literal",
-     "value": "Fürstentum Braunschweig-Wolfenbüttel"
+     "value": "Landkreis Wolfenbüttel"
     },
     "itemDescription": {
      "xml:lang": "de",
      "type": "literal",
-     "value": "Teilfürstentum des Herzogtums Braunschweig-Lüneburg"
+     "value": "Landkreis in Niedersachsen"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q6041"
+    },
+    "trwiki": {
+     "type": "uri",
+     "value": "https://tr.wikipedia.org/wiki/Wolfenb%C3%BCttel_(il%C3%A7e)"
+    },
+    "enwiki": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/Wolfenb%C3%BCttel_(district)"
+    },
+    "dewiki": {
+     "type": "uri",
+     "value": "https://de.wikipedia.org/wiki/Landkreis_Wolfenb%C3%BCttel"
+    },
+    "stmt": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/statement/Q4122-f0f69244-4c50-fe5b-76d8-e88f06016efd"
+    },
+    "prop": {
+     "type": "literal",
+     "value": "P131"
+    },
+    "itemLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Landkreis Wolfenbüttel"
+    },
+    "itemDescription": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Landkreis in Niedersachsen"
+    },
+    "start": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1941-01-01T00:00:00Z"
+    },
+    "startp": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "9"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q6041"
+    },
+    "trwiki": {
+     "type": "uri",
+     "value": "https://tr.wikipedia.org/wiki/Wolfenb%C3%BCttel_(il%C3%A7e)"
+    },
+    "enwiki": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/Wolfenb%C3%BCttel_(district)"
+    },
+    "dewiki": {
+     "type": "uri",
+     "value": "https://de.wikipedia.org/wiki/Landkreis_Wolfenb%C3%BCttel"
+    },
+    "stmt": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/statement/Q6041-ECF8F96D-43CD-4174-92FE-7EDDB5128807"
+    },
+    "prop": {
+     "type": "literal",
+     "value": "P36"
+    },
+    "itemLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Landkreis Wolfenbüttel"
+    },
+    "itemDescription": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Landkreis in Niedersachsen"
     }
    },
    {
@@ -219,93 +282,19 @@
    {
     "item": {
      "type": "uri",
-     "value": "http://www.wikidata.org/entity/Q6041"
+     "value": "http://www.wikidata.org/entity/Q830084"
     },
     "enwiki": {
      "type": "uri",
-     "value": "https://en.wikipedia.org/wiki/Wolfenb%C3%BCttel_(district)"
+     "value": "https://en.wikipedia.org/wiki/Principality_of_Brunswick-Wolfenb%C3%BCttel"
     },
     "dewiki": {
      "type": "uri",
-     "value": "https://de.wikipedia.org/wiki/Landkreis_Wolfenb%C3%BCttel"
+     "value": "https://de.wikipedia.org/wiki/F%C3%BCrstentum_Braunschweig-Wolfenb%C3%BCttel"
     },
     "stmt": {
      "type": "uri",
-     "value": "http://www.wikidata.org/entity/statement/Q6041-ECF8F96D-43CD-4174-92FE-7EDDB5128807"
-    },
-    "prop": {
-     "type": "literal",
-     "value": "P36"
-    },
-    "itemLabel": {
-     "xml:lang": "de",
-     "type": "literal",
-     "value": "Landkreis Wolfenbüttel"
-    },
-    "itemDescription": {
-     "xml:lang": "de",
-     "type": "literal",
-     "value": "Landkreis in Niedersachsen"
-    }
-   },
-   {
-    "item": {
-     "type": "uri",
-     "value": "http://www.wikidata.org/entity/Q6041"
-    },
-    "enwiki": {
-     "type": "uri",
-     "value": "https://en.wikipedia.org/wiki/Wolfenb%C3%BCttel_(district)"
-    },
-    "dewiki": {
-     "type": "uri",
-     "value": "https://de.wikipedia.org/wiki/Landkreis_Wolfenb%C3%BCttel"
-    },
-    "stmt": {
-     "type": "uri",
-     "value": "http://www.wikidata.org/entity/statement/Q4122-f0f69244-4c50-fe5b-76d8-e88f06016efd"
-    },
-    "prop": {
-     "type": "literal",
-     "value": "P131"
-    },
-    "itemLabel": {
-     "xml:lang": "de",
-     "type": "literal",
-     "value": "Landkreis Wolfenbüttel"
-    },
-    "itemDescription": {
-     "xml:lang": "de",
-     "type": "literal",
-     "value": "Landkreis in Niedersachsen"
-    },
-    "start": {
-     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
-     "type": "literal",
-     "value": "1941-01-01T00:00:00Z"
-    },
-    "startp": {
-     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
-     "type": "literal",
-     "value": "9"
-    }
-   },
-   {
-    "item": {
-     "type": "uri",
-     "value": "http://www.wikidata.org/entity/Q6041"
-    },
-    "enwiki": {
-     "type": "uri",
-     "value": "https://en.wikipedia.org/wiki/Wolfenb%C3%BCttel_(district)"
-    },
-    "dewiki": {
-     "type": "uri",
-     "value": "https://de.wikipedia.org/wiki/Landkreis_Wolfenb%C3%BCttel"
-    },
-    "stmt": {
-     "type": "uri",
-     "value": "http://www.wikidata.org/entity/statement/Q4122-C091A5C2-0190-4F36-8D03-8960C17416ED"
+     "value": "http://www.wikidata.org/entity/statement/Q4122-ec711d63-4887-2457-3fd2-33d97c583092"
     },
     "prop": {
      "type": "literal",
@@ -314,12 +303,44 @@
     "itemLabel": {
      "xml:lang": "de",
      "type": "literal",
-     "value": "Landkreis Wolfenbüttel"
+     "value": "Fürstentum Braunschweig-Wolfenbüttel"
     },
     "itemDescription": {
      "xml:lang": "de",
      "type": "literal",
-     "value": "Landkreis in Niedersachsen"
+     "value": "Teilfürstentum des Herzogtums Braunschweig-Lüneburg"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q830084"
+    },
+    "enwiki": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/Principality_of_Brunswick-Wolfenb%C3%BCttel"
+    },
+    "dewiki": {
+     "type": "uri",
+     "value": "https://de.wikipedia.org/wiki/F%C3%BCrstentum_Braunschweig-Wolfenb%C3%BCttel"
+    },
+    "stmt": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/statement/Q830084-0a1dc00e-49c7-738e-3f75-6411c52b9178"
+    },
+    "prop": {
+     "type": "literal",
+     "value": "P36"
+    },
+    "itemLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Fürstentum Braunschweig-Wolfenbüttel"
+    },
+    "itemDescription": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Teilfürstentum des Herzogtums Braunschweig-Lüneburg"
     }
    }
   ]

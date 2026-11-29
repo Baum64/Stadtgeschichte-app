@@ -1,0 +1,30 @@
+{
+ "head": {
+  "vars": [
+   "series",
+   "seriesLabel",
+   "dewiki",
+   "enwiki",
+   "trwiki"
+  ]
+ },
+ "results": {
+  "bindings": [
+   {
+    "series": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q1203964"
+    },
+    "dewiki": {
+     "type": "uri",
+     "value": "https://de.wikipedia.org/wiki/Deutsche_Schwimmmeisterschaften"
+    },
+    "seriesLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Deutsche Schwimmmeisterschaften"
+    }
+   }
+  ]
+ }
+}

@@ -1,0 +1,197 @@
+{
+ "head": {
+  "vars": [
+   "field",
+   "value",
+   "valueLabel",
+   "valueDescription",
+   "time",
+   "prec",
+   "dewiki",
+   "enwiki",
+   "trwiki",
+   "europeana",
+   "ddbPerson",
+   "ddbOrg"
+  ]
+ },
+ "results": {
+  "bindings": [
+   {
+    "value": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q43"
+    },
+    "trwiki": {
+     "type": "uri",
+     "value": "https://tr.wikipedia.org/wiki/T%C3%BCrkiye"
+    },
+    "enwiki": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/Turkey"
+    },
+    "dewiki": {
+     "type": "uri",
+     "value": "https://de.wikipedia.org/wiki/T%C3%BCrkei"
+    },
+    "field": {
+     "type": "literal",
+     "value": "P17"
+    },
+    "valueLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Türkei"
+    },
+    "valueDescription": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Staat in Südosteuropa und Vorderasien"
+    }
+   },
+   {
+    "value": {
+     "datatype": "http://www.opengis.net/ont/geosparql#wktLiteral",
+     "type": "literal",
+     "value": "Point(27.13838 38.41273)"
+    },
+    "field": {
+     "type": "literal",
+     "value": "P625"
+    }
+   },
+   {
+    "value": {
+     "type": "literal",
+     "value": "İzmir"
+    },
+    "field": {
+     "type": "literal",
+     "value": "P373"
+    }
+   },
+   {
+    "value": {
+     "type": "uri",
+     "value": "http://commons.wikimedia.org/wiki/Special:FilePath/Izmir%20%2815383066346%29.jpg"
+    },
+    "field": {
+     "type": "literal",
+     "value": "P18"
+    }
+   },
+   {
+    "value": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/statement/Q35997-3462dbc1-48c8-eed8-e7dc-4c188df5d025"
+    },
+    "field": {
+     "type": "literal",
+     "value": "P571"
+    },
+    "time": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "-3000-01-01T00:00:00Z"
+    },
+    "prec": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "6"
+    }
+   },
+   {
+    "value": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q344490"
+    },
+    "trwiki": {
+     "type": "uri",
+     "value": "https://tr.wikipedia.org/wiki/%C4%B0zmir_(il)"
+    },
+    "enwiki": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/%C4%B0zmir_Province"
+    },
+    "dewiki": {
+     "type": "uri",
+     "value": "https://de.wikipedia.org/wiki/Izmir_(Provinz)"
+    },
+    "field": {
+     "type": "literal",
+     "value": "P131"
+    },
+    "valueLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Provinz Izmir"
+    },
+    "valueDescription": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Provinz der Türkei"
+    }
+   },
+   {
+    "value": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q6104836"
+    },
+    "trwiki": {
+     "type": "uri",
+     "value": "https://tr.wikipedia.org/wiki/%C4%B0zmir_tarihi"
+    },
+    "enwiki": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/History_of_%C4%B0zmir"
+    },
+    "field": {
+     "type": "literal",
+     "value": "P2184"
+    },
+    "valueLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Geschichte Izmirs"
+    },
+    "valueDescription": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Aspekt der Geschichte"
+    }
+   },
+   {
+    "value": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q35997"
+    },
+    "trwiki": {
+     "type": "uri",
+     "value": "https://tr.wikipedia.org/wiki/%C4%B0zmir"
+    },
+    "enwiki": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/%C4%B0zmir"
+    },
+    "dewiki": {
+     "type": "uri",
+     "value": "https://de.wikipedia.org/wiki/Izmir"
+    },
+    "field": {
+     "type": "literal",
+     "value": "self"
+    },
+    "valueLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Izmir"
+    },
+    "valueDescription": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Stadt in der Türkei"
+    }
+   }
+  ]
+ }
+}

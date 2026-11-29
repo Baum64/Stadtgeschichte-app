@@ -1,0 +1,14 @@
+# Mögliche Serien ({values}: P31-Typen und P179/P3450-Ziele von Sportereignissen):
+# Label und Wikipedia-Artikel. Die App nimmt das Item, dessen Name dem aus den Ausgaben
+# abgeleiteten Seriennamen entspricht (z. B. "Braunschweig Women's Open").
+SELECT ?series ?seriesLabel ?dewiki ?enwiki ?trwiki WHERE {
+  VALUES ?series { {values} }
+  OPTIONAL { ?series rdfs:label ?l_de . FILTER(LANG(?l_de) = "de") }
+  OPTIONAL { ?series rdfs:label ?l_mul . FILTER(LANG(?l_mul) = "mul") }
+  OPTIONAL { ?series rdfs:label ?l_en . FILTER(LANG(?l_en) = "en") }
+  OPTIONAL { ?series rdfs:label ?l_tr . FILTER(LANG(?l_tr) = "tr") }
+  BIND(COALESCE(?l_de, ?l_mul, ?l_en, ?l_tr) AS ?seriesLabel)
+  OPTIONAL { ?dewiki schema:about ?series ; schema:isPartOf <https://de.wikipedia.org/> . }
+  OPTIONAL { ?enwiki schema:about ?series ; schema:isPartOf <https://en.wikipedia.org/> . }
+  OPTIONAL { ?trwiki schema:about ?series ; schema:isPartOf <https://tr.wikipedia.org/> . }
+}
