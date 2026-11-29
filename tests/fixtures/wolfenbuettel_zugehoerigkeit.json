@@ -1,0 +1,327 @@
+{
+ "head": {
+  "vars": [
+   "stmt",
+   "prop",
+   "item",
+   "itemLabel",
+   "itemDescription",
+   "start",
+   "startp",
+   "end",
+   "endp",
+   "dewiki",
+   "enwiki"
+  ]
+ },
+ "results": {
+  "bindings": [
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q183"
+    },
+    "enwiki": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/Germany"
+    },
+    "dewiki": {
+     "type": "uri",
+     "value": "https://de.wikipedia.org/wiki/Deutschland"
+    },
+    "stmt": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/statement/q4122-BB91DF6B-A683-4ADA-93A7-A4CB9ED7D0A4"
+    },
+    "prop": {
+     "type": "literal",
+     "value": "P17"
+    },
+    "itemLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Deutschland"
+    },
+    "itemDescription": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Staat in Mitteleuropa"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q326029"
+    },
+    "enwiki": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/Duchy_of_Brunswick"
+    },
+    "dewiki": {
+     "type": "uri",
+     "value": "https://de.wikipedia.org/wiki/Herzogtum_Braunschweig"
+    },
+    "stmt": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/statement/Q4122-79a547c9-4515-4a4c-69d9-7a1b8e97d447"
+    },
+    "prop": {
+     "type": "literal",
+     "value": "P131"
+    },
+    "itemLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Herzogtum Braunschweig"
+    },
+    "itemDescription": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "ab 1815 Herzogtum auf deutschem Gebiet"
+    },
+    "start": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1814-01-01T00:00:00Z"
+    },
+    "startp": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "9"
+    },
+    "end": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1918-01-01T00:00:00Z"
+    },
+    "endp": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "9"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q830084"
+    },
+    "enwiki": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/Principality_of_Brunswick-Wolfenb%C3%BCttel"
+    },
+    "dewiki": {
+     "type": "uri",
+     "value": "https://de.wikipedia.org/wiki/F%C3%BCrstentum_Braunschweig-Wolfenb%C3%BCttel"
+    },
+    "stmt": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/statement/Q830084-0a1dc00e-49c7-738e-3f75-6411c52b9178"
+    },
+    "prop": {
+     "type": "literal",
+     "value": "P36"
+    },
+    "itemLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Fürstentum Braunschweig-Wolfenbüttel"
+    },
+    "itemDescription": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Teilfürstentum des Herzogtums Braunschweig-Lüneburg"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q830084"
+    },
+    "enwiki": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/Principality_of_Brunswick-Wolfenb%C3%BCttel"
+    },
+    "dewiki": {
+     "type": "uri",
+     "value": "https://de.wikipedia.org/wiki/F%C3%BCrstentum_Braunschweig-Wolfenb%C3%BCttel"
+    },
+    "stmt": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/statement/Q4122-ec711d63-4887-2457-3fd2-33d97c583092"
+    },
+    "prop": {
+     "type": "literal",
+     "value": "P1376"
+    },
+    "itemLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Fürstentum Braunschweig-Wolfenbüttel"
+    },
+    "itemDescription": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Teilfürstentum des Herzogtums Braunschweig-Lüneburg"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q830084"
+    },
+    "enwiki": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/Principality_of_Brunswick-Wolfenb%C3%BCttel"
+    },
+    "dewiki": {
+     "type": "uri",
+     "value": "https://de.wikipedia.org/wiki/F%C3%BCrstentum_Braunschweig-Wolfenb%C3%BCttel"
+    },
+    "stmt": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/statement/Q4122-a92ee872-4e36-1c81-282e-97429209223e"
+    },
+    "prop": {
+     "type": "literal",
+     "value": "P131"
+    },
+    "itemLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Fürstentum Braunschweig-Wolfenbüttel"
+    },
+    "itemDescription": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Teilfürstentum des Herzogtums Braunschweig-Lüneburg"
+    },
+    "start": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1269-01-01T00:00:00Z"
+    },
+    "startp": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "9"
+    },
+    "end": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1814-01-01T00:00:00Z"
+    },
+    "endp": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "9"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q6041"
+    },
+    "enwiki": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/Wolfenb%C3%BCttel_(district)"
+    },
+    "dewiki": {
+     "type": "uri",
+     "value": "https://de.wikipedia.org/wiki/Landkreis_Wolfenb%C3%BCttel"
+    },
+    "stmt": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/statement/Q6041-ECF8F96D-43CD-4174-92FE-7EDDB5128807"
+    },
+    "prop": {
+     "type": "literal",
+     "value": "P36"
+    },
+    "itemLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Landkreis Wolfenbüttel"
+    },
+    "itemDescription": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Landkreis in Niedersachsen"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q6041"
+    },
+    "enwiki": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/Wolfenb%C3%BCttel_(district)"
+    },
+    "dewiki": {
+     "type": "uri",
+     "value": "https://de.wikipedia.org/wiki/Landkreis_Wolfenb%C3%BCttel"
+    },
+    "stmt": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/statement/Q4122-f0f69244-4c50-fe5b-76d8-e88f06016efd"
+    },
+    "prop": {
+     "type": "literal",
+     "value": "P131"
+    },
+    "itemLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Landkreis Wolfenbüttel"
+    },
+    "itemDescription": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Landkreis in Niedersachsen"
+    },
+    "start": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1941-01-01T00:00:00Z"
+    },
+    "startp": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "9"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q6041"
+    },
+    "enwiki": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/Wolfenb%C3%BCttel_(district)"
+    },
+    "dewiki": {
+     "type": "uri",
+     "value": "https://de.wikipedia.org/wiki/Landkreis_Wolfenb%C3%BCttel"
+    },
+    "stmt": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/statement/Q4122-C091A5C2-0190-4F36-8D03-8960C17416ED"
+    },
+    "prop": {
+     "type": "literal",
+     "value": "P1376"
+    },
+    "itemLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Landkreis Wolfenbüttel"
+    },
+    "itemDescription": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Landkreis in Niedersachsen"
+    }
+   }
+  ]
+ }
+}

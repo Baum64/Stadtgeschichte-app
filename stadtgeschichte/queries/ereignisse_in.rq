@@ -1,0 +1,38 @@
+# Kategorie 3: Ereignisse in der Stadt {qid}: Items mit P276 (Ort), P131 (Verwaltungseinheit)
+# oder P1001 (Zuständigkeit, z. B. Bürgermeisterwahlen) = Stadt, die P585 oder P580 haben.
+# Ausgeschlossen: Personen (Q5) sowie wissenschaftliche Konferenzen/Workshops samt
+# Unterklassen (für Wolfenbüttel sonst 94 von 101 Treffern, meist Tagungen an der HAB).
+# Datum am Item: nur Statements mit bestem Rang (wikibase:BestRank), Wert + Genauigkeit über psv:.
+# (Getestet: Die Alternative "wdt: + psv: mit gleichem timeValue" ist auf QLever schneller,
+# auf WDQS aber deutlich langsamer bis zum Timeout, z. B. Leipzig.)
+SELECT ?item ?itemLabel ?itemDescription ?type ?typeLabel
+       ?p585 ?p585p ?p580 ?p580p ?p582 ?p582p ?dewiki ?enwiki WHERE {
+  {
+    SELECT DISTINCT ?item WHERE {
+      { ?item wdt:P276 wd:{qid} . } UNION { ?item wdt:P131 wd:{qid} . } UNION { ?item wdt:P1001 wd:{qid} . }
+      ?item wdt:P585|wdt:P580 ?anyDate .
+      MINUS { ?item wdt:P31 wd:Q5 . }
+      MINUS { ?item wdt:P31/wdt:P279* wd:Q2020153 . }
+      MINUS { ?item wdt:P31/wdt:P279* wd:Q40444998 . }
+    } LIMIT 300
+  }
+  OPTIONAL { ?item p:P585 ?s_p585 . ?s_p585 a wikibase:BestRank ; psv:P585 ?v1 .
+             ?v1 wikibase:timeValue ?p585 ; wikibase:timePrecision ?p585p . }
+  OPTIONAL { ?item p:P580 ?s_p580 . ?s_p580 a wikibase:BestRank ; psv:P580 ?v2 .
+             ?v2 wikibase:timeValue ?p580 ; wikibase:timePrecision ?p580p . }
+  OPTIONAL { ?item p:P582 ?s_p582 . ?s_p582 a wikibase:BestRank ; psv:P582 ?v3 .
+             ?v3 wikibase:timeValue ?p582 ; wikibase:timePrecision ?p582p . }
+  OPTIONAL { ?item wdt:P31 ?type .
+             OPTIONAL { ?type rdfs:label ?tl_de . FILTER(LANG(?tl_de) = "de") }
+             OPTIONAL { ?type rdfs:label ?tl_en . FILTER(LANG(?tl_en) = "en") } }
+  BIND(COALESCE(?tl_de, ?tl_en) AS ?typeLabel)
+  OPTIONAL { ?item rdfs:label ?l_de . FILTER(LANG(?l_de) = "de") }
+  OPTIONAL { ?item rdfs:label ?l_mul . FILTER(LANG(?l_mul) = "mul") }
+  OPTIONAL { ?item rdfs:label ?l_en . FILTER(LANG(?l_en) = "en") }
+  OPTIONAL { ?item schema:description ?d_de . FILTER(LANG(?d_de) = "de") }
+  OPTIONAL { ?item schema:description ?d_en . FILTER(LANG(?d_en) = "en") }
+  BIND(COALESCE(?l_de, ?l_mul, ?l_en) AS ?itemLabel)
+  BIND(COALESCE(?d_de, ?d_en) AS ?itemDescription)
+  OPTIONAL { ?dewiki schema:about ?item ; schema:isPartOf <https://de.wikipedia.org/> . }
+  OPTIONAL { ?enwiki schema:about ?item ; schema:isPartOf <https://en.wikipedia.org/> . }
+}

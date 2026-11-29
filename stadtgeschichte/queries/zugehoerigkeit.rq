@@ -1,0 +1,31 @@
+# Kategorie 5: Epochen / Zugehörigkeit der Stadt {qid} mit Beginn (P580) / Ende (P582):
+#   P131 (liegt in Verwaltungseinheit), P17 (Staat),
+#   P1376 (ist Hauptstadt von) und umgekehrt P36 (Hauptstadt) anderer Items = Stadt.
+# Der Rang-Filter steht in jedem Zweig direkt hinter dem Statement: außerhalb der UNION
+# wertet Blazegraph (WDQS) ihn sonst ungebunden aus -> 504-Timeout.
+SELECT ?stmt ?prop ?item ?itemLabel ?itemDescription ?start ?startp ?end ?endp ?dewiki ?enwiki WHERE {
+  {
+    wd:{qid} p:P131 ?stmt . ?stmt ps:P131 ?item ; wikibase:rank ?rank . BIND("P131" AS ?prop)
+    FILTER(?rank != wikibase:DeprecatedRank)
+  } UNION {
+    wd:{qid} p:P17 ?stmt . ?stmt ps:P17 ?item ; wikibase:rank ?rank . BIND("P17" AS ?prop)
+    FILTER(?rank != wikibase:DeprecatedRank)
+  } UNION {
+    wd:{qid} p:P1376 ?stmt . ?stmt ps:P1376 ?item ; wikibase:rank ?rank . BIND("P1376" AS ?prop)
+    FILTER(?rank != wikibase:DeprecatedRank)
+  } UNION {
+    ?stmt ps:P36 wd:{qid} ; wikibase:rank ?rank . ?item p:P36 ?stmt . BIND("P36" AS ?prop)
+    FILTER(?rank != wikibase:DeprecatedRank)
+  }
+  OPTIONAL { ?stmt pqv:P580 ?v1 . ?v1 wikibase:timeValue ?start ; wikibase:timePrecision ?startp . }
+  OPTIONAL { ?stmt pqv:P582 ?v2 . ?v2 wikibase:timeValue ?end ; wikibase:timePrecision ?endp . }
+  OPTIONAL { ?item rdfs:label ?l_de . FILTER(LANG(?l_de) = "de") }
+  OPTIONAL { ?item rdfs:label ?l_mul . FILTER(LANG(?l_mul) = "mul") }
+  OPTIONAL { ?item rdfs:label ?l_en . FILTER(LANG(?l_en) = "en") }
+  OPTIONAL { ?item schema:description ?d_de . FILTER(LANG(?d_de) = "de") }
+  OPTIONAL { ?item schema:description ?d_en . FILTER(LANG(?d_en) = "en") }
+  BIND(COALESCE(?l_de, ?l_mul, ?l_en) AS ?itemLabel)
+  BIND(COALESCE(?d_de, ?d_en) AS ?itemDescription)
+  OPTIONAL { ?dewiki schema:about ?item ; schema:isPartOf <https://de.wikipedia.org/> . }
+  OPTIONAL { ?enwiki schema:about ?item ; schema:isPartOf <https://en.wikipedia.org/> . }
+}

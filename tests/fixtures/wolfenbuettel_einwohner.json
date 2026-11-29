@@ -1,0 +1,203 @@
+{
+ "head": {
+  "vars": [
+   "stmt",
+   "value",
+   "time",
+   "prec"
+  ]
+ },
+ "results": {
+  "bindings": [
+   {
+    "stmt": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/statement/Q4122-1e1aef5c-4f42-bc24-b023-69e3ad166401"
+    },
+    "time": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "2013-12-31T00:00:00Z"
+    },
+    "prec": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "11"
+    },
+    "value": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+     "type": "literal",
+     "value": "51569"
+    }
+   },
+   {
+    "stmt": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/statement/Q4122-CB958774-A142-4CC4-B12D-CCA44182652F"
+    },
+    "time": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "2016-12-31T00:00:00Z"
+    },
+    "prec": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "11"
+    },
+    "value": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+     "type": "literal",
+     "value": "52446"
+    }
+   },
+   {
+    "stmt": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/statement/Q4122-1438EE2B-CFA0-499F-913B-3FD75F94AFD3"
+    },
+    "time": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "2017-12-31T00:00:00Z"
+    },
+    "prec": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "11"
+    },
+    "value": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+     "type": "literal",
+     "value": "52357"
+    }
+   },
+   {
+    "stmt": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/statement/Q4122-103A6499-3E1F-4B26-B056-A53C8B6D3B3A"
+    },
+    "time": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "2019-09-30T00:00:00Z"
+    },
+    "prec": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "11"
+    },
+    "value": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+     "type": "literal",
+     "value": "52174"
+    }
+   },
+   {
+    "stmt": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/statement/Q4122-906017B8-E317-47B4-A11F-0D92F789065E"
+    },
+    "time": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "2021-12-31T00:00:00Z"
+    },
+    "prec": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "11"
+    },
+    "value": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+     "type": "literal",
+     "value": "51986"
+    }
+   },
+   {
+    "stmt": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/statement/Q4122-F89B2880-5222-41F9-9E22-4688F97B4088"
+    },
+    "time": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "2022-12-31T00:00:00Z"
+    },
+    "prec": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "11"
+    },
+    "value": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+     "type": "literal",
+     "value": "52681"
+    }
+   },
+   {
+    "stmt": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/statement/Q4122-97C6AA5E-CCFB-4B19-81BF-F50D82EB5875"
+    },
+    "time": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "2023-12-31T00:00:00Z"
+    },
+    "prec": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "11"
+    },
+    "value": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+     "type": "literal",
+     "value": "53034"
+    }
+   },
+   {
+    "stmt": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/statement/Q4122-0CC39E77-7DEE-4ABE-B1B4-3B5BD9A3C675"
+    },
+    "time": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "2024-12-31T00:00:00Z"
+    },
+    "prec": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "11"
+    },
+    "value": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+     "type": "literal",
+     "value": "52604"
+    }
+   },
+   {
+    "stmt": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/statement/Q4122-CC6E2C0A-CFDE-4A99-8E6F-12CEE7ADE13A"
+    },
+    "time": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "2025-12-31T00:00:00Z"
+    },
+    "prec": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "11"
+    },
+    "value": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+     "type": "literal",
+     "value": "52511"
+    }
+   }
+  ]
+ }
+}

@@ -1,0 +1,8 @@
+# Kategorie 7: Einwohnerzahlen (P1082) der Stadt {qid} mit Stichtag (P585).
+SELECT ?stmt ?value ?time ?prec WHERE {
+  wd:{qid} p:P1082 ?stmt .
+  ?stmt ps:P1082 ?value ; wikibase:rank ?rank .
+  FILTER(?rank != wikibase:DeprecatedRank)
+  OPTIONAL { ?stmt pqv:P585 ?tv . ?tv wikibase:timeValue ?time ; wikibase:timePrecision ?prec . }
+}
+ORDER BY ?time

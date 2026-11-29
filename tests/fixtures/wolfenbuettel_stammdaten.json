@@ -1,0 +1,133 @@
+{
+ "head": {
+  "vars": [
+   "field",
+   "value",
+   "valueLabel",
+   "valueDescription",
+   "time",
+   "prec",
+   "dewiki",
+   "enwiki"
+  ]
+ },
+ "results": {
+  "bindings": [
+   {
+    "value": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q4122"
+    },
+    "enwiki": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/Wolfenb%C3%BCttel"
+    },
+    "dewiki": {
+     "type": "uri",
+     "value": "https://de.wikipedia.org/wiki/Wolfenb%C3%BCttel"
+    },
+    "field": {
+     "type": "literal",
+     "value": "self"
+    },
+    "valueLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Wolfenbüttel"
+    },
+    "valueDescription": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Stadt in Niedersachsen"
+    }
+   },
+   {
+    "value": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q6041"
+    },
+    "enwiki": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/Wolfenb%C3%BCttel_(district)"
+    },
+    "dewiki": {
+     "type": "uri",
+     "value": "https://de.wikipedia.org/wiki/Landkreis_Wolfenb%C3%BCttel"
+    },
+    "field": {
+     "type": "literal",
+     "value": "P131"
+    },
+    "valueLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Landkreis Wolfenbüttel"
+    },
+    "valueDescription": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Landkreis in Niedersachsen"
+    }
+   },
+   {
+    "value": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q183"
+    },
+    "enwiki": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/Germany"
+    },
+    "dewiki": {
+     "type": "uri",
+     "value": "https://de.wikipedia.org/wiki/Deutschland"
+    },
+    "field": {
+     "type": "literal",
+     "value": "P17"
+    },
+    "valueLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Deutschland"
+    },
+    "valueDescription": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Staat in Mitteleuropa"
+    }
+   },
+   {
+    "value": {
+     "datatype": "http://www.opengis.net/ont/geosparql#wktLiteral",
+     "type": "literal",
+     "value": "Point(10.536944444 52.162222222)"
+    },
+    "field": {
+     "type": "literal",
+     "value": "P625"
+    }
+   },
+   {
+    "value": {
+     "type": "uri",
+     "value": "http://commons.wikimedia.org/wiki/Special:FilePath/August%20II-Marktplatz%20Wolfenbuettel.jpg"
+    },
+    "field": {
+     "type": "literal",
+     "value": "P18"
+    }
+   },
+   {
+    "value": {
+     "type": "literal",
+     "value": "Wolfenbüttel"
+    },
+    "field": {
+     "type": "literal",
+     "value": "P373"
+    }
+   }
+  ]
+ }
+}

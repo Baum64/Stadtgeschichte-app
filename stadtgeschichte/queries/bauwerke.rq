@@ -1,0 +1,32 @@
+# Kategorie 4: Bauwerke und Institutionen mit P131 = Stadt {qid} und
+# P571 (Gründung/Bau) und/oder P576 (Abriss/Auflösung). Keine Personen (Q5).
+# Datum am Item: nur Statements mit bestem Rang (wikibase:BestRank), Wert + Genauigkeit über psv:.
+# (Getestet: Die Alternative "wdt: + psv: mit gleichem timeValue" ist auf QLever schneller,
+# auf WDQS aber deutlich langsamer bis zum Timeout, z. B. Leipzig.)
+SELECT ?item ?itemLabel ?itemDescription ?type ?typeLabel
+       ?p571 ?p571p ?p576 ?p576p ?dewiki ?enwiki WHERE {
+  {
+    SELECT DISTINCT ?item WHERE {
+      ?item wdt:P131 wd:{qid} .
+      ?item wdt:P571|wdt:P576 ?anyDate .
+      MINUS { ?item wdt:P31 wd:Q5 . }
+    } LIMIT 300
+  }
+  OPTIONAL { ?item p:P571 ?s_p571 . ?s_p571 a wikibase:BestRank ; psv:P571 ?v1 .
+             ?v1 wikibase:timeValue ?p571 ; wikibase:timePrecision ?p571p . }
+  OPTIONAL { ?item p:P576 ?s_p576 . ?s_p576 a wikibase:BestRank ; psv:P576 ?v2 .
+             ?v2 wikibase:timeValue ?p576 ; wikibase:timePrecision ?p576p . }
+  OPTIONAL { ?item wdt:P31 ?type .
+             OPTIONAL { ?type rdfs:label ?tl_de . FILTER(LANG(?tl_de) = "de") }
+             OPTIONAL { ?type rdfs:label ?tl_en . FILTER(LANG(?tl_en) = "en") } }
+  BIND(COALESCE(?tl_de, ?tl_en) AS ?typeLabel)
+  OPTIONAL { ?item rdfs:label ?l_de . FILTER(LANG(?l_de) = "de") }
+  OPTIONAL { ?item rdfs:label ?l_mul . FILTER(LANG(?l_mul) = "mul") }
+  OPTIONAL { ?item rdfs:label ?l_en . FILTER(LANG(?l_en) = "en") }
+  OPTIONAL { ?item schema:description ?d_de . FILTER(LANG(?d_de) = "de") }
+  OPTIONAL { ?item schema:description ?d_en . FILTER(LANG(?d_en) = "en") }
+  BIND(COALESCE(?l_de, ?l_mul, ?l_en) AS ?itemLabel)
+  BIND(COALESCE(?d_de, ?d_en) AS ?itemDescription)
+  OPTIONAL { ?dewiki schema:about ?item ; schema:isPartOf <https://de.wikipedia.org/> . }
+  OPTIONAL { ?enwiki schema:about ?item ; schema:isPartOf <https://en.wikipedia.org/> . }
+}

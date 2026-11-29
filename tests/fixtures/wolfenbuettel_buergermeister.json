@@ -1,0 +1,79 @@
+{
+ "head": {
+  "vars": [
+   "stmt",
+   "source",
+   "item",
+   "itemLabel",
+   "itemDescription",
+   "start",
+   "startp",
+   "end",
+   "endp",
+   "dewiki",
+   "enwiki"
+  ]
+ },
+ "results": {
+  "bindings": [
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q134113956"
+    },
+    "stmt": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/statement/Q134113956-DDC80FD6-C3EF-4BCB-B7DD-471A44EAC0FC"
+    },
+    "source": {
+     "type": "literal",
+     "value": "P39"
+    },
+    "start": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "2021-11-01T00:00:00Z"
+    },
+    "startp": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "11"
+    },
+    "itemLabel": {
+     "xml:lang": "mul",
+     "type": "literal",
+     "value": "Ivica Lukanić"
+    },
+    "itemDescription": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "deutscher Kommunalpolitiker, Bürgermeister von Wolfenbüttel"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q136531611"
+    },
+    "stmt": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/statement/Q136531611-F02D4F3C-8003-4470-9113-8E2AF0E799B0"
+    },
+    "source": {
+     "type": "literal",
+     "value": "P39"
+    },
+    "itemLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Thomas Pink"
+    },
+    "itemDescription": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "deutscher Kommunalpolitiker, Bürgermeister von Wolfenbüttel"
+    }
+   }
+  ]
+ }
+}

@@ -1,0 +1,29 @@
+# Kategorie 6: Bürgermeister der Stadt {qid} mit Beginn (P580) / Ende (P582).
+# Zwei Wege: P6 (Leiter der Exekutive) an der Stadt, oder P39 (Position) bei Personen,
+# deren Position für die Stadt gilt (P1001) und eine Unterklasse von Bürgermeister (Q30185) ist.
+# Für Wolfenbüttel ist P6 leer, die Daten stehen an der Position Q133872013.
+# Rang-Filter je Zweig (siehe zugehoerigkeit.rq).
+SELECT ?stmt ?source ?item ?itemLabel ?itemDescription ?start ?startp ?end ?endp ?dewiki ?enwiki WHERE {
+  {
+    wd:{qid} p:P6 ?stmt . ?stmt ps:P6 ?item ; wikibase:rank ?rank . BIND("P6" AS ?source)
+    FILTER(?rank != wikibase:DeprecatedRank)
+  } UNION {
+    ?pos wdt:P1001 wd:{qid} .
+    ?pos wdt:P279* wd:Q30185 .
+    ?stmt ps:P39 ?pos ; wikibase:rank ?rank .
+    ?item p:P39 ?stmt .
+    BIND("P39" AS ?source)
+    FILTER(?rank != wikibase:DeprecatedRank)
+  }
+  OPTIONAL { ?stmt pqv:P580 ?v1 . ?v1 wikibase:timeValue ?start ; wikibase:timePrecision ?startp . }
+  OPTIONAL { ?stmt pqv:P582 ?v2 . ?v2 wikibase:timeValue ?end ; wikibase:timePrecision ?endp . }
+  OPTIONAL { ?item rdfs:label ?l_de . FILTER(LANG(?l_de) = "de") }
+  OPTIONAL { ?item rdfs:label ?l_mul . FILTER(LANG(?l_mul) = "mul") }
+  OPTIONAL { ?item rdfs:label ?l_en . FILTER(LANG(?l_en) = "en") }
+  OPTIONAL { ?item schema:description ?d_de . FILTER(LANG(?d_de) = "de") }
+  OPTIONAL { ?item schema:description ?d_en . FILTER(LANG(?d_en) = "en") }
+  BIND(COALESCE(?l_de, ?l_mul, ?l_en) AS ?itemLabel)
+  BIND(COALESCE(?d_de, ?d_en) AS ?itemDescription)
+  OPTIONAL { ?dewiki schema:about ?item ; schema:isPartOf <https://de.wikipedia.org/> . }
+  OPTIONAL { ?enwiki schema:about ?item ; schema:isPartOf <https://en.wikipedia.org/> . }
+}

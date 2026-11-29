@@ -1,0 +1,29 @@
+{
+ "head": {
+  "vars": [
+   "stmt",
+   "item",
+   "itemLabel",
+   "itemDescription",
+   "q585",
+   "q585p",
+   "q580",
+   "q580p",
+   "q582",
+   "q582p",
+   "i585",
+   "i585p",
+   "i580",
+   "i580p",
+   "i582",
+   "i582p",
+   "i571",
+   "i571p",
+   "dewiki",
+   "enwiki"
+  ]
+ },
+ "results": {
+  "bindings": []
+ }
+}

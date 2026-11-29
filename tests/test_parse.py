@@ -1,0 +1,289 @@
+"""Parsing gegen gespeicherte SPARQL-Antworten (offline).
+
+Die Fixtures sind echte Antworten für Wolfenbüttel (Q4122) und Mainz (Q1720), abgerufen
+am 29.11.2026, siehe tests/fixtures/README.md. Ändert sich Wikidata, bleiben die Tests
+stabil, weil sie nur die gespeicherten Antworten lesen.
+"""
+
+import json
+from pathlib import Path
+
+import pytest
+
+from stadtgeschichte.timeline import vis_groups, vis_items
+from stadtgeschichte.wikidata import (
+    CATEGORIES,
+    SparqlResult,
+    build_timeline,
+    parse_einwohner,
+    parse_search,
+    search_cities,
+)
+
+FIXTURES = Path(__file__).parent / "fixtures"
+
+
+def rows(name: str) -> list[dict]:
+    return json.loads((FIXTURES / f"{name}.json").read_text(encoding="utf-8"))["results"]["bindings"]
+
+
+def results(prefix: str, names=CATEGORIES) -> dict[str, SparqlResult]:
+    out = {}
+    for name in names:
+        path = FIXTURES / f"{prefix}_{name}.json"
+        if path.exists():
+            out[name] = SparqlResult(rows=rows(f"{prefix}_{name}"), endpoint="fixture")
+    return out
+
+
+@pytest.fixture(scope="module")
+def wolfenbuettel():
+    return build_timeline("Q4122", results("wolfenbuettel"))
+
+
+def by_label(tl, label):
+    found = [e for e in tl.entries if e.label == label]
+    assert found, f"{label!r} fehlt"
+    return found[0]
+
+
+# --- Stammdaten -----------------------------------------------------------------------
+
+
+def test_city_info(wolfenbuettel):
+    c = wolfenbuettel.city
+    assert c.label == "Wolfenbüttel"
+    assert c.description == "Stadt in Niedersachsen"
+    assert c.country_label == "Deutschland"
+    assert c.admin_labels == ["Landkreis Wolfenbüttel"]
+    assert c.image_file == "August II-Marktplatz Wolfenbuettel.jpg"
+    assert c.image_url.startswith("https://commons.wikimedia.org/wiki/Special:FilePath/August%20II")
+    assert c.image_page_url == "https://commons.wikimedia.org/wiki/File:August_II-Marktplatz_Wolfenbuettel.jpg"
+    assert c.commons_category == "Wolfenbüttel"
+    assert c.coord == pytest.approx((52.1622, 10.5369), abs=1e-3)
+    assert c.wiki_url == "https://de.wikipedia.org/wiki/Wolfenb%C3%BCttel"
+    # Kein P2184 bei Wolfenbüttel -> Abschnitt "Geschichte" im Stadtartikel
+    assert c.history_url == c.wiki_url + "#Geschichte"
+
+
+def test_mainz_history_article_and_bce_founding():
+    tl = build_timeline("Q1720", results("mainz"))
+    assert tl.city.history_url == "https://de.wikipedia.org/wiki/Geschichte_der_Stadt_Mainz"
+    founding = by_label(tl, "Gründung von Mainz")
+    assert (founding.start, founding.date_label, founding.shape) == ("-0011-01-01", "12 v. Chr.", "point")
+    assert founding.start_year == -11
+
+
+def test_mainz_p793_events_use_item_dates():
+    tl = build_timeline("Q1720", results("mainz"))
+    sieges = [e for e in tl.entries if e.kind == "ereignis_an"]
+    assert len(sieges) == 5
+    e = by_label(tl, "Belagerung von Mainz 1689")
+    # Beginn und Ende am Ereignis-Item (keine Qualifikatoren) -> Intervall
+    assert (e.start, e.end, e.shape) == ("1689-06-01", "1689-09-08", "range")
+    assert e.wiki_url.startswith("https://de.wikipedia.org/")
+
+
+# --- Kategorien -----------------------------------------------------------------------
+
+
+def test_buildings_as_intervals_until_today(wolfenbuettel):
+    hab = by_label(wolfenbuettel, "Herzog August Bibliothek")
+    assert (hab.group, hab.start, hab.ongoing, hab.date_label) == ("bauwerke", "1572-01-01", True, "seit 1572")
+    assert hab.wiki_url == "https://de.wikipedia.org/wiki/Herzog_August_Bibliothek"
+    schloss = by_label(wolfenbuettel, "Schloss Wolfenbüttel")
+    assert schloss.start == "1283-01-01"
+    closed = by_label(wolfenbuettel, "Kollegiatstift Beatae Mariae Virginis")
+    assert (closed.start, closed.end, closed.date_label) == ("1561-01-01", "1618-12-31", "1561 – 1618")
+
+
+def test_fuzzy_century_entry_is_interval(wolfenbuettel):
+    fuzzy = [e for e in wolfenbuettel.entries if e.fuzzy]
+    assert fuzzy, "mindestens ein Eintrag mit Jahrhundert-Genauigkeit erwartet"
+    epitaph = by_label(wolfenbuettel, "Epitaph für Paul Francke")
+    assert (epitaph.precision, epitaph.start, epitaph.shape) == (7, "1601-01-01", "range")
+    assert epitaph.date_label == "seit 17. Jahrhundert"
+
+
+def test_affiliation_bars(wolfenbuettel):
+    zug = {e.label: e for e in wolfenbuettel.entries if e.group == "zugehoerigkeit"}
+    assert set(zug) == {"Fürstentum Braunschweig-Wolfenbüttel", "Herzogtum Braunschweig", "Landkreis Wolfenbüttel"}
+    f = zug["Fürstentum Braunschweig-Wolfenbüttel"]
+    assert (f.start, f.end, f.date_label) == ("1269-01-01", "1814-12-31", "1269 – 1814")
+    assert zug["Herzogtum Braunschweig"].date_label == "1814 – 1918"
+    lk = zug["Landkreis Wolfenbüttel"]
+    assert lk.ongoing and lk.date_label == "seit 1941"
+    # P17 Deutschland und P1376/P36 ohne Datum erscheinen nicht
+    assert wolfenbuettel.stats["zugehoerigkeit"].found == 8
+    assert wolfenbuettel.stats["zugehoerigkeit"].dated == 3
+
+
+def test_mayor_via_position_held(wolfenbuettel):
+    mayors = [e for e in wolfenbuettel.entries if e.group == "buergermeister"]
+    assert [m.label for m in mayors] == ["Ivica Lukanić"]  # Thomas Pink hat kein Datum
+    m = mayors[0]
+    assert (m.start, m.ongoing, m.precision, m.date_label) == ("2021-11-01", True, 11, "seit 1. November 2021")
+
+
+def test_events_in_city_without_conferences(wolfenbuettel):
+    events = [e for e in wolfenbuettel.entries if e.kind == "ereignis_in"]
+    assert len(events) == 10
+    battle = by_label(wolfenbuettel, "Schlacht bei Wolfenbüttel")
+    assert (battle.start, battle.shape, battle.date_label) == ("1641-06-29", "point", "29. Juni 1641")
+    # nur englischer Artikel -> en.wikipedia
+    assert battle.wiki_url.startswith("https://en.wikipedia.org/")
+    assert not any("Konferenz" in e.type_label or "Workshop" in e.type_label for e in events)
+
+
+def test_links_prefer_de_then_en_then_wikidata(wolfenbuettel):
+    for e in wolfenbuettel.entries:
+        assert e.wikidata_url == f"https://www.wikidata.org/wiki/{e.qid}"
+        if e.has_wikipedia:
+            assert e.wiki_url.startswith(("https://de.wikipedia.org/", "https://en.wikipedia.org/"))
+        else:
+            assert e.wiki_url == e.wikidata_url
+    assert any(e.wiki_url.startswith("https://de.") for e in wolfenbuettel.entries)
+    assert any(not e.has_wikipedia for e in wolfenbuettel.entries)
+
+
+def test_population(wolfenbuettel):
+    pop = wolfenbuettel.population
+    assert len(pop) == 9
+    assert pop[0][1:] == (51569, "31. Dezember 2013")
+    assert pop[-1][1:] == (52511, "31. Dezember 2025")
+    assert [p[0] for p in pop] == sorted(p[0] for p in pop)
+
+
+def test_population_qlever_format_is_identical():
+    """QLever liefert Zahlen als 51569.0 und Daten ohne "+"; Ergebnis muss gleich sein."""
+    a, _ = parse_einwohner(rows("wolfenbuettel_einwohner"))
+    b, _ = parse_einwohner(rows("wolfenbuettel_einwohner_qlever"))
+    assert a == b
+
+
+def test_stats_summary(wolfenbuettel):
+    s = wolfenbuettel.stats
+    assert s["ereignisse_an"].found == 0
+    assert (s["ereignisse_in"].found, s["ereignisse_in"].dated) == (10, 10)
+    assert (s["bauwerke"].found, s["bauwerke"].dated) == (43, 43)
+    assert s["bauwerke"].precisions[7] == 1
+    assert s["einwohner"].dated == 9
+
+
+def test_ids_unique_and_sorted(wolfenbuettel):
+    ids = [e.id for e in wolfenbuettel.entries]
+    assert len(ids) == len(set(ids))
+    years = [e.start_year for e in wolfenbuettel.sorted_entries()]
+    assert years == sorted(years)
+    assert wolfenbuettel.year_range()[0] == 1269
+
+
+# --- Duplikate, Fehler ----------------------------------------------------------------
+
+
+def _row(item, label, **dates):
+    r = {"item": {"type": "uri", "value": f"http://www.wikidata.org/entity/{item}"},
+         "itemLabel": {"type": "literal", "value": label}}
+    for col, (t, p) in dates.items():
+        r[col] = {"type": "literal", "value": t}
+        r[col + "p"] = {"type": "literal", "value": str(p)}
+    return r
+
+
+def test_duplicates_from_events_and_buildings_are_merged():
+    res = {
+        "ereignisse_in": SparqlResult([_row("Q1", "Fest", p585=("+1900-05-01T00:00:00Z", 11))], "x"),
+        "bauwerke": SparqlResult([_row("Q1", "Fest", p571=("+1900-01-01T00:00:00Z", 9)),
+                                  _row("Q2", "Turm", p571=("+1300-01-01T00:00:00Z", 7))], "x"),
+    }
+    tl = build_timeline("Q9", res)
+    assert sorted(e.id for e in tl.entries) == ["bauwerk:Q2", "ereignis_in:Q1"]
+
+
+def test_errors_are_kept_per_category():
+    tl = build_timeline("Q4122", results("wolfenbuettel", ["stammdaten", "bauwerke"]),
+                        errors={"zugehoerigkeit": "Zeitüberschreitung nach 60 s"})
+    assert tl.errors == {"zugehoerigkeit": "Zeitüberschreitung nach 60 s"}
+    assert tl.city.label == "Wolfenbüttel"
+    assert {e.group for e in tl.entries} == {"bauwerke"}
+
+
+def test_broken_category_does_not_break_timeline():
+    bad = SparqlResult([{"stmt": {"value": "x"}, "start": {"value": "kaputt"}, "startp": {"value": "9"}}], "x")
+    tl = build_timeline("Q4122", {**results("wolfenbuettel", ["stammdaten"]), "zugehoerigkeit": bad})
+    assert "zugehoerigkeit" in tl.errors
+
+
+# --- Suche ----------------------------------------------------------------------------
+
+
+class FakeClient:
+    """Liefert gespeicherte Antworten statt HTTP."""
+
+    def search_entities(self, text, limit=20):
+        return json.loads((FIXTURES / "wolfenbuettel_wbsearch.json").read_text())["search"]
+
+    def sparql(self, query):
+        assert "wd:Q4122" in query
+        return SparqlResult(rows("wolfenbuettel_suche"), "fixture")
+
+
+def test_search_wolfenbuettel_first_and_only_de_at():
+    cities = search_cities("Wolfenbüttel", FakeClient())
+    assert cities[0].qid == "Q4122"
+    assert cities[0].country_label == "Deutschland"
+    assert cities[0].admin_label == "Landkreis Wolfenbüttel"
+    assert "Landkreis Wolfenbüttel" in cities[0].display
+    assert all(c.country_qid in ("Q183", "Q40") for c in cities)
+    qids = {c.qid for c in cities}
+    # Der Landkreis selbst (Q6041) ist keine Siedlung und fehlt
+    assert "Q6041" not in qids
+    # "Wolfenbüttel" in Paramaribo (Suriname) liefert wbsearchentities mit, der Filter nicht
+    assert "Q42363044" in {h["id"] for h in FakeClient().search_entities("Wolfenbüttel")}
+    assert "Q42363044" not in qids
+
+
+def test_parse_search_keeps_search_order():
+    r = rows("wolfenbuettel_suche")
+    order = [c.qid for c in parse_search(r, ["Q4122"])]
+    assert order == ["Q4122"]
+    assert parse_search(r, ["Q90"]) == []  # Paris ist nicht in den Treffern
+
+
+# --- Export und Darstellung -----------------------------------------------------------
+
+
+def test_timelinejs_export(wolfenbuettel):
+    data = wolfenbuettel.to_timelinejs()
+    json.dumps(data)  # serialisierbar
+    assert data["title"]["text"]["headline"] == "Wolfenbüttel"
+    assert data["title"]["media"]["credit"].endswith(">Wikimedia Commons</a>")
+    eras = {e["text"]["headline"]: e for e in data["eras"]}
+    assert eras["Fürstentum Braunschweig-Wolfenbüttel"]["start_date"] == {"year": 1269}
+    assert eras["Fürstentum Braunschweig-Wolfenbüttel"]["end_date"] == {"year": 1814}
+    hab = next(ev for ev in data["events"] if "Herzog August Bibliothek" in ev["text"]["headline"])
+    assert hab["start_date"] == {"year": 1572}
+    assert "end_date" in hab  # bis heute
+    assert hab["group"] == "Bauwerke & Institutionen"
+    battle = next(ev for ev in data["events"] if "Schlacht bei" in ev["text"]["headline"])
+    assert battle["start_date"] == {"year": 1641, "month": 6, "day": 29}
+    assert "end_date" not in battle
+
+
+def test_vis_items(wolfenbuettel):
+    items = vis_items(wolfenbuettel.entries)
+    by_id = {i["id"]: i for i in items}
+    assert by_id["ereignis_in:Q10671411"]["type"] == "point"
+    hab = by_id["bauwerk:Q663820"]
+    assert hab["type"] == "range" and hab["end"] > hab["start"]
+    fuzzy = by_id["bauwerk:Q134703593"]
+    assert "dashed" in fuzzy["style"]
+    assert [g["id"] for g in vis_groups(wolfenbuettel.entries)] == [
+        "zugehoerigkeit", "buergermeister", "ereignisse", "bauwerke"]
+
+
+def test_vis_items_escape_html():
+    res = {"bauwerke": SparqlResult([_row("Q1", "<script>alert(1)</script>", p571=("+1900-01-01T00:00:00Z", 9))], "x")}
+    item = vis_items(build_timeline("Q9", res).entries)[0]
+    assert "<script>" not in item["content"] and "<script>" not in item["title"]
+    assert "&lt;script&gt;" in item["content"]

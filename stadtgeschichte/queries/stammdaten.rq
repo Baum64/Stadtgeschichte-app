@@ -1,0 +1,41 @@
+# Kategorie 1: Stammdaten der Stadt {qid}. Eine Zeile pro Feld (?field).
+# Konstanten stehen direkt in jedem Zweig (kein BIND vorab: Blazegraph würde die
+# Zweige sonst ohne gebundene Stadt über ganz Wikidata auswerten).
+# Bei Datumsfeldern ist ?value das Statement selbst, damit die OPTIONALs unten
+# immer ein gebundenes ?value haben.
+SELECT ?field ?value ?valueLabel ?valueDescription ?time ?prec ?dewiki ?enwiki WHERE {
+  {
+    VALUES ?value { wd:{qid} } BIND("self" AS ?field)
+  } UNION {
+    wd:{qid} p:P17 ?st . ?st ps:P17 ?value ; a wikibase:BestRank . BIND("P17" AS ?field)
+  } UNION {
+    wd:{qid} p:P131 ?st . ?st ps:P131 ?value ; a wikibase:BestRank . BIND("P131" AS ?field)
+  } UNION {
+    wd:{qid} wdt:P18 ?value . BIND("P18" AS ?field)
+  } UNION {
+    wd:{qid} wdt:P373 ?value . BIND("P373" AS ?field)
+  } UNION {
+    wd:{qid} wdt:P625 ?value . BIND("P625" AS ?field)
+  } UNION {
+    wd:{qid} wdt:P2184 ?value . BIND("P2184" AS ?field)
+  } UNION {
+    wd:{qid} p:P571 ?value . ?value psv:P571 ?tv ; wikibase:rank ?rank .
+    FILTER(?rank != wikibase:DeprecatedRank)
+    ?tv wikibase:timeValue ?time ; wikibase:timePrecision ?prec .
+    BIND("P571" AS ?field)
+  } UNION {
+    wd:{qid} p:P1249 ?value . ?value psv:P1249 ?tv ; wikibase:rank ?rank .
+    FILTER(?rank != wikibase:DeprecatedRank)
+    ?tv wikibase:timeValue ?time ; wikibase:timePrecision ?prec .
+    BIND("P1249" AS ?field)
+  }
+  OPTIONAL { ?value rdfs:label ?l_de . FILTER(LANG(?l_de) = "de") }
+  OPTIONAL { ?value rdfs:label ?l_mul . FILTER(LANG(?l_mul) = "mul") }
+  OPTIONAL { ?value rdfs:label ?l_en . FILTER(LANG(?l_en) = "en") }
+  OPTIONAL { ?value schema:description ?d_de . FILTER(LANG(?d_de) = "de") }
+  OPTIONAL { ?value schema:description ?d_en . FILTER(LANG(?d_en) = "en") }
+  BIND(COALESCE(?l_de, ?l_mul, ?l_en) AS ?valueLabel)
+  BIND(COALESCE(?d_de, ?d_en) AS ?valueDescription)
+  OPTIONAL { ?dewiki schema:about ?value ; schema:isPartOf <https://de.wikipedia.org/> . }
+  OPTIONAL { ?enwiki schema:about ?value ; schema:isPartOf <https://en.wikipedia.org/> . }
+}

@@ -1,0 +1,177 @@
+{
+ "head": {
+  "vars": [
+   "item",
+   "itemLabel",
+   "itemDescription",
+   "country",
+   "countryLabel",
+   "admin",
+   "adminLabel"
+  ]
+ },
+ "results": {
+  "bindings": [
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q4122"
+    },
+    "country": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q183"
+    },
+    "admin": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q6041"
+    },
+    "itemLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Wolfenbüttel"
+    },
+    "itemDescription": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Stadt in Niedersachsen"
+    },
+    "adminLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Landkreis Wolfenbüttel"
+    },
+    "countryLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Deutschland"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q2559166"
+    },
+    "country": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q183"
+    },
+    "admin": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q4122"
+    },
+    "itemLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Wendessen"
+    },
+    "itemDescription": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Stadtteil von Wolfenbüttel"
+    },
+    "adminLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Wolfenbüttel"
+    },
+    "countryLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Deutschland"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q400578"
+    },
+    "country": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q183"
+    },
+    "admin": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q4122"
+    },
+    "itemLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Ahlum"
+    },
+    "itemDescription": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Stadtteil von Wolfenbüttel, Niedersachsen"
+    },
+    "adminLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Wolfenbüttel"
+    },
+    "countryLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Deutschland"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q32762414"
+    },
+    "country": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q183"
+    },
+    "itemLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Wolfenbüttel"
+    },
+    "adminLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Wolfenbüttel"
+    },
+    "countryLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Deutschland"
+    },
+    "admin": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q4122"
+    },
+    "itemDescription": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Sitz der Gemeindeverwaltung von Wolfenbüttel"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q25423201"
+    },
+    "country": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q183"
+    },
+    "itemLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Wolfenbüttel"
+    },
+    "adminLabel": {
+     "type": "literal",
+     "value": ""
+    },
+    "countryLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Deutschland"
+    }
+   }
+  ]
+ }
+}

@@ -1,0 +1,36 @@
+# Kategorie 2: Signifikante Ereignisse (P793) an der Stadt {qid}.
+# Datum bevorzugt aus den Qualifikatoren (?q585 Zeitpunkt, ?q580 Beginn, ?q582 Ende),
+# sonst am Ereignis-Item selbst (?i585, ?i580, ?i582, ?i571). Je Datum Wert + Genauigkeit.
+# Datum am Item: nur Statements mit bestem Rang (wikibase:BestRank), Wert + Genauigkeit über psv:.
+# (Getestet: Die Alternative "wdt: + psv: mit gleichem timeValue" ist auf QLever schneller,
+# auf WDQS aber deutlich langsamer bis zum Timeout, z. B. Leipzig.)
+# Eigene OPTIONALs statt UNION in OPTIONAL: Blazegraph wertet sonst die UNION
+# ungebunden über ganz Wikidata aus.
+SELECT ?stmt ?item ?itemLabel ?itemDescription
+       ?q585 ?q585p ?q580 ?q580p ?q582 ?q582p
+       ?i585 ?i585p ?i580 ?i580p ?i582 ?i582p ?i571 ?i571p
+       ?dewiki ?enwiki WHERE {
+  wd:{qid} p:P793 ?stmt .
+  ?stmt ps:P793 ?item ; wikibase:rank ?rank .
+  FILTER(?rank != wikibase:DeprecatedRank)
+  OPTIONAL { ?stmt pqv:P585 ?qv1 . ?qv1 wikibase:timeValue ?q585 ; wikibase:timePrecision ?q585p . }
+  OPTIONAL { ?stmt pqv:P580 ?qv2 . ?qv2 wikibase:timeValue ?q580 ; wikibase:timePrecision ?q580p . }
+  OPTIONAL { ?stmt pqv:P582 ?qv3 . ?qv3 wikibase:timeValue ?q582 ; wikibase:timePrecision ?q582p . }
+  OPTIONAL { ?item p:P585 ?s_i585 . ?s_i585 a wikibase:BestRank ; psv:P585 ?iv1 .
+             ?iv1 wikibase:timeValue ?i585 ; wikibase:timePrecision ?i585p . }
+  OPTIONAL { ?item p:P580 ?s_i580 . ?s_i580 a wikibase:BestRank ; psv:P580 ?iv2 .
+             ?iv2 wikibase:timeValue ?i580 ; wikibase:timePrecision ?i580p . }
+  OPTIONAL { ?item p:P582 ?s_i582 . ?s_i582 a wikibase:BestRank ; psv:P582 ?iv3 .
+             ?iv3 wikibase:timeValue ?i582 ; wikibase:timePrecision ?i582p . }
+  OPTIONAL { ?item p:P571 ?s_i571 . ?s_i571 a wikibase:BestRank ; psv:P571 ?iv4 .
+             ?iv4 wikibase:timeValue ?i571 ; wikibase:timePrecision ?i571p . }
+  OPTIONAL { ?item rdfs:label ?l_de . FILTER(LANG(?l_de) = "de") }
+  OPTIONAL { ?item rdfs:label ?l_mul . FILTER(LANG(?l_mul) = "mul") }
+  OPTIONAL { ?item rdfs:label ?l_en . FILTER(LANG(?l_en) = "en") }
+  OPTIONAL { ?item schema:description ?d_de . FILTER(LANG(?d_de) = "de") }
+  OPTIONAL { ?item schema:description ?d_en . FILTER(LANG(?d_en) = "en") }
+  BIND(COALESCE(?l_de, ?l_mul, ?l_en) AS ?itemLabel)
+  BIND(COALESCE(?d_de, ?d_en) AS ?itemDescription)
+  OPTIONAL { ?dewiki schema:about ?item ; schema:isPartOf <https://de.wikipedia.org/> . }
+  OPTIONAL { ?enwiki schema:about ?item ; schema:isPartOf <https://en.wikipedia.org/> . }
+}

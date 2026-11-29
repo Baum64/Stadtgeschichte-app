@@ -1,0 +1,200 @@
+{
+ "head": {
+  "vars": [
+   "field",
+   "value",
+   "valueLabel",
+   "valueDescription",
+   "time",
+   "prec",
+   "dewiki",
+   "enwiki"
+  ]
+ },
+ "results": {
+  "bindings": [
+   {
+    "value": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q183"
+    },
+    "enwiki": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/Germany"
+    },
+    "dewiki": {
+     "type": "uri",
+     "value": "https://de.wikipedia.org/wiki/Deutschland"
+    },
+    "field": {
+     "type": "literal",
+     "value": "P17"
+    },
+    "valueLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Deutschland"
+    },
+    "valueDescription": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Staat in Mitteleuropa"
+    }
+   },
+   {
+    "value": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q661129"
+    },
+    "enwiki": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/History_of_Mainz"
+    },
+    "dewiki": {
+     "type": "uri",
+     "value": "https://de.wikipedia.org/wiki/Geschichte_der_Stadt_Mainz"
+    },
+    "field": {
+     "type": "literal",
+     "value": "P2184"
+    },
+    "valueLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Geschichte der Stadt Mainz"
+    },
+    "valueDescription": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Wikimedia-Geschichts-Artikel"
+    }
+   },
+   {
+    "value": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q23808350"
+    },
+    "enwiki": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/Timeline_of_Mainz"
+    },
+    "field": {
+     "type": "literal",
+     "value": "P2184"
+    },
+    "valueLabel": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "timeline of Mainz"
+    }
+   },
+   {
+    "value": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q1720"
+    },
+    "enwiki": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/Mainz"
+    },
+    "dewiki": {
+     "type": "uri",
+     "value": "https://de.wikipedia.org/wiki/Mainz"
+    },
+    "field": {
+     "type": "literal",
+     "value": "self"
+    },
+    "valueLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Mainz"
+    },
+    "valueDescription": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "kreisfreie Landeshauptstadt von Rheinland-Pfalz, Deutschland"
+    }
+   },
+   {
+    "value": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q1200"
+    },
+    "enwiki": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/Rhineland-Palatinate"
+    },
+    "dewiki": {
+     "type": "uri",
+     "value": "https://de.wikipedia.org/wiki/Rheinland-Pfalz"
+    },
+    "field": {
+     "type": "literal",
+     "value": "P131"
+    },
+    "valueLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Rheinland-Pfalz"
+    },
+    "valueDescription": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Land der Bundesrepublik Deutschland"
+    }
+   },
+   {
+    "value": {
+     "type": "literal",
+     "value": "Mainz"
+    },
+    "field": {
+     "type": "literal",
+     "value": "P373"
+    }
+   },
+   {
+    "value": {
+     "datatype": "http://www.opengis.net/ont/geosparql#wktLiteral",
+     "type": "literal",
+     "value": "Point(8.273611111 49.999444444)"
+    },
+    "field": {
+     "type": "literal",
+     "value": "P625"
+    }
+   },
+   {
+    "value": {
+     "type": "uri",
+     "value": "http://commons.wikimedia.org/wiki/Special:FilePath/Theodor-Heuss-Br%C3%BCcke%2C%201902231957%2C%20ako.jpg"
+    },
+    "field": {
+     "type": "literal",
+     "value": "P18"
+    }
+   },
+   {
+    "value": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/statement/Q1720-1848EE11-2D3F-4B69-B7F8-93749E2260E6"
+    },
+    "field": {
+     "type": "literal",
+     "value": "P571"
+    },
+    "time": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "-0011-01-01T00:00:00Z"
+    },
+    "prec": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "9"
+    }
+   }
+  ]
+ }
+}

@@ -1,0 +1,7 @@
+# Mindestversionen = mit diesen Versionen entwickelt und getestet (Python 3.11+, getestet mit 3.14)
+streamlit>=1.67.0
+requests>=2.34.2
+plotly>=7.2.0
+pandas>=3.1.1
+streamlit-vis-timeline>=0.3.0
+pytest>=9.2.0
