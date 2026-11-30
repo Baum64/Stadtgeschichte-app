@@ -1,0 +1,27 @@
+# Vorgängersiedlungen der Orte in {values} (antike Städte, Römerlager …):
+# P1365 "ersetzt" / P155 "Vorgänger" am Ort, oder umgekehrt P1366 "ersetzt durch" /
+# P156 "Nachfolger" am Vorgänger. Nur menschliche Siedlungen (P31/P279* Q486972), damit
+# Verwaltungseinheiten wie "Reichsgau Wien" oder "Vilâyet Konstantinopel" herausfallen.
+# Die App folgt der Kette mehrstufig (Istanbul -> Konstantinopel -> Byzantion).
+SELECT ?city ?pre ?preLabel ?preDescription ?inc ?incp ?dis ?disp ?dewiki ?enwiki ?trwiki WHERE {
+  VALUES ?city { {values} }
+  { ?city wdt:P1365|wdt:P155 ?pre . } UNION { ?pre wdt:P1366|wdt:P156 ?city . }
+  FILTER(?pre != ?city)
+  FILTER EXISTS { ?pre wdt:P31/wdt:P279* wd:Q486972 . }
+  OPTIONAL { ?pre p:P571 ?s1 . ?s1 a wikibase:BestRank ; psv:P571 ?v1 .
+             ?v1 wikibase:timeValue ?inc ; wikibase:timePrecision ?incp . }
+  OPTIONAL { ?pre p:P576 ?s2 . ?s2 a wikibase:BestRank ; psv:P576 ?v2 .
+             ?v2 wikibase:timeValue ?dis ; wikibase:timePrecision ?disp . }
+  OPTIONAL { ?pre rdfs:label ?l_de . FILTER(LANG(?l_de) = "de") }
+  OPTIONAL { ?pre rdfs:label ?l_mul . FILTER(LANG(?l_mul) = "mul") }
+  OPTIONAL { ?pre rdfs:label ?l_en . FILTER(LANG(?l_en) = "en") }
+  OPTIONAL { ?pre rdfs:label ?l_tr . FILTER(LANG(?l_tr) = "tr") }
+  OPTIONAL { ?pre schema:description ?d_de . FILTER(LANG(?d_de) = "de") }
+  OPTIONAL { ?pre schema:description ?d_en . FILTER(LANG(?d_en) = "en") }
+  OPTIONAL { ?pre schema:description ?d_tr . FILTER(LANG(?d_tr) = "tr") }
+  BIND(COALESCE(?l_de, ?l_mul, ?l_en, ?l_tr) AS ?preLabel)
+  BIND(COALESCE(?d_de, ?d_en, ?d_tr) AS ?preDescription)
+  OPTIONAL { ?dewiki schema:about ?pre ; schema:isPartOf <https://de.wikipedia.org/> . }
+  OPTIONAL { ?enwiki schema:about ?pre ; schema:isPartOf <https://en.wikipedia.org/> . }
+  OPTIONAL { ?trwiki schema:about ?pre ; schema:isPartOf <https://tr.wikipedia.org/> . }
+}

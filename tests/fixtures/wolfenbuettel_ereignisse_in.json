@@ -24,65 +24,11 @@
    {
     "item": {
      "type": "uri",
-     "value": "http://www.wikidata.org/entity/Q1204049"
-    },
-    "type": {
-     "type": "uri",
-     "value": "http://www.wikidata.org/entity/Q1203964"
-    },
-    "typeLabel": {
-     "xml:lang": "de",
-     "type": "literal",
-     "value": "Deutsche Schwimmmeisterschaften"
-    },
-    "itemLabel": {
-     "xml:lang": "de",
-     "type": "literal",
-     "value": "Deutsche Schwimmmeisterschaften 1953"
-    },
-    "p585": {
-     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
-     "type": "literal",
-     "value": "1953-01-01T00:00:00Z"
-    },
-    "p585p": {
-     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
-     "type": "literal",
-     "value": "9"
-    },
-    "dewiki": {
-     "type": "uri",
-     "value": "https://de.wikipedia.org/wiki/Deutsche_Schwimmmeisterschaften_1953"
-    },
-    "p582": {
-     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
-     "type": "literal",
-     "value": "1953-01-01T00:00:00Z"
-    },
-    "p582p": {
-     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
-     "type": "literal",
-     "value": "9"
-    },
-    "p580": {
-     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
-     "type": "literal",
-     "value": "1953-01-01T00:00:00Z"
-    },
-    "p580p": {
-     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
-     "type": "literal",
-     "value": "9"
-    },
-    "sport": {
-     "type": "uri",
-     "value": "http://www.wikidata.org/entity/Q31920"
-    }
-   },
-   {
-    "item": {
-     "type": "uri",
      "value": "http://www.wikidata.org/entity/Q10671411"
+    },
+    "enwiki": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/Battle_of_Wolfenb%C3%BCttel"
     },
     "type": {
      "type": "uri",
@@ -107,10 +53,6 @@
      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
      "type": "literal",
      "value": "11"
-    },
-    "enwiki": {
-     "type": "uri",
-     "value": "https://en.wikipedia.org/wiki/Battle_of_Wolfenb%C3%BCttel"
     },
     "itemDescription": {
      "xml:lang": "de",
@@ -242,6 +184,10 @@
      "type": "literal",
      "value": "Sixth Congress of the International Association for Neo-Latin Studies"
     },
+    "series": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q124738553"
+    },
     "p582": {
      "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
      "type": "literal",
@@ -261,10 +207,6 @@
      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
      "type": "literal",
      "value": "9"
-    },
-    "series": {
-     "type": "uri",
-     "value": "http://www.wikidata.org/entity/Q124738553"
     }
    },
    {
@@ -286,6 +228,10 @@
      "type": "literal",
      "value": "Sixth Congress of the International Association for Neo-Latin Studies"
     },
+    "series": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q124738553"
+    },
     "p582": {
      "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
      "type": "literal",
@@ -305,10 +251,6 @@
      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
      "type": "literal",
      "value": "9"
-    },
-    "series": {
-     "type": "uri",
-     "value": "http://www.wikidata.org/entity/Q124738553"
     }
    },
    {

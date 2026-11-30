@@ -1,0 +1,567 @@
+{
+ "head": {
+  "vars": [
+   "item",
+   "itemLabel",
+   "itemDescription",
+   "type",
+   "typeLabel",
+   "p571",
+   "p571p",
+   "p576",
+   "p576p",
+   "dewiki",
+   "enwiki",
+   "trwiki",
+   "europeana",
+   "ddbPerson",
+   "ddbOrg"
+  ]
+ },
+ "results": {
+  "bindings": [
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q125537020"
+    },
+    "type": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q41176"
+    },
+    "p571": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1960-01-01T00:00:00Z"
+    },
+    "p571p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "9"
+    },
+    "typeLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Gebäude"
+    },
+    "itemLabel": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "Çiçek Apartmanı"
+    },
+    "itemDescription": {
+     "xml:lang": "tr",
+     "type": "literal",
+     "value": "Antakya'da apartman"
+    },
+    "p576": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "2023-01-01T00:00:00Z"
+    },
+    "p576p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "9"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q135919580"
+    },
+    "type": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q327333"
+    },
+    "p571": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "2019-01-01T00:00:00Z"
+    },
+    "p571p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "9"
+    },
+    "typeLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Behörde"
+    },
+    "itemLabel": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "Hatay Regional Directorate of the Conservation Board of Cultural Assets"
+    },
+    "itemDescription": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "public institution in Turkey"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q135919580"
+    },
+    "type": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q135919637"
+    },
+    "p571": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "2019-01-01T00:00:00Z"
+    },
+    "p571p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "9"
+    },
+    "typeLabel": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "Council for the Conservation of Cultural Heritage"
+    },
+    "itemLabel": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "Hatay Regional Directorate of the Conservation Board of Cultural Assets"
+    },
+    "itemDescription": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "public institution in Turkey"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q139554287"
+    },
+    "type": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q12323"
+    },
+    "p571": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "0555-01-01T00:00:00Z"
+    },
+    "p571p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "9"
+    },
+    "typeLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Staudamm"
+    },
+    "itemLabel": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "Iron Gate"
+    },
+    "itemDescription": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "dam in Antakya, Turkey"
+    },
+    "enwiki": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/Iron_Gate_(Antioch)"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q1430806"
+    },
+    "trwiki": {
+     "type": "uri",
+     "value": "https://tr.wikipedia.org/wiki/Hatay_Havaliman%C4%B1"
+    },
+    "enwiki": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/Hatay_Airport"
+    },
+    "dewiki": {
+     "type": "uri",
+     "value": "https://de.wikipedia.org/wiki/Flughafen_Hatay"
+    },
+    "type": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q1248784"
+    },
+    "p571": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "2007-01-01T00:00:00Z"
+    },
+    "p571p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "9"
+    },
+    "typeLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Flughafen"
+    },
+    "itemLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Flughafen Hatay"
+    },
+    "itemDescription": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Flughafen in Hatay, Türkei"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q1430806"
+    },
+    "trwiki": {
+     "type": "uri",
+     "value": "https://tr.wikipedia.org/wiki/Hatay_Havaliman%C4%B1"
+    },
+    "enwiki": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/Hatay_Airport"
+    },
+    "dewiki": {
+     "type": "uri",
+     "value": "https://de.wikipedia.org/wiki/Flughafen_Hatay"
+    },
+    "type": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q94993988"
+    },
+    "p571": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "2007-01-01T00:00:00Z"
+    },
+    "p571p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "9"
+    },
+    "typeLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Verkehrslandeplatz"
+    },
+    "itemLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Flughafen Hatay"
+    },
+    "itemDescription": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Flughafen in Hatay, Türkei"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q6064113"
+    },
+    "trwiki": {
+     "type": "uri",
+     "value": "https://tr.wikipedia.org/wiki/Habib-i_Neccar_Camii"
+    },
+    "enwiki": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/Habib-i_Nejjar_Mosque"
+    },
+    "type": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q32815"
+    },
+    "p571": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "0638-01-01T00:00:00Z"
+    },
+    "p571p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "9"
+    },
+    "typeLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Moschee"
+    },
+    "itemLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Habib-i-Neccar-Moschee"
+    },
+    "itemDescription": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Moschee in der Türkei"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q107540426"
+    },
+    "trwiki": {
+     "type": "uri",
+     "value": "https://tr.wikipedia.org/wiki/Yeni_Hatay_Stadyumu"
+    },
+    "enwiki": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/New_Hatay_Stadium"
+    },
+    "dewiki": {
+     "type": "uri",
+     "value": "https://de.wikipedia.org/wiki/Yeni_Hatay_Stadyumu"
+    },
+    "type": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q1154710"
+    },
+    "p571": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "2021-06-25T00:00:00Z"
+    },
+    "p571p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "11"
+    },
+    "typeLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Fußballstadion"
+    },
+    "itemLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Yeni Hatay Stadyumu"
+    },
+    "itemDescription": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Fußballstadion in Antakya, Türkei"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q116860730"
+    },
+    "trwiki": {
+     "type": "uri",
+     "value": "https://tr.wikipedia.org/wiki/Hatay_Devleti_Millet_Meclisi_Binas%C4%B1"
+    },
+    "enwiki": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/Hatay_State_Assembly_Building"
+    },
+    "type": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q41176"
+    },
+    "p571": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1927-01-01T00:00:00Z"
+    },
+    "p571p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "9"
+    },
+    "typeLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Gebäude"
+    },
+    "itemLabel": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "Hatay State Assembly Building"
+    },
+    "itemDescription": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "destroyed building in Antakya, Turkey"
+    },
+    "p576": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "2023-01-01T00:00:00Z"
+    },
+    "p576p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "9"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q200441"
+    },
+    "trwiki": {
+     "type": "uri",
+     "value": "https://tr.wikipedia.org/wiki/Antakya_(antik_kent)"
+    },
+    "enwiki": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/Antioch"
+    },
+    "dewiki": {
+     "type": "uri",
+     "value": "https://de.wikipedia.org/wiki/Antiochia_am_Orontes"
+    },
+    "type": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q15661340"
+    },
+    "p571": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "-0299-05-01T00:00:00Z"
+    },
+    "p571p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "10"
+    },
+    "typeLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "historische Stadt"
+    },
+    "itemLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Antiochia am Orontes"
+    },
+    "itemDescription": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Stadt im antiken Syrien (heute Türkei)"
+    },
+    "p576": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1268-01-01T00:00:00Z"
+    },
+    "p576p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "9"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q636888"
+    },
+    "trwiki": {
+     "type": "uri",
+     "value": "https://tr.wikipedia.org/wiki/Hatay_Arkeoloji_M%C3%BCzesi"
+    },
+    "enwiki": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/Hatay_Archaeology_Museum"
+    },
+    "dewiki": {
+     "type": "uri",
+     "value": "https://de.wikipedia.org/wiki/Arch%C3%A4ologisches_Museum_Antakya"
+    },
+    "type": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q33506"
+    },
+    "p571": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1948-07-23T00:00:00Z"
+    },
+    "p571p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "11"
+    },
+    "typeLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Museum"
+    },
+    "itemLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Archäologisches Museum Antakya"
+    },
+    "itemDescription": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "archäologisches Museum in der Türkei"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q636888"
+    },
+    "trwiki": {
+     "type": "uri",
+     "value": "https://tr.wikipedia.org/wiki/Hatay_Arkeoloji_M%C3%BCzesi"
+    },
+    "enwiki": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/Hatay_Archaeology_Museum"
+    },
+    "dewiki": {
+     "type": "uri",
+     "value": "https://de.wikipedia.org/wiki/Arch%C3%A4ologisches_Museum_Antakya"
+    },
+    "type": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q3329412"
+    },
+    "p571": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1948-07-23T00:00:00Z"
+    },
+    "p571p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "11"
+    },
+    "typeLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "archäologisches Museum"
+    },
+    "itemLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Archäologisches Museum Antakya"
+    },
+    "itemDescription": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "archäologisches Museum in der Türkei"
+    }
+   }
+  ]
+ }
+}

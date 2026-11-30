@@ -15,6 +15,7 @@ Jahre <= 0, z. B. ``1118-01-01`` oder ``-0011-01-01`` (= 12 v. Chr.).
 
 from __future__ import annotations
 
+import base64
 import datetime as _dt
 import html
 import math
@@ -293,18 +294,26 @@ def today_iso() -> str:
 # Eine spätere Quelle "Bilder" (Europeana, DDB, Commons) wird hier als weitere Spur
 # ergänzt; sie liefert normale Entry-Objekte mit group="bilder".
 GROUPS: dict[str, str] = {
+    "einwohner": "Einwohner",
+    "vorgaenger": "Vorgängersiedlungen",
     "zugehoerigkeit": "Zugehörigkeit",
     "buergermeister": "Bürgermeister",
     "personen": "Personen",
     "ereignisse": "Ereignisse",
+    "sport": "Sportereignisse",
     "bauwerke": "Bauwerke & Institutionen",
 }
+# Beschriftung der Spur im Zeitstrahl, wenn sie vom Titel abweicht (Untergruppe)
+LANE_LABELS: dict[str, str] = {"sport": "↳ Sport"}
 
 # Farben je Spur (vis.js-Inline-Styles und Plotly).
 GROUP_COLORS: dict[str, str] = {
+    "einwohner": "#2f7ab9",
+    "vorgaenger": "#8c6d46",
     "zugehoerigkeit": "#7b5ea7",
     "buergermeister": "#c0504d",
     "personen": "#c58a1f",
+    "sport": "#5b9bd5",
     "ereignisse": "#2f7ab9",
     "bauwerke": "#3f9b57",
 }
@@ -339,6 +348,8 @@ class Entry:
     links: tuple[tuple[str, str], ...] = ()
     # Bekanntheit (Personen: Zahl der Wikipedia-Sprachversionen), zum Auswählen der Top N
     weight: int = 0
+    # QID der Vorgängersiedlung, aus deren Daten der Eintrag stammt ("" = die Stadt selbst)
+    source: str = ""
 
     def link(self, *names: str) -> str:
         """Erste URL unter einem der Namen, sonst ""."""
@@ -399,6 +410,7 @@ def make_entry(
     type_label: str = "",
     has_wikipedia: bool = False,
     links: tuple[tuple[str, str], ...] = (),
+    source: str = "",
 ) -> Entry | None:
     """Baut einen Eintrag aus Zeitpunkt oder Beginn/Ende.
 
@@ -411,7 +423,7 @@ def make_entry(
     common = dict(
         id=id, label=label, description=description, kind=kind, group=group,
         wiki_url=wiki_url, wikidata_url=wikidata_url, qid=qid,
-        type_label=type_label, has_wikipedia=has_wikipedia, links=tuple(links),
+        type_label=type_label, has_wikipedia=has_wikipedia, links=tuple(links), source=source,
     )
     if start is not None:
         s0, s1, s_label = start.interval()
@@ -457,6 +469,8 @@ class CityInfo:
     history_url: str = ""
     history_label: str = ""
     links: tuple[tuple[str, str], ...] = ()  # Europeana/DDB, siehe wikidata.archive_links
+    # Vorgängersiedlungen als (qid, Label, Wikipedia-URL, Datumstext)
+    predecessors: list[tuple[str, str, str, str]] = field(default_factory=list)
 
     @property
     def wikidata_url(self) -> str:
@@ -592,7 +606,7 @@ def merge_duplicates(entries: list[Entry]) -> list[Entry]:
     seen: set[tuple] = set()
     out: list[Entry] = []
     for e in entries:
-        if e.group in ("ereignisse", "bauwerke") and e.qid and e.kind != "stadt":
+        if e.group in ("ereignisse", "sport", "bauwerke") and e.qid and e.kind != "stadt":
             key: tuple = ("item", e.qid)
         else:
             key = (e.group, e.qid or e.id, e.start, e.end, e.label)
@@ -683,10 +697,92 @@ def _wiki_badge(e: Entry) -> str:
     )
 
 
-def vis_groups(entries: list[Entry]) -> list[dict]:
-    present = {e.group for e in entries}
+POPULATION_ITEM_ID = "einwohner"
+POPULATION_CLASS = "stadt-einwohnerkurve"
+
+
+def year_to_ms(year: float) -> int:
+    """Jahreszahl mit Bruchteil (wie in ``Timeline.population``) in ms seit 1970."""
+    y = math.floor(year)
+    length = 366 if is_leap(y) else 365
+    return int((days_from_civil(y, 1, 1) + (year - y) * length) * MS_PER_DAY)
+
+
+def _num_de(n: int) -> str:
+    return f"{n:,}".replace(",", ".")
+
+
+def vis_population_item(population: list[tuple[float, int, str]], height_px: int = 72) -> dict | None:
+    """Einwohnerkurve als Eintrag in der eigenen Spur "Einwohner".
+
+    Der Eintrag reicht vom ersten bis zum letzten Stichtag; die Kurve ist ein SVG-Hintergrund
+    mit ``preserveAspectRatio="none"`` über die volle Breite. Beim Zoomen und Verschieben
+    dehnt vis den Eintrag mit der Zeitachse, also bleibt die Kurve exakt auf den richtigen
+    Jahren. Linienstärke und Messpunkte verzerren dank ``vector-effect: non-scaling-stroke``
+    nicht. Y-Achse von 0 bis knapp über dem Höchstwert; die Werte stehen im Tooltip.
+    """
+    if not population:
+        return None
+    xs, ys = [p[0] for p in population], [p[1] for p in population]
+    vmax = max(ys) or 1
+    color = GROUP_COLORS["einwohner"]
+    lines = [f"{label}: {_num_de(v)}" for _, v, label in population]
+    if len(lines) > 25:
+        lines = lines[:12] + ["…"] + lines[-12:]
+    title = "<b>Einwohner</b> (Wikidata, P1082)<br>" + "<br>".join(html.escape(x) for x in lines)
+    title += "<br><span style='color:#777'>Linie: monotone kubische Interpolation · Klick: Details</span>"
+    summary = f"Einwohner · max. {_num_de(max(ys))}"
+    if len(population) == 1:
+        return {"id": POPULATION_ITEM_ID, "group": "einwohner", "type": "point", "start": year_to_ms(xs[0]),
+                "content": f"Einwohner: {_num_de(ys[0])} ({html.escape(population[0][2])})", "title": title,
+                "style": "color:#222;" + COMPACT_STYLE}
+    try:
+        cx, cy = cubic_interpolate(xs, ys, points=400)
+    except ValueError:
+        cx, cy = xs, ys
+    x0, x1 = xs[0], xs[-1]
+
+    def pt(x, y):
+        return f"{(x - x0) / (x1 - x0) * 1000:.2f},{100 - y / vmax * 92:.2f}"
+
+    line = "M" + " L".join(pt(x, y) for x, y in zip(cx, cy))
+    area = line + " L1000,100 L0,100 Z"
+    dots = "".join(
+        f'<path d="M{pt(x, y)} l0,0" stroke="{color}" stroke-width="6" stroke-linecap="round" '
+        f'vector-effect="non-scaling-stroke"/>' for x, y in zip(xs, ys)
+    )
+    svg = (
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 100" preserveAspectRatio="none">'
+        f'<path d="{area}" fill="{_rgba(color, 0.15)}"/>'
+        f'<path d="{line}" fill="none" stroke="{color}" stroke-width="2" vector-effect="non-scaling-stroke"/>'
+        f"{dots}</svg>"
+    )
+    b64 = base64.b64encode(svg.encode()).decode()
+    # Die Kurve kommt als CSS-Regel über eine Klasse, nicht als Inline-Style: vis zerlegt
+    # Inline-Styles an ":" und ";" (auch bei jedem Neuzeichnen, z. B. beim Auswählen), und
+    # eine Daten-URL enthält beides. Das <style>-Element im Inhalt setzt vis per innerHTML.
+    css = (f".vis-item.{POPULATION_CLASS}{{background:url(data:image/svg+xml;base64,{b64}) "
+           "no-repeat 0 0 / 100% 100% !important;}")
+    return {
+        "id": POPULATION_ITEM_ID,
+        "group": "einwohner",
+        "type": "range",
+        "start": year_to_ms(x0),
+        "end": year_to_ms(x1),
+        "className": POPULATION_CLASS,
+        "content": (f"<style>{css}</style>"
+                    f"<span style='background-color:rgba(255,255,255,0.75); padding:0 2px'>{summary}</span>"),
+        "title": title,
+        "style": (f"height:{height_px}px; border:1px solid {_rgba(color, 0.35)}; color:#123;"
+                  " font-size:11px; line-height:11px;"),
+    }
+
+
+def vis_groups(entries: list[Entry], extra: tuple[str, ...] = ()) -> list[dict]:
+    """Spuren in fester Reihenfolge; ``extra`` für Spuren ohne Entry (z. B. "einwohner")."""
+    present = {e.group for e in entries} | set(extra)
     return [
-        {"id": gid, "content": title, "order": i}
+        {"id": gid, "content": LANE_LABELS.get(gid, title), "order": i}
         for i, (gid, title) in enumerate(GROUPS.items())
         if gid in present
     ]

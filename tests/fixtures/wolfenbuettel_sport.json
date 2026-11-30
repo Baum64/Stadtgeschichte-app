@@ -1,0 +1,84 @@
+{
+ "head": {
+  "vars": [
+   "item",
+   "itemLabel",
+   "itemDescription",
+   "type",
+   "typeLabel",
+   "p585",
+   "p585p",
+   "p580",
+   "p580p",
+   "p582",
+   "p582p",
+   "dewiki",
+   "enwiki",
+   "trwiki",
+   "sport",
+   "series"
+  ]
+ },
+ "results": {
+  "bindings": [
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q1204049"
+    },
+    "dewiki": {
+     "type": "uri",
+     "value": "https://de.wikipedia.org/wiki/Deutsche_Schwimmmeisterschaften_1953"
+    },
+    "type": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q1203964"
+    },
+    "p582": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1953-01-01T00:00:00Z"
+    },
+    "p582p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "9"
+    },
+    "p580": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1953-01-01T00:00:00Z"
+    },
+    "p580p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "9"
+    },
+    "p585": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1953-01-01T00:00:00Z"
+    },
+    "p585p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "9"
+    },
+    "typeLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Deutsche Schwimmmeisterschaften"
+    },
+    "itemLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Deutsche Schwimmmeisterschaften 1953"
+    },
+    "sport": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q31920"
+    }
+   }
+  ]
+ }
+}

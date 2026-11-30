@@ -1,0 +1,6277 @@
+{
+ "head": {
+  "vars": [
+   "item",
+   "itemLabel",
+   "itemDescription",
+   "type",
+   "typeLabel",
+   "p585",
+   "p585p",
+   "p580",
+   "p580p",
+   "p582",
+   "p582p",
+   "dewiki",
+   "enwiki",
+   "trwiki",
+   "sport",
+   "series"
+  ]
+ },
+ "results": {
+  "bindings": [
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q3676437"
+    },
+    "trwiki": {
+     "type": "uri",
+     "value": "https://tr.wikipedia.org/wiki/1971_Akdeniz_Oyunlar%C4%B1%27nda_bisiklet"
+    },
+    "type": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q51031626"
+    },
+    "p585": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1971-01-01T00:00:00Z"
+    },
+    "p585p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "9"
+    },
+    "typeLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Sportart bei einer Multisport-Veranstaltung"
+    },
+    "itemLabel": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "cycling at the 1971 Mediterranean Games"
+    },
+    "sport": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q2215841"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q4312311"
+    },
+    "trwiki": {
+     "type": "uri",
+     "value": "https://tr.wikipedia.org/wiki/1971_Akdeniz_Oyunlar%C4%B1%27nda_sutopu"
+    },
+    "type": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q51031626"
+    },
+    "p585": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1971-01-01T00:00:00Z"
+    },
+    "p585p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "9"
+    },
+    "typeLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Sportart bei einer Multisport-Veranstaltung"
+    },
+    "itemLabel": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "water polo at the 1971 Mediterranean Games"
+    },
+    "sport": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q7707"
+    },
+    "enwiki": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/Water_polo_at_the_1971_Mediterranean_Games"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q4786068"
+    },
+    "trwiki": {
+     "type": "uri",
+     "value": "https://tr.wikipedia.org/wiki/2005_D%C3%BCnya_%C3%9Cniversite_Yaz_Oyunlar%C4%B1%27nda_ok%C3%A7uluk"
+    },
+    "type": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q51031626"
+    },
+    "p585": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "2005-01-01T00:00:00Z"
+    },
+    "p585p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "9"
+    },
+    "typeLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Sportart bei einer Multisport-Veranstaltung"
+    },
+    "itemLabel": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "archery at the 2005 Summer Universiade"
+    },
+    "sport": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q108429"
+    },
+    "enwiki": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/Archery_at_the_2005_Summer_Universiade"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q5743976"
+    },
+    "trwiki": {
+     "type": "uri",
+     "value": "https://tr.wikipedia.org/wiki/2007_D%C3%BCnya_Salon_Ok%C3%A7uluk_%C5%9Eampiyonas%C4%B1"
+    },
+    "type": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q27020041"
+    },
+    "p585": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "2007-01-01T00:00:00Z"
+    },
+    "p585p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "9"
+    },
+    "typeLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Sportsaison"
+    },
+    "itemLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Hallenweltmeisterschaften im Bogenschießen 2007"
+    },
+    "sport": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q108429"
+    },
+    "enwiki": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/2007_World_Indoor_Archery_Championships"
+    },
+    "dewiki": {
+     "type": "uri",
+     "value": "https://de.wikipedia.org/wiki/Hallenweltmeisterschaften_im_Bogenschie%C3%9Fen_2007"
+    },
+    "p580": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "2007-03-13T00:00:00Z"
+    },
+    "p580p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "11"
+    },
+    "itemDescription": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Sportsaison"
+    },
+    "p582": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "2007-03-17T00:00:00Z"
+    },
+    "p582p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "11"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q5950121"
+    },
+    "trwiki": {
+     "type": "uri",
+     "value": "https://tr.wikipedia.org/wiki/%C4%B0slam_%C3%9Clkeleri_Spor_Oyunlar%C4%B1"
+    },
+    "type": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q44637051"
+    },
+    "p585": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1980-01-01T00:00:00Z"
+    },
+    "p585p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "9"
+    },
+    "typeLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "internationaler Wettbewerb"
+    },
+    "itemLabel": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "Islamic Games"
+    },
+    "sport": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q542"
+    },
+    "enwiki": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/Islamic_Games"
+    },
+    "p580": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1980-09-28T00:00:00Z"
+    },
+    "p580p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "11"
+    },
+    "itemDescription": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "Multi-sport event in Turkey (1980)"
+    },
+    "p582": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1980-10-05T00:00:00Z"
+    },
+    "p582p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "11"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q5950121"
+    },
+    "trwiki": {
+     "type": "uri",
+     "value": "https://tr.wikipedia.org/wiki/%C4%B0slam_%C3%9Clkeleri_Spor_Oyunlar%C4%B1"
+    },
+    "type": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q167170"
+    },
+    "p585": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1980-01-01T00:00:00Z"
+    },
+    "p585p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "9"
+    },
+    "typeLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Sportveranstaltung mit mehreren Disziplinen"
+    },
+    "itemLabel": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "Islamic Games"
+    },
+    "sport": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q542"
+    },
+    "enwiki": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/Islamic_Games"
+    },
+    "p580": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1980-09-28T00:00:00Z"
+    },
+    "p580p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "11"
+    },
+    "itemDescription": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "Multi-sport event in Turkey (1980)"
+    },
+    "p582": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1980-10-05T00:00:00Z"
+    },
+    "p582p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "11"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q5950121"
+    },
+    "trwiki": {
+     "type": "uri",
+     "value": "https://tr.wikipedia.org/wiki/%C4%B0slam_%C3%9Clkeleri_Spor_Oyunlar%C4%B1"
+    },
+    "type": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q44637051"
+    },
+    "p585": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1980-01-01T00:00:00Z"
+    },
+    "p585p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "9"
+    },
+    "typeLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "internationaler Wettbewerb"
+    },
+    "itemLabel": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "Islamic Games"
+    },
+    "sport": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q847"
+    },
+    "enwiki": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/Islamic_Games"
+    },
+    "p580": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1980-09-28T00:00:00Z"
+    },
+    "p580p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "11"
+    },
+    "itemDescription": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "Multi-sport event in Turkey (1980)"
+    },
+    "p582": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1980-10-05T00:00:00Z"
+    },
+    "p582p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "11"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q5950121"
+    },
+    "trwiki": {
+     "type": "uri",
+     "value": "https://tr.wikipedia.org/wiki/%C4%B0slam_%C3%9Clkeleri_Spor_Oyunlar%C4%B1"
+    },
+    "type": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q167170"
+    },
+    "p585": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1980-01-01T00:00:00Z"
+    },
+    "p585p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "9"
+    },
+    "typeLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Sportveranstaltung mit mehreren Disziplinen"
+    },
+    "itemLabel": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "Islamic Games"
+    },
+    "sport": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q847"
+    },
+    "enwiki": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/Islamic_Games"
+    },
+    "p580": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1980-09-28T00:00:00Z"
+    },
+    "p580p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "11"
+    },
+    "itemDescription": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "Multi-sport event in Turkey (1980)"
+    },
+    "p582": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1980-10-05T00:00:00Z"
+    },
+    "p582p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "11"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q5950121"
+    },
+    "trwiki": {
+     "type": "uri",
+     "value": "https://tr.wikipedia.org/wiki/%C4%B0slam_%C3%9Clkeleri_Spor_Oyunlar%C4%B1"
+    },
+    "type": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q44637051"
+    },
+    "p585": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1980-01-01T00:00:00Z"
+    },
+    "p585p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "9"
+    },
+    "typeLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "internationaler Wettbewerb"
+    },
+    "itemLabel": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "Islamic Games"
+    },
+    "sport": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q1734"
+    },
+    "enwiki": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/Islamic_Games"
+    },
+    "p580": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1980-09-28T00:00:00Z"
+    },
+    "p580p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "11"
+    },
+    "itemDescription": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "Multi-sport event in Turkey (1980)"
+    },
+    "p582": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1980-10-05T00:00:00Z"
+    },
+    "p582p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "11"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q5950121"
+    },
+    "trwiki": {
+     "type": "uri",
+     "value": "https://tr.wikipedia.org/wiki/%C4%B0slam_%C3%9Clkeleri_Spor_Oyunlar%C4%B1"
+    },
+    "type": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q167170"
+    },
+    "p585": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1980-01-01T00:00:00Z"
+    },
+    "p585p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "9"
+    },
+    "typeLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Sportveranstaltung mit mehreren Disziplinen"
+    },
+    "itemLabel": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "Islamic Games"
+    },
+    "sport": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q1734"
+    },
+    "enwiki": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/Islamic_Games"
+    },
+    "p580": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1980-09-28T00:00:00Z"
+    },
+    "p580p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "11"
+    },
+    "itemDescription": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "Multi-sport event in Turkey (1980)"
+    },
+    "p582": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1980-10-05T00:00:00Z"
+    },
+    "p582p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "11"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q5950121"
+    },
+    "trwiki": {
+     "type": "uri",
+     "value": "https://tr.wikipedia.org/wiki/%C4%B0slam_%C3%9Clkeleri_Spor_Oyunlar%C4%B1"
+    },
+    "type": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q44637051"
+    },
+    "p585": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1980-01-01T00:00:00Z"
+    },
+    "p585p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "9"
+    },
+    "typeLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "internationaler Wettbewerb"
+    },
+    "itemLabel": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "Islamic Games"
+    },
+    "sport": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q2736"
+    },
+    "enwiki": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/Islamic_Games"
+    },
+    "p580": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1980-09-28T00:00:00Z"
+    },
+    "p580p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "11"
+    },
+    "itemDescription": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "Multi-sport event in Turkey (1980)"
+    },
+    "p582": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1980-10-05T00:00:00Z"
+    },
+    "p582p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "11"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q5950121"
+    },
+    "trwiki": {
+     "type": "uri",
+     "value": "https://tr.wikipedia.org/wiki/%C4%B0slam_%C3%9Clkeleri_Spor_Oyunlar%C4%B1"
+    },
+    "type": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q167170"
+    },
+    "p585": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1980-01-01T00:00:00Z"
+    },
+    "p585p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "9"
+    },
+    "typeLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Sportveranstaltung mit mehreren Disziplinen"
+    },
+    "itemLabel": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "Islamic Games"
+    },
+    "sport": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q2736"
+    },
+    "enwiki": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/Islamic_Games"
+    },
+    "p580": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1980-09-28T00:00:00Z"
+    },
+    "p580p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "11"
+    },
+    "itemDescription": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "Multi-sport event in Turkey (1980)"
+    },
+    "p582": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1980-10-05T00:00:00Z"
+    },
+    "p582p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "11"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q5950121"
+    },
+    "trwiki": {
+     "type": "uri",
+     "value": "https://tr.wikipedia.org/wiki/%C4%B0slam_%C3%9Clkeleri_Spor_Oyunlar%C4%B1"
+    },
+    "type": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q44637051"
+    },
+    "p585": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1980-01-01T00:00:00Z"
+    },
+    "p585p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "9"
+    },
+    "typeLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "internationaler Wettbewerb"
+    },
+    "itemLabel": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "Islamic Games"
+    },
+    "sport": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q5372"
+    },
+    "enwiki": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/Islamic_Games"
+    },
+    "p580": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1980-09-28T00:00:00Z"
+    },
+    "p580p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "11"
+    },
+    "itemDescription": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "Multi-sport event in Turkey (1980)"
+    },
+    "p582": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1980-10-05T00:00:00Z"
+    },
+    "p582p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "11"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q5950121"
+    },
+    "trwiki": {
+     "type": "uri",
+     "value": "https://tr.wikipedia.org/wiki/%C4%B0slam_%C3%9Clkeleri_Spor_Oyunlar%C4%B1"
+    },
+    "type": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q167170"
+    },
+    "p585": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1980-01-01T00:00:00Z"
+    },
+    "p585p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "9"
+    },
+    "typeLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Sportveranstaltung mit mehreren Disziplinen"
+    },
+    "itemLabel": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "Islamic Games"
+    },
+    "sport": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q5372"
+    },
+    "enwiki": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/Islamic_Games"
+    },
+    "p580": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1980-09-28T00:00:00Z"
+    },
+    "p580p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "11"
+    },
+    "itemDescription": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "Multi-sport event in Turkey (1980)"
+    },
+    "p582": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1980-10-05T00:00:00Z"
+    },
+    "p582p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "11"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q5950121"
+    },
+    "trwiki": {
+     "type": "uri",
+     "value": "https://tr.wikipedia.org/wiki/%C4%B0slam_%C3%9Clkeleri_Spor_Oyunlar%C4%B1"
+    },
+    "type": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q44637051"
+    },
+    "p585": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1980-01-01T00:00:00Z"
+    },
+    "p585p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "9"
+    },
+    "typeLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "internationaler Wettbewerb"
+    },
+    "itemLabel": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "Islamic Games"
+    },
+    "sport": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q31920"
+    },
+    "enwiki": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/Islamic_Games"
+    },
+    "p580": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1980-09-28T00:00:00Z"
+    },
+    "p580p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "11"
+    },
+    "itemDescription": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "Multi-sport event in Turkey (1980)"
+    },
+    "p582": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1980-10-05T00:00:00Z"
+    },
+    "p582p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "11"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q5950121"
+    },
+    "trwiki": {
+     "type": "uri",
+     "value": "https://tr.wikipedia.org/wiki/%C4%B0slam_%C3%9Clkeleri_Spor_Oyunlar%C4%B1"
+    },
+    "type": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q167170"
+    },
+    "p585": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1980-01-01T00:00:00Z"
+    },
+    "p585p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "9"
+    },
+    "typeLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Sportveranstaltung mit mehreren Disziplinen"
+    },
+    "itemLabel": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "Islamic Games"
+    },
+    "sport": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q31920"
+    },
+    "enwiki": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/Islamic_Games"
+    },
+    "p580": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1980-09-28T00:00:00Z"
+    },
+    "p580p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "11"
+    },
+    "itemDescription": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "Multi-sport event in Turkey (1980)"
+    },
+    "p582": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1980-10-05T00:00:00Z"
+    },
+    "p582p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "11"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q5950121"
+    },
+    "trwiki": {
+     "type": "uri",
+     "value": "https://tr.wikipedia.org/wiki/%C4%B0slam_%C3%9Clkeleri_Spor_Oyunlar%C4%B1"
+    },
+    "type": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q44637051"
+    },
+    "p585": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1980-01-01T00:00:00Z"
+    },
+    "p585p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "9"
+    },
+    "typeLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "internationaler Wettbewerb"
+    },
+    "itemLabel": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "Islamic Games"
+    },
+    "sport": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q42486"
+    },
+    "enwiki": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/Islamic_Games"
+    },
+    "p580": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1980-09-28T00:00:00Z"
+    },
+    "p580p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "11"
+    },
+    "itemDescription": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "Multi-sport event in Turkey (1980)"
+    },
+    "p582": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1980-10-05T00:00:00Z"
+    },
+    "p582p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "11"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q5950121"
+    },
+    "trwiki": {
+     "type": "uri",
+     "value": "https://tr.wikipedia.org/wiki/%C4%B0slam_%C3%9Clkeleri_Spor_Oyunlar%C4%B1"
+    },
+    "type": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q167170"
+    },
+    "p585": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1980-01-01T00:00:00Z"
+    },
+    "p585p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "9"
+    },
+    "typeLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Sportveranstaltung mit mehreren Disziplinen"
+    },
+    "itemLabel": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "Islamic Games"
+    },
+    "sport": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q42486"
+    },
+    "enwiki": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/Islamic_Games"
+    },
+    "p580": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1980-09-28T00:00:00Z"
+    },
+    "p580p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "11"
+    },
+    "itemDescription": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "Multi-sport event in Turkey (1980)"
+    },
+    "p582": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1980-10-05T00:00:00Z"
+    },
+    "p582p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "11"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q6102579"
+    },
+    "trwiki": {
+     "type": "uri",
+     "value": "https://tr.wikipedia.org/wiki/2008-09_Erkekler_T%C3%BCrkiye_Kupas%C4%B1_(basketbol)"
+    },
+    "type": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q27020041"
+    },
+    "typeLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Sportsaison"
+    },
+    "itemLabel": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "2008–09 Turkish Basketball Cup"
+    },
+    "sport": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q5372"
+    },
+    "p580": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "2008-10-03T00:00:00Z"
+    },
+    "p580p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "11"
+    },
+    "p582": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "2009-02-22T00:00:00Z"
+    },
+    "p582p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "11"
+    },
+    "series": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q2352567"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q7674795"
+    },
+    "trwiki": {
+     "type": "uri",
+     "value": "https://tr.wikipedia.org/wiki/2005_D%C3%BCnya_%C3%9Cniversite_Yaz_Oyunlar%C4%B1%27nda_tekvando"
+    },
+    "type": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q51031626"
+    },
+    "p585": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "2005-01-01T00:00:00Z"
+    },
+    "p585p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "9"
+    },
+    "typeLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Sportart bei einer Multisport-Veranstaltung"
+    },
+    "itemLabel": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "taekwondo at the 2005 Summer Universiade"
+    },
+    "sport": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q36389"
+    },
+    "enwiki": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/Taekwondo_at_the_2005_Summer_Universiade"
+    },
+    "itemDescription": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "taekwondo competition"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q7973657"
+    },
+    "trwiki": {
+     "type": "uri",
+     "value": "https://tr.wikipedia.org/wiki/2005_D%C3%BCnya_%C3%9Cniversite_Yaz_Oyunlar%C4%B1%27nda_sutopu"
+    },
+    "type": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q27020041"
+    },
+    "p585": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "2005-01-01T00:00:00Z"
+    },
+    "p585p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "9"
+    },
+    "typeLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Sportsaison"
+    },
+    "itemLabel": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "water polo at the 2005 Summer Universiade"
+    },
+    "sport": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q7707"
+    },
+    "enwiki": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/Water_polo_at_the_2005_Summer_Universiade"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q7973657"
+    },
+    "trwiki": {
+     "type": "uri",
+     "value": "https://tr.wikipedia.org/wiki/2005_D%C3%BCnya_%C3%9Cniversite_Yaz_Oyunlar%C4%B1%27nda_sutopu"
+    },
+    "type": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q51031626"
+    },
+    "p585": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "2005-01-01T00:00:00Z"
+    },
+    "p585p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "9"
+    },
+    "typeLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Sportart bei einer Multisport-Veranstaltung"
+    },
+    "itemLabel": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "water polo at the 2005 Summer Universiade"
+    },
+    "sport": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q7707"
+    },
+    "enwiki": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/Water_polo_at_the_2005_Summer_Universiade"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q18420688"
+    },
+    "trwiki": {
+     "type": "uri",
+     "value": "https://tr.wikipedia.org/wiki/1971_Akdeniz_Oyunlar%C4%B1%27nda_yelken"
+    },
+    "type": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q51031626"
+    },
+    "p585": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1971-01-01T00:00:00Z"
+    },
+    "p585p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "9"
+    },
+    "typeLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Sportart bei einer Multisport-Veranstaltung"
+    },
+    "itemLabel": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "sailing at the 1971 Mediterranean Games"
+    },
+    "sport": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q14085739"
+    },
+    "enwiki": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/Sailing_at_the_1971_Mediterranean_Games"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q110794913"
+    },
+    "trwiki": {
+     "type": "uri",
+     "value": "https://tr.wikipedia.org/wiki/1986_Ya%C5%9Far_Do%C4%9Fu_Turnuvas%C4%B1"
+    },
+    "type": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q27020041"
+    },
+    "p585": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1986-09-01T00:00:00Z"
+    },
+    "p585p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "10"
+    },
+    "typeLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Sportsaison"
+    },
+    "itemLabel": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "1986 Yasar Dogu Tournament"
+    },
+    "sport": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q327223"
+    },
+    "enwiki": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/1986_Yasar_Dogu_Tournament"
+    },
+    "itemDescription": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "wrestling event"
+    },
+    "series": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q118928452"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q588277"
+    },
+    "enwiki": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/2012_T%C3%BCrk_Telecom_%C4%B0zmir_Cup"
+    },
+    "dewiki": {
+     "type": "uri",
+     "value": "https://de.wikipedia.org/wiki/%C4%B0zmir_Cup_2012"
+    },
+    "type": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q3805025"
+    },
+    "p580": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "2012-09-17T00:00:00Z"
+    },
+    "p580p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "11"
+    },
+    "p585": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "2012-01-01T00:00:00Z"
+    },
+    "p585p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "9"
+    },
+    "typeLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "ATP Challenger Izmir"
+    },
+    "itemLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "İzmir Cup 2012"
+    },
+    "itemDescription": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Tennisturnier"
+    },
+    "sport": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q847"
+    },
+    "p582": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "2012-09-23T00:00:00Z"
+    },
+    "p582p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "11"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q588277"
+    },
+    "enwiki": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/2012_T%C3%BCrk_Telecom_%C4%B0zmir_Cup"
+    },
+    "dewiki": {
+     "type": "uri",
+     "value": "https://de.wikipedia.org/wiki/%C4%B0zmir_Cup_2012"
+    },
+    "type": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q47345468"
+    },
+    "p580": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "2012-09-17T00:00:00Z"
+    },
+    "p580p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "11"
+    },
+    "p585": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "2012-01-01T00:00:00Z"
+    },
+    "p585p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "9"
+    },
+    "typeLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Tennisturnierauflage"
+    },
+    "itemLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "İzmir Cup 2012"
+    },
+    "itemDescription": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Tennisturnier"
+    },
+    "sport": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q847"
+    },
+    "p582": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "2012-09-23T00:00:00Z"
+    },
+    "p582p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "11"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q3892601"
+    },
+    "type": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q27020041"
+    },
+    "p580": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1971-10-01T00:00:00Z"
+    },
+    "p580p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "10"
+    },
+    "typeLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Sportsaison"
+    },
+    "itemLabel": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "volleyball at the 1971 Mediterranean Games – men's tournament"
+    },
+    "sport": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q1734"
+    },
+    "p582": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1971-10-01T00:00:00Z"
+    },
+    "p582p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "10"
+    },
+    "series": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q7885755"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q3892601"
+    },
+    "type": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q75694944"
+    },
+    "p580": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1971-10-01T00:00:00Z"
+    },
+    "p580p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "10"
+    },
+    "typeLabel": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "event edition (by gender)"
+    },
+    "itemLabel": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "volleyball at the 1971 Mediterranean Games – men's tournament"
+    },
+    "sport": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q1734"
+    },
+    "p582": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1971-10-01T00:00:00Z"
+    },
+    "p582p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "10"
+    },
+    "series": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q7885755"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q4629338"
+    },
+    "enwiki": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/2013_FIVB_Volleyball_Men%27s_U21_World_Championship"
+    },
+    "type": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q27020041"
+    },
+    "p580": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "2013-08-22T00:00:00Z"
+    },
+    "p580p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "11"
+    },
+    "p585": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "2013-01-01T00:00:00Z"
+    },
+    "p585p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "9"
+    },
+    "typeLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Sportsaison"
+    },
+    "itemLabel": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "2013 FIVB Volleyball Men's U21 World Championship"
+    },
+    "itemDescription": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "volleyball competition held in Turkey"
+    },
+    "sport": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q1734"
+    },
+    "p582": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "2013-09-01T00:00:00Z"
+    },
+    "p582p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "11"
+    },
+    "series": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q2439675"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q14921227"
+    },
+    "enwiki": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/2013_T%C3%BCrk_Telecom_%C4%B0zmir_Cup"
+    },
+    "dewiki": {
+     "type": "uri",
+     "value": "https://de.wikipedia.org/wiki/%C4%B0zmir_Cup_2013"
+    },
+    "type": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q3805025"
+    },
+    "p580": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "2013-09-16T00:00:00Z"
+    },
+    "p580p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "11"
+    },
+    "p585": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "2013-01-01T00:00:00Z"
+    },
+    "p585p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "9"
+    },
+    "typeLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "ATP Challenger Izmir"
+    },
+    "itemLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "İzmir Cup 2013"
+    },
+    "itemDescription": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Herrentennisturnier der Kategorie ATP Challenger in İzmir (Türkei)"
+    },
+    "sport": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q847"
+    },
+    "p582": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "2013-09-22T00:00:00Z"
+    },
+    "p582p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "11"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q14921227"
+    },
+    "enwiki": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/2013_T%C3%BCrk_Telecom_%C4%B0zmir_Cup"
+    },
+    "dewiki": {
+     "type": "uri",
+     "value": "https://de.wikipedia.org/wiki/%C4%B0zmir_Cup_2013"
+    },
+    "type": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q47345468"
+    },
+    "p580": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "2013-09-16T00:00:00Z"
+    },
+    "p580p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "11"
+    },
+    "p585": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "2013-01-01T00:00:00Z"
+    },
+    "p585p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "9"
+    },
+    "typeLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Tennisturnierauflage"
+    },
+    "itemLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "İzmir Cup 2013"
+    },
+    "itemDescription": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Herrentennisturnier der Kategorie ATP Challenger in İzmir (Türkei)"
+    },
+    "sport": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q847"
+    },
+    "p582": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "2013-09-22T00:00:00Z"
+    },
+    "p582p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "11"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q15694867"
+    },
+    "dewiki": {
+     "type": "uri",
+     "value": "https://de.wikipedia.org/wiki/Dreiband-Europameisterschaft_2002"
+    },
+    "type": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q27020041"
+    },
+    "p580": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "2002-05-01T00:00:00Z"
+    },
+    "p580p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "11"
+    },
+    "p585": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "2002-01-01T00:00:00Z"
+    },
+    "p585p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "9"
+    },
+    "typeLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Sportsaison"
+    },
+    "itemLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Dreiband-Europameisterschaft 2002"
+    },
+    "itemDescription": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Sportsaison"
+    },
+    "sport": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q917562"
+    },
+    "p582": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "2002-05-03T00:00:00Z"
+    },
+    "p582p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "11"
+    },
+    "series": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q913895"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q16934721"
+    },
+    "enwiki": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/2015_IIHF_World_Championship_Division_III"
+    },
+    "type": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q27020041"
+    },
+    "p585": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "2015-01-01T00:00:00Z"
+    },
+    "p585p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "9"
+    },
+    "typeLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Sportsaison"
+    },
+    "itemLabel": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "2015 IIHF World Championship Division III"
+    },
+    "itemDescription": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "winter sport tournament in İzmir"
+    },
+    "sport": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q41466"
+    },
+    "p582": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "2015-04-12T00:00:00Z"
+    },
+    "p582p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "11"
+    },
+    "series": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q2538512"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q18084420"
+    },
+    "enwiki": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/2014_T%C3%BCrk_Telecom_%C4%B0zmir_Cup"
+    },
+    "dewiki": {
+     "type": "uri",
+     "value": "https://de.wikipedia.org/wiki/%C4%B0zmir_Cup_2014"
+    },
+    "type": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q3805025"
+    },
+    "p580": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "2014-09-15T00:00:00Z"
+    },
+    "p580p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "11"
+    },
+    "p585": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "2014-01-01T00:00:00Z"
+    },
+    "p585p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "9"
+    },
+    "typeLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "ATP Challenger Izmir"
+    },
+    "itemLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "İzmir Cup 2014"
+    },
+    "itemDescription": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Herrentennisturnier der Kategorie ATP Challenger in İzmir (Türkei)"
+    },
+    "sport": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q847"
+    },
+    "p582": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "2014-09-21T00:00:00Z"
+    },
+    "p582p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "11"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q18084420"
+    },
+    "enwiki": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/2014_T%C3%BCrk_Telecom_%C4%B0zmir_Cup"
+    },
+    "dewiki": {
+     "type": "uri",
+     "value": "https://de.wikipedia.org/wiki/%C4%B0zmir_Cup_2014"
+    },
+    "type": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q47345468"
+    },
+    "p580": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "2014-09-15T00:00:00Z"
+    },
+    "p580p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "11"
+    },
+    "p585": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "2014-01-01T00:00:00Z"
+    },
+    "p585p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "9"
+    },
+    "typeLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Tennisturnierauflage"
+    },
+    "itemLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "İzmir Cup 2014"
+    },
+    "itemDescription": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Herrentennisturnier der Kategorie ATP Challenger in İzmir (Türkei)"
+    },
+    "sport": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q847"
+    },
+    "p582": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "2014-09-21T00:00:00Z"
+    },
+    "p582p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "11"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q18664085"
+    },
+    "dewiki": {
+     "type": "uri",
+     "value": "https://de.wikipedia.org/wiki/Turkey_Juniors_2013"
+    },
+    "type": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q18664082"
+    },
+    "p580": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "2013-02-08T00:00:00Z"
+    },
+    "p580p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "11"
+    },
+    "p585": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "2013-01-01T00:00:00Z"
+    },
+    "p585p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "9"
+    },
+    "typeLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Turkey Juniors"
+    },
+    "itemLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Turkey Junior International 2013"
+    },
+    "itemDescription": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Badmintonwettbewerb"
+    },
+    "sport": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q7291"
+    },
+    "p582": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "2013-02-14T00:00:00Z"
+    },
+    "p582p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "11"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q20988452"
+    },
+    "enwiki": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/Athletics_at_the_Islamic_Games"
+    },
+    "type": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q51031626"
+    },
+    "p580": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1980-10-06T00:00:00Z"
+    },
+    "p580p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "11"
+    },
+    "typeLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Sportart bei einer Multisport-Veranstaltung"
+    },
+    "itemLabel": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "athletics at the Islamic Games"
+    },
+    "itemDescription": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "international athletics championship event in 1980"
+    },
+    "sport": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q542"
+    },
+    "p582": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1980-10-06T00:00:00Z"
+    },
+    "p582p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "11"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q21051487"
+    },
+    "enwiki": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/2015_T%C3%BCrk_Telecom_%C4%B0zmir_Cup"
+    },
+    "dewiki": {
+     "type": "uri",
+     "value": "https://de.wikipedia.org/wiki/Folkart_%C4%B0zmir_Cup_2015"
+    },
+    "type": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q3805025"
+    },
+    "p580": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "2015-09-21T00:00:00Z"
+    },
+    "p580p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "11"
+    },
+    "p585": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "2015-01-01T00:00:00Z"
+    },
+    "p585p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "9"
+    },
+    "typeLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "ATP Challenger Izmir"
+    },
+    "itemLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Folkart İzmir Cup 2015"
+    },
+    "itemDescription": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Tennisturnier"
+    },
+    "sport": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q847"
+    },
+    "p582": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "2015-09-27T00:00:00Z"
+    },
+    "p582p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "11"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q21051487"
+    },
+    "enwiki": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/2015_T%C3%BCrk_Telecom_%C4%B0zmir_Cup"
+    },
+    "dewiki": {
+     "type": "uri",
+     "value": "https://de.wikipedia.org/wiki/Folkart_%C4%B0zmir_Cup_2015"
+    },
+    "type": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q47345468"
+    },
+    "p580": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "2015-09-21T00:00:00Z"
+    },
+    "p580p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "11"
+    },
+    "p585": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "2015-01-01T00:00:00Z"
+    },
+    "p585p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "9"
+    },
+    "typeLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Tennisturnierauflage"
+    },
+    "itemLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Folkart İzmir Cup 2015"
+    },
+    "itemDescription": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Tennisturnier"
+    },
+    "sport": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q847"
+    },
+    "p582": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "2015-09-27T00:00:00Z"
+    },
+    "p582p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "11"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q21163308"
+    },
+    "enwiki": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/2015_World_Draughts_Championship_match"
+    },
+    "type": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q3654350"
+    },
+    "p580": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "2015-10-25T00:00:00Z"
+    },
+    "p580p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "11"
+    },
+    "p585": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "2015-01-01T00:00:00Z"
+    },
+    "p585p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "9"
+    },
+    "typeLabel": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "Draughts World Championship"
+    },
+    "itemLabel": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "2015 Draughts World Championship match"
+    },
+    "itemDescription": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "international draughts world title match"
+    },
+    "sport": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q989473"
+    },
+    "p582": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "2015-10-31T00:00:00Z"
+    },
+    "p582p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "11"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q25221571"
+    },
+    "enwiki": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/2014_European_Masters_Athletics_Championships"
+    },
+    "type": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q27020041"
+    },
+    "p585": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "2014-01-01T00:00:00Z"
+    },
+    "p585p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "9"
+    },
+    "typeLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Sportsaison"
+    },
+    "itemLabel": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "2014 European Masters Athletics Championships"
+    },
+    "itemDescription": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "held at Izmir in Turkey"
+    },
+    "sport": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q542"
+    },
+    "series": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q3334741"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q26933314"
+    },
+    "enwiki": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/2016_T%C3%BCrk_Telecom_%C4%B0zmir_Cup"
+    },
+    "dewiki": {
+     "type": "uri",
+     "value": "https://de.wikipedia.org/wiki/%C4%B0zmir_Cup_2016"
+    },
+    "type": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q3805025"
+    },
+    "p580": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "2016-09-19T00:00:00Z"
+    },
+    "p580p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "11"
+    },
+    "p585": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "2016-01-01T00:00:00Z"
+    },
+    "p585p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "9"
+    },
+    "typeLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "ATP Challenger Izmir"
+    },
+    "itemLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "İzmir Cup 2016"
+    },
+    "itemDescription": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Tennisturnier"
+    },
+    "sport": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q847"
+    },
+    "p582": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "2016-09-25T00:00:00Z"
+    },
+    "p582p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "11"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q26933314"
+    },
+    "enwiki": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/2016_T%C3%BCrk_Telecom_%C4%B0zmir_Cup"
+    },
+    "dewiki": {
+     "type": "uri",
+     "value": "https://de.wikipedia.org/wiki/%C4%B0zmir_Cup_2016"
+    },
+    "type": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q47345468"
+    },
+    "p580": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "2016-09-19T00:00:00Z"
+    },
+    "p580p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "11"
+    },
+    "p585": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "2016-01-01T00:00:00Z"
+    },
+    "p585p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "9"
+    },
+    "typeLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Tennisturnierauflage"
+    },
+    "itemLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "İzmir Cup 2016"
+    },
+    "itemDescription": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Tennisturnier"
+    },
+    "sport": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q847"
+    },
+    "p582": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "2016-09-25T00:00:00Z"
+    },
+    "p582p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "11"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q30645405"
+    },
+    "enwiki": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/2017_TEB_K%C3%BClt%C3%BCrpark_Cup"
+    },
+    "type": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q3817814"
+    },
+    "p585": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "2017-01-01T00:00:00Z"
+    },
+    "p585p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "9"
+    },
+    "typeLabel": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "Kültürpark Cup"
+    },
+    "itemLabel": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "2017 TEB Kültürpark Cup"
+    },
+    "itemDescription": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "tennis tournament"
+    },
+    "sport": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q847"
+    },
+    "series": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q3817814"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q30645405"
+    },
+    "enwiki": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/2017_TEB_K%C3%BClt%C3%BCrpark_Cup"
+    },
+    "type": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q47345468"
+    },
+    "p585": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "2017-01-01T00:00:00Z"
+    },
+    "p585p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "9"
+    },
+    "typeLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Tennisturnierauflage"
+    },
+    "itemLabel": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "2017 TEB Kültürpark Cup"
+    },
+    "itemDescription": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "tennis tournament"
+    },
+    "sport": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q847"
+    },
+    "series": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q3817814"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q41254840"
+    },
+    "enwiki": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/2017_T%C3%BCrk_Telecom_%C4%B0zmir_Cup"
+    },
+    "dewiki": {
+     "type": "uri",
+     "value": "https://de.wikipedia.org/wiki/%C4%B0zmir_Cup_2017"
+    },
+    "type": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q3805025"
+    },
+    "p580": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "2017-09-18T00:00:00Z"
+    },
+    "p580p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "11"
+    },
+    "p585": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "2017-01-01T00:00:00Z"
+    },
+    "p585p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "9"
+    },
+    "typeLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "ATP Challenger Izmir"
+    },
+    "itemLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "İzmir Cup 2017"
+    },
+    "itemDescription": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Tennisturnier"
+    },
+    "sport": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q847"
+    },
+    "p582": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "2017-09-24T00:00:00Z"
+    },
+    "p582p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "11"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q41254840"
+    },
+    "enwiki": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/2017_T%C3%BCrk_Telecom_%C4%B0zmir_Cup"
+    },
+    "dewiki": {
+     "type": "uri",
+     "value": "https://de.wikipedia.org/wiki/%C4%B0zmir_Cup_2017"
+    },
+    "type": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q47345468"
+    },
+    "p580": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "2017-09-18T00:00:00Z"
+    },
+    "p580p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "11"
+    },
+    "p585": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "2017-01-01T00:00:00Z"
+    },
+    "p585p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "9"
+    },
+    "typeLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Tennisturnierauflage"
+    },
+    "itemLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "İzmir Cup 2017"
+    },
+    "itemDescription": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Tennisturnier"
+    },
+    "sport": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q847"
+    },
+    "p582": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "2017-09-24T00:00:00Z"
+    },
+    "p582p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "11"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q56295846"
+    },
+    "dewiki": {
+     "type": "uri",
+     "value": "https://de.wikipedia.org/wiki/Dreiband-Weltmeisterschaft_der_Damen_2018"
+    },
+    "type": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q27020041"
+    },
+    "p580": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "2018-09-18T00:00:00Z"
+    },
+    "p580p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "11"
+    },
+    "p585": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "2018-01-01T00:00:00Z"
+    },
+    "p585p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "9"
+    },
+    "typeLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Sportsaison"
+    },
+    "itemLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Dreiband-Weltmeisterschaft der Damen 2018"
+    },
+    "itemDescription": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Turnier in der Karambolagedisziplin Dreiband"
+    },
+    "sport": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q3341285"
+    },
+    "p582": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "2018-09-20T00:00:00Z"
+    },
+    "p582p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "11"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q56295903"
+    },
+    "dewiki": {
+     "type": "uri",
+     "value": "https://de.wikipedia.org/wiki/Dreiband-Weltmeisterschaft_der_Junioren_2018"
+    },
+    "type": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q114609228"
+    },
+    "p580": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "2018-09-21T00:00:00Z"
+    },
+    "p580p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "11"
+    },
+    "p585": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "2018-01-01T00:00:00Z"
+    },
+    "p585p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "9"
+    },
+    "typeLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Ausgabe einer wiederkehrenden Sportveranstaltung"
+    },
+    "itemLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Dreiband-Weltmeisterschaft der Junioren 2018"
+    },
+    "itemDescription": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Junioren-WM im Dreiband"
+    },
+    "sport": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q3257896"
+    },
+    "p582": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "2018-09-23T00:00:00Z"
+    },
+    "p582p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "11"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q56295903"
+    },
+    "dewiki": {
+     "type": "uri",
+     "value": "https://de.wikipedia.org/wiki/Dreiband-Weltmeisterschaft_der_Junioren_2018"
+    },
+    "type": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q55655722"
+    },
+    "p580": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "2018-09-21T00:00:00Z"
+    },
+    "p580p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "11"
+    },
+    "p585": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "2018-01-01T00:00:00Z"
+    },
+    "p585p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "9"
+    },
+    "typeLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Dreibandturnier"
+    },
+    "itemLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Dreiband-Weltmeisterschaft der Junioren 2018"
+    },
+    "itemDescription": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Junioren-WM im Dreiband"
+    },
+    "sport": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q3257896"
+    },
+    "p582": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "2018-09-23T00:00:00Z"
+    },
+    "p582p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "11"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q56295903"
+    },
+    "dewiki": {
+     "type": "uri",
+     "value": "https://de.wikipedia.org/wiki/Dreiband-Weltmeisterschaft_der_Junioren_2018"
+    },
+    "type": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q1344963"
+    },
+    "p580": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "2018-09-21T00:00:00Z"
+    },
+    "p580p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "11"
+    },
+    "p585": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "2018-01-01T00:00:00Z"
+    },
+    "p585p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "9"
+    },
+    "typeLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Weltmeisterschaft"
+    },
+    "itemLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Dreiband-Weltmeisterschaft der Junioren 2018"
+    },
+    "itemDescription": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Junioren-WM im Dreiband"
+    },
+    "sport": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q3257896"
+    },
+    "p582": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "2018-09-23T00:00:00Z"
+    },
+    "p582p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "11"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q61905312"
+    },
+    "type": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q27020041"
+    },
+    "p585": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "2010-01-01T00:00:00Z"
+    },
+    "p585p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "9"
+    },
+    "typeLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Sportsaison"
+    },
+    "itemLabel": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "2010 Pétanque World Championships"
+    },
+    "sport": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q189317"
+    },
+    "series": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q772289"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q65932348"
+    },
+    "type": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q57733494"
+    },
+    "p580": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "2013-02-08T00:00:00Z"
+    },
+    "p580p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "11"
+    },
+    "p585": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "2013-01-01T00:00:00Z"
+    },
+    "p585p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "9"
+    },
+    "typeLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Badmintonwettbewerb"
+    },
+    "itemLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Turkey Junior International 2013 – Herrendoppel"
+    },
+    "itemDescription": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Badmintonwettbewerb"
+    },
+    "sport": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q7291"
+    },
+    "p582": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "2013-02-14T00:00:00Z"
+    },
+    "p582p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "11"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q65932364"
+    },
+    "type": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q57733494"
+    },
+    "p580": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "2013-02-08T00:00:00Z"
+    },
+    "p580p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "11"
+    },
+    "p585": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "2013-01-01T00:00:00Z"
+    },
+    "p585p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "9"
+    },
+    "typeLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Badmintonwettbewerb"
+    },
+    "itemLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Turkey Junior International 2013 – Herreneinzel"
+    },
+    "itemDescription": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Badmintonwettbewerb"
+    },
+    "sport": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q7291"
+    },
+    "p582": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "2013-02-14T00:00:00Z"
+    },
+    "p582p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "11"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q65932382"
+    },
+    "type": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q57733494"
+    },
+    "p580": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "2013-02-08T00:00:00Z"
+    },
+    "p580p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "11"
+    },
+    "p585": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "2013-01-01T00:00:00Z"
+    },
+    "p585p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "9"
+    },
+    "typeLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Badmintonwettbewerb"
+    },
+    "itemLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Turkey Junior International 2013 – Damendoppel"
+    },
+    "itemDescription": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Badmintonwettbewerb"
+    },
+    "sport": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q7291"
+    },
+    "p582": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "2013-02-14T00:00:00Z"
+    },
+    "p582p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "11"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q65932397"
+    },
+    "type": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q57733494"
+    },
+    "p580": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "2013-02-08T00:00:00Z"
+    },
+    "p580p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "11"
+    },
+    "p585": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "2013-01-01T00:00:00Z"
+    },
+    "p585p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "9"
+    },
+    "typeLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Badmintonwettbewerb"
+    },
+    "itemLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Turkey Junior International 2013 – Dameneinzel"
+    },
+    "itemDescription": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Badmintonwettbewerb"
+    },
+    "sport": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q7291"
+    },
+    "p582": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "2013-02-14T00:00:00Z"
+    },
+    "p582p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "11"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q65932412"
+    },
+    "type": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q57733494"
+    },
+    "p580": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "2013-02-08T00:00:00Z"
+    },
+    "p580p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "11"
+    },
+    "p585": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "2013-01-01T00:00:00Z"
+    },
+    "p585p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "9"
+    },
+    "typeLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Badmintonwettbewerb"
+    },
+    "itemLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Turkey Junior International 2013 – Mixed"
+    },
+    "itemDescription": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Badmintonwettbewerb"
+    },
+    "sport": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q7291"
+    },
+    "p582": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "2013-02-14T00:00:00Z"
+    },
+    "p582p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "11"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q73773262"
+    },
+    "type": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q27020041"
+    },
+    "p580": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "2019-10-09T00:00:00Z"
+    },
+    "p580p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "11"
+    },
+    "p585": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "2019-10-09T00:00:00Z"
+    },
+    "p585p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "11"
+    },
+    "typeLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Sportsaison"
+    },
+    "itemLabel": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "2019 Turkish Women's Volleyball Super Cup"
+    },
+    "sport": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q1734"
+    },
+    "series": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q3977848"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q105169656"
+    },
+    "type": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q16510064"
+    },
+    "p585": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1972-08-06T00:00:00Z"
+    },
+    "p585p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "11"
+    },
+    "typeLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Sportwettbewerb"
+    },
+    "sport": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q187204"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q106010603"
+    },
+    "type": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q27020041"
+    },
+    "p585": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "2010-01-01T00:00:00Z"
+    },
+    "p585p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "9"
+    },
+    "typeLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Sportsaison"
+    },
+    "sport": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q189317"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q112578055"
+    },
+    "enwiki": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/2022_FIBA_U18_European_Championship"
+    },
+    "type": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q114609228"
+    },
+    "p580": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "2022-07-30T00:00:00Z"
+    },
+    "p580p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "11"
+    },
+    "p585": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "2022-01-01T00:00:00Z"
+    },
+    "p585p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "9"
+    },
+    "typeLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Ausgabe einer wiederkehrenden Sportveranstaltung"
+    },
+    "itemLabel": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "2022 FIBA U18 European Championship"
+    },
+    "itemDescription": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "international basketball competition"
+    },
+    "sport": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q5372"
+    },
+    "p582": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "2022-08-07T00:00:00Z"
+    },
+    "p582p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "11"
+    },
+    "series": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q2704778"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q113022212"
+    },
+    "type": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q27020041"
+    },
+    "p580": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1968-12-25T00:00:00Z"
+    },
+    "p580p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "11"
+    },
+    "typeLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Sportsaison"
+    },
+    "sport": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q5372"
+    },
+    "p582": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1968-12-29T00:00:00Z"
+    },
+    "p582p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "11"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q120435088"
+    },
+    "enwiki": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/2023_FIBA_U16_Women%27s_European_Championship"
+    },
+    "type": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q114609228"
+    },
+    "p580": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "2023-08-11T00:00:00Z"
+    },
+    "p580p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "11"
+    },
+    "p585": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "2023-01-01T00:00:00Z"
+    },
+    "p585p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "9"
+    },
+    "typeLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Ausgabe einer wiederkehrenden Sportveranstaltung"
+    },
+    "itemLabel": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "2023 FIBA U16 Women's European Championship"
+    },
+    "itemDescription": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "international basketball tournament in Turkey"
+    },
+    "sport": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q5372"
+    },
+    "p582": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "2023-08-19T00:00:00Z"
+    },
+    "p582p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "11"
+    },
+    "series": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q2594601"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q131071788"
+    },
+    "type": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q27020041"
+    },
+    "p585": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1909-01-01T00:00:00Z"
+    },
+    "p585p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "9"
+    },
+    "typeLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Sportsaison"
+    },
+    "sport": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q2736"
+    },
+    "series": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q118232743"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q131071956"
+    },
+    "type": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q27020041"
+    },
+    "p585": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1910-01-01T00:00:00Z"
+    },
+    "p585p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "9"
+    },
+    "typeLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Sportsaison"
+    },
+    "sport": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q2736"
+    },
+    "series": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q118232743"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q240746"
+    },
+    "trwiki": {
+     "type": "uri",
+     "value": "https://tr.wikipedia.org/wiki/2009_Avrupa_Erkekler_Voleybol_%C5%9Eampiyonas%C4%B1"
+    },
+    "enwiki": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/2009_Men%27s_European_Volleyball_Championship"
+    },
+    "dewiki": {
+     "type": "uri",
+     "value": "https://de.wikipedia.org/wiki/Volleyball-Europameisterschaft_der_M%C3%A4nner_2009"
+    },
+    "series": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q6834"
+    },
+    "type": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q27020041"
+    },
+    "p580": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "2009-09-03T00:00:00Z"
+    },
+    "p580p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "11"
+    },
+    "p585": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "2009-01-01T00:00:00Z"
+    },
+    "p585p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "9"
+    },
+    "typeLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Sportsaison"
+    },
+    "itemLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Volleyball-Europameisterschaft der Männer 2009"
+    },
+    "itemDescription": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Volleyball-Europameisterschaft"
+    },
+    "sport": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q1734"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q287561"
+    },
+    "trwiki": {
+     "type": "uri",
+     "value": "https://tr.wikipedia.org/wiki/1971_Akdeniz_Oyunlar%C4%B1"
+    },
+    "enwiki": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/1971_Mediterranean_Games"
+    },
+    "dewiki": {
+     "type": "uri",
+     "value": "https://de.wikipedia.org/wiki/Mittelmeerspiele_1971"
+    },
+    "series": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q272090"
+    },
+    "type": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q114609228"
+    },
+    "p580": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1971-10-06T00:00:00Z"
+    },
+    "p580p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "11"
+    },
+    "p585": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1971-01-01T00:00:00Z"
+    },
+    "p585p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "9"
+    },
+    "typeLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Ausgabe einer wiederkehrenden Sportveranstaltung"
+    },
+    "itemLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Mittelmeerspiele 1971"
+    },
+    "itemDescription": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Sportveranstaltung"
+    },
+    "sport": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q542"
+    },
+    "p582": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1971-10-17T00:00:00Z"
+    },
+    "p582p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "11"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q287561"
+    },
+    "trwiki": {
+     "type": "uri",
+     "value": "https://tr.wikipedia.org/wiki/1971_Akdeniz_Oyunlar%C4%B1"
+    },
+    "enwiki": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/1971_Mediterranean_Games"
+    },
+    "dewiki": {
+     "type": "uri",
+     "value": "https://de.wikipedia.org/wiki/Mittelmeerspiele_1971"
+    },
+    "series": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q272090"
+    },
+    "type": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q114609228"
+    },
+    "p580": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1971-10-06T00:00:00Z"
+    },
+    "p580p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "11"
+    },
+    "p585": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1971-01-01T00:00:00Z"
+    },
+    "p585p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "9"
+    },
+    "typeLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Ausgabe einer wiederkehrenden Sportveranstaltung"
+    },
+    "itemLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Mittelmeerspiele 1971"
+    },
+    "itemDescription": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Sportveranstaltung"
+    },
+    "sport": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q1734"
+    },
+    "p582": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1971-10-17T00:00:00Z"
+    },
+    "p582p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "11"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q287561"
+    },
+    "trwiki": {
+     "type": "uri",
+     "value": "https://tr.wikipedia.org/wiki/1971_Akdeniz_Oyunlar%C4%B1"
+    },
+    "enwiki": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/1971_Mediterranean_Games"
+    },
+    "dewiki": {
+     "type": "uri",
+     "value": "https://de.wikipedia.org/wiki/Mittelmeerspiele_1971"
+    },
+    "series": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q272090"
+    },
+    "type": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q114609228"
+    },
+    "p580": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1971-10-06T00:00:00Z"
+    },
+    "p580p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "11"
+    },
+    "p585": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1971-01-01T00:00:00Z"
+    },
+    "p585p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "9"
+    },
+    "typeLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Ausgabe einer wiederkehrenden Sportveranstaltung"
+    },
+    "itemLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Mittelmeerspiele 1971"
+    },
+    "itemDescription": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Sportveranstaltung"
+    },
+    "sport": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q2736"
+    },
+    "p582": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1971-10-17T00:00:00Z"
+    },
+    "p582p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "11"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q287561"
+    },
+    "trwiki": {
+     "type": "uri",
+     "value": "https://tr.wikipedia.org/wiki/1971_Akdeniz_Oyunlar%C4%B1"
+    },
+    "enwiki": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/1971_Mediterranean_Games"
+    },
+    "dewiki": {
+     "type": "uri",
+     "value": "https://de.wikipedia.org/wiki/Mittelmeerspiele_1971"
+    },
+    "series": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q272090"
+    },
+    "type": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q114609228"
+    },
+    "p580": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1971-10-06T00:00:00Z"
+    },
+    "p580p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "11"
+    },
+    "p585": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1971-01-01T00:00:00Z"
+    },
+    "p585p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "9"
+    },
+    "typeLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Ausgabe einer wiederkehrenden Sportveranstaltung"
+    },
+    "itemLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Mittelmeerspiele 1971"
+    },
+    "itemDescription": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Sportveranstaltung"
+    },
+    "sport": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q3930"
+    },
+    "p582": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1971-10-17T00:00:00Z"
+    },
+    "p582p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "11"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q287561"
+    },
+    "trwiki": {
+     "type": "uri",
+     "value": "https://tr.wikipedia.org/wiki/1971_Akdeniz_Oyunlar%C4%B1"
+    },
+    "enwiki": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/1971_Mediterranean_Games"
+    },
+    "dewiki": {
+     "type": "uri",
+     "value": "https://de.wikipedia.org/wiki/Mittelmeerspiele_1971"
+    },
+    "series": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q272090"
+    },
+    "type": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q114609228"
+    },
+    "p580": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1971-10-06T00:00:00Z"
+    },
+    "p580p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "11"
+    },
+    "p585": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1971-01-01T00:00:00Z"
+    },
+    "p585p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "9"
+    },
+    "typeLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Ausgabe einer wiederkehrenden Sportveranstaltung"
+    },
+    "itemLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Mittelmeerspiele 1971"
+    },
+    "itemDescription": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Sportveranstaltung"
+    },
+    "sport": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q4543"
+    },
+    "p582": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1971-10-17T00:00:00Z"
+    },
+    "p582p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "11"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q287561"
+    },
+    "trwiki": {
+     "type": "uri",
+     "value": "https://tr.wikipedia.org/wiki/1971_Akdeniz_Oyunlar%C4%B1"
+    },
+    "enwiki": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/1971_Mediterranean_Games"
+    },
+    "dewiki": {
+     "type": "uri",
+     "value": "https://de.wikipedia.org/wiki/Mittelmeerspiele_1971"
+    },
+    "series": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q272090"
+    },
+    "type": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q114609228"
+    },
+    "p580": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1971-10-06T00:00:00Z"
+    },
+    "p580p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "11"
+    },
+    "p585": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1971-01-01T00:00:00Z"
+    },
+    "p585p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "9"
+    },
+    "typeLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Ausgabe einer wiederkehrenden Sportveranstaltung"
+    },
+    "itemLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Mittelmeerspiele 1971"
+    },
+    "itemDescription": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Sportveranstaltung"
+    },
+    "sport": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q5372"
+    },
+    "p582": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1971-10-17T00:00:00Z"
+    },
+    "p582p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "11"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q287561"
+    },
+    "trwiki": {
+     "type": "uri",
+     "value": "https://tr.wikipedia.org/wiki/1971_Akdeniz_Oyunlar%C4%B1"
+    },
+    "enwiki": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/1971_Mediterranean_Games"
+    },
+    "dewiki": {
+     "type": "uri",
+     "value": "https://de.wikipedia.org/wiki/Mittelmeerspiele_1971"
+    },
+    "series": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q272090"
+    },
+    "type": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q114609228"
+    },
+    "p580": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1971-10-06T00:00:00Z"
+    },
+    "p580p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "11"
+    },
+    "p585": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1971-01-01T00:00:00Z"
+    },
+    "p585p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "9"
+    },
+    "typeLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Ausgabe einer wiederkehrenden Sportveranstaltung"
+    },
+    "itemLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Mittelmeerspiele 1971"
+    },
+    "itemDescription": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Sportveranstaltung"
+    },
+    "sport": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q7291"
+    },
+    "p582": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1971-10-17T00:00:00Z"
+    },
+    "p582p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "11"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q287561"
+    },
+    "trwiki": {
+     "type": "uri",
+     "value": "https://tr.wikipedia.org/wiki/1971_Akdeniz_Oyunlar%C4%B1"
+    },
+    "enwiki": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/1971_Mediterranean_Games"
+    },
+    "dewiki": {
+     "type": "uri",
+     "value": "https://de.wikipedia.org/wiki/Mittelmeerspiele_1971"
+    },
+    "series": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q272090"
+    },
+    "type": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q114609228"
+    },
+    "p580": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1971-10-06T00:00:00Z"
+    },
+    "p580p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "11"
+    },
+    "p585": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1971-01-01T00:00:00Z"
+    },
+    "p585p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "9"
+    },
+    "typeLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Ausgabe einer wiederkehrenden Sportveranstaltung"
+    },
+    "itemLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Mittelmeerspiele 1971"
+    },
+    "itemDescription": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Sportveranstaltung"
+    },
+    "sport": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q7707"
+    },
+    "p582": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1971-10-17T00:00:00Z"
+    },
+    "p582p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "11"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q287561"
+    },
+    "trwiki": {
+     "type": "uri",
+     "value": "https://tr.wikipedia.org/wiki/1971_Akdeniz_Oyunlar%C4%B1"
+    },
+    "enwiki": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/1971_Mediterranean_Games"
+    },
+    "dewiki": {
+     "type": "uri",
+     "value": "https://de.wikipedia.org/wiki/Mittelmeerspiele_1971"
+    },
+    "series": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q272090"
+    },
+    "type": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q114609228"
+    },
+    "p580": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1971-10-06T00:00:00Z"
+    },
+    "p580p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "11"
+    },
+    "p585": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1971-01-01T00:00:00Z"
+    },
+    "p585p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "9"
+    },
+    "typeLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Ausgabe einer wiederkehrenden Sportveranstaltung"
+    },
+    "itemLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Mittelmeerspiele 1971"
+    },
+    "itemDescription": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Sportveranstaltung"
+    },
+    "sport": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q8418"
+    },
+    "p582": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1971-10-17T00:00:00Z"
+    },
+    "p582p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "11"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q287561"
+    },
+    "trwiki": {
+     "type": "uri",
+     "value": "https://tr.wikipedia.org/wiki/1971_Akdeniz_Oyunlar%C4%B1"
+    },
+    "enwiki": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/1971_Mediterranean_Games"
+    },
+    "dewiki": {
+     "type": "uri",
+     "value": "https://de.wikipedia.org/wiki/Mittelmeerspiele_1971"
+    },
+    "series": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q272090"
+    },
+    "type": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q114609228"
+    },
+    "p580": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1971-10-06T00:00:00Z"
+    },
+    "p580p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "11"
+    },
+    "p585": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1971-01-01T00:00:00Z"
+    },
+    "p585p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "9"
+    },
+    "typeLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Ausgabe einer wiederkehrenden Sportveranstaltung"
+    },
+    "itemLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Mittelmeerspiele 1971"
+    },
+    "itemDescription": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Sportveranstaltung"
+    },
+    "sport": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q11419"
+    },
+    "p582": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1971-10-17T00:00:00Z"
+    },
+    "p582p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "11"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q287561"
+    },
+    "trwiki": {
+     "type": "uri",
+     "value": "https://tr.wikipedia.org/wiki/1971_Akdeniz_Oyunlar%C4%B1"
+    },
+    "enwiki": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/1971_Mediterranean_Games"
+    },
+    "dewiki": {
+     "type": "uri",
+     "value": "https://de.wikipedia.org/wiki/Mittelmeerspiele_1971"
+    },
+    "series": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q272090"
+    },
+    "type": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q114609228"
+    },
+    "p580": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1971-10-06T00:00:00Z"
+    },
+    "p580p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "11"
+    },
+    "p585": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1971-01-01T00:00:00Z"
+    },
+    "p585p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "9"
+    },
+    "typeLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Ausgabe einer wiederkehrenden Sportveranstaltung"
+    },
+    "itemLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Mittelmeerspiele 1971"
+    },
+    "itemDescription": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Sportveranstaltung"
+    },
+    "sport": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q11420"
+    },
+    "p582": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1971-10-17T00:00:00Z"
+    },
+    "p582p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "11"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q287561"
+    },
+    "trwiki": {
+     "type": "uri",
+     "value": "https://tr.wikipedia.org/wiki/1971_Akdeniz_Oyunlar%C4%B1"
+    },
+    "enwiki": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/1971_Mediterranean_Games"
+    },
+    "dewiki": {
+     "type": "uri",
+     "value": "https://de.wikipedia.org/wiki/Mittelmeerspiele_1971"
+    },
+    "series": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q272090"
+    },
+    "type": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q114609228"
+    },
+    "p580": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1971-10-06T00:00:00Z"
+    },
+    "p580p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "11"
+    },
+    "p585": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1971-01-01T00:00:00Z"
+    },
+    "p585p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "9"
+    },
+    "typeLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Ausgabe einer wiederkehrenden Sportveranstaltung"
+    },
+    "itemLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Mittelmeerspiele 1971"
+    },
+    "itemDescription": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Sportveranstaltung"
+    },
+    "sport": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q12100"
+    },
+    "p582": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1971-10-17T00:00:00Z"
+    },
+    "p582p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "11"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q287561"
+    },
+    "trwiki": {
+     "type": "uri",
+     "value": "https://tr.wikipedia.org/wiki/1971_Akdeniz_Oyunlar%C4%B1"
+    },
+    "enwiki": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/1971_Mediterranean_Games"
+    },
+    "dewiki": {
+     "type": "uri",
+     "value": "https://de.wikipedia.org/wiki/Mittelmeerspiele_1971"
+    },
+    "series": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q272090"
+    },
+    "type": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q114609228"
+    },
+    "p580": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1971-10-06T00:00:00Z"
+    },
+    "p580p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "11"
+    },
+    "p585": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1971-01-01T00:00:00Z"
+    },
+    "p585p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "9"
+    },
+    "typeLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Ausgabe einer wiederkehrenden Sportveranstaltung"
+    },
+    "itemLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Mittelmeerspiele 1971"
+    },
+    "itemDescription": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Sportveranstaltung"
+    },
+    "sport": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q31920"
+    },
+    "p582": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1971-10-17T00:00:00Z"
+    },
+    "p582p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "11"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q287561"
+    },
+    "trwiki": {
+     "type": "uri",
+     "value": "https://tr.wikipedia.org/wiki/1971_Akdeniz_Oyunlar%C4%B1"
+    },
+    "enwiki": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/1971_Mediterranean_Games"
+    },
+    "dewiki": {
+     "type": "uri",
+     "value": "https://de.wikipedia.org/wiki/Mittelmeerspiele_1971"
+    },
+    "series": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q272090"
+    },
+    "type": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q114609228"
+    },
+    "p580": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1971-10-06T00:00:00Z"
+    },
+    "p580p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "11"
+    },
+    "p585": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1971-01-01T00:00:00Z"
+    },
+    "p585p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "9"
+    },
+    "typeLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Ausgabe einer wiederkehrenden Sportveranstaltung"
+    },
+    "itemLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Mittelmeerspiele 1971"
+    },
+    "itemDescription": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Sportveranstaltung"
+    },
+    "sport": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q32112"
+    },
+    "p582": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1971-10-17T00:00:00Z"
+    },
+    "p582p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "11"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q287561"
+    },
+    "trwiki": {
+     "type": "uri",
+     "value": "https://tr.wikipedia.org/wiki/1971_Akdeniz_Oyunlar%C4%B1"
+    },
+    "enwiki": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/1971_Mediterranean_Games"
+    },
+    "dewiki": {
+     "type": "uri",
+     "value": "https://de.wikipedia.org/wiki/Mittelmeerspiele_1971"
+    },
+    "series": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q272090"
+    },
+    "type": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q114609228"
+    },
+    "p580": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1971-10-06T00:00:00Z"
+    },
+    "p580p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "11"
+    },
+    "p585": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1971-01-01T00:00:00Z"
+    },
+    "p585p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "9"
+    },
+    "typeLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Ausgabe einer wiederkehrenden Sportveranstaltung"
+    },
+    "itemLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Mittelmeerspiele 1971"
+    },
+    "itemDescription": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Sportveranstaltung"
+    },
+    "sport": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q36389"
+    },
+    "p582": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1971-10-17T00:00:00Z"
+    },
+    "p582p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "11"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q287561"
+    },
+    "trwiki": {
+     "type": "uri",
+     "value": "https://tr.wikipedia.org/wiki/1971_Akdeniz_Oyunlar%C4%B1"
+    },
+    "enwiki": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/1971_Mediterranean_Games"
+    },
+    "dewiki": {
+     "type": "uri",
+     "value": "https://de.wikipedia.org/wiki/Mittelmeerspiele_1971"
+    },
+    "series": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q272090"
+    },
+    "type": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q114609228"
+    },
+    "p580": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1971-10-06T00:00:00Z"
+    },
+    "p580p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "11"
+    },
+    "p585": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1971-01-01T00:00:00Z"
+    },
+    "p585p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "9"
+    },
+    "typeLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Ausgabe einer wiederkehrenden Sportveranstaltung"
+    },
+    "itemLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Mittelmeerspiele 1971"
+    },
+    "itemDescription": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Sportveranstaltung"
+    },
+    "sport": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q42486"
+    },
+    "p582": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1971-10-17T00:00:00Z"
+    },
+    "p582p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "11"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q287561"
+    },
+    "trwiki": {
+     "type": "uri",
+     "value": "https://tr.wikipedia.org/wiki/1971_Akdeniz_Oyunlar%C4%B1"
+    },
+    "enwiki": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/1971_Mediterranean_Games"
+    },
+    "dewiki": {
+     "type": "uri",
+     "value": "https://de.wikipedia.org/wiki/Mittelmeerspiele_1971"
+    },
+    "series": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q272090"
+    },
+    "type": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q114609228"
+    },
+    "p580": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1971-10-06T00:00:00Z"
+    },
+    "p580p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "11"
+    },
+    "p585": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1971-01-01T00:00:00Z"
+    },
+    "p585p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "9"
+    },
+    "typeLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Ausgabe einer wiederkehrenden Sportveranstaltung"
+    },
+    "itemLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Mittelmeerspiele 1971"
+    },
+    "itemDescription": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Sportveranstaltung"
+    },
+    "sport": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q43450"
+    },
+    "p582": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1971-10-17T00:00:00Z"
+    },
+    "p582p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "11"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q287561"
+    },
+    "trwiki": {
+     "type": "uri",
+     "value": "https://tr.wikipedia.org/wiki/1971_Akdeniz_Oyunlar%C4%B1"
+    },
+    "enwiki": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/1971_Mediterranean_Games"
+    },
+    "dewiki": {
+     "type": "uri",
+     "value": "https://de.wikipedia.org/wiki/Mittelmeerspiele_1971"
+    },
+    "series": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q272090"
+    },
+    "type": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q114609228"
+    },
+    "p580": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1971-10-06T00:00:00Z"
+    },
+    "p580p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "11"
+    },
+    "p585": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1971-01-01T00:00:00Z"
+    },
+    "p585p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "9"
+    },
+    "typeLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Ausgabe einer wiederkehrenden Sportveranstaltung"
+    },
+    "itemLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Mittelmeerspiele 1971"
+    },
+    "itemDescription": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Sportveranstaltung"
+    },
+    "sport": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q61465"
+    },
+    "p582": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1971-10-17T00:00:00Z"
+    },
+    "p582p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "11"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q287561"
+    },
+    "trwiki": {
+     "type": "uri",
+     "value": "https://tr.wikipedia.org/wiki/1971_Akdeniz_Oyunlar%C4%B1"
+    },
+    "enwiki": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/1971_Mediterranean_Games"
+    },
+    "dewiki": {
+     "type": "uri",
+     "value": "https://de.wikipedia.org/wiki/Mittelmeerspiele_1971"
+    },
+    "series": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q272090"
+    },
+    "type": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q114609228"
+    },
+    "p580": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1971-10-06T00:00:00Z"
+    },
+    "p580p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "11"
+    },
+    "p585": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1971-01-01T00:00:00Z"
+    },
+    "p585p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "9"
+    },
+    "typeLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Ausgabe einer wiederkehrenden Sportveranstaltung"
+    },
+    "itemLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Mittelmeerspiele 1971"
+    },
+    "itemDescription": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Sportveranstaltung"
+    },
+    "sport": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q83462"
+    },
+    "p582": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1971-10-17T00:00:00Z"
+    },
+    "p582p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "11"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q287561"
+    },
+    "trwiki": {
+     "type": "uri",
+     "value": "https://tr.wikipedia.org/wiki/1971_Akdeniz_Oyunlar%C4%B1"
+    },
+    "enwiki": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/1971_Mediterranean_Games"
+    },
+    "dewiki": {
+     "type": "uri",
+     "value": "https://de.wikipedia.org/wiki/Mittelmeerspiele_1971"
+    },
+    "series": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q272090"
+    },
+    "type": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q114609228"
+    },
+    "p580": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1971-10-06T00:00:00Z"
+    },
+    "p580p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "11"
+    },
+    "p585": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1971-01-01T00:00:00Z"
+    },
+    "p585p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "9"
+    },
+    "typeLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Ausgabe einer wiederkehrenden Sportveranstaltung"
+    },
+    "itemLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Mittelmeerspiele 1971"
+    },
+    "itemDescription": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Sportveranstaltung"
+    },
+    "sport": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q108429"
+    },
+    "p582": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1971-10-17T00:00:00Z"
+    },
+    "p582p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "11"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q287561"
+    },
+    "trwiki": {
+     "type": "uri",
+     "value": "https://tr.wikipedia.org/wiki/1971_Akdeniz_Oyunlar%C4%B1"
+    },
+    "enwiki": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/1971_Mediterranean_Games"
+    },
+    "dewiki": {
+     "type": "uri",
+     "value": "https://de.wikipedia.org/wiki/Mittelmeerspiele_1971"
+    },
+    "series": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q272090"
+    },
+    "type": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q114609228"
+    },
+    "p580": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1971-10-06T00:00:00Z"
+    },
+    "p580p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "11"
+    },
+    "p585": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1971-01-01T00:00:00Z"
+    },
+    "p585p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "9"
+    },
+    "typeLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Ausgabe einer wiederkehrenden Sportveranstaltung"
+    },
+    "itemLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Mittelmeerspiele 1971"
+    },
+    "itemDescription": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Sportveranstaltung"
+    },
+    "sport": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q159354"
+    },
+    "p582": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1971-10-17T00:00:00Z"
+    },
+    "p582p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "11"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q287561"
+    },
+    "trwiki": {
+     "type": "uri",
+     "value": "https://tr.wikipedia.org/wiki/1971_Akdeniz_Oyunlar%C4%B1"
+    },
+    "enwiki": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/1971_Mediterranean_Games"
+    },
+    "dewiki": {
+     "type": "uri",
+     "value": "https://de.wikipedia.org/wiki/Mittelmeerspiele_1971"
+    },
+    "series": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q272090"
+    },
+    "type": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q114609228"
+    },
+    "p580": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1971-10-06T00:00:00Z"
+    },
+    "p580p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "11"
+    },
+    "p585": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1971-01-01T00:00:00Z"
+    },
+    "p585p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "9"
+    },
+    "typeLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Ausgabe einer wiederkehrenden Sportveranstaltung"
+    },
+    "itemLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Mittelmeerspiele 1971"
+    },
+    "itemDescription": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Sportveranstaltung"
+    },
+    "sport": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q206989"
+    },
+    "p582": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1971-10-17T00:00:00Z"
+    },
+    "p582p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "11"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q287561"
+    },
+    "trwiki": {
+     "type": "uri",
+     "value": "https://tr.wikipedia.org/wiki/1971_Akdeniz_Oyunlar%C4%B1"
+    },
+    "enwiki": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/1971_Mediterranean_Games"
+    },
+    "dewiki": {
+     "type": "uri",
+     "value": "https://de.wikipedia.org/wiki/Mittelmeerspiele_1971"
+    },
+    "series": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q272090"
+    },
+    "type": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q114609228"
+    },
+    "p580": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1971-10-06T00:00:00Z"
+    },
+    "p580p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "11"
+    },
+    "p585": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1971-01-01T00:00:00Z"
+    },
+    "p585p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "9"
+    },
+    "typeLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Ausgabe einer wiederkehrenden Sportveranstaltung"
+    },
+    "itemLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Mittelmeerspiele 1971"
+    },
+    "itemDescription": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Sportveranstaltung"
+    },
+    "sport": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q895060"
+    },
+    "p582": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1971-10-17T00:00:00Z"
+    },
+    "p582p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "11"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q287561"
+    },
+    "trwiki": {
+     "type": "uri",
+     "value": "https://tr.wikipedia.org/wiki/1971_Akdeniz_Oyunlar%C4%B1"
+    },
+    "enwiki": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/1971_Mediterranean_Games"
+    },
+    "dewiki": {
+     "type": "uri",
+     "value": "https://de.wikipedia.org/wiki/Mittelmeerspiele_1971"
+    },
+    "series": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q272090"
+    },
+    "type": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q114609228"
+    },
+    "p580": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1971-10-06T00:00:00Z"
+    },
+    "p580p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "11"
+    },
+    "p585": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1971-01-01T00:00:00Z"
+    },
+    "p585p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "9"
+    },
+    "typeLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Ausgabe einer wiederkehrenden Sportveranstaltung"
+    },
+    "itemLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Mittelmeerspiele 1971"
+    },
+    "itemDescription": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Sportveranstaltung"
+    },
+    "sport": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q902378"
+    },
+    "p582": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1971-10-17T00:00:00Z"
+    },
+    "p582p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "11"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q287561"
+    },
+    "trwiki": {
+     "type": "uri",
+     "value": "https://tr.wikipedia.org/wiki/1971_Akdeniz_Oyunlar%C4%B1"
+    },
+    "enwiki": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/1971_Mediterranean_Games"
+    },
+    "dewiki": {
+     "type": "uri",
+     "value": "https://de.wikipedia.org/wiki/Mittelmeerspiele_1971"
+    },
+    "series": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q272090"
+    },
+    "type": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q114609228"
+    },
+    "p580": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1971-10-06T00:00:00Z"
+    },
+    "p580p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "11"
+    },
+    "p585": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1971-01-01T00:00:00Z"
+    },
+    "p585p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "9"
+    },
+    "typeLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Ausgabe einer wiederkehrenden Sportveranstaltung"
+    },
+    "itemLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Mittelmeerspiele 1971"
+    },
+    "itemDescription": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Sportveranstaltung"
+    },
+    "sport": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q2215841"
+    },
+    "p582": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1971-10-17T00:00:00Z"
+    },
+    "p582p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "11"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q287561"
+    },
+    "trwiki": {
+     "type": "uri",
+     "value": "https://tr.wikipedia.org/wiki/1971_Akdeniz_Oyunlar%C4%B1"
+    },
+    "enwiki": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/1971_Mediterranean_Games"
+    },
+    "dewiki": {
+     "type": "uri",
+     "value": "https://de.wikipedia.org/wiki/Mittelmeerspiele_1971"
+    },
+    "series": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q272090"
+    },
+    "type": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q114609228"
+    },
+    "p580": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1971-10-06T00:00:00Z"
+    },
+    "p580p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "11"
+    },
+    "p585": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1971-01-01T00:00:00Z"
+    },
+    "p585p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "9"
+    },
+    "typeLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Ausgabe einer wiederkehrenden Sportveranstaltung"
+    },
+    "itemLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Mittelmeerspiele 1971"
+    },
+    "itemDescription": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Sportveranstaltung"
+    },
+    "sport": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q14085739"
+    },
+    "p582": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1971-10-17T00:00:00Z"
+    },
+    "p582p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "11"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q287561"
+    },
+    "trwiki": {
+     "type": "uri",
+     "value": "https://tr.wikipedia.org/wiki/1971_Akdeniz_Oyunlar%C4%B1"
+    },
+    "enwiki": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/1971_Mediterranean_Games"
+    },
+    "dewiki": {
+     "type": "uri",
+     "value": "https://de.wikipedia.org/wiki/Mittelmeerspiele_1971"
+    },
+    "series": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q272090"
+    },
+    "type": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q114609228"
+    },
+    "p580": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1971-10-06T00:00:00Z"
+    },
+    "p580p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "11"
+    },
+    "p585": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1971-01-01T00:00:00Z"
+    },
+    "p585p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "9"
+    },
+    "typeLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Ausgabe einer wiederkehrenden Sportveranstaltung"
+    },
+    "itemLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Mittelmeerspiele 1971"
+    },
+    "itemDescription": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Sportveranstaltung"
+    },
+    "sport": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q20856109"
+    },
+    "p582": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1971-10-17T00:00:00Z"
+    },
+    "p582p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "11"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q1071964"
+    },
+    "trwiki": {
+     "type": "uri",
+     "value": "https://tr.wikipedia.org/wiki/2005_D%C3%BCnya_%C3%9Cniversite_Yaz_Oyunlar%C4%B1"
+    },
+    "enwiki": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/2005_Summer_Universiade"
+    },
+    "dewiki": {
+     "type": "uri",
+     "value": "https://de.wikipedia.org/wiki/Sommer-Universiade_2005"
+    },
+    "series": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q10387951"
+    },
+    "type": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q27020041"
+    },
+    "p580": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "2005-08-11T00:00:00Z"
+    },
+    "p580p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "11"
+    },
+    "p585": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "2005-01-01T00:00:00Z"
+    },
+    "p585p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "9"
+    },
+    "typeLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Sportsaison"
+    },
+    "itemLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Sommer-Universiade 2005"
+    },
+    "itemDescription": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Sportsaison"
+    },
+    "sport": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q60583336"
+    },
+    "p582": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "2005-08-22T00:00:00Z"
+    },
+    "p582p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "11"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q1071964"
+    },
+    "trwiki": {
+     "type": "uri",
+     "value": "https://tr.wikipedia.org/wiki/2005_D%C3%BCnya_%C3%9Cniversite_Yaz_Oyunlar%C4%B1"
+    },
+    "enwiki": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/2005_Summer_Universiade"
+    },
+    "dewiki": {
+     "type": "uri",
+     "value": "https://de.wikipedia.org/wiki/Sommer-Universiade_2005"
+    },
+    "series": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q10387951"
+    },
+    "type": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q167170"
+    },
+    "p580": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "2005-08-11T00:00:00Z"
+    },
+    "p580p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "11"
+    },
+    "p585": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "2005-01-01T00:00:00Z"
+    },
+    "p585p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "9"
+    },
+    "typeLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Sportveranstaltung mit mehreren Disziplinen"
+    },
+    "itemLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Sommer-Universiade 2005"
+    },
+    "itemDescription": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Sportsaison"
+    },
+    "sport": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q60583336"
+    },
+    "p582": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "2005-08-22T00:00:00Z"
+    },
+    "p582p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "11"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q1651819"
+    },
+    "trwiki": {
+     "type": "uri",
+     "value": "https://tr.wikipedia.org/wiki/1971_Akdeniz_Oyunlar%C4%B1%27nda_atletizm"
+    },
+    "enwiki": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/Athletics_at_the_1971_Mediterranean_Games"
+    },
+    "type": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q114609228"
+    },
+    "p585": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1971-01-01T00:00:00Z"
+    },
+    "p585p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "9"
+    },
+    "typeLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Ausgabe einer wiederkehrenden Sportveranstaltung"
+    },
+    "itemLabel": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "athletics at the 1971 Mediterranean Games"
+    },
+    "itemDescription": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "international athletics championship event"
+    },
+    "sport": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q542"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q1651819"
+    },
+    "trwiki": {
+     "type": "uri",
+     "value": "https://tr.wikipedia.org/wiki/1971_Akdeniz_Oyunlar%C4%B1%27nda_atletizm"
+    },
+    "enwiki": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/Athletics_at_the_1971_Mediterranean_Games"
+    },
+    "type": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q51031626"
+    },
+    "p585": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1971-01-01T00:00:00Z"
+    },
+    "p585p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "9"
+    },
+    "typeLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Sportart bei einer Multisport-Veranstaltung"
+    },
+    "itemLabel": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "athletics at the 1971 Mediterranean Games"
+    },
+    "itemDescription": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "international athletics championship event"
+    },
+    "sport": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q542"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q2306028"
+    },
+    "trwiki": {
+     "type": "uri",
+     "value": "https://tr.wikipedia.org/wiki/2006_Voleybol_Erkekler_Avrupa_Ligi"
+    },
+    "enwiki": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/2006_Men%27s_European_Volleyball_League"
+    },
+    "dewiki": {
+     "type": "uri",
+     "value": "https://de.wikipedia.org/wiki/Volleyball-Europaliga_2006"
+    },
+    "series": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q1467808"
+    },
+    "type": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q27020041"
+    },
+    "p580": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "2006-07-21T00:00:00Z"
+    },
+    "p580p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "11"
+    },
+    "p585": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "2006-01-01T00:00:00Z"
+    },
+    "p585p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "9"
+    },
+    "typeLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Sportsaison"
+    },
+    "itemLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Volleyball-Europaliga 2006"
+    },
+    "itemDescription": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Saison 2006 der Volleyball-Europaliga"
+    },
+    "sport": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q1734"
+    },
+    "p582": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "2006-08-20T00:00:00Z"
+    },
+    "p582p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "11"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q2869262"
+    },
+    "trwiki": {
+     "type": "uri",
+     "value": "https://tr.wikipedia.org/wiki/2005_D%C3%BCnya_%C3%9Cniversite_Yaz_Oyunlar%C4%B1%27nda_atletizm"
+    },
+    "enwiki": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/Athletics_at_the_2005_Summer_Universiade"
+    },
+    "type": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q51031626"
+    },
+    "p585": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "2005-01-01T00:00:00Z"
+    },
+    "p585p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "9"
+    },
+    "typeLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Sportart bei einer Multisport-Veranstaltung"
+    },
+    "itemLabel": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "athletics at the 2005 Summer Universiade"
+    },
+    "itemDescription": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "international athletics championship event"
+    },
+    "sport": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q542"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q2922933"
+    },
+    "trwiki": {
+     "type": "uri",
+     "value": "https://tr.wikipedia.org/wiki/1971_Akdeniz_Oyunlar%C4%B1%27nda_boks"
+    },
+    "enwiki": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/Boxing_at_the_1971_Mediterranean_Games"
+    },
+    "type": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q51031626"
+    },
+    "p585": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1971-01-01T00:00:00Z"
+    },
+    "p585p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "9"
+    },
+    "typeLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Sportart bei einer Multisport-Veranstaltung"
+    },
+    "itemLabel": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "boxing at the 1971 Mediterranean Games"
+    },
+    "itemDescription": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "boxing competitions"
+    },
+    "sport": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q32112"
+    }
+   }
+  ]
+ }
+}

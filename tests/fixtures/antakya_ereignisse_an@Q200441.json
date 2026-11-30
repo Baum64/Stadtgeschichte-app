@@ -1,0 +1,329 @@
+{
+ "head": {
+  "vars": [
+   "stmt",
+   "item",
+   "itemLabel",
+   "itemDescription",
+   "q585",
+   "q585p",
+   "q580",
+   "q580p",
+   "q582",
+   "q582p",
+   "i585",
+   "i585p",
+   "i580",
+   "i580p",
+   "i582",
+   "i582p",
+   "i571",
+   "i571p",
+   "dewiki",
+   "enwiki",
+   "trwiki"
+  ]
+ },
+ "results": {
+  "bindings": [
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q653293"
+    },
+    "stmt": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/statement/Q200441-0EDBDFEA-241A-4E50-9877-4BF4FDEFC2FE"
+    },
+    "itemLabel": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "Siege of Antioch"
+    },
+    "itemDescription": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "1084 siege during the Byzantine–Seljuk wars"
+    },
+    "i585": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1084-01-01T00:00:00Z"
+    },
+    "i585p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "9"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q3625440"
+    },
+    "stmt": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/statement/Q200441-7D147178-6E08-4CEB-9247-15689ECD8B1B"
+    },
+    "itemLabel": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "Siege of Antioch"
+    },
+    "itemDescription": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "260 siege"
+    },
+    "i585": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "0260-01-01T00:00:00Z"
+    },
+    "i585p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "9"
+    },
+    "enwiki": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/Siege_of_Antioch_(260)"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q3651745"
+    },
+    "stmt": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/statement/Q200441-2F7478CB-72F3-4630-95BF-A1BA0B842F4A"
+    },
+    "itemLabel": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "First Mesopotamian campaign of Ardashir I"
+    },
+    "itemDescription": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "229–241 campaigns of Ardashir I against the Roman Empire"
+    },
+    "enwiki": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/First_Mesopotamian_campaign_of_Ardashir_I"
+    },
+    "i582": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "0233-01-01T00:00:00Z"
+    },
+    "i582p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "9"
+    },
+    "i580": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "0229-01-01T00:00:00Z"
+    },
+    "i580p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "9"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q741098"
+    },
+    "trwiki": {
+     "type": "uri",
+     "value": "https://tr.wikipedia.org/wiki/Antakya_Ku%C5%9Fatmas%C4%B1"
+    },
+    "enwiki": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/Siege_of_Antioch"
+    },
+    "dewiki": {
+     "type": "uri",
+     "value": "https://de.wikipedia.org/wiki/Belagerung_von_Antiochia"
+    },
+    "stmt": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/statement/Q200441-23262E7A-C489-4D89-83B2-F26590CC1C64"
+    },
+    "itemLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Belagerung von Antiochia"
+    },
+    "itemDescription": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Militäraktionen während des Ersten Kreuzzugs"
+    },
+    "i582": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1098-07-04T00:00:00Z"
+    },
+    "i582p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "11"
+    },
+    "i580": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1097-10-26T00:00:00Z"
+    },
+    "i580p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "11"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q815112"
+    },
+    "trwiki": {
+     "type": "uri",
+     "value": "https://tr.wikipedia.org/wiki/Antakya_Ku%C5%9Fatmas%C4%B1_(1268)"
+    },
+    "enwiki": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/Siege_of_Antioch_(1268)"
+    },
+    "dewiki": {
+     "type": "uri",
+     "value": "https://de.wikipedia.org/wiki/Belagerung_von_Antiochia_(1268)"
+    },
+    "stmt": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/statement/Q200441-A8641757-F9BC-4CD3-997D-56948BD92A91"
+    },
+    "itemLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Belagerung von Antiochia (1268)"
+    },
+    "itemDescription": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "militärischer Vorgang, welcher zum Ende eines Kreuzfahrer-Fürstentums  auf dem heutigen Gebiet Syriens und der Türkei führte"
+    },
+    "i582": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1268-05-25T00:00:00Z"
+    },
+    "i582p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "11"
+    },
+    "i580": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1268-05-21T00:00:00Z"
+    },
+    "i580p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "11"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q3625439"
+    },
+    "trwiki": {
+     "type": "uri",
+     "value": "https://tr.wikipedia.org/wiki/Antakya_Ku%C5%9Fatmas%C4%B1_(253)"
+    },
+    "enwiki": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/Siege_of_Antioch_(253)"
+    },
+    "stmt": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/statement/Q200441-AA450DCE-1521-4F4B-A1E3-BE0A487839F3"
+    },
+    "itemLabel": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "Siege of Antioch"
+    },
+    "itemDescription": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "253 Sasanian siege and capture of Roman Antioch"
+    },
+    "i585": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "0253-01-01T00:00:00Z"
+    },
+    "i585p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "9"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q42533899"
+    },
+    "trwiki": {
+     "type": "uri",
+     "value": "https://tr.wikipedia.org/wiki/Antakya_Ku%C5%9Fatmas%C4%B1_(968-969)"
+    },
+    "enwiki": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/Siege_of_Antioch_(968%E2%80%93969)"
+    },
+    "stmt": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/statement/Q200441-843CDD38-2E7F-41D5-86DD-3AE598B1FDD3"
+    },
+    "itemLabel": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "Siege of Antioch"
+    },
+    "itemDescription": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "968–969 Byzantine military offensive against the Hamdanid Dynasty"
+    },
+    "i582": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "0969-11-02T00:00:00Z"
+    },
+    "i582p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "11"
+    },
+    "i580": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "0968-11-01T00:00:00Z"
+    },
+    "i580p": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "10"
+    }
+   }
+  ]
+ }
+}

@@ -2,6 +2,8 @@
 # oder P1001 (Zuständigkeit, z. B. Bürgermeisterwahlen) = Stadt, die P585 oder P580 haben.
 # Ausgeschlossen: Personen (Q5) sowie wissenschaftliche Konferenzen/Workshops samt
 # Unterklassen (für Wolfenbüttel sonst 94 von 101 Treffern, meist Tagungen an der HAB).
+# {sportfilter}: Kategorie "ereignisse_in" schließt Items mit Sportart (P641) aus, Kategorie
+# "sport" nimmt nur diese. So lassen sich Sportereignisse getrennt und nur bei Bedarf laden.
 # Datum am Item: nur Statements mit bestem Rang (wikibase:BestRank), Wert + Genauigkeit über psv:.
 # (Getestet: Die Alternative "wdt: + psv: mit gleichem timeValue" ist auf QLever schneller,
 # auf WDQS aber deutlich langsamer bis zum Timeout, z. B. Leipzig.)
@@ -14,6 +16,7 @@ SELECT ?item ?itemLabel ?itemDescription ?type ?typeLabel
       MINUS { ?item wdt:P31 wd:Q5 . }
       MINUS { ?item wdt:P31/wdt:P279* wd:Q2020153 . }
       MINUS { ?item wdt:P31/wdt:P279* wd:Q40444998 . }
+      {sportfilter}
     } LIMIT 300
   }
   OPTIONAL { ?item p:P585 ?s_p585 . ?s_p585 a wikibase:BestRank ; psv:P585 ?v1 .

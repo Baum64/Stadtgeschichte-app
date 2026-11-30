@@ -1,0 +1,169 @@
+{
+ "head": {
+  "vars": [
+   "field",
+   "value",
+   "valueLabel",
+   "valueDescription",
+   "time",
+   "prec",
+   "dewiki",
+   "enwiki",
+   "trwiki",
+   "europeana",
+   "ddbPerson",
+   "ddbOrg"
+  ]
+ },
+ "results": {
+  "bindings": [
+   {
+    "value": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q43"
+    },
+    "trwiki": {
+     "type": "uri",
+     "value": "https://tr.wikipedia.org/wiki/T%C3%BCrkiye"
+    },
+    "enwiki": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/Turkey"
+    },
+    "dewiki": {
+     "type": "uri",
+     "value": "https://de.wikipedia.org/wiki/T%C3%BCrkei"
+    },
+    "field": {
+     "type": "literal",
+     "value": "P17"
+    },
+    "valueLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Türkei"
+    },
+    "valueDescription": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Staat in Südosteuropa und Vorderasien"
+    }
+   },
+   {
+    "value": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q80561"
+    },
+    "trwiki": {
+     "type": "uri",
+     "value": "https://tr.wikipedia.org/wiki/Antakya"
+    },
+    "enwiki": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/Antakya"
+    },
+    "dewiki": {
+     "type": "uri",
+     "value": "https://de.wikipedia.org/wiki/Antakya"
+    },
+    "field": {
+     "type": "literal",
+     "value": "self"
+    },
+    "valueLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Antakya"
+    },
+    "valueDescription": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Distrikt und Stadt in Hatay, Türkei"
+    }
+   },
+   {
+    "value": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q83274"
+    },
+    "trwiki": {
+     "type": "uri",
+     "value": "https://tr.wikipedia.org/wiki/Hatay"
+    },
+    "enwiki": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/Hatay_Province"
+    },
+    "dewiki": {
+     "type": "uri",
+     "value": "https://de.wikipedia.org/wiki/Hatay_(Provinz)"
+    },
+    "field": {
+     "type": "literal",
+     "value": "P131"
+    },
+    "valueLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Hatay"
+    },
+    "valueDescription": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "südlichste türkische Provinz am Mittelmeer"
+    }
+   },
+   {
+    "value": {
+     "datatype": "http://www.opengis.net/ont/geosparql#wktLiteral",
+     "type": "literal",
+     "value": "Point(36.160555555 36.2025)"
+    },
+    "field": {
+     "type": "literal",
+     "value": "P625"
+    }
+   },
+   {
+    "value": {
+     "type": "uri",
+     "value": "http://commons.wikimedia.org/wiki/Special:FilePath/Antakya%20-%202011-04-10.jpg"
+    },
+    "field": {
+     "type": "literal",
+     "value": "P18"
+    }
+   },
+   {
+    "value": {
+     "type": "literal",
+     "value": "Antakya"
+    },
+    "field": {
+     "type": "literal",
+     "value": "P373"
+    }
+   },
+   {
+    "value": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/statement/Q80561-9e989c39-4334-532f-ab38-20ffbbcc46a0"
+    },
+    "field": {
+     "type": "literal",
+     "value": "P571"
+    },
+    "time": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "-0300-01-01T00:00:00Z"
+    },
+    "prec": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "9"
+    }
+   }
+  ]
+ }
+}

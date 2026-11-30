@@ -1,0 +1,73 @@
+{
+ "head": {
+  "vars": [
+   "city",
+   "pre",
+   "preLabel",
+   "preDescription",
+   "inc",
+   "incp",
+   "dis",
+   "disp",
+   "dewiki",
+   "enwiki",
+   "trwiki"
+  ]
+ },
+ "results": {
+  "bindings": [
+   {
+    "pre": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q200441"
+    },
+    "trwiki": {
+     "type": "uri",
+     "value": "https://tr.wikipedia.org/wiki/Antakya_(antik_kent)"
+    },
+    "enwiki": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/Antioch"
+    },
+    "dewiki": {
+     "type": "uri",
+     "value": "https://de.wikipedia.org/wiki/Antiochia_am_Orontes"
+    },
+    "dis": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1268-01-01T00:00:00Z"
+    },
+    "disp": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "9"
+    },
+    "inc": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "-0299-05-01T00:00:00Z"
+    },
+    "incp": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+     "type": "literal",
+     "value": "10"
+    },
+    "city": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q80561"
+    },
+    "preLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Antiochia am Orontes"
+    },
+    "preDescription": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Stadt im antiken Syrien (heute Türkei)"
+    }
+   }
+  ]
+ }
+}

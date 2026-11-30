@@ -166,7 +166,8 @@ def test_population_qlever_format_is_identical():
 def test_stats_summary(wolfenbuettel):
     s = wolfenbuettel.stats
     assert s["ereignisse_an"].found == 0
-    assert (s["ereignisse_in"].found, s["ereignisse_in"].dated) == (10, 10)
+    assert (s["ereignisse_in"].found, s["ereignisse_in"].dated) == (9, 9)
+    assert (s["sport"].found, s["sport"].dated) == (1, 1)
     assert (s["bauwerke"].found, s["bauwerke"].dated) == (43, 43)
     assert s["bauwerke"].precisions[7] == 1
     assert s["einwohner"].dated == 9
@@ -283,7 +284,7 @@ def test_vis_items(wolfenbuettel):
     fuzzy = by_id["bauwerk:Q134703593"]
     assert "dashed" in fuzzy["style"]
     assert [g["id"] for g in vis_groups(wolfenbuettel.entries)] == [
-        "zugehoerigkeit", "buergermeister", "personen", "ereignisse", "bauwerke"]
+        "zugehoerigkeit", "buergermeister", "personen", "ereignisse", "sport", "bauwerke"]
 
 
 def test_all_items_use_compact_rows(wolfenbuettel):

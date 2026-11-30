@@ -9,6 +9,7 @@ from stadtgeschichte.timeline import cubic_interpolate
 from stadtgeschichte.wikidata import SparqlResult, build_timeline, parse_ereignisse_in, series_candidates, series_stem
 
 FIXTURES = Path(__file__).parent / "fixtures"
+BS_SPORT_ENTRIES = 13
 
 
 def rows(name):
@@ -31,7 +32,7 @@ def test_series_stem(label, stem):
 
 @pytest.fixture(scope="module")
 def braunschweig():
-    return parse_ereignisse_in(rows("braunschweig_ereignisse_in"), rows("braunschweig_serien"))[0]
+    return parse_ereignisse_in(rows("braunschweig_sport"), rows("braunschweig_serien"), group="sport")[0]
 
 
 def test_women_open_is_one_bar(braunschweig):
@@ -58,36 +59,39 @@ def test_series_without_series_item_links_newest_edition(braunschweig):
 
 def test_no_single_editions_of_collapsed_series_remain(braunschweig):
     assert not any(e.label.startswith("Braunschweig Women") and e.kind != "serie" for e in braunschweig)
-    assert len(braunschweig) == 44  # 95 Ereignisse -> 44 Einträge
+    assert len(braunschweig) == BS_SPORT_ENTRIES  # 64 Sport-Items -> wenige Einträge
+    assert all(e.group == "sport" for e in braunschweig)
 
 
 def test_non_sport_events_stay_single():
     # Wolfenbüttel: Bürgermeisterwahlen (ohne P641) bleiben einzelne Einträge
     entries, _ = parse_ereignisse_in(rows("wolfenbuettel_ereignisse_in"), rows("wolfenbuettel_serien"))
     assert not any(e.kind == "serie" for e in entries)
-    assert len(entries) == 10
+    assert len(entries) == 9  # Ereignisse ohne Sport (die Schwimm-DM 1953 steht in "sport")
 
 
 def test_series_also_collapse_without_series_query():
     """Fällt die Folgeabfrage aus, wird trotzdem zusammengefasst (Name aus den Ausgaben)."""
-    entries, _ = parse_ereignisse_in(rows("braunschweig_ereignisse_in"), None)
+    entries, _ = parse_ereignisse_in(rows("braunschweig_sport"), None, group="sport")
     e = next(e for e in entries if e.label.startswith("Braunschweig Women"))
     assert e.kind == "serie" and e.date_label == "2009 – 2021"
 
 
 def test_series_candidates_only_from_sport_items():
-    cand = series_candidates(rows("braunschweig_ereignisse_in"))
+    cand = series_candidates(rows("braunschweig_sport"))
     assert "Q50470306" in cand
     assert all(c.startswith("Q") for c in cand)
-    assert series_candidates(rows("wolfenbuettel_ereignisse_in")) == ["Q1203964"]  # Schwimm-DM 1953
+    assert series_candidates(rows("wolfenbuettel_sport")) == ["Q1203964"]  # Schwimm-DM 1953
+    assert series_candidates(rows("wolfenbuettel_ereignisse_in")) == []  # ohne Sport
 
 
 def test_build_timeline_uses_series_rows():
-    res = {"ereignisse_in": SparqlResult(rows("braunschweig_ereignisse_in"), "x"),
+    res = {"sport": SparqlResult(rows("braunschweig_sport"), "x"),
            "serien": SparqlResult(rows("braunschweig_serien"), "x")}
     tl = build_timeline("Q2773", res)
     assert any(e.qid == "Q50470306" for e in tl.entries)
-    assert tl.stats["ereignisse_in"].found == 95
+    assert tl.stats["sport"].found == 64
+    assert all(e.group == "sport" for e in tl.entries)
 
 
 # --- Kubische Interpolation -----------------------------------------------------------

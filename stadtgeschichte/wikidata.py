@@ -64,8 +64,16 @@ CATEGORIES: dict[str, str] = {
     "personen": "Personen",
     "ereignisse_an": "Ereignisse an der Stadt (P793)",
     "ereignisse_in": "Ereignisse in der Stadt",
+    "sport": "Sportereignisse",
     "bauwerke": "Bauwerke & Institutionen",
     "einwohner": "Einwohner",
+}
+# Nur auf Anfrage geladen (in der App per Sidebar), um die normale Ladezeit zu senken.
+OPTIONAL_CATEGORIES = ("buergermeister", "sport")
+# Kategorien, die eine gemeinsame Abfragedatei mit Zusatz-Platzhaltern nutzen
+_QUERY_FILES = {
+    "ereignisse_in": ("ereignisse_in", {"sportfilter": "MINUS { ?item wdt:P641 ?anySport . }"}),
+    "sport": ("ereignisse_in", {"sportfilter": "?item wdt:P641 ?anySport ."}),
 }
 
 
@@ -257,7 +265,8 @@ def fetch_category(qid: str, name: str, client: WikidataClient | None = None) ->
     if name not in CATEGORIES:
         raise ValueError(f"Unbekannte Kategorie: {name}")
     client = client or WikidataClient()
-    return client.sparql(load_query(name, qid=qid.upper()))
+    file, params = _QUERY_FILES.get(name, (name, {}))
+    return client.sparql(load_query(file, qid=qid.upper(), **params))
 
 
 # --------------------------------------------------------------------------------------
@@ -567,7 +576,8 @@ def fetch_series(qids: list[str], client: WikidataClient | None = None) -> Sparq
 MIN_SERIES_EDITIONS = 2
 
 
-def parse_ereignisse_in(rows: list[dict], series_rows: list[dict] | None = None) -> tuple[list[Entry], CategoryStats]:
+def parse_ereignisse_in(rows: list[dict], series_rows: list[dict] | None = None,
+                        group: str = "ereignisse") -> tuple[list[Entry], CategoryStats]:
     """Ereignisse in der Stadt.
 
     Wiederkehrende Sportereignisse (Item mit Sport P641, mehrere Ausgaben mit gleichem
@@ -584,7 +594,7 @@ def parse_ereignisse_in(rows: list[dict], series_rows: list[dict] | None = None)
         if point and not (start and end):
             start = end = None
         e = make_entry(
-            id=f"ereignis_in:{it.qid}", kind="ereignis_in", group="ereignisse",
+            id=f"ereignis_in:{it.qid}", kind="ereignis_in", group=group,
             point=point, start=start, end=end, **it.entry_kwargs(),
         )
         if not e:
@@ -599,7 +609,7 @@ def parse_ereignisse_in(rows: list[dict], series_rows: list[dict] | None = None)
         if len(members) < MIN_SERIES_EDITIONS:
             entries.extend(e for _, e in members)
             continue
-        entries.append(_series_entry(members, known.get(norm)))
+        entries.append(_series_entry(members, known.get(norm), group))
     return entries, _stats(rows, items)
 
 
@@ -618,7 +628,7 @@ def _series_info(rows: list[dict]) -> dict[str, dict]:
     return out
 
 
-def _series_entry(members: list[tuple[_Item, Entry]], info: dict | None) -> Entry:
+def _series_entry(members: list[tuple[_Item, Entry]], info: dict | None, group: str = "ereignisse") -> Entry:
     members = sorted(members, key=lambda m: m[1].start_year)
     first, last = members[0][1], max((m[1] for m in members), key=lambda e: e.end_year)
     years = sorted({int(e.start_year) for _, e in members})
@@ -636,7 +646,7 @@ def _series_entry(members: list[tuple[_Item, Entry]], info: dict | None) -> Entr
     if len(years) == 1:
         label = f"{label} {year_label(years[0])}"
     e = make_entry(
-        id=f"serie:{qid}", kind="serie", group="ereignisse", qid=qid,
+        id=f"serie:{qid}", kind="serie", group=group, qid=qid,
         label=label, description=f"{len(years)} Ausgabe(n): {shown}{items_note}",
         start=DateValue(first.start, PRECISION_YEAR), end=DateValue(last.end or last.start, PRECISION_YEAR),
         open_end=False, wiki_url=url, wikidata_url=f"https://www.wikidata.org/wiki/{qid}",
@@ -686,19 +696,54 @@ def parse_zugehoerigkeit(rows: list[dict]) -> tuple[list[Entry], CategoryStats]:
     return entries, _stats(rows, items)
 
 
+def _pick(values: list[DateValue], latest: bool) -> DateValue:
+    """Frühestes (bzw. spätestes) Datum; liegen mehrere innerhalb eines Jahres, das genaueste."""
+    edge = max(v.year for v in values) if latest else min(v.year for v in values)
+    near = [v for v in values if abs(v.year - edge) <= 1.0]
+    return max(near, key=lambda v: (v.precision, v.year if latest else -v.year))
+
+
 def parse_buergermeister(rows: list[dict]) -> tuple[list[Entry], CategoryStats]:
+    """Bürgermeister mit Amtszeit, je Person zusammengeführt.
+
+    Viele Städte (z. B. Izmir) pflegen dasselbe Amt doppelt: an der Stadt (P6) und an der
+    Person (P39), oft mit leicht abweichenden Daten (April 1989 vs. 26. März 1989) oder als
+    mehrere Teilabschnitte. Überlappende oder bis zu einem Jahr auseinanderliegende
+    Amtszeiten derselben Person werden zu einer zusammengefasst; je Rand gilt das genaueste
+    Datum. Getrennte Amtszeiten (1984–1989 und 1994–1999) bleiben getrennt.
+    """
     items = _collect(rows, "stmt", ["start", "end"])
-    entries = []
+    by_person: dict[str, list[tuple[_Item, DateValue | None, DateValue | None]]] = defaultdict(list)
     for stmt, it in items.items():
         start, end = _earliest(it.dates["start"]), _latest(it.dates["end"])
-        if not start and not end:
-            continue
-        e = make_entry(
-            id=f"buergermeister:{_stmt_id(stmt)}", kind="buergermeister", group="buergermeister",
-            start=start, end=end, open_end=True, links=it.archive_links(), **it.entry_kwargs(),
-        )
-        if e:
-            entries.append(e)
+        if start or end:
+            by_person[it.qid].append((it, start, end))
+    entries = []
+    for person, terms in by_person.items():
+        inf = float("inf")
+        terms.sort(key=lambda t: (t[1] or t[2]).year)
+        clusters: list[list] = []
+        for term in terms:
+            begin = (term[1] or term[2]).year
+            if clusters:
+                cur_end = max((t[2].year + 1.0 if t[2] else (inf if t[1] else 0)) for t in clusters[-1])
+                if begin <= cur_end + 1.0:
+                    clusters[-1].append(term)
+                    continue
+            clusters.append([term])
+        for n, cluster in enumerate(clusters):
+            starts = [t[1] for t in cluster if t[1]]
+            ends = [t[2] for t in cluster if t[2]]
+            ongoing = any(t[1] and not t[2] for t in cluster)
+            start = _pick(starts, latest=False) if starts else None
+            end = None if ongoing or not ends else _pick(ends, latest=True)
+            it = cluster[0][0]
+            e = make_entry(
+                id=f"buergermeister:{person}:{n}", kind="buergermeister", group="buergermeister",
+                start=start, end=end, open_end=True, links=it.archive_links(), **it.entry_kwargs(),
+            )
+            if e:
+                entries.append(e)
     return entries, _stats(rows, items)
 
 
@@ -872,6 +917,69 @@ def search_cities(text: str, client: WikidataClient | None = None) -> list[City]
 # --------------------------------------------------------------------------------------
 
 
+# --------------------------------------------------------------------------------------
+# Vorgängersiedlungen (antike Städte, Römerlager …)
+# --------------------------------------------------------------------------------------
+
+PREDECESSOR_CATEGORIES = ("ereignisse_an", "ereignisse_in", "bauwerke", "personen")
+MAX_PREDECESSORS = 4
+MAX_PREDECESSOR_DEPTH = 3
+
+
+def fetch_predecessors(qid: str, client: WikidataClient | None = None) -> SparqlResult:
+    """Vorgängersiedlungen von ``qid``, der Kette folgend (Istanbul -> Konstantinopel -> Byzantion).
+
+    Höchstens ``MAX_PREDECESSOR_DEPTH`` Stufen und ``MAX_PREDECESSORS`` Vorgänger; Zyklen
+    (A ersetzt B, B ersetzt A) werden über die Menge bereits gesehener Orte abgefangen.
+    """
+    client = client or WikidataClient()
+    seen = {qid.upper()}
+    frontier = [qid.upper()]
+    rows: list[dict] = []
+    endpoint = ""
+    for _ in range(MAX_PREDECESSOR_DEPTH):
+        if not frontier or len(seen) > MAX_PREDECESSORS:
+            break
+        res = client.sparql(load_query("vorgaenger", values=" ".join(f"wd:{q}" for q in frontier)))
+        endpoint = res.endpoint
+        level: dict[str, None] = {}
+        for row in res.rows:
+            pre = _qid(_v(row, "pre")).upper()
+            if QID_RE.match(pre) and pre not in seen and len(seen) + len(level) <= MAX_PREDECESSORS:
+                level.setdefault(pre)
+        rows.extend(r for r in res.rows if _qid(_v(r, "pre")).upper() in level)
+        seen.update(level)
+        frontier = list(level)
+    return SparqlResult(rows=rows, endpoint=endpoint)
+
+
+def predecessor_qids(rows: list[dict]) -> list[str]:
+    return list(dict.fromkeys(_qid(_v(r, "pre")).upper() for r in rows if _v(r, "pre")))
+
+
+def parse_vorgaenger(rows: list[dict], city_label: str = ""):
+    """Balken je Vorgängersiedlung (Gründung P571 bis Auflösung P576) und Kopfdaten.
+
+    Rückgabe: (Einträge, [(qid, Label, Wikipedia-URL, Datumstext)], Statistik). Ohne Datum
+    gibt es keinen Balken, der Vorgänger erscheint aber im Kopf, und seine Ereignisse,
+    Bauwerke und Personen werden trotzdem geladen. Ohne Auflösungsdatum nur der Beginn
+    (ein Vorgänger besteht nicht "bis heute").
+    """
+    rows = [{**r, "itemLabel": r.get("preLabel", {}), "itemDescription": r.get("preDescription", {})} for r in rows]
+    items = _collect(rows, "pre", ["inc", "dis"], item_key="pre")
+    entries, infos = [], []
+    for key, it in items.items():
+        start, end = _earliest(it.dates["inc"]), _latest(it.dates["dis"])
+        kw = it.entry_kwargs()
+        kw["type_label"] = f"Vorgängersiedlung von {city_label}" if city_label else "Vorgängersiedlung"
+        e = make_entry(id=f"vorgaenger:{it.qid}", kind="vorgaenger", group="vorgaenger",
+                       start=start, end=end, open_end=False, source=it.qid, **kw)
+        if e:
+            entries.append(e)
+        infos.append((it.qid, kw["label"], kw["wiki_url"], e.date_label if e else ""))
+    return entries, infos, _stats(rows, items)
+
+
 def build_timeline(qid: str, results: dict[str, SparqlResult], errors: dict[str, str] | None = None) -> Timeline:
     """Setzt den Zeitstrahl aus den Rohdaten der Kategorien zusammen (offline testbar)."""
     errors = dict(errors or {})
@@ -882,6 +990,7 @@ def build_timeline(qid: str, results: dict[str, SparqlResult], errors: dict[str,
     parsers = {
         "ereignisse_an": parse_ereignisse_an,
         "ereignisse_in": parse_ereignisse_in,
+        "sport": parse_ereignisse_in,
         "bauwerke": parse_bauwerke,
         "zugehoerigkeit": parse_zugehoerigkeit,
         "buergermeister": parse_buergermeister,
@@ -895,12 +1004,39 @@ def build_timeline(qid: str, results: dict[str, SparqlResult], errors: dict[str,
                 found, stats[name] = parser(rows[name], city_label=city.label if city.label != qid else "")
             elif name == "ereignisse_in":
                 found, stats[name] = parser(rows[name], rows.get("serien"))
+            elif name == "sport":
+                found, stats[name] = parser(rows[name], rows.get("serien"), group="sport")
             else:
                 found, stats[name] = parser(rows[name])
         except Exception as e:  # Parsing-Fehler einer Kategorie darf nicht alles stoppen
             errors[name] = f"Antwort nicht auswertbar ({e.__class__.__name__}: {e})"
             continue
         entries.extend(found)
+    # Vorgängersiedlungen: eigener Balken je Vorgänger, dazu dessen Ereignisse, Bauwerke und
+    # Personen. Einträge der Stadt selbst stehen vorn und gewinnen beim Zusammenführen.
+    if "vorgaenger" in rows:
+        pre_entries, pre_infos, stats["vorgaenger"] = parse_vorgaenger(rows["vorgaenger"], city.label)
+        entries.extend(pre_entries)
+        city.predecessors = [(q, label, url, dates) for q, label, url, dates in pre_infos]
+        for pre_qid, pre_label, _url, _dates in pre_infos:
+            for name in PREDECESSOR_CATEGORIES:
+                key = f"{name}@{pre_qid}"
+                if key not in rows:
+                    continue
+                try:
+                    if name == "bauwerke":
+                        found, _ = parse_bauwerke(rows[key], city_label=pre_label)
+                    else:
+                        found, _ = parsers[name](rows[key])
+                except Exception as e:
+                    errors[key] = f"Antwort nicht auswertbar ({e.__class__.__name__}: {e})"
+                    continue
+                note = f"Vorgänger: {pre_label}"
+                entries.extend(
+                    dataclasses.replace(e, source=pre_qid,
+                                        type_label=f"{e.type_label} · {note}" if e.type_label else note)
+                    for e in found
+                )
     population: list = []
     if "einwohner" in rows:
         population, stats["einwohner"] = parse_einwohner(rows["einwohner"])
@@ -924,10 +1060,12 @@ def get_timeline(
     qid: str,
     client: WikidataClient | None = None,
     fetch: Callable[[str, str], SparqlResult] | None = None,
+    optional: tuple[str, ...] = OPTIONAL_CATEGORIES,
 ) -> Timeline:
     """Lädt alle Kategorien für ``qid`` und baut den Zeitstrahl.
 
     ``fetch(qid, name)`` kann ersetzt werden (die App übergibt eine gecachte Variante).
+    ``optional``: welche der ``OPTIONAL_CATEGORIES`` mitgeladen werden (Standard: alle).
     Fehler einer Kategorie landen in ``Timeline.errors``, die übrigen werden trotzdem geladen.
     """
     if not QID_RE.match(qid or ""):
@@ -942,13 +1080,26 @@ def get_timeline(
     results: dict[str, SparqlResult] = {}
     errors: dict[str, str] = {}
     for name in CATEGORIES:
+        if name in OPTIONAL_CATEGORIES and name not in optional:
+            continue
         try:
             results[name] = fetch(qid, name)
         except WikidataError as e:
             errors[name] = str(e)
-    if "ereignisse_in" in results:
+    if "sport" in results:
         try:  # Folgeabfrage: Namen/Artikel der Serien wiederkehrender Sportereignisse
-            results["serien"] = fetch_series(series_candidates(results["ereignisse_in"].rows), client)
+            results["serien"] = fetch_series(series_candidates(results["sport"].rows), client)
         except WikidataError:
             pass  # ohne Serien-Infos werden Serien trotzdem zusammengefasst, nur ohne Serienartikel
+    try:
+        results["vorgaenger"] = fetch_predecessors(qid, client)
+    except WikidataError as e:
+        errors["vorgaenger"] = str(e)
+    else:
+        for pre in predecessor_qids(results["vorgaenger"].rows):
+            for name in PREDECESSOR_CATEGORIES:
+                try:
+                    results[f"{name}@{pre}"] = fetch(pre, name)
+                except WikidataError as e:
+                    errors[f"{name}@{pre}"] = str(e)
     return build_timeline(qid, results, errors)

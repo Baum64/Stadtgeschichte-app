@@ -93,62 +93,116 @@
    {
     "series": {
      "type": "uri",
-     "value": "http://www.wikidata.org/entity/Q2704778"
+     "value": "http://www.wikidata.org/entity/Q272090"
     },
     "trwiki": {
      "type": "uri",
-     "value": "https://tr.wikipedia.org/wiki/FIBA_18_Ya%C5%9F_Alt%C4%B1_Avrupa_Basketbol_%C5%9Eampiyonas%C4%B1"
+     "value": "https://tr.wikipedia.org/wiki/Akdeniz_Oyunlar%C4%B1"
     },
     "enwiki": {
      "type": "uri",
-     "value": "https://en.wikipedia.org/wiki/FIBA_U18_EuroBasket"
+     "value": "https://en.wikipedia.org/wiki/Mediterranean_Games"
     },
-    "seriesLabel": {
-     "xml:lang": "en",
-     "type": "literal",
-     "value": "FIBA U18 EuroBasket"
-    }
-   },
-   {
-    "series": {
+    "dewiki": {
      "type": "uri",
-     "value": "http://www.wikidata.org/entity/Q3805025"
-    },
-    "trwiki": {
-     "type": "uri",
-     "value": "https://tr.wikipedia.org/wiki/%C4%B0zmir_Cup"
-    },
-    "enwiki": {
-     "type": "uri",
-     "value": "https://en.wikipedia.org/wiki/T%C3%BCrk_Telecom_%C4%B0zmir_Cup"
+     "value": "https://de.wikipedia.org/wiki/Mittelmeerspiele"
     },
     "seriesLabel": {
      "xml:lang": "de",
      "type": "literal",
-     "value": "ATP Challenger Izmir"
-    },
-    "dewiki": {
-     "type": "uri",
-     "value": "https://de.wikipedia.org/wiki/ATP_Challenger_Izmir"
+     "value": "Mittelmeerspiele"
     }
    },
    {
     "series": {
      "type": "uri",
-     "value": "http://www.wikidata.org/entity/Q3977848"
+     "value": "http://www.wikidata.org/entity/Q913895"
     },
     "trwiki": {
      "type": "uri",
-     "value": "https://tr.wikipedia.org/wiki/Voleybol_Kad%C4%B1nlar_%C5%9Eampiyonlar_Kupas%C4%B1"
+     "value": "https://tr.wikipedia.org/wiki/CEB_Avrupa_%C3%9C%C3%A7_Bant_%C5%9Eampiyonas%C4%B1"
     },
     "enwiki": {
      "type": "uri",
-     "value": "https://en.wikipedia.org/wiki/Turkish_Women%27s_Volleyball_Super_Cup"
+     "value": "https://en.wikipedia.org/wiki/CEB_European_Three-cushion_Championship"
+    },
+    "dewiki": {
+     "type": "uri",
+     "value": "https://de.wikipedia.org/wiki/Dreiband-Europameisterschaft"
     },
     "seriesLabel": {
-     "xml:lang": "en",
+     "xml:lang": "de",
      "type": "literal",
-     "value": "Turkish Women's Volleyball Super Cup"
+     "value": "Dreiband-Europameisterschaft"
+    }
+   },
+   {
+    "series": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q1344963"
+    },
+    "trwiki": {
+     "type": "uri",
+     "value": "https://tr.wikipedia.org/wiki/D%C3%BCnya_%C5%9Fampiyonas%C4%B1"
+    },
+    "enwiki": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/World_championship"
+    },
+    "dewiki": {
+     "type": "uri",
+     "value": "https://de.wikipedia.org/wiki/Weltmeisterschaft"
+    },
+    "seriesLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Weltmeisterschaft"
+    }
+   },
+   {
+    "series": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q1467808"
+    },
+    "trwiki": {
+     "type": "uri",
+     "value": "https://tr.wikipedia.org/wiki/Erkekler_Voleybol_Avrupa_Ligi"
+    },
+    "enwiki": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/Men%27s_European_Volleyball_League"
+    },
+    "dewiki": {
+     "type": "uri",
+     "value": "https://de.wikipedia.org/wiki/Volleyball-Europaliga"
+    },
+    "seriesLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Volleyball-Europaliga"
+    }
+   },
+   {
+    "series": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q2352567"
+    },
+    "trwiki": {
+     "type": "uri",
+     "value": "https://tr.wikipedia.org/wiki/Erkekler_T%C3%BCrkiye_Kupas%C4%B1_(basketbol)"
+    },
+    "enwiki": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/Turkish_Basketball_Cup"
+    },
+    "dewiki": {
+     "type": "uri",
+     "value": "https://de.wikipedia.org/wiki/T%C3%BCrkischer_Basketballpokal"
+    },
+    "seriesLabel": {
+     "xml:lang": "de",
+     "type": "literal",
+     "value": "Türkischer Basketballpokal"
     }
    },
    {
@@ -393,116 +447,62 @@
    {
     "series": {
      "type": "uri",
-     "value": "http://www.wikidata.org/entity/Q272090"
+     "value": "http://www.wikidata.org/entity/Q2704778"
     },
     "trwiki": {
      "type": "uri",
-     "value": "https://tr.wikipedia.org/wiki/Akdeniz_Oyunlar%C4%B1"
+     "value": "https://tr.wikipedia.org/wiki/FIBA_18_Ya%C5%9F_Alt%C4%B1_Avrupa_Basketbol_%C5%9Eampiyonas%C4%B1"
     },
     "enwiki": {
      "type": "uri",
-     "value": "https://en.wikipedia.org/wiki/Mediterranean_Games"
-    },
-    "dewiki": {
-     "type": "uri",
-     "value": "https://de.wikipedia.org/wiki/Mittelmeerspiele"
+     "value": "https://en.wikipedia.org/wiki/FIBA_U18_EuroBasket"
     },
     "seriesLabel": {
-     "xml:lang": "de",
+     "xml:lang": "en",
      "type": "literal",
-     "value": "Mittelmeerspiele"
+     "value": "FIBA U18 EuroBasket"
     }
    },
    {
     "series": {
      "type": "uri",
-     "value": "http://www.wikidata.org/entity/Q913895"
+     "value": "http://www.wikidata.org/entity/Q3805025"
     },
     "trwiki": {
      "type": "uri",
-     "value": "https://tr.wikipedia.org/wiki/CEB_Avrupa_%C3%9C%C3%A7_Bant_%C5%9Eampiyonas%C4%B1"
+     "value": "https://tr.wikipedia.org/wiki/%C4%B0zmir_Cup"
     },
     "enwiki": {
      "type": "uri",
-     "value": "https://en.wikipedia.org/wiki/CEB_European_Three-cushion_Championship"
-    },
-    "dewiki": {
-     "type": "uri",
-     "value": "https://de.wikipedia.org/wiki/Dreiband-Europameisterschaft"
+     "value": "https://en.wikipedia.org/wiki/T%C3%BCrk_Telecom_%C4%B0zmir_Cup"
     },
     "seriesLabel": {
      "xml:lang": "de",
      "type": "literal",
-     "value": "Dreiband-Europameisterschaft"
+     "value": "ATP Challenger Izmir"
+    },
+    "dewiki": {
+     "type": "uri",
+     "value": "https://de.wikipedia.org/wiki/ATP_Challenger_Izmir"
     }
    },
    {
     "series": {
      "type": "uri",
-     "value": "http://www.wikidata.org/entity/Q1344963"
+     "value": "http://www.wikidata.org/entity/Q3977848"
     },
     "trwiki": {
      "type": "uri",
-     "value": "https://tr.wikipedia.org/wiki/D%C3%BCnya_%C5%9Fampiyonas%C4%B1"
+     "value": "https://tr.wikipedia.org/wiki/Voleybol_Kad%C4%B1nlar_%C5%9Eampiyonlar_Kupas%C4%B1"
     },
     "enwiki": {
      "type": "uri",
-     "value": "https://en.wikipedia.org/wiki/World_championship"
-    },
-    "dewiki": {
-     "type": "uri",
-     "value": "https://de.wikipedia.org/wiki/Weltmeisterschaft"
+     "value": "https://en.wikipedia.org/wiki/Turkish_Women%27s_Volleyball_Super_Cup"
     },
     "seriesLabel": {
-     "xml:lang": "de",
+     "xml:lang": "en",
      "type": "literal",
-     "value": "Weltmeisterschaft"
-    }
-   },
-   {
-    "series": {
-     "type": "uri",
-     "value": "http://www.wikidata.org/entity/Q1467808"
-    },
-    "trwiki": {
-     "type": "uri",
-     "value": "https://tr.wikipedia.org/wiki/Erkekler_Voleybol_Avrupa_Ligi"
-    },
-    "enwiki": {
-     "type": "uri",
-     "value": "https://en.wikipedia.org/wiki/Men%27s_European_Volleyball_League"
-    },
-    "dewiki": {
-     "type": "uri",
-     "value": "https://de.wikipedia.org/wiki/Volleyball-Europaliga"
-    },
-    "seriesLabel": {
-     "xml:lang": "de",
-     "type": "literal",
-     "value": "Volleyball-Europaliga"
-    }
-   },
-   {
-    "series": {
-     "type": "uri",
-     "value": "http://www.wikidata.org/entity/Q2352567"
-    },
-    "trwiki": {
-     "type": "uri",
-     "value": "https://tr.wikipedia.org/wiki/Erkekler_T%C3%BCrkiye_Kupas%C4%B1_(basketbol)"
-    },
-    "enwiki": {
-     "type": "uri",
-     "value": "https://en.wikipedia.org/wiki/Turkish_Basketball_Cup"
-    },
-    "dewiki": {
-     "type": "uri",
-     "value": "https://de.wikipedia.org/wiki/T%C3%BCrkischer_Basketballpokal"
-    },
-    "seriesLabel": {
-     "xml:lang": "de",
-     "type": "literal",
-     "value": "Türkischer Basketballpokal"
+     "value": "Turkish Women's Volleyball Super Cup"
     }
    }
   ]

@@ -49,8 +49,12 @@ dauerhaften Betrieb bitte eine echte Kontakt-URL oder E-Mail eintragen.
   Jahrzehnt/Jahrhundert bekannt; nach rechts ausgeblendet = bis heute. **Mausrad zoomt** –
   über den Einträgen und direkt auf der Zeitachse (nach oben hinein, nach unten heraus).
   Ziehen verschiebt seitlich bzw. blättert hoch/runter. Klick zeigt Details.
-  **Wiederkehrende Sportereignisse** (z. B. Braunschweig Women's Open 2009, 2010, …) erscheinen
-  als ein Balken von der ersten bis zur letzten Ausgabe; die Jahre stehen in der Beschreibung.
+  **Sportereignisse** stehen in einer eigenen Spur „↳ Sport“ unter den Ereignissen;
+  wiederkehrende (z. B. Braunschweig Women's Open 2009, 2010, …) erscheinen als ein Balken
+  von der ersten bis zur letzten Ausgabe, die Jahre stehen in der Beschreibung.
+- **Nur auf Anfrage geladen**: *Bürgermeister* und *Sportereignisse* sind zunächst aus und
+  werden erst beim Einschalten in der Sidebar aus Wikidata geladen (danach gecacht). Das
+  verkürzt den ersten Aufruf; bei Izmir sind z. B. 48 von 71 Ereignissen Sport.
   Alle Einträge haben kompakte Zeilen (12 px Schrift, ~24 px Zeilenhöhe). **W↗** am Eintrag
   öffnet den Wikipedia-Artikel (deutsch, sonst englisch, sonst türkisch) in einem neuen Tab, sofern es
   einen gibt.
@@ -62,9 +66,17 @@ dauerhaften Betrieb bitte eine echte Kontakt-URL oder E-Mail eintragen.
   Bauwerke als Punkt beim Gründungsjahr statt als Balken bis heute, weil vis-timeline jedem
   Balken über seine ganze Dauer eine eigene Zeile gibt. Tooltip, Details und Tabelle zeigen
   weiter den ganzen Zeitraum; nur auf Jahrzehnt/Jahrhundert genaue Bauwerke bleiben Balken.
-- **Einwohner**: Messwerte als Punkte, dazwischen monoton kubisch interpoliert (PCHIP:
-  glatt, aber ohne Über- oder Unterschwingen zwischen zwei Messwerten), standardmäßig auf denselben Zeitraum wie der Zeitstrahl
-  (Schalter zum Zoomen auf die vorhandenen Daten).
+- **Einwohner**: eigene Spur ganz oben im Zeitstrahl. Die Kurve (Messwerte als Punkte,
+  dazwischen monoton kubisch interpoliert: glatt, ohne Über- oder Unterschwingen) ist ein
+  SVG über einen Eintrag vom ersten bis zum letzten Stichtag und folgt so jedem Zoom und
+  Verschieben exakt. Y-Achse von 0 bis zum Höchstwert; die Werte stehen im Tooltip, ein
+  Klick öffnet Diagramm und Tabelle. (Ein separates Diagramm kann dem Zoom nicht folgen,
+  weil die Zeitstrahl-Komponente ihren sichtbaren Ausschnitt nicht an Python meldet.)
+- **Vorgängersiedlungen**: antike Städte, Römerlager usw., aus denen die Stadt hervorging
+  (z. B. Istanbul ← Konstantinopel ← Byzantion, Antakya ← Antiochia am Orontes, Wien ←
+  Vindobona, Mainz ← Mogontiacum). Eigener Balken je Vorgänger (Gründung bis Auflösung) und
+  deren Ereignisse, Bauwerke und Personen, im Typ mit „Vorgänger: …“ markiert und per
+  Sidebar-Schalter ausblendbar. Im Kopf verlinkt.
 - **Details**: Datum mit Genauigkeit, Beschreibung, Wikipedia, Wikidata und bei Stadt,
   Bauwerken und Personen (Personen-Spur und Bürgermeister) die **Archive** Europeana und Deutsche Digitale
   Bibliothek (siehe unten).
@@ -97,13 +109,15 @@ erscheint eine Warnung für diese Kategorie, der Rest wird angezeigt. Dasselbe I
 |---|---|---|
 | Stammdaten | `stammdaten.rq` | P17 Staat, P131 Verwaltungseinheit, P18 Bild, P373 Commons-Kategorie, P625 Koordinate, P2184 Geschichtsartikel, P571 Gründung, P1249 Ersterwähnung |
 | Ereignisse an der Stadt | `ereignisse_an.rq` | P793 signifikantes Ereignis mit Qualifikatoren P585/P580/P582; sonst Datum am Ereignis-Item (P585, P580/P582, P571) |
-| Ereignisse in der Stadt | `ereignisse_in.rq` | Items mit P276 Ort, P131 oder P1001 Zuständigkeit = Stadt und P585/P580/P582; ohne Personen (Q5) und ohne wissenschaftliche Konferenzen/Workshops (Q2020153, Q40444998 samt Unterklassen). Sport (P641) und Serie (P179, P3450) für das Zusammenfassen wiederkehrender Sportereignisse |
+| Ereignisse in der Stadt | `ereignisse_in.rq` | Items mit P276 Ort, P131 oder P1001 Zuständigkeit = Stadt und P585/P580/P582; ohne Personen (Q5) und ohne wissenschaftliche Konferenzen/Workshops (Q2020153, Q40444998 samt Unterklassen). Ohne Items mit Sportart (P641) |
+| Sportereignisse (auf Anfrage) | `ereignisse_in.rq` | Dieselbe Abfrage, aber nur Items mit Sportart (P641); Serie (P179, P3450) für das Zusammenfassen wiederkehrender Sportereignisse |
 | Serien | `serien.rq` | Folgeabfrage per `VALUES` für die P31-/P179-/P3450-Ziele von Sportereignissen: Label und Wikipedia-Artikel der Serie |
 | Bauwerke & Institutionen | `bauwerke.rq` | Items mit P131 = Stadt und P571 Gründung/Bau und/oder P576 Auflösung/Abriss; ohne Personen |
 | Zugehörigkeit | `zugehoerigkeit.rq` | P131 und P17 der Stadt, P1376 „Hauptstadt von“ und umgekehrt P36, jeweils mit P580/P582 |
-| Bürgermeister | `buergermeister.rq` | P6 der Stadt, oder P39 bei Personen, deren Position P1001 = Stadt hat und Unterklasse von Bürgermeister (Q30185) ist; mit P580/P582 |
+| Bürgermeister (auf Anfrage) | `buergermeister.rq` | P6 der Stadt, oder P39 bei Personen, deren Position P1001 = Stadt hat und Unterklasse von Bürgermeister (Q30185) ist; mit P580/P582. Viele Städte pflegen beides (Izmir: 43 Statements für 21 Personen): überlappende oder bis zu einem Jahr auseinanderliegende Amtszeiten derselben Person werden zusammengeführt, je Rand mit dem genauesten Datum |
 | Einwohner | `einwohner.rq` | P1082 mit Stichtag P585 |
 | Personen | `personen.rq` | Menschen (Q5) mit P19 Geburtsort, P20 Sterbeort, P551 Wohnsitz oder P937 Wirkungsort = Stadt; die 100 mit den meisten Wikipedia-Sprachversionen (`wikibase:sitelinks`); Lebensdaten P569/P570, Zeitraum P580/P582 an P551/P937 |
+| Vorgängersiedlungen | `vorgaenger.rq` | P1365 ersetzt / P155 Vorgänger an der Stadt, umgekehrt P1366 / P156; nur menschliche Siedlungen (P31/P279* Q486972), damit Verwaltungseinheiten wie „Reichsgau Wien“ herausfallen; P571/P576 für den Balken. Der Kette wird bis zu 3 Stufen gefolgt, höchstens 4 Vorgänger; für jeden werden `ereignisse_an`, `ereignisse_in`, `bauwerke`, `personen` geladen |
 | Archive (Stadt, Bauwerke, Personen, Bürgermeister) | `stammdaten.rq`, `bauwerke.rq`, `personen.rq`, `buergermeister.rq` | P7704 Europeana-Entität, P13049 DDB-Person (GND), P13081 DDB-Institution |
 | Suche | `suche.rq` | P17 ∈ erlaubte Länder, Standard {Q183 Deutschland, Q40 Österreich, Q43 Türkei} (bester Rang, ohne P582), P31/P279* Q486972 menschliche Siedlung |
 
@@ -228,6 +242,14 @@ Abfragen und Darstellung:
 - Achse des Zeitstrahls: Jahre v. Chr. erscheinen astronomisch (`-500`), Monatsnamen
   englisch (moment.js ohne deutsche Locale im Paket). Tooltips und Tabelle sind deutsch.
 - Im dunklen Streamlit-Theme bleibt der Zeitstrahl hell (eigenes iframe).
+
+- **Vorgänger** kosten Ladezeit: je Vorgänger vier weitere Abfragen. Istanbul (3 Vorgänger)
+  brauchte beim ersten Aufruf rund 2,5 Minuten, danach greift der Cache. Vorgänger ohne
+  Gründungs-/Auflösungsdatum (Smyrna, Mogontiacum, Nova Roma) bekommen keinen Balken,
+  ihre Einträge werden trotzdem geladen.
+- **Einwohner-Spur**: keine beschriftete Y-Achse im Zeitstrahl (Werte im Tooltip und in der
+  Detailansicht). Liegen alle Werte in den letzten Jahrzehnten, ist die Kurve in der
+  Gesamtansicht sehr schmal; hineinzoomen.
 
 ## Spätere Erweiterung: Bilder
 

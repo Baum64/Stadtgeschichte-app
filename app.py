@@ -24,8 +24,10 @@ from stadtgeschichte.timeline import (
     iso_to_ms,
     precision_word,
     vis_groups,
+    POPULATION_ITEM_ID,
     cubic_interpolate,
     vis_items,
+    vis_population_item,
     year_label,
 )
 from stadtgeschichte.wikidata import (
@@ -41,6 +43,10 @@ from stadtgeschichte.wikidata import (
     endpoint_name,
     fetch_category,
     fetch_series,
+    OPTIONAL_CATEGORIES,
+    fetch_predecessors,
+    predecessor_qids,
+    PREDECESSOR_CATEGORIES,
     search_cities,
     series_candidates,
 )
@@ -159,23 +165,46 @@ def cached_series(qids: tuple[str, ...]) -> SparqlResult:
     return fetch_series(list(qids), get_client())
 
 
-def load_timeline(qid: str) -> Timeline:
-    """Lädt jede Kategorie einzeln (einzeln gecacht); Fehler bleiben pro Kategorie."""
+@st.cache_data(ttl=CACHE_TTL, show_spinner=False)
+def cached_predecessors(qid: str) -> SparqlResult:
+    return fetch_predecessors(qid, get_client())
+
+
+def load_timeline(qid: str, optional: tuple[str, ...] = ()) -> Timeline:
+    """Lädt jede Kategorie einzeln (einzeln gecacht); Fehler bleiben pro Kategorie.
+
+    Kategorien aus ``OPTIONAL_CATEGORIES`` (Bürgermeister, Sport) nur, wenn in ``optional``.
+    """
     results: dict[str, SparqlResult] = {}
     errors: dict[str, str] = {}
     bar = st.progress(0.0, text="Lade Daten aus Wikidata …")
     for i, (name, title) in enumerate(CATEGORIES.items()):
+        if name in OPTIONAL_CATEGORIES and name not in optional:
+            continue
         bar.progress(i / len(CATEGORIES), text=f"Lade {title} …")
         try:
             results[name] = cached_category(qid, name)
         except WikidataError as e:
             errors[name] = str(e)
-    if "ereignisse_in" in results:
+    if "sport" in results:
         bar.progress(1.0, text="Lade Serien wiederkehrender Sportereignisse …")
         try:
-            results["serien"] = cached_series(tuple(series_candidates(results["ereignisse_in"].rows)))
+            results["serien"] = cached_series(tuple(series_candidates(results["sport"].rows)))
         except WikidataError:
             pass  # Serien werden trotzdem zusammengefasst, nur ohne Serienartikel
+    bar.progress(1.0, text="Suche Vorgängersiedlungen …")
+    try:
+        results["vorgaenger"] = cached_predecessors(qid)
+    except WikidataError as e:
+        errors["vorgaenger"] = str(e)
+    else:
+        for pre in predecessor_qids(results["vorgaenger"].rows):
+            for name in PREDECESSOR_CATEGORIES:
+                bar.progress(1.0, text=f"Lade {CATEGORIES[name]} der Vorgängersiedlung {pre} …")
+                try:
+                    results[f"{name}@{pre}"] = cached_category(pre, name)
+                except WikidataError as e:
+                    errors[f"{name}@{pre}"] = str(e)
     bar.empty()
     return build_timeline(qid, results, errors)
 
@@ -280,11 +309,22 @@ if check == []:
     )
     st.stop()
 
-tl = load_timeline(qid)
+# Optionale Kategorien nur laden, wenn ihr Schalter in der Sidebar an ist (Standard: aus).
+LOAD_KEYS = {name: f"lade:{name}" for name in OPTIONAL_CATEGORIES}
+tl = load_timeline(qid, tuple(n for n, key in LOAD_KEYS.items() if st.session_state.get(key, False)))
 city = tl.city
 
+def error_title(key: str) -> str:
+    """Kategorie-Name für Warnungen, auch für Abfragen zu Vorgängersiedlungen ("bauwerke@Q16869")."""
+    if "@" in key:
+        name, pre = key.split("@", 1)
+        label = next((lbl for q, lbl, *_ in city.predecessors if q == pre), pre)
+        return f"{CATEGORIES.get(name, name)} der Vorgängersiedlung {label}"
+    return {"vorgaenger": "Vorgängersiedlungen"}.get(key, CATEGORIES.get(key, key))
+
+
 for name, msg in tl.errors.items():
-    st.warning(f"**{CATEGORIES.get(name, name)}** konnte nicht geladen werden. {msg}", icon=":material/warning:")
+    st.warning(f"**{error_title(name)}** konnte nicht geladen werden. {msg}", icon=":material/warning:")
 
 # --- Kopf -----------------------------------------------------------------------------
 
@@ -311,6 +351,9 @@ with head:
         st.markdown(f"**Archive:** {archive_md(city.links)}")
     if city.history_url:
         st.markdown(f"**Mehr zur Geschichte:** {md_link(city.history_label, city.history_url)}")
+    if city.predecessors:
+        pre_md = " · ".join(md_link(lbl, url) + (f" ({dates})" if dates else "") for _q, lbl, url, dates in city.predecessors)
+        st.markdown(f"**Vorgängersiedlungen:** {pre_md}")
 with pic:
     if city.image_url:
         st.image(city.image_url, width="stretch")
@@ -323,9 +366,24 @@ present = [g for g in GROUPS if any(e.group == g for e in tl.entries)]
 with st.sidebar:
     st.header("Anzeige")
     st.caption("Kategorien")
-    shown = {g for g in present if st.checkbox(GROUPS[g], value=True, key=f"grp:{g}")}
+    shown = set()
+    for g, title in GROUPS.items():
+        if g in LOAD_KEYS:  # Spur = Kategorie, die erst beim Einschalten geladen wird
+            label = "↳ " + title if g == "sport" else title
+            if st.checkbox(label, value=False, key=LOAD_KEYS[g],
+                           help="Wird erst beim Einschalten aus Wikidata geladen (verkürzt die normale Ladezeit)."):
+                shown.add(g)
+                if g not in present:
+                    st.caption("Keine datierten Einträge in Wikidata.")
+        elif g in present and st.checkbox(title, value=True, key=f"grp:{g}"):
+            shown.add(g)
     show_pop = bool(tl.population) and st.checkbox("Einwohner", value=True, key="grp:einwohner")
     only_wiki = st.checkbox("Nur Einträge mit Wikipedia-Artikel", value=False)
+    include_pre = any(e.source and e.group != "vorgaenger" for e in tl.entries) and st.checkbox(
+        "Einträge der Vorgängersiedlungen", value=True, key="vorgaenger_eintraege",
+        help="Ereignisse, Bauwerke und Personen von " + ", ".join(lbl for _q, lbl, *_ in city.predecessors)
+             + ". In Tooltip und Tabelle mit „Vorgänger: …“ markiert.",
+    )
     persons = sorted((e for e in tl.entries if e.group == "personen"), key=lambda e: -e.weight)
     top_persons: set[str] = set()
     if "personen" in shown and len(persons) > 5:
@@ -362,6 +420,7 @@ def visible(e: Entry) -> bool:
     return (
         e.group in shown
         and (e.group != "personen" or e.id in top_persons)
+        and (include_pre or not e.source or e.group == "vorgaenger")
         and (e.has_wikipedia or not only_wiki)
         and e.start_year < period[1] + 1
         and e.end_year > period[0]
@@ -384,7 +443,8 @@ else:
     start_ms = iso_to_ms(iso(period[0]))
     end_ms = iso_to_ms(iso(period[1], 12, 31), end_of_day=True)
     span = max(end_ms - start_ms, 365 * 86_400_000)
-    height = max(260, min(680, 120 + 24 * len(entries)))
+    pop_item = vis_population_item(tl.population) if show_pop else None
+    height = max(260, min(680, 120 + 24 * len(entries) + (90 if pop_item else 0)))
     # Sichtbarer Zeitraum über min/max statt start/end: Mit start/end bleibt diese
     # vis-timeline-Version unsichtbar (visibility: hidden), weil das erste
     # "rangechanged" ausbleibt. Ohne start/end passt vis per fit() in [min, max] ein.
@@ -413,20 +473,25 @@ else:
         if compact_buildings and e.group == "bauwerke" and e.shape == "range" and not e.fuzzy else e
         for e in entries
     ]
-    vis_selected = vis_timeline(vis_items(shown_entries), vis_groups(entries), options,
+    items = vis_items(shown_entries)
+    if pop_item:
+        items.insert(0, pop_item)
+    vis_selected = vis_timeline(items, vis_groups(entries, ("einwohner",) if pop_item else ()), options,
                                 key=f"zeitstrahl:{qid}:{state['nonce']}")
     enable_axis_wheel_zoom()
     st.caption(
         "Mausrad: zoomen · Ziehen: verschieben (seitlich) bzw. blättern (hoch/runter) · Klick: Details. "
         "Punkte = genaues Datum (Tag, Monat, Jahr); Balken = Zeitraum; "
         "hell und gestrichelt = nur Jahrzehnt oder Jahrhundert bekannt; ausgeblendetes Ende = bis heute. "
-        "Personen: Balken = Zeit am Wohn-/Wirkungsort, wenn bekannt, sonst Lebensdaten. W↗ = Wikipedia."
+        "Personen: Balken = Zeit am Wohn-/Wirkungsort, wenn bekannt, sonst Lebensdaten. W↗ = Wikipedia. "
+        "Einwohner: Kurve folgt dem Zoom; Werte im Tooltip, Klick für Diagramm und Tabelle."
     )
 
-# --- Einwohner ------------------------------------------------------------------------
+# --- Einwohner im Detail ---------------------------------------------------------------
 
-if show_pop:
-    st.subheader("Einwohner")
+
+def show_population_detail() -> None:
+    """Diagramm (Zeitraum der Messwerte) und Tabelle der Einwohnerzahlen."""
     xs = [p[0] for p in tl.population]
     ys = [p[1] for p in tl.population]
     try:
@@ -434,24 +499,21 @@ if show_pop:
     except ValueError:  # z. B. doppelte Stichtage: dann nur Messwerte verbinden
         cx, cy = xs, ys
     fig = go.Figure([
-        # kubisch interpolierte Kurve (monoton, ohne Überschwingen) ...
         go.Scatter(x=cx, y=cy, mode="lines", line={"color": "#2f7ab9", "width": 2},
                    hoverinfo="skip", name="kubisch interpoliert"),
-        # ... und die tatsächlichen Werte aus Wikidata
         go.Scatter(x=xs, y=ys, customdata=[p[2] for p in tl.population], mode="markers",
                    marker={"color": "#2f7ab9", "size": 7}, name="Wikidata",
                    hovertemplate="%{customdata}: %{y:,.0f} Einwohner<extra></extra>"),
     ])
-    coupled = st.toggle("Gleicher Zeitraum wie der Zeitstrahl", value=True,
-                        help="Aus: auf den Zeitraum der vorhandenen Einwohnerzahlen zoomen")
-    if coupled:
-        fig.update_xaxes(range=[period[0], period[1] + 1])
     fig.update_xaxes(tickformat="d")
     fig.update_yaxes(title="Einwohner", rangemode="tozero")
     fig.update_layout(height=260, margin={"l": 10, "r": 10, "t": 10, "b": 10}, separators=",.", showlegend=False)
     st.plotly_chart(fig, width="stretch", config={"displaylogo": False})
-    st.caption(f"{len(xs)} Einwohnerzahlen in Wikidata ({tl.population[0][2]} bis {tl.population[-1][2]}); "
+    st.dataframe(pd.DataFrame([{"Stichtag": label, "Einwohner": f"{v:,}".replace(",", ".")}
+                               for _, v, label in tl.population]), hide_index=True)
+    st.caption(f"{len(xs)} Einwohnerzahlen in Wikidata (P1082 mit Stichtag P585); "
                "Punkte = Messwerte, Linie = monotone kubische Interpolation.")
+
 
 # --- Details und Tabelle --------------------------------------------------------------
 
@@ -520,6 +582,7 @@ elif table_selected != state["tab"]:
     state["current"] = table_selected
 state["vis"], state["tab"] = vis_selected, table_selected
 current = by_id.get(state["current"] or "")
+population_selected = state["current"] == POPULATION_ITEM_ID and bool(tl.population)
 
 with detail:
     if current:
@@ -541,6 +604,13 @@ with detail:
             if st.button("Auswahl aufheben", icon=":material/close:"):
                 state.update(nonce=state["nonce"] + 1, vis=None, tab=None, current=None)
                 st.rerun()
+    elif population_selected:
+        with st.container(border=True):
+            st.markdown(f"### Einwohner von {city.label}")
+            show_population_detail()
+            if st.button("Auswahl aufheben", icon=":material/close:", key="pop_close"):
+                state.update(nonce=state["nonce"] + 1, vis=None, tab=None, current=None)
+                st.rerun()
     elif entries:
         st.caption("Klicke auf einen Eintrag im Zeitstrahl oder in der Tabelle, um Details zu sehen.")
 
@@ -555,8 +625,20 @@ with st.expander("Datenlage in Wikidata"):
             "Treffer": s.found if s else None,
             "mit Datum": s.dated if s else None,
             "Genauigkeiten": ", ".join(f"{precision_word(p)}: {n}" for p, n in sorted(s.precisions.items(), reverse=True)) if s else "",
-            "Quelle": endpoint_name(tl.sources[name]) if name in tl.sources else "Fehler",
+            "Quelle": endpoint_name(tl.sources[name]) if name in tl.sources
+            else ("Fehler" if name in tl.errors else "nicht geladen (Schalter in der Sidebar)"),
         })
+    if "vorgaenger" in tl.stats:
+        s = tl.stats["vorgaenger"]
+        stat_rows.append({
+            "Kategorie": "Vorgängersiedlungen", "Treffer": s.found, "mit Datum": s.dated,
+            "Genauigkeiten": ", ".join(f"{precision_word(p)}: {n}" for p, n in sorted(s.precisions.items(), reverse=True)),
+            "Quelle": endpoint_name(tl.sources.get("vorgaenger", "")),
+        })
+        for pre_qid, pre_label, *_ in city.predecessors:
+            n = sum(1 for e in tl.entries if e.source == pre_qid and e.group != "vorgaenger")
+            stat_rows.append({"Kategorie": f"↳ Einträge aus {pre_label}", "Treffer": n, "mit Datum": n,
+                              "Genauigkeiten": "", "Quelle": ""})
     st.dataframe(pd.DataFrame(stat_rows), hide_index=True)
     st.caption("Treffer ohne Datum (z. B. Zugehörigkeiten ohne Beginn/Ende) erscheinen nicht im Zeitstrahl.")
 
