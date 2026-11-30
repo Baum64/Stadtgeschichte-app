@@ -84,6 +84,17 @@ dauerhaften Betrieb bitte eine echte Kontakt-URL oder E-Mail eintragen.
   und DDB enthalten nur direkte Einträge.
 - **Sidebar**: Kategorien, „nur Einträge mit Wikipedia-Artikel“, Zeitraum. Die Filter gelten
   für Zeitstrahl, Einwohnerkurve, Tabelle und Export.
+- **Handy-Ansicht** (automatisch bei Handy-Browsern, per Schalter umstellbar): Filter
+  aufklappbar über dem Zeitstrahl statt in der Sidebar, Bild zugeklappt, niedrigerer
+  Zeitstrahl ohne Tooltips, Tabelle mit Datum, Eintrag und Artikel; ein angetippter Eintrag
+  öffnet seine Details als Overlay.
+- **Sprachen**: Deutsch (Standard), Englisch, Türkisch – Auswahl oben auf der Seite oder per
+  URL (`?lang=en`, `?lang=tr`). Übersetzt werden Oberfläche, Datumsangaben und Fehlermeldungen;
+  Namen, Beschreibungen und Wikipedia-Artikel kommen aus Wikidata in der gewählten Sprache,
+  sonst in einer der anderen (nicht alles ist übersetzt). Beim ersten Wechsel werden die Daten
+  neu abgefragt. Neue Texte: `tr("…")` verwenden und in `stadtgeschichte/i18n.py` übersetzen.
+- **Bauwerk-Pfeile**: ▶ markiert den Beginn (Gründung/Bau), ◀ das Ende (Abriss/Auflösung); in
+  der Kompaktansicht hat ein bekanntes Ende einen eigenen Punkt.
 - **TimelineJS-Export**: die gefilterten Einträge als JSON im TimelineJS3-Format
   (Zugehörigkeiten als `eras`).
 - **Datenlage in Wikidata** (aufklappbar): Treffer, Treffer mit Datum und Genauigkeiten je

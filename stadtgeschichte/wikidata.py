@@ -21,6 +21,7 @@ from urllib.parse import quote, unquote, urlparse
 import requests
 
 from . import __version__
+from .i18n import LANGUAGE_ORDER, capitalize, get_lang, tr
 from .timeline import (
     CategoryStats,
     CityInfo,
@@ -52,8 +53,8 @@ DDB_COUNTRIES = {"Q183", "Q40"}
 
 def countries_phrase(countries=None, conj: str = "oder") -> str:
     """"Deutschland, Österreich oder der Türkei" für Texte wie "… in {phrase}"."""
-    names = [COUNTRIES.get(q, q) for q in (countries or COUNTRIES)]
-    return names[0] if len(names) == 1 else ", ".join(names[:-1]) + f" {conj} " + names[-1]
+    names = [tr(COUNTRIES.get(q, q)) for q in (countries or COUNTRIES)]
+    return names[0] if len(names) == 1 else ", ".join(names[:-1]) + f" {tr(conj)} " + names[-1]
 QID_RE = re.compile(r"^[Qq][1-9]\d*$")
 
 # Abfragen (Dateiname ohne .rq) mit deutschem Titel, in Ladereihenfolge.
@@ -159,7 +160,7 @@ def endpoint_name(url: str) -> str:
     if host == "query.wikidata.org":
         return "Wikidata Query Service"
     if "qlever" in host:
-        return "QLever-Spiegel von Wikidata (Uni Freiburg)"
+        return tr("QLever-Spiegel von Wikidata (Uni Freiburg)")
     return host or url
 
 
@@ -188,10 +189,11 @@ class WikidataClient:
                 r = self.session.request(method, url, timeout=self.config.timeout, **kwargs)
             except requests.Timeout:
                 log.warning("%s %s: Zeitüberschreitung", method, url)
-                raise WikidataError(f"Zeitüberschreitung nach {self.config.timeout:.0f} s") from None
+                raise WikidataError(
+                    tr("Zeitüberschreitung nach {seconds} s", seconds=f"{self.config.timeout:.0f}")) from None
             except requests.RequestException as e:
                 log.warning("%s %s: %s", method, url, e.__class__.__name__)
-                raise WikidataError(f"Netzwerkfehler: {e.__class__.__name__}") from None
+                raise WikidataError(tr("Netzwerkfehler: {error}", error=e.__class__.__name__)) from None
             log.info("%s %s -> HTTP %s in %.1f s", method, url, r.status_code, time.monotonic() - started)
             if r.status_code in (429, 503):
                 wait = _parse_retry_after(r.headers.get("Retry-After"))
@@ -205,8 +207,8 @@ class WikidataClient:
             try:
                 return r.json()
             except ValueError:
-                raise WikidataError("Antwort ist kein gültiges JSON") from None
-        raise WikidataError("Zu viele Anfragen")  # pragma: no cover
+                raise WikidataError(tr("Antwort ist kein gültiges JSON")) from None
+        raise WikidataError(tr("Zu viele Anfragen"))  # pragma: no cover
 
     def sparql(self, query: str) -> SparqlResult:
         """Führt eine Abfrage aus; probiert die konfigurierten Endpunkte der Reihe nach."""
@@ -215,7 +217,8 @@ class WikidataClient:
             name = endpoint_name(endpoint)
             remaining = self._blocked_until.get(endpoint, 0.0) - time.time()
             if remaining > 0:
-                problems.append(f"{name}: drosselt, nächster Versuch in {remaining:.0f} s")
+                problems.append(tr("{name}: drosselt, nächster Versuch in {seconds} s",
+                                   name=name, seconds=f"{remaining:.0f}"))
                 continue
             try:
                 data = self._request_json(
@@ -228,19 +231,19 @@ class WikidataClient:
                 problems.append(f"{name}: {b}")
             except (WikidataError, KeyError, TypeError) as e:
                 problems.append(f"{name}: {e}")
-        raise WikidataError("; ".join(problems) or "Kein SPARQL-Endpunkt konfiguriert")
+        raise WikidataError("; ".join(problems) or tr("Kein SPARQL-Endpunkt konfiguriert"))
 
     def search_entities(self, text: str, limit: int = 20) -> list[dict]:
         params = {
-            "action": "wbsearchentities", "search": text, "language": "de", "uselang": "de",
+            "action": "wbsearchentities", "search": text, "language": get_lang(), "uselang": get_lang(),
             "type": "item", "limit": limit, "format": "json",
         }
         try:
             data = self._request_json("GET", self.config.api_url, params=params)
         except _Blocked as b:
-            raise WikidataError(f"Wikidata-Suche: {b}") from None
+            raise WikidataError(tr("Wikidata-Suche: {error}", error=b)) from None
         if "error" in data:
-            raise WikidataError(f"Wikidata-Suche: {data['error'].get('info', 'Fehler')}")
+            raise WikidataError(tr("Wikidata-Suche: {error}", error=data["error"].get("info", tr("Fehler"))))
         return data.get("search", [])
 
 
@@ -249,12 +252,40 @@ class WikidataClient:
 # --------------------------------------------------------------------------------------
 
 
+_COALESCE_RE = re.compile(r"COALESCE\(([^()]*)\)")
+_LANG_VAR_RE = re.compile(r"\?\w+_(de|mul|en|tr)")
+
+
+def localize_query(text: str) -> str:
+    """Ordnet in ``COALESCE(?l_de, ?l_mul, …)`` die Sprachen nach der aktuellen Sprache.
+
+    Die Abfragen sind für Deutsch geschrieben. Sonst steht die gewählte Sprache vorn,
+    gefolgt von "mul" (sprachübergreifender Name) und den übrigen. Andere Argumente
+    (z. B. ``""``) bleiben am Ende.
+    """
+    if get_lang() == "de":
+        return text
+    first, *rest = LANGUAGE_ORDER[get_lang()]
+    order = (first, "mul", *rest)
+
+    def reorder(match: re.Match) -> str:
+        args = [a.strip() for a in match.group(1).split(",")]
+
+        def rank(arg: str) -> int:
+            var = _LANG_VAR_RE.fullmatch(arg)
+            return order.index(var.group(1)) if var else len(order)
+
+        return f"COALESCE({', '.join(sorted(args, key=rank))})"
+
+    return _COALESCE_RE.sub(reorder, text)
+
+
 def load_query(name: str, **params: str) -> str:
     """Lädt ``queries/<name>.rq``, setzt Platzhalter wie ``{qid}`` ein, stellt Präfixe voran."""
     for key, value in params.items():
         if key == "qid" and not QID_RE.match(value):
             raise ValueError(f"Ungültige QID: {value!r}")
-    text = (QUERY_DIR / f"{name}.rq").read_text(encoding="utf-8")
+    text = localize_query((QUERY_DIR / f"{name}.rq").read_text(encoding="utf-8"))
     for key, value in params.items():
         text = text.replace("{" + key + "}", value)
     return (QUERY_DIR / "_prefixes.rq").read_text(encoding="utf-8") + text
@@ -302,13 +333,19 @@ def _latest(values) -> DateValue | None:
     return max(values, key=lambda d: (d.year, d.precision)) if values else None
 
 
+def pick_article(dewiki: str, enwiki: str, trwiki: str = "") -> str:
+    """Wikipedia-Artikel in der aktuellen Sprache, sonst in der nächsten vorhandenen, sonst ""."""
+    urls = {"de": dewiki, "en": enwiki, "tr": trwiki}
+    return next((urls[lang] for lang in LANGUAGE_ORDER[get_lang()] if urls[lang]), "")
+
+
 def wiki_url(dewiki: str, enwiki: str, qid: str, trwiki: str = "") -> str:
-    """Wikipedia deutsch, sonst englisch, sonst türkisch, sonst die Wikidata-Seite."""
-    return dewiki or enwiki or trwiki or f"https://www.wikidata.org/wiki/{qid}"
+    """Wikipedia-Artikel (Deutsch: de, en, tr), sonst die Wikidata-Seite."""
+    return pick_article(dewiki, enwiki, trwiki) or f"https://www.wikidata.org/wiki/{qid}"
 
 
 EUROPEANA_ENTITY = "https://data.europeana.eu/"  # Formatter-URL von P7704
-EUROPEANA_SEARCH = "https://www.europeana.eu/de/search?query="
+EUROPEANA_SEARCH = "https://www.europeana.eu/{lang}/search?query="  # kein Türkisch bei Europeana
 DDB = "https://www.deutsche-digitale-bibliothek.de"
 DDB_SEARCH = DDB + "/searchresults?query="
 
@@ -336,7 +373,8 @@ def archive_links(
     if europeana and re.fullmatch(r"[a-z]+(/[A-Za-z0-9_-]+)+", europeana):
         links.append(("Europeana", EUROPEANA_ENTITY + europeana))
     elif searchable:
-        links.append(("Europeana-Suche", EUROPEANA_SEARCH + quote(query)))
+        search_url = EUROPEANA_SEARCH.format(lang="de" if get_lang() == "de" else "en")
+        links.append(("Europeana-Suche", search_url + quote(query)))
     if ddb_org and re.fullmatch(r"[A-Z0-9]+", ddb_org):
         links.append(("DDB", f"{DDB}/organization/{ddb_org}"))
     elif ddb_person and re.fullmatch(r"[0-9X-]+", ddb_person, re.I):
@@ -429,6 +467,9 @@ def _stats(rows: list[dict], units: dict[str, _Item]) -> CategoryStats:
 # --------------------------------------------------------------------------------------
 
 
+_HISTORY_ANCHORS = {"de": "Geschichte", "en": "History", "tr": "Tarihçe"}
+
+
 def parse_stammdaten(rows: list[dict], qid: str) -> tuple[CityInfo, list[Entry], CategoryStats]:
     city = CityInfo(qid=qid, label=qid)
     entries: list[Entry] = []
@@ -442,7 +483,7 @@ def parse_stammdaten(rows: list[dict], qid: str) -> tuple[CityInfo, list[Entry],
         if f == "self":
             city.label = _v(row, "valueLabel") or qid
             city.description = _v(row, "valueDescription")
-            city.wiki_url = _v(row, "dewiki") or _v(row, "enwiki") or _v(row, "trwiki")
+            city.wiki_url = pick_article(_v(row, "dewiki"), _v(row, "enwiki"), _v(row, "trwiki"))
             for col in ("europeana", "ddbPerson", "ddbOrg"):
                 if _v(row, col):
                     self_ids.setdefault(col, _v(row, col))
@@ -464,12 +505,13 @@ def parse_stammdaten(rows: list[dict], qid: str) -> tuple[CityInfo, list[Entry],
                 city.coord = (float(m.group(2)), float(m.group(1)))
         elif f == "P2184":
             # Mehrere Werte möglich (Mainz: "Geschichte der Stadt Mainz", "timeline of Mainz"):
-            # deutscher Artikel vor englischem vor türkischem.
-            for rank, url in ((0, _v(row, "dewiki")), (1, _v(row, "enwiki")), (2, _v(row, "trwiki"))):
+            # Artikel in der aktuellen Sprache zuerst.
+            for rank, lang in enumerate(LANGUAGE_ORDER[get_lang()]):
+                url = _v(row, f"{lang}wiki")
                 if url and rank < history_rank:
                     history_rank = rank
                     city.history_url = url
-                    city.history_label = _v(row, "valueLabel") or f"Geschichte von {city.label}"
+                    city.history_label = _v(row, "valueLabel") or tr("Geschichte von {city}", city=city.label)
                     break
         elif f in ("P571", "P1249"):
             d = _date(row, "time", "prec")
@@ -481,16 +523,17 @@ def parse_stammdaten(rows: list[dict], qid: str) -> tuple[CityInfo, list[Entry],
             city.label, europeana=self_ids.get("europeana", ""),
             ddb_person=self_ids.get("ddbPerson", ""), ddb_org=self_ids.get("ddbOrg", ""),
         )
-    if not city.history_url and city.wiki_url.startswith("https://de.wikipedia.org/"):
+    if not city.history_url and city.wiki_url.startswith(f"https://{get_lang()}.wikipedia.org/"):
         # Kein Item "Geschichte von X" (P2184): Abschnitt "Geschichte" im Stadtartikel.
-        city.history_url = city.wiki_url + "#Geschichte"
-        city.history_label = f"Geschichte (Abschnitt im Wikipedia-Artikel „{city.label}“)"
-    names = {"P571": "Gründung", "P1249": "Ersterwähnung"}
+        city.history_url = city.wiki_url + "#" + quote(_HISTORY_ANCHORS[get_lang()])
+        city.history_label = tr("Geschichte (Abschnitt im Wikipedia-Artikel „{city}“)", city=city.label)
+    names = {"P571": tr("Gründung"), "P1249": tr("Ersterwähnung")}
     for prop, values in dates.items():
         d = _earliest(values)
         e = make_entry(
-            id=f"stadt:{prop}:{qid}", label=f"{names[prop]} von {city.label}",
-            description=f"{names[prop]} ({prop}) laut Wikidata", kind="stadt", group="ereignisse",
+            id=f"stadt:{prop}:{qid}", label=tr("{event} von {city}", event=names[prop], city=city.label),
+            description=tr("{event} ({prop}) laut Wikidata", event=names[prop], prop=prop),
+            kind="stadt", group="ereignisse",
             point=d, qid=qid, wiki_url=city.wiki_url or city.wikidata_url,
             wikidata_url=city.wikidata_url, has_wikipedia=bool(city.wiki_url),
         )
@@ -642,15 +685,16 @@ def _series_entry(members: list[tuple[_Item, Entry]], info: dict | None, group: 
         url, has_wp = last.wiki_url, last.has_wikipedia
     # Ausgaben = verschiedene Jahre (Disziplinen wie "… 1980 – Herreneinzel" sind eigene Items)
     shown = ", ".join(year_label(y) for y in years[:15]) + (" …" if len(years) > 15 else "")
-    items_note = f"; {len(members)} Einträge in Wikidata" if len(members) != len(years) else ""
+    items_note = tr("; {count} Einträge in Wikidata", count=len(members)) if len(members) != len(years) else ""
     if len(years) == 1:
         label = f"{label} {year_label(years[0])}"
     e = make_entry(
         id=f"serie:{qid}", kind="serie", group=group, qid=qid,
-        label=label, description=f"{len(years)} Ausgabe(n): {shown}{items_note}",
+        label=label, description=tr("{count} Ausgabe(n): {years}", count=len(years), years=shown) + items_note,
         start=DateValue(first.start, PRECISION_YEAR), end=DateValue(last.end or last.start, PRECISION_YEAR),
         open_end=False, wiki_url=url, wikidata_url=f"https://www.wikidata.org/wiki/{qid}",
-        type_label=f"wiederkehrende Sportveranstaltung ({len(years)} Ausgaben)", has_wikipedia=has_wp,
+        type_label=tr("wiederkehrende Sportveranstaltung ({count} Ausgaben)", count=len(years)),
+        has_wikipedia=has_wp,
     )
     assert e is not None
     return e
@@ -686,7 +730,7 @@ def parse_zugehoerigkeit(rows: list[dict]) -> tuple[list[Entry], CategoryStats]:
         if not start and not end:
             continue
         kw = it.entry_kwargs()
-        kw["label"] = _ZUGEHOERIGKEIT_PREFIX.get(it.extra.get("prop", ""), "") + kw["label"]
+        kw["label"] = tr(_ZUGEHOERIGKEIT_PREFIX.get(it.extra.get("prop", ""), "")) + kw["label"]
         e = make_entry(
             id=f"zugehoerigkeit:{_stmt_id(stmt)}", kind="zugehoerigkeit", group="zugehoerigkeit",
             start=start, end=end, open_end=True, **kw,
@@ -777,13 +821,13 @@ def parse_personen(rows: list[dict]) -> tuple[list[Entry], CategoryStats]:
     for key, it in items.items():
         d = it.dates
         birth, death = _earliest(d["birth"]), _latest(d["death"])
-        rel = [_PERSON_RELATIONS[f] for f in _PERSON_RELATIONS if f in flags[key]]
+        rel = [tr(_PERSON_RELATIONS[f]) for f in _PERSON_RELATIONS if f in flags[key]]
         kw = it.entry_kwargs()
         kw["type_label"] = ", ".join(rel)
         life = ""
         if birth or death:
             b = birth.interval()[2] if birth else "?"
-            life = f"{b} – {death.interval()[2]}" if death else f"geb. {b}"
+            life = f"{b} – {death.interval()[2]}" if death else tr("geb. {date}", date=b)
         period_start = _earliest(d["wstart"] | d["rstart"])
         period_end = _latest(d["wend"] | d["rend"])
         if period_start or period_end:
@@ -791,9 +835,11 @@ def parse_personen(rows: list[dict]) -> tuple[list[Entry], CategoryStats]:
                            start=period_start, end=period_end or death, open_end=not death,
                            links=it.archive_links(), **kw)
             if e and life:
-                where = " / ".join(r for r in rel if r in ("Wohnort", "Wirkungsort"))
+                where = " / ".join(tr(_PERSON_RELATIONS[f]) for f in ("lived", "worked") if f in flags[key])
+                period = (tr("{where} {date}", where=capitalize(where), date=e.date_label)
+                          if where else e.date_label)
                 e = dataclasses.replace(
-                    e, date_label=f"{where} {e.date_label} (Lebensdaten {life})".strip(),
+                    e, date_label=tr("{period} (Lebensdaten {life})", period=period, life=life),
                 )
         else:
             alive = birth is not None and death is None and birth.year > now - LIVING_MAX_AGE
@@ -971,7 +1017,8 @@ def parse_vorgaenger(rows: list[dict], city_label: str = ""):
     for key, it in items.items():
         start, end = _earliest(it.dates["inc"]), _latest(it.dates["dis"])
         kw = it.entry_kwargs()
-        kw["type_label"] = f"Vorgängersiedlung von {city_label}" if city_label else "Vorgängersiedlung"
+        kw["type_label"] = (tr("Vorgängersiedlung von {city}", city=city_label) if city_label
+                            else tr("Vorgängersiedlung"))
         e = make_entry(id=f"vorgaenger:{it.qid}", kind="vorgaenger", group="vorgaenger",
                        start=start, end=end, open_end=False, source=it.qid, **kw)
         if e:
@@ -1009,7 +1056,7 @@ def build_timeline(qid: str, results: dict[str, SparqlResult], errors: dict[str,
             else:
                 found, stats[name] = parser(rows[name])
         except Exception as e:  # Parsing-Fehler einer Kategorie darf nicht alles stoppen
-            errors[name] = f"Antwort nicht auswertbar ({e.__class__.__name__}: {e})"
+            errors[name] = tr("Antwort nicht auswertbar ({error})", error=f"{e.__class__.__name__}: {e}")
             continue
         entries.extend(found)
     # Vorgängersiedlungen: eigener Balken je Vorgänger, dazu dessen Ereignisse, Bauwerke und
@@ -1029,9 +1076,9 @@ def build_timeline(qid: str, results: dict[str, SparqlResult], errors: dict[str,
                     else:
                         found, _ = parsers[name](rows[key])
                 except Exception as e:
-                    errors[key] = f"Antwort nicht auswertbar ({e.__class__.__name__}: {e})"
+                    errors[key] = tr("Antwort nicht auswertbar ({error})", error=f"{e.__class__.__name__}: {e}")
                     continue
-                note = f"Vorgänger: {pre_label}"
+                note = tr("Vorgänger: {name}", name=pre_label)
                 entries.extend(
                     dataclasses.replace(e, source=pre_qid,
                                         type_label=f"{e.type_label} · {note}" if e.type_label else note)

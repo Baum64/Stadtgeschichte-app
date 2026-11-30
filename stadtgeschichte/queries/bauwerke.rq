@@ -18,8 +18,9 @@ SELECT ?item ?itemLabel ?itemDescription ?type ?typeLabel
              ?v2 wikibase:timeValue ?p576 ; wikibase:timePrecision ?p576p . }
   OPTIONAL { ?item wdt:P31 ?type .
              OPTIONAL { ?type rdfs:label ?tl_de . FILTER(LANG(?tl_de) = "de") }
-             OPTIONAL { ?type rdfs:label ?tl_en . FILTER(LANG(?tl_en) = "en") } }
-  BIND(COALESCE(?tl_de, ?tl_en) AS ?typeLabel)
+             OPTIONAL { ?type rdfs:label ?tl_en . FILTER(LANG(?tl_en) = "en") }
+             OPTIONAL { ?type rdfs:label ?tl_tr . FILTER(LANG(?tl_tr) = "tr") } }
+  BIND(COALESCE(?tl_de, ?tl_en, ?tl_tr) AS ?typeLabel)
   OPTIONAL { ?item rdfs:label ?l_de . FILTER(LANG(?l_de) = "de") }
   OPTIONAL { ?item rdfs:label ?l_mul . FILTER(LANG(?l_mul) = "mul") }
   OPTIONAL { ?item rdfs:label ?l_en . FILTER(LANG(?l_en) = "en") }

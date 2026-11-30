@@ -11,7 +11,7 @@ from pathlib import Path
 
 import pytest
 
-from stadtgeschichte.timeline import vis_groups, vis_items
+from stadtgeschichte.timeline import END_SUFFIX, DateValue, make_entry, vis_groups, vis_items
 from stadtgeschichte.wikidata import (
     CATEGORIES,
     Config,
@@ -285,6 +285,26 @@ def test_vis_items(wolfenbuettel):
     assert "dashed" in fuzzy["style"]
     assert [g["id"] for g in vis_groups(wolfenbuettel.entries)] == [
         "zugehoerigkeit", "buergermeister", "personen", "ereignisse", "sport", "bauwerke"]
+
+
+def test_building_arrows():
+    def entry(**dates):
+        return make_entry(id="bauwerk:Q1", label="Turm", description="", kind="bauwerk", group="bauwerke",
+                          wiki_url="u", wikidata_url="u", **dates)
+
+    y1500, y1900 = DateValue("+1500-00-00T00:00:00Z", 9), DateValue("+1900-00-00T00:00:00Z", 9)
+    closed, ongoing, only_end = entry(start=y1500, end=y1900), entry(start=y1500), entry(end=y1900)
+
+    assert vis_items([closed])[0]["className"] == "bau-von bau-bis"
+    assert vis_items([ongoing])[0]["className"] == "bau-von"
+    assert vis_items([only_end])[0]["className"] == "bau-ende"
+
+    compact = vis_items([closed], compact_buildings=True)
+    assert [(i["id"], i["className"]) for i in compact] == [
+        ("bauwerk:Q1", "bau-start"), ("bauwerk:Q1" + END_SUFFIX, "bau-ende")]
+    assert compact[1]["start"] > compact[0]["start"]
+    assert len(vis_items([ongoing], compact_buildings=True)) == 1
+    assert "<style>" in vis_groups([closed])[0]["content"]
 
 
 def test_all_items_use_compact_rows(wolfenbuettel):

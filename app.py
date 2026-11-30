@@ -16,7 +16,17 @@ import streamlit as st
 import streamlit.components.v1 as components
 
 from stadtgeschichte import __version__
+from stadtgeschichte.i18n import (
+    DEFAULT_LANGUAGE,
+    LANGUAGE_ORDER,
+    LANGUAGES,
+    format_int,
+    set_lang,
+    tr,
+    use_lang,
+)
 from stadtgeschichte.timeline import (
+    END_SUFFIX,
     GROUPS,
     Entry,
     Timeline,
@@ -51,7 +61,14 @@ from stadtgeschichte.wikidata import (
     series_candidates,
 )
 
-st.set_page_config(page_title="Stadtgeschichte", page_icon=":material/history_edu:", layout="wide")
+# Sprache: beim ersten Aufruf aus ?lang=…, danach aus der Auswahl oben auf der Seite.
+if "lang" not in st.session_state:
+    requested = st.query_params.get("lang", "").lower()
+    st.session_state["lang"] = requested if requested in LANGUAGES else DEFAULT_LANGUAGE
+LANG: str = st.session_state["lang"]
+set_lang(LANG)
+
+st.set_page_config(page_title=tr("Stadtgeschichte"), page_icon=":material/history_edu:", layout="wide")
 
 # Anfragen an Wikidata (Endpunkt, Status, Dauer) in der Konsole protokollieren
 _log = logging.getLogger("stadtgeschichte")
@@ -150,24 +167,29 @@ def get_client() -> WikidataClient:
     return WikidataClient(Config.from_mapping(_secrets()))
 
 
+# ``lang`` gehört zum Cache-Schlüssel: Namen und Beschreibungen hängen von der Sprache ab.
 @st.cache_data(ttl=CACHE_TTL, show_spinner=False)
-def cached_search(text: str) -> list[City]:
-    return search_cities(text, get_client())
-
-
-@st.cache_data(ttl=CACHE_TTL, show_spinner=False)
-def cached_category(qid: str, name: str) -> SparqlResult:
-    return fetch_category(qid, name, get_client())
+def cached_search(text: str, lang: str) -> list[City]:
+    with use_lang(lang):
+        return search_cities(text, get_client())
 
 
 @st.cache_data(ttl=CACHE_TTL, show_spinner=False)
-def cached_series(qids: tuple[str, ...]) -> SparqlResult:
-    return fetch_series(list(qids), get_client())
+def cached_category(qid: str, name: str, lang: str) -> SparqlResult:
+    with use_lang(lang):
+        return fetch_category(qid, name, get_client())
 
 
 @st.cache_data(ttl=CACHE_TTL, show_spinner=False)
-def cached_predecessors(qid: str) -> SparqlResult:
-    return fetch_predecessors(qid, get_client())
+def cached_series(qids: tuple[str, ...], lang: str) -> SparqlResult:
+    with use_lang(lang):
+        return fetch_series(list(qids), get_client())
+
+
+@st.cache_data(ttl=CACHE_TTL, show_spinner=False)
+def cached_predecessors(qid: str, lang: str) -> SparqlResult:
+    with use_lang(lang):
+        return fetch_predecessors(qid, get_client())
 
 
 def load_timeline(qid: str, optional: tuple[str, ...] = ()) -> Timeline:
@@ -177,32 +199,33 @@ def load_timeline(qid: str, optional: tuple[str, ...] = ()) -> Timeline:
     """
     results: dict[str, SparqlResult] = {}
     errors: dict[str, str] = {}
-    bar = st.progress(0.0, text="Lade Daten aus Wikidata …")
+    bar = st.progress(0.0, text=tr("Lade Daten aus Wikidata …"))
     for i, (name, title) in enumerate(CATEGORIES.items()):
         if name in OPTIONAL_CATEGORIES and name not in optional:
             continue
-        bar.progress(i / len(CATEGORIES), text=f"Lade {title} …")
+        bar.progress(i / len(CATEGORIES), text=tr("Lade {title} …", title=tr(title)))
         try:
-            results[name] = cached_category(qid, name)
+            results[name] = cached_category(qid, name, LANG)
         except WikidataError as e:
             errors[name] = str(e)
     if "sport" in results:
-        bar.progress(1.0, text="Lade Serien wiederkehrender Sportereignisse …")
+        bar.progress(1.0, text=tr("Lade Serien wiederkehrender Sportereignisse …"))
         try:
-            results["serien"] = cached_series(tuple(series_candidates(results["sport"].rows)))
+            results["serien"] = cached_series(tuple(series_candidates(results["sport"].rows)), LANG)
         except WikidataError:
             pass  # Serien werden trotzdem zusammengefasst, nur ohne Serienartikel
-    bar.progress(1.0, text="Suche Vorgängersiedlungen …")
+    bar.progress(1.0, text=tr("Suche Vorgängersiedlungen …"))
     try:
-        results["vorgaenger"] = cached_predecessors(qid)
+        results["vorgaenger"] = cached_predecessors(qid, LANG)
     except WikidataError as e:
         errors["vorgaenger"] = str(e)
     else:
         for pre in predecessor_qids(results["vorgaenger"].rows):
             for name in PREDECESSOR_CATEGORIES:
-                bar.progress(1.0, text=f"Lade {CATEGORIES[name]} der Vorgängersiedlung {pre} …")
+                bar.progress(1.0, text=tr("Lade {title} der Vorgängersiedlung {qid} …",
+                                          title=tr(CATEGORIES[name]), qid=pre))
                 try:
-                    results[f"{name}@{pre}"] = cached_category(pre, name)
+                    results[f"{name}@{pre}"] = cached_category(pre, name, LANG)
                 except WikidataError as e:
                     errors[f"{name}@{pre}"] = str(e)
     bar.empty()
@@ -220,11 +243,11 @@ def md_link(text: str, url: str) -> str:
 
 def wiki_name(url: str) -> str:
     if url.startswith("https://de.wikipedia.org/"):
-        return "Wikipedia (deutsch)"
+        return tr("Wikipedia (deutsch)")
     if url.startswith("https://en.wikipedia.org/"):
-        return "Wikipedia (englisch)"
+        return tr("Wikipedia (englisch)")
     if url.startswith("https://tr.wikipedia.org/"):
-        return "Wikipedia (türkisch)"
+        return tr("Wikipedia (türkisch)")
     return "Wikidata"
 
 
@@ -239,49 +262,90 @@ ARCHIVE_NAMES = {
 def archive_md(links) -> str:
     """Europeana/DDB-Links als Markdown; direkte Einträge vor Suchen."""
     ordered = sorted(links, key=lambda nl: nl[0].endswith("-Suche"))
-    return " · ".join(md_link(ARCHIVE_NAMES.get(n, n), u) for n, u in ordered)
+    return " · ".join(md_link(tr(ARCHIVE_NAMES.get(n, n)), u) for n, u in ordered)
 
 
 def set_qid(qid: str) -> None:
     st.query_params["qid"] = qid
 
 
+def language_changed() -> None:
+    st.query_params["lang"] = st.session_state["lang"]
+    # Die Trefferliste hängt von der Sprache ab: Bliebe der Suchtext stehen, könnte ihr
+    # erster Treffer die gerade angezeigte Stadt ersetzen.
+    if st.query_params.get("qid"):
+        st.session_state["suchtext"] = ""
+
+
+def is_phone() -> bool:
+    """Handy laut User-Agent ("Mobi" steht bei Android-Handys und iPhones, nicht bei Tablets)."""
+    try:
+        return "Mobi" in (st.context.headers.get("User-Agent") or "")
+    except Exception:  # z. B. ohne Browser-Sitzung (Tests)
+        return False
+
+
+# Schmale Bildschirme: weniger Rand und kleinere Überschriften, damit der Zeitstrahl Platz hat.
+_SMALL_SCREEN_CSS = """
+<style>
+@media (max-width: 640px) {
+  [data-testid="stMainBlockContainer"] { padding: 3.5rem 0.75rem 3rem; }
+  [data-testid="stMainBlockContainer"] h1 { font-size: 1.9rem; }
+  [data-testid="stMainBlockContainer"] h2 { font-size: 1.5rem; }
+  [data-testid="stMainBlockContainer"] h3 { font-size: 1.25rem; }
+}
+</style>
+"""
+
+
 # --------------------------------------------------------------------------------------
 # Seite
 # --------------------------------------------------------------------------------------
 
-st.title("Stadtgeschichte")
+st.html(_SMALL_SCREEN_CSS)
+# Handy-Ansicht: beim ersten Aufruf aus dem User-Agent, danach per Schalter in "Anzeige".
+if "handy" not in st.session_state:
+    st.session_state["handy"] = is_phone()
+PHONE: bool = st.session_state["handy"]
+
+st.radio("Sprache / Language / Dil", list(LANGUAGES), format_func=LANGUAGES.get, key="lang",
+         horizontal=True, label_visibility="collapsed", on_change=language_changed)
+st.title(tr("Stadtgeschichte"))
 COUNTRY_TEXT = countries_phrase(get_client().config.countries)
-st.caption(f"Die Geschichte von Städten in {countries_phrase(get_client().config.countries, 'und')} "
-           "als Zeitstrahl – mit Fakten aus Wikidata.")
+COUNTRY_LIST = countries_phrase(get_client().config.countries, "und")
+st.caption(tr("Die Geschichte von Städten in {countries} als Zeitstrahl – mit Fakten aus Wikidata.",
+              countries=COUNTRY_LIST))
 
 param = st.query_params.get("qid", "")
 qid = param.upper() if QID_RE.match(param) else ""
 if param and not qid:
-    st.error(f"„{param}“ ist keine gültige Wikidata-ID (erwartet z. B. Q4122).")
+    st.error(tr("„{value}“ ist keine gültige Wikidata-ID (erwartet z. B. Q4122).", value=param))
 
 # --- Suche ----------------------------------------------------------------------------
 
 text = st.text_input(
-    "Stadt suchen",
-    placeholder=f"Name einer Stadt in {COUNTRY_TEXT}, z. B. Wolfenbüttel oder Izmir – oder eine QID wie Q4122",
+    tr("Stadt suchen"),
+    placeholder=tr("Name einer Stadt in {countries}, z. B. Wolfenbüttel oder Izmir – oder eine QID wie Q4122",
+                   countries=COUNTRY_TEXT),
     key="suchtext",
 ).strip()
 if text:
     try:
-        cities = cached_search(text)
+        cities = cached_search(text, LANG)
     except WikidataError as e:
-        st.warning(f"Die Suche ist gerade nicht möglich: {e}")
+        st.warning(tr("Die Suche ist gerade nicht möglich: {error}", error=e))
         cities = None
     if cities == []:
         if QID_RE.match(text):
-            st.error(f"{text.upper()} ist laut Wikidata keine Stadt oder Siedlung in {COUNTRY_TEXT}.")
+            st.error(tr("{qid} ist laut Wikidata keine Stadt oder Siedlung in {countries}.",
+                        qid=text.upper(), countries=COUNTRY_TEXT))
         else:
-            st.info(f"Keine Stadt oder Siedlung in {COUNTRY_TEXT} zu „{text}“ gefunden.")
+            st.info(tr("Keine Stadt oder Siedlung in {countries} zu „{text}“ gefunden.",
+                       countries=COUNTRY_TEXT, text=text))
     elif cities:
         index = next((i for i, c in enumerate(cities) if c.qid == qid), 0)
         choice = st.selectbox(
-            f"{len(cities)} Treffer in {countries_phrase(get_client().config.countries, 'und')}",
+            tr("{count} Treffer in {countries}", count=len(cities), countries=COUNTRY_LIST),
             cities, index=index, format_func=lambda c: c.display, key=f"treffer:{text}",
         )
         if choice and choice.qid != qid:
@@ -289,24 +353,31 @@ if text:
             st.rerun()
 
 if not qid:
-    st.write("Beispiele:")
-    cols = st.columns(len(EXAMPLES) + 3)
-    for col, (name, q) in zip(cols, EXAMPLES.items()):
-        col.button(name, on_click=set_qid, args=(q,), width="stretch")
+    st.write(tr("Beispiele:"))
+    if PHONE:  # nebeneinander mit Umbruch statt vier Zeilen untereinander
+        with st.container(horizontal=True):
+            for name, q in EXAMPLES.items():
+                st.button(name, on_click=set_qid, args=(q,))
+    else:
+        cols = st.columns(len(EXAMPLES) + 3)
+        for col, (name, q) in zip(cols, EXAMPLES.items()):
+            col.button(name, on_click=set_qid, args=(q,), width="stretch")
     st.stop()
 
 # --- Stadt prüfen (auch bei direkt aufgerufener URL ?qid=…) -----------------------------
 
 try:
-    check = cached_search(qid)
+    check = cached_search(qid, LANG)
 except WikidataError as e:
-    st.warning(f"Konnte nicht prüfen, ob {qid} in {COUNTRY_TEXT} liegt: {e}")
+    st.warning(tr("Konnte nicht prüfen, ob {qid} in {countries} liegt: {error}",
+                  qid=qid, countries=COUNTRY_TEXT, error=e))
     check = None
 if check == []:
-    st.error(
-        f"{qid} ist laut Wikidata keine Stadt oder Siedlung in {COUNTRY_TEXT} "
-        "(geprüft: Staat P17 mit bestem Rang und ohne Enddatum, Klasse P31/P279* = menschliche Siedlung)."
-    )
+    st.error(tr(
+        "{qid} ist laut Wikidata keine Stadt oder Siedlung in {countries} "
+        "(geprüft: Staat P17 mit bestem Rang und ohne Enddatum, Klasse P31/P279* = menschliche Siedlung).",
+        qid=qid, countries=COUNTRY_TEXT,
+    ))
     st.stop()
 
 # Optionale Kategorien nur laden, wenn ihr Schalter in der Sidebar an ist (Standard: aus).
@@ -319,16 +390,21 @@ def error_title(key: str) -> str:
     if "@" in key:
         name, pre = key.split("@", 1)
         label = next((lbl for q, lbl, *_ in city.predecessors if q == pre), pre)
-        return f"{CATEGORIES.get(name, name)} der Vorgängersiedlung {label}"
-    return {"vorgaenger": "Vorgängersiedlungen"}.get(key, CATEGORIES.get(key, key))
+        return tr("{title} der Vorgängersiedlung {name}", title=tr(CATEGORIES.get(name, name)), name=label)
+    return tr({"vorgaenger": "Vorgängersiedlungen"}.get(key, CATEGORIES.get(key, key)))
 
 
 for name, msg in tl.errors.items():
-    st.warning(f"**{error_title(name)}** konnte nicht geladen werden. {msg}", icon=":material/warning:")
+    st.warning(tr("**{title}** konnte nicht geladen werden. {error}", title=error_title(name), error=msg),
+               icon=":material/warning:")
 
 # --- Kopf -----------------------------------------------------------------------------
 
-head, pic = st.columns([3, 2], gap="large")
+if PHONE:  # Bild zugeklappt, sonst schiebt es den Zeitstrahl eine Bildschirmhöhe nach unten
+    head = st.container()
+    pic = st.expander(tr("Bild"), icon=":material/image:") if city.image_url else st.container()
+else:
+    head, pic = st.columns([3, 2], gap="large")
 with head:
     st.header(city.label)
     if city.description:
@@ -341,79 +417,88 @@ with head:
         links.append(md_link(wiki_name(city.wiki_url), city.wiki_url))
     links.append(md_link("Wikidata", city.wikidata_url))
     if city.commons_category:
-        links.append(md_link("Commons-Kategorie",
+        links.append(md_link(tr("Commons-Kategorie"),
                              "https://commons.wikimedia.org/wiki/Category:" + city.commons_category.replace(" ", "_")))
     if city.coord:
         lat, lon = city.coord
-        links.append(md_link("Karte", f"https://www.openstreetmap.org/?mlat={lat}&mlon={lon}#map=13/{lat}/{lon}"))
+        links.append(md_link(tr("Karte"), f"https://www.openstreetmap.org/?mlat={lat}&mlon={lon}#map=13/{lat}/{lon}"))
     st.markdown(" · ".join(links))
     if city.links:
-        st.markdown(f"**Archive:** {archive_md(city.links)}")
+        st.markdown(tr("**Archive:** {links}", links=archive_md(city.links)))
     if city.history_url:
-        st.markdown(f"**Mehr zur Geschichte:** {md_link(city.history_label, city.history_url)}")
+        st.markdown(tr("**Mehr zur Geschichte:** {link}", link=md_link(city.history_label, city.history_url)))
     if city.predecessors:
         pre_md = " · ".join(md_link(lbl, url) + (f" ({dates})" if dates else "") for _q, lbl, url, dates in city.predecessors)
-        st.markdown(f"**Vorgängersiedlungen:** {pre_md}")
+        st.markdown(tr("**Vorgängersiedlungen:** {links}", links=pre_md))
 with pic:
     if city.image_url:
         st.image(city.image_url, width="stretch")
-        st.caption(f"Bild: {md_link(city.image_file, city.image_page_url)} – Quelle: "
-                   f"{md_link('Wikimedia Commons', city.image_page_url)} (Lizenz siehe Dateiseite)")
+        st.caption(tr("Bild: {file} – Quelle: {source} (Lizenz siehe Dateiseite)",
+                      file=md_link(city.image_file, city.image_page_url),
+                      source=md_link("Wikimedia Commons", city.image_page_url)))
 
 # --- Sidebar --------------------------------------------------------------------------
 
 present = [g for g in GROUPS if any(e.group == g for e in tl.entries)]
-with st.sidebar:
-    st.header("Anzeige")
-    st.caption("Kategorien")
+# Auf dem Handy ist die Sidebar hinter einem kleinen Pfeil versteckt und verdeckt beim Öffnen
+# die Seite: dort stehen die Filter stattdessen aufklappbar direkt über dem Zeitstrahl.
+filter_box = st.expander(tr("Anzeige und Filter"), icon=":material/tune:") if PHONE else st.sidebar
+with filter_box:
+    if not PHONE:
+        st.header(tr("Anzeige"))
+    st.toggle(tr("Handy-Ansicht"), key="handy",
+              help=tr("Filter über dem Zeitstrahl statt in der Sidebar, niedrigerer Zeitstrahl, schmalere Tabelle."))
+    st.caption(tr("Kategorien"))
     shown = set()
     for g, title in GROUPS.items():
         if g in LOAD_KEYS:  # Spur = Kategorie, die erst beim Einschalten geladen wird
-            label = "↳ " + title if g == "sport" else title
+            label = "↳ " + tr(title) if g == "sport" else tr(title)
             if st.checkbox(label, value=False, key=LOAD_KEYS[g],
-                           help="Wird erst beim Einschalten aus Wikidata geladen (verkürzt die normale Ladezeit)."):
+                           help=tr("Wird erst beim Einschalten aus Wikidata geladen "
+                                   "(verkürzt die normale Ladezeit).")):
                 shown.add(g)
                 if g not in present:
-                    st.caption("Keine datierten Einträge in Wikidata.")
-        elif g in present and st.checkbox(title, value=True, key=f"grp:{g}"):
+                    st.caption(tr("Keine datierten Einträge in Wikidata."))
+        elif g in present and st.checkbox(tr(title), value=True, key=f"grp:{g}"):
             shown.add(g)
-    show_pop = bool(tl.population) and st.checkbox("Einwohner", value=True, key="grp:einwohner")
-    only_wiki = st.checkbox("Nur Einträge mit Wikipedia-Artikel", value=False)
+    show_pop = bool(tl.population) and st.checkbox(tr("Einwohner"), value=True, key="grp:einwohner")
+    only_wiki = st.checkbox(tr("Nur Einträge mit Wikipedia-Artikel"), value=False, key="nur_wikipedia")
     include_pre = any(e.source and e.group != "vorgaenger" for e in tl.entries) and st.checkbox(
-        "Einträge der Vorgängersiedlungen", value=True, key="vorgaenger_eintraege",
-        help="Ereignisse, Bauwerke und Personen von " + ", ".join(lbl for _q, lbl, *_ in city.predecessors)
-             + ". In Tooltip und Tabelle mit „Vorgänger: …“ markiert.",
+        tr("Einträge der Vorgängersiedlungen"), value=True, key="vorgaenger_eintraege",
+        help=tr("Ereignisse, Bauwerke und Personen von {names}. In Tooltip und Tabelle mit „Vorgänger: …“ markiert.",
+                names=", ".join(lbl for _q, lbl, *_ in city.predecessors)),
     )
     persons = sorted((e for e in tl.entries if e.group == "personen"), key=lambda e: -e.weight)
     top_persons: set[str] = set()
     if "personen" in shown and len(persons) > 5:
         n_persons = st.slider(
-            "Personen: die bekanntesten", min_value=5, max_value=len(persons),
+            tr("Personen: die bekanntesten"), min_value=5, max_value=len(persons),
             value=min(30, len(persons)), step=5, key=f"personen:{qid}",
-            help="Nach Zahl der Wikipedia-Sprachversionen. Weniger Personen = niedrigere Spur.",
+            help=tr("Nach Zahl der Wikipedia-Sprachversionen. Weniger Personen = niedrigere Spur."),
         )
         top_persons = {e.id for e in persons[:n_persons]}
     else:
         top_persons = {e.id for e in persons}
     compact_buildings = "bauwerke" in shown and st.checkbox(
-        "Bauwerke kompakt (Punkt beim Gründungsjahr)", value=True, key="bauwerke_kompakt",
-        help="Balken bis heute brauchen je eine eigene Zeile; Punkte teilen sich Zeilen. "
+        tr("Bauwerke kompakt (Punkt beim Gründungsjahr)"), value=True, key="bauwerke_kompakt",
+        help=tr("Balken bis heute brauchen je eine eigene Zeile; Punkte teilen sich Zeilen. "
+             "Ein bekanntes Ende erscheint als eigener Punkt ◀. "
              "Tooltip, Details und Tabelle zeigen weiter den ganzen Zeitraum. "
-             "Nur Jahrzehnt/Jahrhundert bleibt ein Balken.",
+             "Nur Jahrzehnt/Jahrhundert bleibt ein Balken."),
     )
     lo, hi = tl.year_range()
     if lo >= hi:
         lo = hi - 1
-    period = st.slider("Zeitraum (Jahre)", min_value=lo, max_value=hi, value=(lo, hi), key=f"zeitraum:{qid}")
-    st.caption(f"{year_label(period[0])} bis {year_label(period[1])}")
+    period = st.slider(tr("Zeitraum (Jahre)"), min_value=lo, max_value=hi, value=(lo, hi), key=f"zeitraum:{qid}")
+    st.caption(tr("{start} bis {end}", start=year_label(period[0]), end=year_label(period[1])))
     st.divider()
     used = sorted({endpoint_name(u) for u in tl.sources.values()})
     if used:
-        st.caption("Abgefragt über: " + ", ".join(used))
-    if st.button("Daten neu laden", help="Cache leeren und alles neu aus Wikidata abfragen"):
+        st.caption(tr("Abgefragt über: {names}", names=", ".join(used)))
+    if st.button(tr("Daten neu laden"), help=tr("Cache leeren und alles neu aus Wikidata abfragen")):
         st.cache_data.clear()
         st.rerun()
-    st.caption(f"Stadtgeschichte {__version__}")
+    st.caption(f"{tr('Stadtgeschichte')} {__version__}")
 
 
 def visible(e: Entry) -> bool:
@@ -433,25 +518,27 @@ state = st.session_state.setdefault(f"auswahl:{qid}", {"nonce": 0, "vis": None, 
 
 # --- Zeitstrahl -----------------------------------------------------------------------
 
-st.subheader("Zeitstrahl")
+st.subheader(tr("Zeitstrahl"))
 vis_selected = None
 if not tl.entries:
-    st.info("Wikidata enthält für diese Stadt keine datierten Einträge in den abgefragten Kategorien.")
+    st.info(tr("Wikidata enthält für diese Stadt keine datierten Einträge in den abgefragten Kategorien."))
 elif not entries:
-    st.info("Keine Einträge für die gewählten Filter.")
+    st.info(tr("Keine Einträge für die gewählten Filter."))
 else:
     start_ms = iso_to_ms(iso(period[0]))
     end_ms = iso_to_ms(iso(period[1], 12, 31), end_of_day=True)
     span = max(end_ms - start_ms, 365 * 86_400_000)
     pop_item = vis_population_item(tl.population) if show_pop else None
-    height = max(260, min(680, 120 + 24 * len(entries) + (90 if pop_item else 0)))
+    # Auf dem Handy niedriger, damit oben/unten Seite zum Weiterscrollen bleibt (Wischen im
+    # Zeitstrahl verschiebt den Zeitstrahl, nicht die Seite).
+    height = max(260, min(420 if PHONE else 680, 120 + 24 * len(entries) + (90 if pop_item else 0)))
     # Sichtbarer Zeitraum über min/max statt start/end: Mit start/end bleibt diese
     # vis-timeline-Version unsichtbar (visibility: hidden), weil das erste
     # "rangechanged" ausbleibt. Ohne start/end passt vis per fit() in [min, max] ein.
     options = {
         "stack": True,
         "showCurrentTime": True,
-        "locale": "de",
+        "locale": "de" if LANG == "de" else "en",  # diese vis-Version kennt kein Türkisch
         "editable": False,
         "selectable": True,
         "zoomable": True,
@@ -468,24 +555,37 @@ else:
         # Jahre ohne führende Nullen ("500" statt "0500"); v. Chr. erscheint astronomisch (-11)
         "format": {"minorLabels": {"year": "Y"}, "majorLabels": {"year": ""}},
     }
-    shown_entries = [
-        dataclasses.replace(e, shape="point")
-        if compact_buildings and e.group == "bauwerke" and e.shape == "range" and not e.fuzzy else e
-        for e in entries
-    ]
-    items = vis_items(shown_entries)
+    if LANG != "en":
+        # Die Komponente bringt nur englische Monats- und Tagesnamen mit: sonst Zahlen zeigen.
+        options["format"]["minorLabels"].update(month="MM", weekday="D")
+        options["format"]["majorLabels"].update(weekday="MM.YYYY", day="MM.YYYY", week="MM.YYYY")
+    items = vis_items(entries, compact_buildings)
     if pop_item:
         items.insert(0, pop_item)
+    if PHONE:
+        # Tooltips erscheinen beim Antippen und bleiben dann über den Einträgen stehen;
+        # die Details stehen ohnehin unter dem Zeitstrahl.
+        items = [{k: v for k, v in it.items() if k != "title"} for it in items]
     vis_selected = vis_timeline(items, vis_groups(entries, ("einwohner",) if pop_item else ()), options,
-                                key=f"zeitstrahl:{qid}:{state['nonce']}")
-    enable_axis_wheel_zoom()
-    st.caption(
-        "Mausrad: zoomen · Ziehen: verschieben (seitlich) bzw. blättern (hoch/runter) · Klick: Details. "
-        "Punkte = genaues Datum (Tag, Monat, Jahr); Balken = Zeitraum; "
-        "hell und gestrichelt = nur Jahrzehnt oder Jahrhundert bekannt; ausgeblendetes Ende = bis heute. "
-        "Personen: Balken = Zeit am Wohn-/Wirkungsort, wenn bekannt, sonst Lebensdaten. W↗ = Wikipedia. "
-        "Einwohner: Kurve folgt dem Zoom; Werte im Tooltip, Klick für Diagramm und Tabelle."
-    )
+                                key=f"zeitstrahl:{qid}:{LANG}:{state['nonce']}")
+    if vis_selected:  # End-Punkt eines Bauwerks wählt denselben Eintrag
+        vis_selected = vis_selected.removesuffix(END_SUFFIX)
+    if PHONE:
+        st.caption(tr(
+            "Zwei Finger: zoomen · Wischen: verschieben · Antippen: Details. Bauwerke: ▶ Beginn, ◀ Ende. "
+            "Punkte = genaues Datum; Balken = Zeitraum; hell und gestrichelt = nur Jahrzehnt oder "
+            "Jahrhundert bekannt. W↗ = Wikipedia. Einwohner antippen für Diagramm und Tabelle."
+        ))
+    else:
+        enable_axis_wheel_zoom()
+        st.caption(tr(
+            "Mausrad: zoomen · Ziehen: verschieben (seitlich) bzw. blättern (hoch/runter) · Klick: Details. "
+            "Punkte = genaues Datum (Tag, Monat, Jahr); Balken = Zeitraum; "
+            "hell und gestrichelt = nur Jahrzehnt oder Jahrhundert bekannt; ausgeblendetes Ende = bis heute. "
+            "Bauwerke: ▶ = Beginn (Gründung/Bau), ◀ = Ende (Abriss/Auflösung). "
+            "Personen: Balken = Zeit am Wohn-/Wirkungsort, wenn bekannt, sonst Lebensdaten. W↗ = Wikipedia. "
+            "Einwohner: Kurve folgt dem Zoom; Werte im Tooltip, Klick für Diagramm und Tabelle."
+        ))
 
 # --- Einwohner im Detail ---------------------------------------------------------------
 
@@ -500,37 +600,45 @@ def show_population_detail() -> None:
         cx, cy = xs, ys
     fig = go.Figure([
         go.Scatter(x=cx, y=cy, mode="lines", line={"color": "#2f7ab9", "width": 2},
-                   hoverinfo="skip", name="kubisch interpoliert"),
+                   hoverinfo="skip", name=tr("kubisch interpoliert")),
         go.Scatter(x=xs, y=ys, customdata=[p[2] for p in tl.population], mode="markers",
                    marker={"color": "#2f7ab9", "size": 7}, name="Wikidata",
-                   hovertemplate="%{customdata}: %{y:,.0f} Einwohner<extra></extra>"),
+                   hovertemplate=tr("{date}: {value} Einwohner", date="%{customdata}", value="%{y:,.0f}")
+                   + "<extra></extra>"),
     ])
     fig.update_xaxes(tickformat="d")
-    fig.update_yaxes(title="Einwohner", rangemode="tozero")
-    fig.update_layout(height=260, margin={"l": 10, "r": 10, "t": 10, "b": 10}, separators=",.", showlegend=False)
-    st.plotly_chart(fig, width="stretch", config={"displaylogo": False})
-    st.dataframe(pd.DataFrame([{"Stichtag": label, "Einwohner": f"{v:,}".replace(",", ".")}
+    fig.update_yaxes(title=tr("Einwohner"), rangemode="tozero")
+    fig.update_layout(height=260, margin={"l": 10, "r": 10, "t": 10, "b": 10},
+                      separators=".," if LANG == "en" else ",.", showlegend=False)
+    if PHONE:  # sonst fängt das Diagramm das Wischen ab und die Seite lässt sich nicht scrollen
+        fig.update_xaxes(fixedrange=True)
+        fig.update_yaxes(fixedrange=True)
+    st.plotly_chart(fig, width="stretch", config={"displaylogo": False, "displayModeBar": not PHONE})
+    st.dataframe(pd.DataFrame([{tr("Stichtag"): label, tr("Einwohner"): format_int(v)}
                                for _, v, label in tl.population]), hide_index=True)
-    st.caption(f"{len(xs)} Einwohnerzahlen in Wikidata (P1082 mit Stichtag P585); "
-               "Punkte = Messwerte, Linie = monotone kubische Interpolation.")
+    st.caption(tr("{count} Einwohnerzahlen in Wikidata (P1082 mit Stichtag P585); "
+                  "Punkte = Messwerte, Linie = monotone kubische Interpolation.", count=len(xs)))
 
 
 # --- Details und Tabelle --------------------------------------------------------------
 
 detail = st.container()
 
-st.subheader("Alle Einträge (chronologisch)")
+st.subheader(tr("Alle Einträge (chronologisch)"))
 table_selected = None
 if entries:
+    COL_DATE, COL_ENTRY, COL_CATEGORY, COL_TYPE, COL_DESCRIPTION, COL_PRECISION, COL_ARTICLE = (
+        tr("Datum"), tr("Eintrag"), tr("Kategorie"), tr("Typ"), tr("Beschreibung"), tr("Genauigkeit"),
+        tr("Artikel"))
     df = pd.DataFrame([
         {
-            "Datum": e.date_label,
-            "Eintrag": e.label,
-            "Kategorie": e.group_title,
-            "Typ": e.type_label,
-            "Beschreibung": e.description,
-            "Genauigkeit": precision_word(e.precision),
-            "Artikel": e.wiki_url,
+            COL_DATE: e.date_label,
+            COL_ENTRY: e.label,
+            COL_CATEGORY: e.group_title,
+            COL_TYPE: e.type_label,
+            COL_DESCRIPTION: e.description,
+            COL_PRECISION: precision_word(e.precision),
+            COL_ARTICLE: e.wiki_url,
             "Wikidata": e.wikidata_url,
             # nur direkte Einträge (ID in Wikidata); Suchlinks stehen in den Details
             "Europeana": e.link("Europeana") or None,
@@ -543,17 +651,19 @@ if entries:
         df,
         hide_index=True,
         placeholder="",
-        column_order=["Datum", "Eintrag", "Kategorie", "Typ", "Beschreibung", "Genauigkeit", "Artikel",
+        # Handy: nur die wichtigsten Spalten, der Rest steht in den Details zur angetippten Zeile
+        column_order=[COL_DATE, COL_ENTRY, COL_ARTICLE] if PHONE else
+                     [COL_DATE, COL_ENTRY, COL_CATEGORY, COL_TYPE, COL_DESCRIPTION, COL_PRECISION, COL_ARTICLE,
                       "Wikidata", "Europeana", "DDB"],
         column_config={
             "Europeana": st.column_config.LinkColumn(
-                "Europeana", display_text="Eintrag ↗",
-                help="Europeana-Seite, wenn Wikidata die Europeana-ID (P7704) kennt"),
+                "Europeana", display_text=tr("Eintrag ↗"),
+                help=tr("Europeana-Seite, wenn Wikidata die Europeana-ID (P7704) kennt")),
             "DDB": st.column_config.LinkColumn(
-                "DDB", display_text="Eintrag ↗",
-                help="Deutsche Digitale Bibliothek, wenn Wikidata die DDB-ID (P13049/P13081) kennt"),
-            "Artikel": st.column_config.LinkColumn(
-                "Artikel", help="Wikipedia deutsch, sonst englisch, sonst türkisch, sonst Wikidata",
+                "DDB", display_text=tr("Eintrag ↗"),
+                help=tr("Deutsche Digitale Bibliothek, wenn Wikidata die DDB-ID (P13049/P13081) kennt")),
+            COL_ARTICLE: st.column_config.LinkColumn(
+                COL_ARTICLE, help=tr("Wikipedia deutsch, sonst englisch, sonst türkisch, sonst Wikidata"),
                 display_text=r"https://(?:www\.)?([a-z]+\.wiki[a-z]+)\.org",
             ),
             "Wikidata": st.column_config.LinkColumn("Wikidata", display_text=r"(Q\d+)$"),
@@ -565,17 +675,19 @@ if entries:
     rows = event.selection.rows if event and event.selection else []
     if rows:
         table_selected = df.iloc[rows[0]]["id"]
-    st.caption(f"{len(entries)} von {len(tl.entries)} Einträgen. Zeile anklicken für Details.")
+    st.caption(tr("{shown} von {total} Einträgen.", shown=len(entries), total=len(tl.entries)) + " "
+               + (tr("Zeile antippen für Details.") if PHONE else tr("Zeile anklicken für Details.")))
     st.download_button(
-        "TimelineJS-Export (JSON)",
+        tr("TimelineJS-Export (JSON)"),
         data=json.dumps(dataclasses.replace(tl, entries=entries).to_timelinejs(), ensure_ascii=False, indent=2),
         file_name=f"stadtgeschichte_{qid}_timelinejs.json",
         mime="application/json",
-        help="Die gefilterten Einträge im TimelineJS3-Format, z. B. für eine statische Seite",
+        help=tr("Die gefilterten Einträge im TimelineJS3-Format, z. B. für eine statische Seite"),
         icon=":material/download:",
     )
 
 # Welche Auswahl gilt? Die Quelle, die sich in diesem Durchlauf geändert hat.
+previous = state["current"]
 if vis_selected != state["vis"]:
     state["current"] = vis_selected
 elif table_selected != state["tab"]:
@@ -584,70 +696,96 @@ state["vis"], state["tab"] = vis_selected, table_selected
 current = by_id.get(state["current"] or "")
 population_selected = state["current"] == POPULATION_ITEM_ID and bool(tl.population)
 
-with detail:
+
+def clear_selection() -> None:
+    state.update(nonce=state["nonce"] + 1, vis=None, tab=None, current=None)
+
+
+def entry_detail(e: Entry) -> None:
+    extra = tr(" (unscharf)") if e.fuzzy else ""
+    st.markdown(tr("**{date}** · Genauigkeit: {precision}", date=e.date_label,
+                   precision=precision_word(e.precision)) + extra)
+    meta = " · ".join(x for x in (e.group_title, e.type_label) if x)
+    st.caption(meta)
+    if e.description:
+        st.write(e.description)
+    links = []
+    if e.has_wikipedia:
+        links.append(md_link(wiki_name(e.wiki_url), e.wiki_url))
+    links.append(md_link(f"Wikidata ({e.qid})" if e.qid else "Wikidata", e.wikidata_url))
+    st.markdown(" · ".join(links))
+    if e.links:
+        st.markdown(tr("**Archive:** {links}", links=archive_md(e.links)))
+
+
+# Handy: neue Auswahl als Overlay, sonst stünden die Details außer Sicht (über der Tabelle,
+# unter dem Zeitstrahl). Nur bei einer Änderung öffnen, damit es nicht bei jedem Filter-
+# wechsel wieder aufgeht; danach stehen die Details wie am Rechner unter dem Zeitstrahl.
+in_dialog = PHONE and state["current"] != previous and bool(current or population_selected)
+if in_dialog:
     if current:
+        st.dialog(current.label)(lambda: entry_detail(current))()
+    else:
+        st.dialog(tr("Einwohner von {city}", city=city.label), width="large")(show_population_detail)()
+
+with detail:
+    if in_dialog:
+        pass
+    elif current:
         with st.container(border=True):
             st.markdown(f"### {current.label}")
-            extra = " (unscharf)" if current.fuzzy else ""
-            st.markdown(f"**{current.date_label}** · Genauigkeit: {precision_word(current.precision)}{extra}")
-            meta = " · ".join(x for x in (current.group_title, current.type_label) if x)
-            st.caption(meta)
-            if current.description:
-                st.write(current.description)
-            links = []
-            if current.has_wikipedia:
-                links.append(md_link(wiki_name(current.wiki_url), current.wiki_url))
-            links.append(md_link(f"Wikidata ({current.qid})" if current.qid else "Wikidata", current.wikidata_url))
-            st.markdown(" · ".join(links))
-            if current.links:
-                st.markdown(f"**Archive:** {archive_md(current.links)}")
-            if st.button("Auswahl aufheben", icon=":material/close:"):
-                state.update(nonce=state["nonce"] + 1, vis=None, tab=None, current=None)
-                st.rerun()
+            entry_detail(current)
+            st.button(tr("Auswahl aufheben"), icon=":material/close:", on_click=clear_selection)
     elif population_selected:
         with st.container(border=True):
-            st.markdown(f"### Einwohner von {city.label}")
+            st.markdown("### " + tr("Einwohner von {city}", city=city.label))
             show_population_detail()
-            if st.button("Auswahl aufheben", icon=":material/close:", key="pop_close"):
-                state.update(nonce=state["nonce"] + 1, vis=None, tab=None, current=None)
-                st.rerun()
+            st.button(tr("Auswahl aufheben"), icon=":material/close:", key="pop_close", on_click=clear_selection)
     elif entries:
-        st.caption("Klicke auf einen Eintrag im Zeitstrahl oder in der Tabelle, um Details zu sehen.")
+        st.caption(tr("Tippe auf einen Eintrag im Zeitstrahl oder in der Tabelle, um Details zu sehen.") if PHONE
+                   else tr("Klicke auf einen Eintrag im Zeitstrahl oder in der Tabelle, um Details zu sehen."))
 
 # --- Datenlage ------------------------------------------------------------------------
 
-with st.expander("Datenlage in Wikidata"):
+
+def precision_counts(s) -> str:
+    return ", ".join(f"{precision_word(p)}: {n}" for p, n in sorted(s.precisions.items(), reverse=True))
+
+
+def stat_row(category: str, found, dated, precisions: str, source: str) -> dict:
+    return {tr("Kategorie"): category, tr("Treffer"): found, tr("mit Datum"): dated,
+            tr("Genauigkeiten"): precisions, tr("Quelle"): source}
+
+
+with st.expander(tr("Datenlage in Wikidata")):
     stat_rows = []
     for name, title in CATEGORIES.items():
         s = tl.stats.get(name)
-        stat_rows.append({
-            "Kategorie": title,
-            "Treffer": s.found if s else None,
-            "mit Datum": s.dated if s else None,
-            "Genauigkeiten": ", ".join(f"{precision_word(p)}: {n}" for p, n in sorted(s.precisions.items(), reverse=True)) if s else "",
-            "Quelle": endpoint_name(tl.sources[name]) if name in tl.sources
-            else ("Fehler" if name in tl.errors else "nicht geladen (Schalter in der Sidebar)"),
-        })
+        stat_rows.append(stat_row(
+            tr(title), s.found if s else None, s.dated if s else None, precision_counts(s) if s else "",
+            endpoint_name(tl.sources[name]) if name in tl.sources
+            else (tr("Fehler") if name in tl.errors else tr("nicht geladen (Schalter in der Sidebar)")),
+        ))
     if "vorgaenger" in tl.stats:
         s = tl.stats["vorgaenger"]
-        stat_rows.append({
-            "Kategorie": "Vorgängersiedlungen", "Treffer": s.found, "mit Datum": s.dated,
-            "Genauigkeiten": ", ".join(f"{precision_word(p)}: {n}" for p, n in sorted(s.precisions.items(), reverse=True)),
-            "Quelle": endpoint_name(tl.sources.get("vorgaenger", "")),
-        })
+        stat_rows.append(stat_row(
+            tr("Vorgängersiedlungen"), s.found, s.dated, precision_counts(s),
+            endpoint_name(tl.sources.get("vorgaenger", "")),
+        ))
         for pre_qid, pre_label, *_ in city.predecessors:
             n = sum(1 for e in tl.entries if e.source == pre_qid and e.group != "vorgaenger")
-            stat_rows.append({"Kategorie": f"↳ Einträge aus {pre_label}", "Treffer": n, "mit Datum": n,
-                              "Genauigkeiten": "", "Quelle": ""})
+            stat_rows.append(stat_row(tr("↳ Einträge aus {name}", name=pre_label), n, n, "", ""))
     st.dataframe(pd.DataFrame(stat_rows), hide_index=True)
-    st.caption("Treffer ohne Datum (z. B. Zugehörigkeiten ohne Beginn/Ende) erscheinen nicht im Zeitstrahl.")
+    st.caption(tr("Treffer ohne Datum (z. B. Zugehörigkeiten ohne Beginn/Ende) erscheinen nicht im Zeitstrahl."))
 
 # --- Fußzeile -------------------------------------------------------------------------
 
 st.divider()
-st.caption(
-    f"Daten: {md_link('Wikidata', 'https://www.wikidata.org/')} "
-    f"({md_link('CC0', 'https://creativecommons.org/publicdomain/zero/1.0/deed.de')}), "
-    f"Texte: {md_link('Wikipedia', 'https://de.wikipedia.org/')} "
-    f"({md_link('CC BY-SA', 'https://creativecommons.org/licenses/by-sa/4.0/deed.de')})"
-)
+LICENSE_LANG = LANGUAGE_ORDER[LANG][0]
+st.caption(tr(
+    "Daten: {data} ({cc0}), Texte: {texts} ({ccbysa})",
+    data=md_link("Wikidata", "https://www.wikidata.org/"),
+    cc0=md_link("CC0", f"https://creativecommons.org/publicdomain/zero/1.0/deed.{LICENSE_LANG}"),
+    texts=md_link("Wikipedia", f"https://{LANG}.wikipedia.org/"),
+    ccbysa=md_link("CC BY-SA", f"https://creativecommons.org/licenses/by-sa/4.0/deed.{LICENSE_LANG}"),
+))

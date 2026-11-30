@@ -22,6 +22,8 @@ import math
 import re
 from dataclasses import dataclass, field
 
+from .i18n import MONTHS, decade_suffix_tr, format_int, get_lang, ordinal_en, tr
+
 # --------------------------------------------------------------------------------------
 # Genauigkeiten
 # --------------------------------------------------------------------------------------
@@ -50,11 +52,6 @@ PRECISION_WORDS = {
     1: "100 Millionen Jahre",
     0: "1 Milliarde Jahre",
 }
-
-MONATE = [
-    "Januar", "Februar", "März", "April", "Mai", "Juni",
-    "Juli", "August", "September", "Oktober", "November", "Dezember",
-]
 
 # Jahrhundert-/Jahrtausend-Konvention für Jahreszahlen, die auf 00 bzw. 000 enden.
 # False (Standard) = wie Wikibase selbst: "18. Jahrhundert" wird als +1800 gespeichert
@@ -111,12 +108,12 @@ def parse_iso(value: str) -> tuple[int, int, int]:
 def year_label(year: int) -> str:
     """Astronomisches Jahr als Anzeige: 1118, 799, 12 v. Chr."""
     if year <= 0:
-        return f"{_num(1 - year)} v. Chr."
+        return tr("{year} v. Chr.", year=_num(1 - year))
     return _num(year)
 
 
 def _num(n: int) -> str:
-    return f"{n:,}".replace(",", ".") if n >= 10000 else str(n)
+    return format_int(n) if n >= 10000 else str(n)
 
 
 def _ordinal_count(hist_year: int, size: int, x00_as_start: bool) -> int:
@@ -136,7 +133,8 @@ def to_interval(
     """Rechnet einen Wikidata-Zeitwert mit Genauigkeit in ein Intervall um.
 
     Rückgabe ``(start, end, label)``: ``start`` und ``end`` sind ISO-Daten
-    (astronomisch, ``end`` einschließlich), ``label`` ist die deutsche Anzeige.
+    (astronomisch, ``end`` einschließlich), ``label`` ist die Anzeige in der aktuellen
+    Sprache (``i18n``; unten die deutsche).
 
     ====  ===========  ==============================  ===================
     prec  Bedeutung    Intervall                       Anzeige
@@ -157,15 +155,16 @@ def to_interval(
     year, month, day = parse_time(time, astronomical=astronomical)
     precision = int(precision)
 
+    month_name = MONTHS[get_lang()][month - 1]
     if precision >= PRECISION_DAY:
         d = iso(year, month, day)
-        return d, d, f"{day}. {MONATE[month - 1]} {year_label(year)}"
+        return d, d, tr("{day}. {month} {year}", day=day, month=month_name, year=year_label(year))
 
     if precision == PRECISION_MONTH:
         return (
             iso(year, month, 1),
             iso(year, month, days_in_month(year, month)),
-            f"{MONATE[month - 1]} {year_label(year)}",
+            f"{month_name} {year_label(year)}",
         )
 
     if precision == PRECISION_YEAR:
@@ -174,32 +173,38 @@ def to_interval(
     if precision == PRECISION_DECADE:
         if year >= 1:
             start = year - year % 10
-            return iso(start, 1, 1), iso(start + 9, 12, 31), f"{start}er Jahre"
+            label = tr("{start}er Jahre", start=start, suffix=decade_suffix_tr(start))
+            return iso(start, 1, 1), iso(start + 9, 12, 31), label
         bc = 1 - year  # historisches Jahr v. Chr.
         dec = bc - bc % 10  # z. B. 105 v. Chr. -> 100er Jahre v. Chr. (109–100 v. Chr.)
         start = 1 - (dec + 9)
         end = min(1 - dec, 0) if dec else 0
-        return iso(start, 1, 1), iso(end, 12, 31), f"{_num(dec)}er Jahre v. Chr."
+        label = tr("{start}er Jahre v. Chr.", start=_num(dec), suffix=decade_suffix_tr(dec))
+        return iso(start, 1, 1), iso(end, 12, 31), label
 
     if precision in (PRECISION_CENTURY, PRECISION_MILLENNIUM):
         size = 100 if precision == PRECISION_CENTURY else 1000
-        word = "Jahrhundert" if precision == PRECISION_CENTURY else "Jahrtausend"
+        century = precision == PRECISION_CENTURY
         if year >= 1:
             n = _ordinal_count(year, size, x00_as_start)
-            return iso((n - 1) * size + 1, 1, 1), iso(n * size, 12, 31), f"{n}. {word}"
+            label = tr("{n}. Jahrhundert" if century else "{n}. Jahrtausend", n=n, ordinal=ordinal_en(n))
+            return iso((n - 1) * size + 1, 1, 1), iso(n * size, 12, 31), label
         bc = 1 - year
         n = (bc - 1) // size + 1
         # n-tes Jahrhundert v. Chr. = n*100 v. Chr. bis (n-1)*100+1 v. Chr.
-        return iso(1 - n * size, 1, 1), iso(-(n - 1) * size, 12, 31), f"{n}. {word} v. Chr."
+        label = tr("{n}. Jahrhundert v. Chr." if century else "{n}. Jahrtausend v. Chr.",
+                   n=n, ordinal=ordinal_en(n))
+        return iso(1 - n * size, 1, 1), iso(-(n - 1) * size, 12, 31), label
 
     # Noch gröber: 10.000 Jahre und mehr.
     size = 10 ** (9 - max(precision, 0))
     half = size // 2
-    return iso(year - half, 1, 1), iso(year + half, 12, 31), f"um {year_label(year)}"
+    return iso(year - half, 1, 1), iso(year + half, 12, 31), tr("um {year}", year=year_label(year))
 
 
 def precision_word(precision: int) -> str:
-    return PRECISION_WORDS.get(int(precision), f"Genauigkeit {precision}")
+    word = PRECISION_WORDS.get(int(precision))
+    return tr(word) if word else tr("Genauigkeit {precision}", precision=precision)
 
 
 # --------------------------------------------------------------------------------------
@@ -350,6 +355,10 @@ class Entry:
     weight: int = 0
     # QID der Vorgängersiedlung, aus deren Daten der Eintrag stammt ("" = die Stadt selbst)
     source: str = ""
+    # Ist der Beginn bekannt? Gibt es ein bekanntes Ende, das sich vom Beginn unterscheidet
+    # (oder das einzige Datum ist)? Für die Bauwerk-Pfeile, unabhängig vom Anzeigetext.
+    start_known: bool = True
+    end_known: bool = False
 
     def link(self, *names: str) -> str:
         """Erste URL unter einem der Namen, sonst ""."""
@@ -375,7 +384,7 @@ class Entry:
 
     @property
     def group_title(self) -> str:
-        return GROUPS.get(self.group, self.group)
+        return tr(GROUPS.get(self.group, self.group))
 
 
 @dataclass(frozen=True)
@@ -437,10 +446,10 @@ def make_entry(
                 shape = "point" if prec >= PRECISION_YEAR else "range"
                 return Entry(start=s0, end=s1, precision=prec, date_label=s_label, shape=shape, **common)
             return Entry(start=s0, end=e1, precision=prec, date_label=f"{s_label} – {e_label}",
-                         shape="range", **common)
+                         shape="range", end_known=True, **common)
         if open_end:
-            return Entry(start=s0, end=None, precision=start.precision, date_label=f"seit {s_label}",
-                         shape="range", **common)
+            return Entry(start=s0, end=None, precision=start.precision,
+                         date_label=tr("seit {date}", date=s_label), shape="range", **common)
         point = start
     if point is not None:
         p0, p1, p_label = point.interval()
@@ -449,8 +458,8 @@ def make_entry(
     if end is not None:
         e0, e1, e_label = end.interval()
         shape = "point" if end.precision >= PRECISION_YEAR else "range"
-        return Entry(start=e0, end=e1, precision=end.precision, date_label=f"bis {e_label}",
-                     shape=shape, **common)
+        return Entry(start=e0, end=e1, precision=end.precision, date_label=tr("bis {date}", date=e_label),
+                     shape=shape, start_known=False, end_known=True, **common)
     return None
 
 
@@ -562,7 +571,7 @@ class Timeline:
                 "group": e.group_title,
                 "text": {
                     "headline": _link(e.wiki_url, e.label),
-                    "text": _p(e.description) + _p(f"Genauigkeit: {precision_word(e.precision)}")
+                    "text": _p(e.description) + _p(tr("Genauigkeit: {precision}", precision=precision_word(e.precision)))
                     + _p(" · ".join([_link(e.wikidata_url, "Wikidata")] + [_link(u, n) for n, u in e.links])),
                 },
             }
@@ -628,8 +637,32 @@ def _rgba(hex_color: str, alpha: float) -> str:
     return f"rgba({r},{g},{b},{alpha})"
 
 
-def vis_items(entries: list[Entry]) -> list[dict]:
-    """Einträge als vis.js-Items. Texte werden HTML-escaped (vis setzt sie als HTML)."""
+# Bauwerke: Pfeile an den Datenpunkten, ▶ = Beginn (Gründung/Bau), ◀ = Ende (Abriss/Auflösung)
+END_SUFFIX = "|ende"  # ID-Zusatz für den eigenen End-Punkt in der Kompaktansicht
+_ARROW_COLOR = GROUP_COLORS["bauwerke"]  # beide gleich: die Form unterscheidet sie
+_ARROW = "content:''; position:absolute; top:50%; margin-top:-5px; border-style:solid;"
+_START_BORDER = f"border-width:5px 0 5px 8px; border-color:transparent transparent transparent {_ARROW_COLOR}"
+_END_BORDER = f"border-width:5px 8px 5px 0; border-color:transparent {_ARROW_COLOR} transparent transparent"
+BUILDING_CSS = (
+    # Punkte: der runde vis-Punkt wird zum Dreieck
+    ".vis-item.vis-dot.bau-start,.vis-item.vis-dot.bau-ende{border-style:solid; border-radius:0;"
+    " background:none;}"
+    f".vis-item.vis-dot.bau-start{{{_START_BORDER.replace(';', ' !important;')} !important;}}"
+    f".vis-item.vis-dot.bau-ende{{{_END_BORDER.replace(';', ' !important;')} !important;}}"
+    # Balken: Pfeile innen am linken und rechten Rand
+    f".vis-item.vis-range.bau-von::before{{{_ARROW} left:0; {_START_BORDER};}}"
+    f".vis-item.vis-range.bau-bis::after{{{_ARROW} right:0; {_END_BORDER};}}"
+    ".vis-item.vis-range.bau-von .vis-item-content{padding-left:11px;}"
+    ".vis-item.vis-range.bau-bis .vis-item-content{padding-right:11px;}"
+)
+
+
+def vis_items(entries: list[Entry], compact_buildings: bool = False) -> list[dict]:
+    """Einträge als vis.js-Items. Texte werden HTML-escaped (vis setzt sie als HTML).
+
+    ``compact_buildings``: genau datierte Bauwerke als Punkt beim Beginn statt als Balken;
+    ein bekanntes Ende bekommt dann einen eigenen Punkt (ID mit ``END_SUFFIX``).
+    """
     now_ms = iso_to_ms(today_iso(), end_of_day=True)
     items = []
     for e in entries:
@@ -643,7 +676,7 @@ def vis_items(entries: list[Entry]) -> list[dict]:
             tooltip += f"<br><span style='color:#777'>{html.escape(e.type_label)}</span>"
         if e.description:
             tooltip += f"<br><i>{html.escape(e.description)}</i>"
-        tooltip += "<br><span style='color:#777'>Klick: Details und Links</span>"
+        tooltip += f"<br><span style='color:#777'>{html.escape(tr('Klick: Details und Links'))}</span>"
         item = {
             "id": e.id,
             "group": e.group,
@@ -651,11 +684,28 @@ def vis_items(entries: list[Entry]) -> list[dict]:
             "title": tooltip,
         }
         badge = _wiki_badge(e)
+        building = e.group == "bauwerke"
+        if building and compact_buildings and e.shape == "range" and not e.fuzzy:
+            style = f"color:#222; border-color:{color};" + COMPACT_STYLE
+            year = year_label(parse_iso(e.start)[0])
+            content = label if year in e.label else f"{label} <span style='color:#888'>({html.escape(year)})</span>"
+            items.append({**item, "type": "point", "content": content + badge, "style": style,
+                          "className": "bau-start"})
+            if e.end_known:
+                year = year_label(parse_iso(e.end)[0])
+                items.append({**item, "id": e.id + END_SUFFIX, "type": "point",
+                              "start": iso_to_ms(e.end, end_of_day=True),
+                              "content": f"{label} <span style='color:#888'>"
+                                         f"{html.escape(tr('(Ende {year})', year=year))}</span>",
+                              "style": style, "className": "bau-ende"})
+            continue
         if e.shape == "point":
             year = e.date_label if e.precision == PRECISION_YEAR else year_label(parse_iso(e.start)[0])
             content = label if year in e.label else f"{label} <span style='color:#888'>({html.escape(year)})</span>"
             item.update(type="point", content=content + badge)
             item["style"] = f"color:#222; border-color:{color};" + COMPACT_STYLE
+            if building:
+                item["className"] = "bau-start" if e.start_known else "bau-ende"
             items.append(item)
             continue
         end_ms = now_ms if e.ongoing else iso_to_ms(e.end, end_of_day=True)
@@ -670,6 +720,9 @@ def vis_items(entries: list[Entry]) -> list[dict]:
             style += (f"background-image:linear-gradient(to right, transparent 80%, "
                       f"{_rgba('#ffffff', 0.7)}); border-right-style:dotted;")
         item["style"] = style + COMPACT_STYLE
+        if building:
+            item["className"] = " ".join(
+                name for name, has in (("bau-von", e.start_known), ("bau-bis", e.end_known)) if has)
         items.append(item)
     return items
 
@@ -689,7 +742,7 @@ def _wiki_badge(e: Entry) -> str:
     """Kleiner Link "W↗" zum Wikipedia-Artikel (öffnet in neuem Tab), nur wenn vorhanden."""
     if not e.has_wikipedia:
         return ""
-    name = next((n for prefix, n in _WIKI_NAMES.items() if e.wiki_url.startswith(prefix)), "Wikipedia")
+    name = tr(next((n for prefix, n in _WIKI_NAMES.items() if e.wiki_url.startswith(prefix)), "Wikipedia"))
     return (
         f' <a href="{html.escape(e.wiki_url, quote=True)}" target="_blank" rel="noopener"'
         f' title="{name}" style="color:#1a5fb4; text-decoration:none; font-size:0.85em;'
@@ -708,10 +761,6 @@ def year_to_ms(year: float) -> int:
     return int((days_from_civil(y, 1, 1) + (year - y) * length) * MS_PER_DAY)
 
 
-def _num_de(n: int) -> str:
-    return f"{n:,}".replace(",", ".")
-
-
 def vis_population_item(population: list[tuple[float, int, str]], height_px: int = 72) -> dict | None:
     """Einwohnerkurve als Eintrag in der eigenen Spur "Einwohner".
 
@@ -726,15 +775,18 @@ def vis_population_item(population: list[tuple[float, int, str]], height_px: int
     xs, ys = [p[0] for p in population], [p[1] for p in population]
     vmax = max(ys) or 1
     color = GROUP_COLORS["einwohner"]
-    lines = [f"{label}: {_num_de(v)}" for _, v, label in population]
+    lines = [f"{label}: {format_int(v)}" for _, v, label in population]
     if len(lines) > 25:
         lines = lines[:12] + ["…"] + lines[-12:]
-    title = "<b>Einwohner</b> (Wikidata, P1082)<br>" + "<br>".join(html.escape(x) for x in lines)
-    title += "<br><span style='color:#777'>Linie: monotone kubische Interpolation · Klick: Details</span>"
-    summary = f"Einwohner · max. {_num_de(max(ys))}"
+    title = (f"<b>{html.escape(tr('Einwohner'))}</b> {html.escape(tr('(Wikidata, P1082)'))}<br>"
+             + "<br>".join(html.escape(x) for x in lines))
+    hint = tr("Linie: monotone kubische Interpolation · Klick: Details")
+    title += f"<br><span style='color:#777'>{html.escape(hint)}</span>"
+    summary = html.escape(tr("Einwohner · max. {value}", value=format_int(max(ys))))
     if len(population) == 1:
         return {"id": POPULATION_ITEM_ID, "group": "einwohner", "type": "point", "start": year_to_ms(xs[0]),
-                "content": f"Einwohner: {_num_de(ys[0])} ({html.escape(population[0][2])})", "title": title,
+                "content": f"{html.escape(tr('Einwohner: {value}', value=format_int(ys[0])))} "
+                           f"({html.escape(population[0][2])})", "title": title,
                 "style": "color:#222;" + COMPACT_STYLE}
     try:
         cx, cy = cubic_interpolate(xs, ys, points=400)
@@ -781,8 +833,11 @@ def vis_population_item(population: list[tuple[float, int, str]], height_px: int
 def vis_groups(entries: list[Entry], extra: tuple[str, ...] = ()) -> list[dict]:
     """Spuren in fester Reihenfolge; ``extra`` für Spuren ohne Entry (z. B. "einwohner")."""
     present = {e.group for e in entries} | set(extra)
+    # Das <style> für die Bauwerk-Pfeile steckt in der Spurbeschriftung: die ist immer im DOM,
+    # Einträge außerhalb des sichtbaren Zeitraums dagegen nicht.
     return [
-        {"id": gid, "content": LANE_LABELS.get(gid, title), "order": i}
+        {"id": gid, "order": i,
+         "content": tr(LANE_LABELS.get(gid, title)) + (f"<style>{BUILDING_CSS}</style>" if gid == "bauwerke" else "")}
         for i, (gid, title) in enumerate(GROUPS.items())
         if gid in present
     ]
