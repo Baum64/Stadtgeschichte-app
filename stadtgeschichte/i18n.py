@@ -189,6 +189,7 @@ TEXTS: dict[str, tuple[str, str]] = {
     "geb. {date}": ("b. {date}", "d. {date}"),
     "{where} {date}": ("{where}: {date}", "{where}: {date}"),
     "{period} (Lebensdaten {life})": ("{period} (lifetime {life})", "{period} (yaşam: {life})"),
+    "Sportler": ("Athlete", "Sporcu"),
     "Vorgängersiedlung": ("Predecessor settlement", "Önceki yerleşim"),
     "Vorgängersiedlung von {city}": ("Predecessor settlement of {city}", "{city} öncesi yerleşim"),
     "Vorgänger: {name}": ("Predecessor: {name}", "Önceki yerleşim: {name}"),
@@ -228,6 +229,12 @@ TEXTS: dict[str, tuple[str, str]] = {
     "Lade {title} …": ("Loading {title} …", "{title} yükleniyor …"),
     "Lade Serien wiederkehrender Sportereignisse …": (
         "Loading series of recurring sports events …", "Yinelenen spor etkinliklerinin serileri yükleniyor …"),
+    "Suche Sportler unter den Personen …": (
+        "Identifying athletes among the people …", "Kişiler arasındaki sporcular belirleniyor …"),
+    "Sportler-Erkennung": ("Athlete detection", "Sporcu tespiti"),
+    "Sportereignisse und Sportler. Sportler erscheinen nur hier, nicht bei den Personen.": (
+        "Sports events and athletes. Athletes appear only here, not under People.",
+        "Spor etkinlikleri ve sporcular. Sporcular yalnızca burada görünür, Kişiler altında değil."),
     "Suche Vorgängersiedlungen …": ("Looking for predecessor settlements …", "Önceki yerleşimler aranıyor …"),
     "Lade {title} der Vorgängersiedlung {qid} …": (
         "Loading {title} of predecessor settlement {qid} …", "Önceki yerleşim {qid}: {title} yükleniyor …"),

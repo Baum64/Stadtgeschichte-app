@@ -50,8 +50,10 @@ from stadtgeschichte.wikidata import (
     build_timeline,
     countries_phrase,
     endpoint_name,
+    fetch_athletes,
     fetch_category,
     fetch_series,
+    person_candidates,
     OPTIONAL_CATEGORIES,
     fetch_predecessors,
     predecessor_qids,
@@ -186,6 +188,12 @@ def cached_series(qids: tuple[str, ...], lang: str) -> SparqlResult:
 
 
 @st.cache_data(ttl=CACHE_TTL, show_spinner=False)
+def cached_athletes(qids: tuple[str, ...], lang: str) -> SparqlResult:
+    with use_lang(lang):
+        return fetch_athletes(list(qids), get_client())
+
+
+@st.cache_data(ttl=CACHE_TTL, show_spinner=False)
 def cached_predecessors(qid: str, lang: str) -> SparqlResult:
     with use_lang(lang):
         return fetch_predecessors(qid, get_client())
@@ -227,6 +235,11 @@ def load_timeline(qid: str, optional: tuple[str, ...] = ()) -> Timeline:
                     results[f"{name}@{pre}"] = cached_category(pre, name, LANG)
                 except WikidataError as e:
                     errors[f"{name}@{pre}"] = str(e)
+    bar.progress(1.0, text=tr("Suche Sportler unter den Personen …"))
+    try:
+        results["sportler"] = cached_athletes(tuple(person_candidates(results)), LANG)
+    except WikidataError as e:
+        errors["sportler"] = str(e)
     bar.empty()
     return build_timeline(qid, results, errors)
 
@@ -390,7 +403,8 @@ def error_title(key: str) -> str:
         name, pre = key.split("@", 1)
         label = next((lbl for q, lbl, *_ in city.predecessors if q == pre), pre)
         return tr("{title} der Vorgängersiedlung {name}", title=tr(CATEGORIES.get(name, name)), name=label)
-    return tr({"vorgaenger": "Vorgängersiedlungen"}.get(key, CATEGORIES.get(key, key)))
+    return tr({"vorgaenger": "Vorgängersiedlungen", "sportler": "Sportler-Erkennung"}.get(
+        key, CATEGORIES.get(key, key)))
 
 
 for name, msg in tl.errors.items():
@@ -452,9 +466,11 @@ with filter_box:
     for g, title in GROUPS.items():
         if g in LOAD_KEYS:  # Spur = Kategorie, die erst beim Einschalten geladen wird
             label = "↳ " + tr(title) if g == "sport" else tr(title)
-            if st.checkbox(label, value=False, key=LOAD_KEYS[g],
-                           help=tr("Wird erst beim Einschalten aus Wikidata geladen "
-                                   "(verkürzt die normale Ladezeit).")):
+            help_text = tr("Wird erst beim Einschalten aus Wikidata geladen "
+                           "(verkürzt die normale Ladezeit).")
+            if g == "sport":
+                help_text = tr("Sportereignisse und Sportler. Sportler erscheinen nur hier, nicht bei den Personen.") + " " + help_text
+            if st.checkbox(label, value=False, key=LOAD_KEYS[g], help=help_text):
                 shown.add(g)
                 if g not in present:
                     st.caption(tr("Keine datierten Einträge in Wikidata."))
@@ -491,7 +507,7 @@ with filter_box:
     period = st.slider(tr("Zeitraum (Jahre)"), min_value=lo, max_value=hi, value=(lo, hi), key=f"zeitraum:{qid}")
     st.caption(tr("{start} bis {end}", start=year_label(period[0]), end=year_label(period[1])))
     st.divider()
-    used = sorted({endpoint_name(u) for u in tl.sources.values()})
+    used = sorted({endpoint_name(u) for u in tl.sources.values() if u})
     if used:
         st.caption(tr("Abgefragt über: {names}", names=", ".join(used)))
     if st.button(tr("Daten neu laden"), help=tr("Cache leeren und alles neu aus Wikidata abfragen")):

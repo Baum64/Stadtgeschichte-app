@@ -1,0 +1,3 @@
+[theme]
+# Die App startet immer hell, auch wenn Browser oder System auf dunkel stehen.
+base = "light"

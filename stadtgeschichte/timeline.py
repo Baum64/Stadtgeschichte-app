@@ -305,7 +305,7 @@ GROUPS: dict[str, str] = {
     "buergermeister": "Bürgermeister",
     "personen": "Personen",
     "ereignisse": "Ereignisse",
-    "sport": "Sportereignisse",
+    "sport": "Sport",
     "bauwerke": "Bauwerke & Institutionen",
 }
 # Beschriftung der Spur im Zeitstrahl, wenn sie vom Titel abweicht (Untergruppe)

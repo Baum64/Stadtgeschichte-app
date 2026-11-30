@@ -49,10 +49,10 @@ dauerhaften Betrieb bitte eine echte Kontakt-URL oder E-Mail eintragen.
   Jahrzehnt/Jahrhundert bekannt; nach rechts ausgeblendet = bis heute. **Mausrad zoomt** –
   über den Einträgen und direkt auf der Zeitachse (nach oben hinein, nach unten heraus).
   Ziehen verschiebt seitlich bzw. blättert hoch/runter. Klick zeigt Details.
-  **Sportereignisse** stehen in einer eigenen Spur „↳ Sport“ unter den Ereignissen;
+  **Sportereignisse** und **Sportler** stehen in einer eigenen Spur „↳ Sport“ unter den Ereignissen;
   wiederkehrende (z. B. Braunschweig Women's Open 2009, 2010, …) erscheinen als ein Balken
   von der ersten bis zur letzten Ausgabe, die Jahre stehen in der Beschreibung.
-- **Nur auf Anfrage geladen**: *Bürgermeister* und *Sportereignisse* sind zunächst aus und
+- **Nur auf Anfrage geladen**: *Bürgermeister* und *Sport* sind zunächst aus und
   werden erst beim Einschalten in der Sidebar aus Wikidata geladen (danach gecacht). Das
   verkürzt den ersten Aufruf; bei Izmir sind z. B. 48 von 71 Ereignissen Sport.
   Alle Einträge haben kompakte Zeilen (12 px Schrift, ~24 px Zeilenhöhe). **W↗** am Eintrag
@@ -61,6 +61,9 @@ dauerhaften Betrieb bitte eine echte Kontakt-URL oder E-Mail eintragen.
 - **Personen**: Balken = Zeit am Wohn- oder Wirkungsort, wenn Wikidata einen Zeitraum kennt,
   sonst die Lebensdaten; Lebende (ohne Sterbedatum, jünger als 110 Jahre) „geb. …“ bis heute.
   Der Bezug zur Stadt (geboren hier, gestorben hier, Wohnort, Wirkungsort) steht als Typ.
+  **Sportler** erscheinen nicht bei den Personen, sondern nur mit eingeschalteter Kategorie
+  *Sport*. Als Sportler gilt, wer laut Wikidata einen Sportler-Beruf hat und bei wem
+  mindestens die Hälfte der Berufe zum Sport gehört (auch Trainer und Funktionäre).
 - **Höhe sparen** (Sidebar): Regler „Personen: die bekanntesten“ (Standard 30 von bis zu 100,
   sortiert nach Zahl der Wikipedia-Sprachversionen) und „Bauwerke kompakt“ (Standard an):
   Bauwerke ohne bekanntes Ende als Punkt beim Gründungsjahr statt als Balken bis heute, weil
@@ -130,6 +133,7 @@ erscheint eine Warnung für diese Kategorie, der Rest wird angezeigt. Dasselbe I
 | Bürgermeister (auf Anfrage) | `buergermeister.rq` | P6 der Stadt, oder P39 bei Personen, deren Position P1001 = Stadt hat und Unterklasse von Bürgermeister (Q30185) ist; mit P580/P582. Viele Städte pflegen beides (Izmir: 43 Statements für 21 Personen): überlappende oder bis zu einem Jahr auseinanderliegende Amtszeiten derselben Person werden zusammengeführt, je Rand mit dem genauesten Datum |
 | Einwohner | `einwohner.rq` | P1082 mit Stichtag P585 |
 | Personen | `personen.rq` | Menschen (Q5) mit P19 Geburtsort, P20 Sterbeort, P551 Wohnsitz oder P937 Wirkungsort = Stadt; die 100 mit den meisten Wikipedia-Sprachversionen (`wikibase:sitelinks`); Lebensdaten P569/P570, Zeitraum P580/P582 an P551/P937 |
+| Sportler | `sportler.rq` | Folgeabfrage per `VALUES` für alle geladenen Personen (nur diejenigen mit Beruf P106 unter Sportler Q2066131): alle Berufe, markiert nach Q2066131 und Sportperson Q50995749 |
 | Vorgängersiedlungen | `vorgaenger.rq` | P1365 ersetzt / P155 Vorgänger an der Stadt, umgekehrt P1366 / P156; nur menschliche Siedlungen (P31/P279* Q486972), damit Verwaltungseinheiten wie „Reichsgau Wien“ herausfallen; P571/P576 für den Balken. Der Kette wird bis zu 3 Stufen gefolgt, höchstens 4 Vorgänger; für jeden werden `ereignisse_an`, `ereignisse_in`, `bauwerke`, `personen` geladen |
 | Archive (Stadt, Bauwerke, Personen, Bürgermeister) | `stammdaten.rq`, `bauwerke.rq`, `personen.rq`, `buergermeister.rq` | P7704 Europeana-Entität, P13049 DDB-Person (GND), P13081 DDB-Institution |
 | Suche | `suche.rq` | P17 ∈ erlaubte Länder, Standard {Q183 Deutschland, Q40 Österreich, Q43 Türkei} (bester Rang, ohne P582), P31/P279* Q486972 menschliche Siedlung |
@@ -231,8 +235,8 @@ Daten (Stand 29.11.2026, siehe „Datenlage“ in der App):
   Braunschweig-Wolfenbüttel haben kein Datum und erscheinen nicht.
 - **Lessing** hat Wolfenbüttel als Wirkungsort (P937), aber ohne Zeitraum; er erscheint
   deshalb mit seinen Lebensdaten (1729–1781), nicht „ab 1770“.
-- **Personen**: nur die 100 bekanntesten je Stadt (nach Sprachversionen); Personen aus
-  Ortsteilen fehlen. Ein Wirkungsort ohne Ende wird bis zum Tod gezeichnet.
+- **Personen**: nur die 100 bekanntesten je Stadt (nach Sprachversionen, Sportler
+  mitgezählt); Personen aus Ortsteilen fehlen. Ein Wirkungsort ohne Ende wird bis zum Tod gezeichnet.
 - **Einwohnerzahlen** gibt es meist nur für die letzten Jahre (Wolfenbüttel 2013–2025).
 - **Bürgermeister** sind lückenhaft (Wolfenbüttel: einer mit Datum).
 - Kleinere Orte (Steyr, Hallstatt) haben meist keine datierte Zugehörigkeit.
@@ -254,7 +258,8 @@ Abfragen und Darstellung:
   (~10 s), aber stabil.
 - Achse des Zeitstrahls: Jahre v. Chr. erscheinen astronomisch (`-500`), Monatsnamen
   englisch (moment.js ohne deutsche Locale im Paket). Tooltips und Tabelle sind deutsch.
-- Im dunklen Streamlit-Theme bleibt der Zeitstrahl hell (eigenes iframe).
+- Die App startet im hellen Theme (`.streamlit/config.toml`). Wer in den Streamlit-
+  Einstellungen auf dunkel wechselt: Der Zeitstrahl bleibt hell (eigenes iframe).
 
 - **Vorgänger** kosten Ladezeit: je Vorgänger vier weitere Abfragen. Istanbul (3 Vorgänger)
   brauchte beim ersten Aufruf rund 2,5 Minuten, danach greift der Cache. Vorgänger ohne

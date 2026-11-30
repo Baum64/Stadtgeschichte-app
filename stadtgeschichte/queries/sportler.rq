@@ -1,0 +1,11 @@
+# Berufe (P106) der Personen aus {values}, die mindestens einen Sportler-Beruf haben
+# (Unterklasse von Q2066131). ?athlet markiert Sportler-Berufe, ?sport alle Berufe rund um
+# den Sport (Unterklasse von Q50995749: auch Trainer, Funktionäre). Die App entscheidet
+# daraus, wer als Sportler gilt (wikidata.athlete_qids).
+SELECT ?item ?occ ?athlet ?sport WHERE {
+  VALUES ?item { {values} }
+  FILTER EXISTS { ?item wdt:P106 ?a . ?a wdt:P279* wd:Q2066131 . }
+  ?item wdt:P106 ?occ .
+  BIND(EXISTS { ?occ wdt:P279* wd:Q2066131 . } AS ?athlet)
+  BIND(EXISTS { ?occ wdt:P279* wd:Q50995749 . } AS ?sport)
+}

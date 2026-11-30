@@ -616,6 +616,41 @@ def fetch_series(qids: list[str], client: WikidataClient | None = None) -> Sparq
     return client.sparql(load_query("serien", values=" ".join(f"wd:{q}" for q in qids)))
 
 
+def person_candidates(results: dict[str, SparqlResult]) -> list[str]:
+    """QIDs aller geladenen Personen (Stadt und Vorgängersiedlungen)."""
+    return sorted({
+        _qid(_v(row, "item"))
+        for name, res in results.items() if name.split("@", 1)[0] == "personen"
+        for row in res.rows if _v(row, "item")
+    })
+
+
+def fetch_athletes(qids: list[str], client: WikidataClient | None = None) -> SparqlResult:
+    """Berufe der Personen unter ``qids``, die (auch) Sportler sind."""
+    qids = [q for q in qids if QID_RE.match(q)]
+    if not qids:
+        return SparqlResult(rows=[], endpoint="")
+    client = client or WikidataClient()
+    return client.sparql(load_query("sportler", values=" ".join(f"wd:{q}" for q in qids)))
+
+
+def athlete_qids(rows: list[dict]) -> set[str]:
+    """Wer gilt als Sportler: ein Sportler-Beruf, und mindestens die Hälfte der Berufe
+    gehört zum Sport (auch Trainer, Funktionäre).
+
+    So bleibt z. B. ein Herzog, den Wikidata nebenbei als Schachspieler führt, bei den
+    Personen, ein Fußballer, der später Trainer und Politiker war, zählt als Sportler.
+    """
+    jobs: dict[str, dict[str, bool]] = defaultdict(dict)
+    athletes: set[str] = set()
+    for row in rows:
+        person = _qid(_v(row, "item"))
+        jobs[person][_v(row, "occ")] = _v(row, "sport") in ("true", "1")
+        if _v(row, "athlet") in ("true", "1"):
+            athletes.add(person)
+    return {q for q in athletes if 2 * sum(jobs[q].values()) >= len(jobs[q])}
+
+
 MIN_SERIES_EDITIONS = 2
 
 
@@ -1084,6 +1119,14 @@ def build_timeline(qid: str, results: dict[str, SparqlResult], errors: dict[str,
                                         type_label=f"{e.type_label} · {note}" if e.type_label else note)
                     for e in found
                 )
+    if "sportler" in rows:
+        # Sportler stehen nicht bei den Personen, sondern mit den Sportereignissen in "sport".
+        athletes = athlete_qids(rows["sportler"])
+        entries = [
+            dataclasses.replace(e, group="sport", type_label=" · ".join(x for x in (tr("Sportler"), e.type_label) if x))
+            if e.kind == "person" and e.qid in athletes else e
+            for e in entries
+        ]
     population: list = []
     if "einwohner" in rows:
         population, stats["einwohner"] = parse_einwohner(rows["einwohner"])
@@ -1149,4 +1192,8 @@ def get_timeline(
                     results[f"{name}@{pre}"] = fetch(pre, name)
                 except WikidataError as e:
                     errors[f"{name}@{pre}"] = str(e)
+    try:  # Folgeabfrage: wer unter den Personen ist Sportler?
+        results["sportler"] = fetch_athletes(person_candidates(results), client)
+    except WikidataError as e:
+        errors["sportler"] = str(e)
     return build_timeline(qid, results, errors)
