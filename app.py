@@ -26,7 +26,6 @@ from stadtgeschichte.i18n import (
     use_lang,
 )
 from stadtgeschichte.timeline import (
-    END_SUFFIX,
     GROUPS,
     Entry,
     Timeline,
@@ -482,7 +481,7 @@ with filter_box:
     compact_buildings = "bauwerke" in shown and st.checkbox(
         tr("Bauwerke kompakt (Punkt beim Gründungsjahr)"), value=True, key="bauwerke_kompakt",
         help=tr("Balken bis heute brauchen je eine eigene Zeile; Punkte teilen sich Zeilen. "
-             "Ein bekanntes Ende erscheint als eigener Punkt ◀. "
+             "Mit bekanntem Ende bleibt es ein Balken von ▶ bis ◀. "
              "Tooltip, Details und Tabelle zeigen weiter den ganzen Zeitraum. "
              "Nur Jahrzehnt/Jahrhundert bleibt ein Balken."),
     )
@@ -566,10 +565,9 @@ else:
         # Tooltips erscheinen beim Antippen und bleiben dann über den Einträgen stehen;
         # die Details stehen ohnehin unter dem Zeitstrahl.
         items = [{k: v for k, v in it.items() if k != "title"} for it in items]
-    vis_selected = vis_timeline(items, vis_groups(entries, ("einwohner",) if pop_item else ()), options,
+    groups = vis_groups(entries, ("einwohner",) if pop_item else (), vertical=PHONE)
+    vis_selected = vis_timeline(items, groups, options,
                                 key=f"zeitstrahl:{qid}:{LANG}:{state['nonce']}")
-    if vis_selected:  # End-Punkt eines Bauwerks wählt denselben Eintrag
-        vis_selected = vis_selected.removesuffix(END_SUFFIX)
     if PHONE:
         st.caption(tr(
             "Zwei Finger: zoomen · Wischen: verschieben · Antippen: Details. Bauwerke: ▶ Beginn, ◀ Ende. "

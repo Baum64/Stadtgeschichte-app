@@ -134,12 +134,14 @@ TEXTS: dict[str, tuple[str, str]] = {
     "Sportereignisse": ("Sports events", "Spor etkinlikleri"),
     "Bauwerke & Institutionen": ("Buildings & institutions", "Yapılar ve kurumlar"),
     "↳ Sport": ("↳ Sport", "↳ Spor"),
+    "Sport": ("Sport", "Spor"),
+    "Vorgänger": ("Predecessors", "Öncekiler"),
+    "Bauwerke": ("Buildings", "Yapılar"),
     "Stammdaten": ("Basic data", "Temel veriler"),
     "Ereignisse an der Stadt (P793)": ("Events of the city (P793)", "Şehrin olayları (P793)"),
     "Ereignisse in der Stadt": ("Events in the city", "Şehirdeki olaylar"),
     # --- Zeitstrahl: Tooltips, Einwohnerkurve, Export
     "Klick: Details und Links": ("Click: details and links", "Tıklayın: ayrıntılar ve bağlantılar"),
-    "(Ende {year})": ("(end {year})", "(bitiş {year})"),
     "(Wikidata, P1082)": ("(Wikidata, P1082)", "(Wikidata, P1082)"),
     "Linie: monotone kubische Interpolation · Klick: Details": (
         "Line: monotone cubic interpolation · Click: details",
@@ -272,15 +274,15 @@ TEXTS: dict[str, tuple[str, str]] = {
     "Bauwerke kompakt (Punkt beim Gründungsjahr)": (
         "Compact buildings (point at founding year)", "Yapılar sıkışık (kuruluş yılında nokta)"),
     "Balken bis heute brauchen je eine eigene Zeile; Punkte teilen sich Zeilen. "
-    "Ein bekanntes Ende erscheint als eigener Punkt ◀. "
+    "Mit bekanntem Ende bleibt es ein Balken von ▶ bis ◀. "
     "Tooltip, Details und Tabelle zeigen weiter den ganzen Zeitraum. "
     "Nur Jahrzehnt/Jahrhundert bleibt ein Balken.": (
         "Bars reaching to the present each need their own row; points share rows. "
-        "A known end appears as a separate point ◀. "
+        "With a known end it remains a bar from ▶ to ◀. "
         "Tooltip, details and table still show the whole period. "
         "Entries known only to the decade/century remain bars.",
         "Günümüze uzanan çubukların her biri ayrı satır ister; noktalar satırları paylaşır. "
-        "Bilinen bitiş ayrı bir ◀ noktası olarak görünür. "
+        "Bitişi bilinenler ▶ ile ◀ arasında çubuk olarak kalır. "
         "İpucu, ayrıntılar ve tablo yine tüm dönemi gösterir. "
         "Yalnızca on yılı/yüzyılı bilinenler çubuk olarak kalır."),
     "Zeitraum (Jahre)": ("Period (years)", "Dönem (yıllar)"),

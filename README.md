@@ -63,9 +63,10 @@ dauerhaften Betrieb bitte eine echte Kontakt-URL oder E-Mail eintragen.
   Der Bezug zur Stadt (geboren hier, gestorben hier, Wohnort, Wirkungsort) steht als Typ.
 - **Höhe sparen** (Sidebar): Regler „Personen: die bekanntesten“ (Standard 30 von bis zu 100,
   sortiert nach Zahl der Wikipedia-Sprachversionen) und „Bauwerke kompakt“ (Standard an):
-  Bauwerke als Punkt beim Gründungsjahr statt als Balken bis heute, weil vis-timeline jedem
-  Balken über seine ganze Dauer eine eigene Zeile gibt. Tooltip, Details und Tabelle zeigen
-  weiter den ganzen Zeitraum; nur auf Jahrzehnt/Jahrhundert genaue Bauwerke bleiben Balken.
+  Bauwerke ohne bekanntes Ende als Punkt beim Gründungsjahr statt als Balken bis heute, weil
+  vis-timeline jedem Balken über seine ganze Dauer eine eigene Zeile gibt. Tooltip, Details
+  und Tabelle zeigen weiter den ganzen Zeitraum; Bauwerke mit Beginn und Ende sowie nur auf
+  Jahrzehnt/Jahrhundert genaue bleiben Balken (in Pfeilhöhe).
 - **Einwohner**: eigene Spur ganz oben im Zeitstrahl. Die Kurve (Messwerte als Punkte,
   dazwischen monoton kubisch interpoliert: glatt, ohne Über- oder Unterschwingen) ist ein
   SVG über einen Eintrag vom ersten bis zum letzten Stichtag und folgt so jedem Zoom und
@@ -86,15 +87,16 @@ dauerhaften Betrieb bitte eine echte Kontakt-URL oder E-Mail eintragen.
   für Zeitstrahl, Einwohnerkurve, Tabelle und Export.
 - **Handy-Ansicht** (automatisch bei Handy-Browsern, per Schalter umstellbar): Filter
   aufklappbar über dem Zeitstrahl statt in der Sidebar, Bild zugeklappt, niedrigerer
-  Zeitstrahl ohne Tooltips, Tabelle mit Datum, Eintrag und Artikel; ein angetippter Eintrag
-  öffnet seine Details als Overlay.
+  Zeitstrahl ohne Tooltips mit hochkant gestellten Spurnamen, Tabelle mit Datum, Eintrag und
+  Artikel; ein angetippter Eintrag öffnet seine Details als Overlay.
 - **Sprachen**: Deutsch (Standard), Englisch, Türkisch – Auswahl oben auf der Seite oder per
   URL (`?lang=en`, `?lang=tr`). Übersetzt werden Oberfläche, Datumsangaben und Fehlermeldungen;
   Namen, Beschreibungen und Wikipedia-Artikel kommen aus Wikidata in der gewählten Sprache,
   sonst in einer der anderen (nicht alles ist übersetzt). Beim ersten Wechsel werden die Daten
   neu abgefragt. Neue Texte: `tr("…")` verwenden und in `stadtgeschichte/i18n.py` übersetzen.
-- **Bauwerk-Pfeile**: ▶ markiert den Beginn (Gründung/Bau), ◀ das Ende (Abriss/Auflösung); in
-  der Kompaktansicht hat ein bekanntes Ende einen eigenen Punkt.
+- **Bauwerk-Pfeile**: ▶ markiert den Beginn (Gründung/Bau), ◀ das Ende (Abriss/Auflösung).
+  Mit Beginn und Ende erscheint ein Balken in Pfeilhöhe; in der Kompaktansicht werden nur
+  Bauwerke ohne bekanntes Ende zum Punkt ▶.
 - **TimelineJS-Export**: die gefilterten Einträge als JSON im TimelineJS3-Format
   (Zugehörigkeiten als `eras`).
 - **Datenlage in Wikidata** (aufklappbar): Treffer, Treffer mit Datum und Genauigkeiten je

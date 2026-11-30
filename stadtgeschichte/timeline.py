@@ -637,31 +637,43 @@ def _rgba(hex_color: str, alpha: float) -> str:
     return f"rgba({r},{g},{b},{alpha})"
 
 
-# Bauwerke: Pfeile an den Datenpunkten, ▶ = Beginn (Gründung/Bau), ◀ = Ende (Abriss/Auflösung)
-END_SUFFIX = "|ende"  # ID-Zusatz für den eigenen End-Punkt in der Kompaktansicht
-_ARROW_COLOR = GROUP_COLORS["bauwerke"]  # beide gleich: die Form unterscheidet sie
-_ARROW = "content:''; position:absolute; top:50%; margin-top:-5px; border-style:solid;"
-_START_BORDER = f"border-width:5px 0 5px 8px; border-color:transparent transparent transparent {_ARROW_COLOR}"
-_END_BORDER = f"border-width:5px 8px 5px 0; border-color:transparent {_ARROW_COLOR} transparent transparent"
+# Bauwerke: Pfeile an den Datenpunkten, ▶ = Beginn (Gründung/Bau), ◀ = Ende (Abriss/Auflösung).
+# Balken sind genauso hoch wie die Pfeile; beide in derselben Farbe, die Form unterscheidet sie.
+BUILDING_BAR_PX = 14
+_ARROW_COLOR = GROUP_COLORS["bauwerke"]
+_HALF = BUILDING_BAR_PX // 2
+_ARROW_WIDTH = 9
+_ARROW = "content:''; position:absolute; top:-1px; border-style:solid;"  # -1px: über dem Rahmen
+_START_SHAPE = (f"border-width:{_HALF}px 0 {_HALF}px {_ARROW_WIDTH}px",
+                f"border-color:transparent transparent transparent {_ARROW_COLOR}")
+_END_SHAPE = (f"border-width:{_HALF}px {_ARROW_WIDTH}px {_HALF}px 0",
+              f"border-color:transparent {_ARROW_COLOR} transparent transparent")
 BUILDING_CSS = (
     # Punkte: der runde vis-Punkt wird zum Dreieck
     ".vis-item.vis-dot.bau-start,.vis-item.vis-dot.bau-ende{border-style:solid; border-radius:0;"
     " background:none;}"
-    f".vis-item.vis-dot.bau-start{{{_START_BORDER.replace(';', ' !important;')} !important;}}"
-    f".vis-item.vis-dot.bau-ende{{{_END_BORDER.replace(';', ' !important;')} !important;}}"
-    # Balken: Pfeile innen am linken und rechten Rand
-    f".vis-item.vis-range.bau-von::before{{{_ARROW} left:0; {_START_BORDER};}}"
-    f".vis-item.vis-range.bau-bis::after{{{_ARROW} right:0; {_END_BORDER};}}"
-    ".vis-item.vis-range.bau-von .vis-item-content{padding-left:11px;}"
-    ".vis-item.vis-range.bau-bis .vis-item-content{padding-right:11px;}"
+    f".vis-item.vis-dot.bau-start{{{_START_SHAPE[0]} !important; {_START_SHAPE[1]} !important;}}"
+    f".vis-item.vis-dot.bau-ende{{{_END_SHAPE[0]} !important; {_END_SHAPE[1]} !important;}}"
+    # Balken: genau so hoch wie die Pfeile
+    f".vis-item.vis-range.bau-balken{{height:{BUILDING_BAR_PX}px; box-sizing:border-box;}}"
+    ".vis-item.vis-range.bau-balken .vis-item-content{padding:0 4px; font-size:11px;"
+    f" line-height:{BUILDING_BAR_PX - 2}px;}}"
+    # Pfeile an den Balkenenden, die Schrift weicht ihnen aus
+    f".vis-item.vis-range.bau-von::before{{{_ARROW} left:-1px; {'; '.join(_START_SHAPE)};}}"
+    f".vis-item.vis-range.bau-bis::after{{{_ARROW} right:-1px; {'; '.join(_END_SHAPE)};}}"
+    f".vis-item.vis-range.bau-von .vis-item-content{{padding-left:{_ARROW_WIDTH + 3}px;}}"
+    f".vis-item.vis-range.bau-bis .vis-item-content{{padding-right:{_ARROW_WIDTH + 3}px;}}"
+    # Sehr kurze Balken: Pfeile treffen sich mit der Spitze in der Mitte, statt sich zu kreuzen
+    f".vis-item.vis-range.bau-von.bau-bis::before{{left:min(-1px, calc(50% - {_ARROW_WIDTH}px));}}"
+    f".vis-item.vis-range.bau-von.bau-bis::after{{right:min(-1px, calc(50% - {_ARROW_WIDTH}px));}}"
 )
 
 
 def vis_items(entries: list[Entry], compact_buildings: bool = False) -> list[dict]:
     """Einträge als vis.js-Items. Texte werden HTML-escaped (vis setzt sie als HTML).
 
-    ``compact_buildings``: genau datierte Bauwerke als Punkt beim Beginn statt als Balken;
-    ein bekanntes Ende bekommt dann einen eigenen Punkt (ID mit ``END_SUFFIX``).
+    ``compact_buildings``: genau datierte Bauwerke ohne bekanntes Ende als Punkt beim Beginn
+    statt als Balken bis heute. Mit Beginn und Ende bleibt es immer ein Balken.
     """
     now_ms = iso_to_ms(today_iso(), end_of_day=True)
     items = []
@@ -685,21 +697,9 @@ def vis_items(entries: list[Entry], compact_buildings: bool = False) -> list[dic
         }
         badge = _wiki_badge(e)
         building = e.group == "bauwerke"
-        if building and compact_buildings and e.shape == "range" and not e.fuzzy:
-            style = f"color:#222; border-color:{color};" + COMPACT_STYLE
-            year = year_label(parse_iso(e.start)[0])
-            content = label if year in e.label else f"{label} <span style='color:#888'>({html.escape(year)})</span>"
-            items.append({**item, "type": "point", "content": content + badge, "style": style,
-                          "className": "bau-start"})
-            if e.end_known:
-                year = year_label(parse_iso(e.end)[0])
-                items.append({**item, "id": e.id + END_SUFFIX, "type": "point",
-                              "start": iso_to_ms(e.end, end_of_day=True),
-                              "content": f"{label} <span style='color:#888'>"
-                                         f"{html.escape(tr('(Ende {year})', year=year))}</span>",
-                              "style": style, "className": "bau-ende"})
-            continue
-        if e.shape == "point":
+        as_point = e.shape == "point" or (
+            building and compact_buildings and not e.fuzzy and not e.end_known)
+        if as_point:
             year = e.date_label if e.precision == PRECISION_YEAR else year_label(parse_iso(e.start)[0])
             content = label if year in e.label else f"{label} <span style='color:#888'>({html.escape(year)})</span>"
             item.update(type="point", content=content + badge)
@@ -721,8 +721,8 @@ def vis_items(entries: list[Entry], compact_buildings: bool = False) -> list[dic
                       f"{_rgba('#ffffff', 0.7)}); border-right-style:dotted;")
         item["style"] = style + COMPACT_STYLE
         if building:
-            item["className"] = " ".join(
-                name for name, has in (("bau-von", e.start_known), ("bau-bis", e.end_known)) if has)
+            item["className"] = " ".join(["bau-balken"] + [
+                name for name, has in (("bau-von", e.start_known), ("bau-bis", e.end_known)) if has])
         items.append(item)
     return items
 
@@ -830,14 +830,32 @@ def vis_population_item(population: list[tuple[float, int, str]], height_px: int
     }
 
 
-def vis_groups(entries: list[Entry], extra: tuple[str, ...] = ()) -> list[dict]:
-    """Spuren in fester Reihenfolge; ``extra`` für Spuren ohne Entry (z. B. "einwohner")."""
+# Hochkant (Handy): kürzere Beschriftungen, weil eine Spur mindestens so hoch wie ihr Text ist
+VERTICAL_LANE_LABELS: dict[str, str] = {"vorgaenger": "Vorgänger", "bauwerke": "Bauwerke", "sport": "Sport"}
+VERTICAL_LABEL_CSS = (
+    ".vis-labelset .vis-label .vis-inner{writing-mode:vertical-rl; transform:rotate(180deg);"
+    " padding:4px 1px; font-size:11px; line-height:14px;}"
+)
+
+
+def vis_groups(entries: list[Entry], extra: tuple[str, ...] = (), vertical: bool = False) -> list[dict]:
+    """Spuren in fester Reihenfolge; ``extra`` für Spuren ohne Entry (z. B. "einwohner").
+
+    ``vertical``: Spurbeschriftungen um 90° gedreht (von unten nach oben), damit die linke
+    Spalte auf schmalen Bildschirmen kaum Platz braucht.
+    """
     present = {e.group for e in entries} | set(extra)
-    # Das <style> für die Bauwerk-Pfeile steckt in der Spurbeschriftung: die ist immer im DOM,
-    # Einträge außerhalb des sichtbaren Zeitraums dagegen nicht.
-    return [
-        {"id": gid, "order": i,
-         "content": tr(LANE_LABELS.get(gid, title)) + (f"<style>{BUILDING_CSS}</style>" if gid == "bauwerke" else "")}
+    labels = {**LANE_LABELS, **(VERTICAL_LANE_LABELS if vertical else {})}
+    groups = [
+        {"id": gid, "order": i, "content": tr(labels.get(gid, title))}
         for i, (gid, title) in enumerate(GROUPS.items())
         if gid in present
     ]
+    # Die <style>-Elemente stecken in den Spurbeschriftungen: die sind immer im DOM,
+    # Einträge außerhalb des sichtbaren Zeitraums dagegen nicht.
+    for group in groups:
+        if group["id"] == "bauwerke":
+            group["content"] += f"<style>{BUILDING_CSS}</style>"
+    if vertical and groups:
+        groups[0]["content"] += f"<style>{VERTICAL_LABEL_CSS}</style>"
+    return groups

@@ -7,7 +7,14 @@ from pathlib import Path
 import pytest
 
 from stadtgeschichte.i18n import LANGUAGES, TEXTS, capitalize, format_int, tr, use_lang
-from stadtgeschichte.timeline import GROUPS, LANE_LABELS, PRECISION_WORDS, DateValue, to_interval, vis_items
+from stadtgeschichte.timeline import (
+    GROUPS,
+    LANE_LABELS,
+    PRECISION_WORDS,
+    VERTICAL_LANE_LABELS,
+    to_interval,
+    vis_items,
+)
 from stadtgeschichte.wikidata import (
     _PERSON_RELATIONS,
     _ZUGEHOERIGKEIT_PREFIX,
@@ -46,7 +53,7 @@ def used_texts() -> set[str]:
 
 
 def test_every_text_is_translated():
-    tables = [GROUPS, LANE_LABELS, PRECISION_WORDS, CATEGORIES, COUNTRIES, _PERSON_RELATIONS, _ZUGEHOERIGKEIT_PREFIX]
+    tables = [GROUPS, LANE_LABELS, VERTICAL_LANE_LABELS, PRECISION_WORDS, CATEGORIES, COUNTRIES, _PERSON_RELATIONS, _ZUGEHOERIGKEIT_PREFIX]
     needed = used_texts() | {v for table in tables for v in table.values() if v}
     assert sorted(needed - set(TEXTS) - SAME_IN_ALL) == []
 

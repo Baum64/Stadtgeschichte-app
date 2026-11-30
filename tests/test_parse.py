@@ -11,7 +11,7 @@ from pathlib import Path
 
 import pytest
 
-from stadtgeschichte.timeline import END_SUFFIX, DateValue, make_entry, vis_groups, vis_items
+from stadtgeschichte.timeline import DateValue, make_entry, vis_groups, vis_items
 from stadtgeschichte.wikidata import (
     CATEGORIES,
     Config,
@@ -295,16 +295,29 @@ def test_building_arrows():
     y1500, y1900 = DateValue("+1500-00-00T00:00:00Z", 9), DateValue("+1900-00-00T00:00:00Z", 9)
     closed, ongoing, only_end = entry(start=y1500, end=y1900), entry(start=y1500), entry(end=y1900)
 
-    assert vis_items([closed])[0]["className"] == "bau-von bau-bis"
-    assert vis_items([ongoing])[0]["className"] == "bau-von"
     assert vis_items([only_end])[0]["className"] == "bau-ende"
+    assert vis_items([ongoing])[0]["className"] == "bau-balken bau-von"
 
-    compact = vis_items([closed], compact_buildings=True)
-    assert [(i["id"], i["className"]) for i in compact] == [
-        ("bauwerk:Q1", "bau-start"), ("bauwerk:Q1" + END_SUFFIX, "bau-ende")]
-    assert compact[1]["start"] > compact[0]["start"]
-    assert len(vis_items([ongoing], compact_buildings=True)) == 1
+    # Beginn und Ende bekannt: immer ein einziger Balken, auch in der Kompaktansicht
+    for compact in (False, True):
+        [item] = vis_items([closed], compact_buildings=compact)
+        assert (item["type"], item["className"]) == ("range", "bau-balken bau-von bau-bis")
+        assert item["end"] > item["start"]
+    # bis heute: in der Kompaktansicht nur der Startpfeil
+    [item] = vis_items([ongoing], compact_buildings=True)
+    assert (item["type"], item["className"]) == ("point", "bau-start")
     assert "<style>" in vis_groups([closed])[0]["content"]
+
+
+def test_vertical_lane_labels():
+    e = make_entry(id="bauwerk:Q1", label="Turm", description="", kind="bauwerk", group="bauwerke",
+                   wiki_url="u", wikidata_url="u", start=DateValue("+1500-00-00T00:00:00Z", 9))
+    wide = vis_groups([e], ("einwohner",))
+    tall = vis_groups([e], ("einwohner",), vertical=True)
+    assert "writing-mode" not in "".join(g["content"] for g in wide)
+    assert "writing-mode:vertical-rl" in tall[0]["content"]
+    assert wide[-1]["content"].startswith("Bauwerke & Institutionen<style>")
+    assert tall[-1]["content"].startswith("Bauwerke<style>")
 
 
 def test_all_items_use_compact_rows(wolfenbuettel):
