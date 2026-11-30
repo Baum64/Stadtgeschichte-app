@@ -66,8 +66,8 @@ def test_optional_categories_only_on_request():
         called.append(name)
         return SparqlResult([], "fake")
 
-    class NoPredecessors:
-        def sparql(self, query):
+    class NoPredecessors:  # auch: keine Stadtbezirke
+        def sparql(self, query, prefer=""):
             return SparqlResult([], "fake")
 
     get_timeline("Q4122", client=NoPredecessors(), fetch=fetch, optional=())

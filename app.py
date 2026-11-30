@@ -7,6 +7,7 @@ Start: ``streamlit run app.py``
 from __future__ import annotations
 
 import dataclasses
+import html
 import json
 import logging
 
@@ -16,6 +17,7 @@ import streamlit as st
 import streamlit.components.v1 as components
 
 from stadtgeschichte import __version__
+from stadtgeschichte.felder import FIELD_GROUPS, FIELDS, NO_FIELD_COLOR, NO_FIELD_TITLE
 from stadtgeschichte.i18n import (
     DEFAULT_LANGUAGE,
     LANGUAGE_ORDER,
@@ -33,7 +35,9 @@ from stadtgeschichte.timeline import (
     iso_to_ms,
     precision_word,
     vis_groups,
+    POPULATION_AXIS_MARGIN,
     POPULATION_ITEM_ID,
+    POPULATION_ITEM_MARGIN,
     cubic_interpolate,
     vis_items,
     vis_population_item,
@@ -49,9 +53,14 @@ from stadtgeschichte.wikidata import (
     WikidataError,
     build_timeline,
     countries_phrase,
+    district_qids,
     endpoint_name,
     fetch_athletes,
     fetch_category,
+    fetch_district_buildings,
+    fetch_districts,
+    fetch_fields,
+    field_candidates,
     fetch_series,
     person_candidates,
     OPTIONAL_CATEGORIES,
@@ -194,6 +203,24 @@ def cached_athletes(qids: tuple[str, ...], lang: str) -> SparqlResult:
 
 
 @st.cache_data(ttl=CACHE_TTL, show_spinner=False)
+def cached_districts(qid: str, lang: str) -> SparqlResult:
+    with use_lang(lang):
+        return fetch_districts(qid, get_client())
+
+
+@st.cache_data(ttl=CACHE_TTL, show_spinner=False)
+def cached_district_buildings(qids: tuple[str, ...], lang: str) -> SparqlResult:
+    with use_lang(lang):
+        return fetch_district_buildings(list(qids), get_client())
+
+
+@st.cache_data(ttl=CACHE_TTL, show_spinner=False)
+def cached_fields(qids: tuple[str, ...], lang: str) -> SparqlResult:
+    with use_lang(lang):
+        return fetch_fields(list(qids), get_client())
+
+
+@st.cache_data(ttl=CACHE_TTL, show_spinner=False)
 def cached_predecessors(qid: str, lang: str) -> SparqlResult:
     with use_lang(lang):
         return fetch_predecessors(qid, get_client())
@@ -221,6 +248,13 @@ def load_timeline(qid: str, optional: tuple[str, ...] = ()) -> Timeline:
             results["serien"] = cached_series(tuple(series_candidates(results["sport"].rows)), LANG)
         except WikidataError:
             pass  # Serien werden trotzdem zusammengefasst, nur ohne Serienartikel
+    bar.progress(1.0, text=tr("Lade Bauwerke der Stadtbezirke …"))
+    try:
+        results["bezirke"] = cached_districts(qid, LANG)
+        results["bauwerke_bezirke"] = cached_district_buildings(
+            tuple(district_qids(results["bezirke"].rows)), LANG)
+    except WikidataError as e:
+        errors["bauwerke_bezirke"] = str(e)
     bar.progress(1.0, text=tr("Suche Vorgängersiedlungen …"))
     try:
         results["vorgaenger"] = cached_predecessors(qid, LANG)
@@ -240,6 +274,11 @@ def load_timeline(qid: str, optional: tuple[str, ...] = ()) -> Timeline:
         results["sportler"] = cached_athletes(tuple(person_candidates(results)), LANG)
     except WikidataError as e:
         errors["sportler"] = str(e)
+    bar.progress(1.0, text=tr("Lade Fachgebiete …"))
+    try:
+        results["felder"] = cached_fields(tuple(field_candidates(results)), LANG)
+    except WikidataError as e:
+        errors["felder"] = str(e)
     bar.empty()
     return build_timeline(qid, results, errors)
 
@@ -403,8 +442,8 @@ def error_title(key: str) -> str:
         name, pre = key.split("@", 1)
         label = next((lbl for q, lbl, *_ in city.predecessors if q == pre), pre)
         return tr("{title} der Vorgängersiedlung {name}", title=tr(CATEGORIES.get(name, name)), name=label)
-    return tr({"vorgaenger": "Vorgängersiedlungen", "sportler": "Sportler-Erkennung"}.get(
-        key, CATEGORIES.get(key, key)))
+    return tr({"vorgaenger": "Vorgängersiedlungen", "sportler": "Sportler-Erkennung",
+               "bauwerke_bezirke": "Bauwerke der Stadtbezirke", "felder": "Fachgebiete"}.get(key, CATEGORIES.get(key, key)))
 
 
 for name, msg in tl.errors.items():
@@ -534,6 +573,20 @@ state = st.session_state.setdefault(f"auswahl:{qid}", {"nonce": 0, "vis": None, 
 # --- Zeitstrahl -----------------------------------------------------------------------
 
 st.subheader(tr("Zeitstrahl"))
+
+
+def field_legend() -> None:
+    """Farbfelder der Fachgebiete; die Namen in normaler Textfarbe."""
+    keys = [*FIELDS.values(), (NO_FIELD_TITLE, NO_FIELD_COLOR)]
+    chips = "".join(
+        '<span style="display:inline-flex; align-items:center; gap:0.35em; white-space:nowrap">'
+        f'<span style="width:0.9em; height:0.9em; border-radius:3px; border:1px solid {color};'
+        f' background:{color}66"></span>{html.escape(tr(title))}</span>'
+        for title, color in keys
+    )
+    st.html(f'<div style="display:flex; flex-wrap:wrap; gap:0.25em 1.2em; font-size:0.875rem">{chips}</div>')
+
+
 vis_selected = None
 if not tl.entries:
     st.info(tr("Wikidata enthält für diese Stadt keine datierten Einträge in den abgefragten Kategorien."))
@@ -546,7 +599,7 @@ else:
     pop_item = vis_population_item(tl.population) if show_pop else None
     # Auf dem Handy niedriger, damit oben/unten Seite zum Weiterscrollen bleibt (Wischen im
     # Zeitstrahl verschiebt den Zeitstrahl, nicht die Seite).
-    height = max(260, min(420 if PHONE else 680, 120 + 24 * len(entries) + (90 if pop_item else 0)))
+    height = max(260, min(420 if PHONE else 680, 120 + 24 * len(entries) + (96 if pop_item else 0)))
     # Sichtbarer Zeitraum über min/max statt start/end: Mit start/end bleibt diese
     # vis-timeline-Version unsichtbar (visibility: hidden), weil das erste
     # "rangechanged" ausbleibt. Ohne start/end passt vis per fit() in [min, max] ein.
@@ -570,18 +623,25 @@ else:
         # Jahre ohne führende Nullen ("500" statt "0500"); v. Chr. erscheint astronomisch (-11)
         "format": {"minorLabels": {"year": "Y"}, "majorLabels": {"year": ""}},
     }
+    if pop_item:  # feste Maße, damit die Y-Achse zur Kurve passt
+        options["margin"]["axis"] = POPULATION_AXIS_MARGIN
+        options["margin"]["item"]["vertical"] = POPULATION_ITEM_MARGIN
     if LANG != "en":
         # Die Komponente bringt nur englische Monats- und Tagesnamen mit: sonst Zahlen zeigen.
         options["format"]["minorLabels"].update(month="MM", weekday="D")
         options["format"]["majorLabels"].update(weekday="MM.YYYY", day="MM.YYYY", week="MM.YYYY")
-    items = vis_items(entries, compact_buildings)
+    by_field = tl.has_fields and any(e.group in FIELD_GROUPS for e in entries)
+    if by_field:
+        field_legend()
+    items = vis_items(entries, compact_buildings, by_field)
     if pop_item:
         items.insert(0, pop_item)
     if PHONE:
         # Tooltips erscheinen beim Antippen und bleiben dann über den Einträgen stehen;
         # die Details stehen ohnehin unter dem Zeitstrahl.
         items = [{k: v for k, v in it.items() if k != "title"} for it in items]
-    groups = vis_groups(entries, ("einwohner",) if pop_item else (), vertical=PHONE)
+    groups = vis_groups(entries, ("einwohner",) if pop_item else (), vertical=PHONE,
+                        population=tl.population, by_field=by_field)
     vis_selected = vis_timeline(items, groups, options,
                                 key=f"zeitstrahl:{qid}:{LANG}:{state['nonce']}")
     if PHONE:
@@ -644,11 +704,13 @@ if entries:
     COL_DATE, COL_ENTRY, COL_CATEGORY, COL_TYPE, COL_DESCRIPTION, COL_PRECISION, COL_ARTICLE = (
         tr("Datum"), tr("Eintrag"), tr("Kategorie"), tr("Typ"), tr("Beschreibung"), tr("Genauigkeit"),
         tr("Artikel"))
+    COL_FIELD = tr("Fachgebiet")
     df = pd.DataFrame([
         {
             COL_DATE: e.date_label,
             COL_ENTRY: e.label,
             COL_CATEGORY: e.group_title,
+            COL_FIELD: e.field_titles,
             COL_TYPE: e.type_label,
             COL_DESCRIPTION: e.description,
             COL_PRECISION: precision_word(e.precision),
@@ -667,7 +729,8 @@ if entries:
         placeholder="",
         # Handy: nur die wichtigsten Spalten, der Rest steht in den Details zur angetippten Zeile
         column_order=[COL_DATE, COL_ENTRY, COL_ARTICLE] if PHONE else
-                     [COL_DATE, COL_ENTRY, COL_CATEGORY, COL_TYPE, COL_DESCRIPTION, COL_PRECISION, COL_ARTICLE,
+                     [COL_DATE, COL_ENTRY, COL_CATEGORY, *([COL_FIELD] if tl.has_fields else []), COL_TYPE,
+                      COL_DESCRIPTION, COL_PRECISION, COL_ARTICLE,
                       "Wikidata", "Europeana", "DDB"],
         column_config={
             "Europeana": st.column_config.LinkColumn(
@@ -721,6 +784,8 @@ def entry_detail(e: Entry) -> None:
                    precision=precision_word(e.precision)) + extra)
     meta = " · ".join(x for x in (e.group_title, e.type_label) if x)
     st.caption(meta)
+    if e.fields:
+        st.caption(tr("Fachgebiet: {fields}", fields=e.field_titles))
     if e.description:
         st.write(e.description)
     links = []

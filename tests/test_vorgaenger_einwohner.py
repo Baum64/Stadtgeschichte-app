@@ -9,6 +9,7 @@ import pytest
 from stadtgeschichte.timeline import (
     POPULATION_ITEM_ID,
     iso_to_ms,
+    population_ticks,
     vis_groups,
     vis_items,
     vis_population_item,
@@ -119,7 +120,8 @@ def test_population_item_spans_measurements_and_scales_with_zoom():
     assert item["id"] == POPULATION_ITEM_ID and item["group"] == "einwohner" and item["type"] == "range"
     assert (item["start"], item["end"]) == (year_to_ms(2013.997), year_to_ms(2025.997))
     style = item["style"]
-    assert "height:72px" in style
+    assert "height:84px" in style
+    assert item["limitSize"] is False                       # vis darf den Balken nicht kappen
     # vis zerlegt Inline-Styles an ":"/";": jede Deklaration hat genau einen Doppelpunkt
     assert all(decl.count(":") == 1 for decl in style.split(";") if decl.strip())
     assert item["className"] == "stadt-einwohnerkurve"
@@ -128,7 +130,7 @@ def test_population_item_spans_measurements_and_scales_with_zoom():
     assert 'preserveAspectRatio="none"' in svg and "non-scaling-stroke" in svg
     assert svg.count('stroke-linecap="round"') == 3        # ein Punkt je Messwert
     assert "31. Dezember 2025: 52.511" in item["title"]
-    assert "max. 52.511" in item["content"]
+    assert item["content"].startswith("<style>") and item["content"].endswith("</style>")
 
 
 def test_population_item_edge_cases():
@@ -140,6 +142,24 @@ def test_population_item_edge_cases():
 def test_population_group_first():
     groups = vis_groups([], ("einwohner",))
     assert [g["id"] for g in groups] == ["einwohner"]
+
+
+def test_population_ticks_are_round_and_cover_maximum():
+    assert population_ticks(52511) == [0, 20000, 40000, 60000]
+    assert population_ticks(4_400_000)[-1] >= 4_400_000
+    for vmax in (1, 3, 7, 99, 1000, 1001, 52511, 999_999, 15_000_000):
+        ticks = population_ticks(vmax)
+        assert ticks[0] == 0 and ticks[-1] >= vmax and 2 <= len(ticks) <= 5
+        assert len({b - a for a, b in zip(ticks, ticks[1:])}) == 1
+
+
+def test_population_axis_in_group_label():
+    group = vis_groups([], ("einwohner",), population=POP)[0]
+    assert group["className"] == "stadt-einwohner"
+    assert ">60.000</span>" in group["content"] and ">0</span>" in group["content"]
+    assert ">60k</span>" in vis_groups([], ("einwohner",), vertical=True, population=POP)[0]["content"]
+    # ein einzelner Messwert ist nur ein Punkt, ohne Achse
+    assert "ew-wert" not in vis_groups([], ("einwohner",), population=POP[:1])[0]["content"]
 
 
 def test_population_with_real_fixture():

@@ -146,7 +146,6 @@ TEXTS: dict[str, tuple[str, str]] = {
     "Linie: monotone kubische Interpolation · Klick: Details": (
         "Line: monotone cubic interpolation · Click: details",
         "Çizgi: monoton kübik interpolasyon · Tıklayın: ayrıntılar"),
-    "Einwohner · max. {value}": ("Population · max. {value}", "Nüfus · en fazla {value}"),
     "Einwohner: {value}": ("Population: {value}", "Nüfus: {value}"),
     "Genauigkeit: {precision}": ("Precision: {precision}", "Hassasiyet: {precision}"),
     "Wikipedia (deutsch)": ("Wikipedia (German)", "Vikipedi (Almanca)"),
@@ -235,6 +234,19 @@ TEXTS: dict[str, tuple[str, str]] = {
     "Sportereignisse und Sportler. Sportler erscheinen nur hier, nicht bei den Personen.": (
         "Sports events and athletes. Athletes appear only here, not under People.",
         "Spor etkinlikleri ve sporcular. Sporcular yalnızca burada görünür, Kişiler altında değil."),
+    # --- Fachgebiete
+    "Wissenschaft & Ingenieurwesen": ("Science & engineering", "Bilim ve mühendislik"),
+    "Politik": ("Politics", "Siyaset"),
+    "Religion": ("Religion", "Din"),
+    "Kunst & Sport": ("Arts & sports", "Sanat ve spor"),
+    "Ohne Zuordnung": ("Unassigned", "Sınıflandırılmamış"),
+    "Fachgebiet": ("Field", "Alan"),
+    "Fachgebiete": ("Fields", "Alanlar"),
+    "Fachgebiet: {fields}": ("Field: {fields}", "Alan: {fields}"),
+    "Lade Fachgebiete …": ("Loading fields …", "Alanlar yükleniyor …"),
+    "Lade Bauwerke der Stadtbezirke …": (
+        "Loading buildings in the city districts …", "Şehrin ilçelerindeki yapılar yükleniyor …"),
+    "Bauwerke der Stadtbezirke": ("Buildings in the city districts", "Şehrin ilçelerindeki yapılar"),
     "Suche Vorgängersiedlungen …": ("Looking for predecessor settlements …", "Önceki yerleşimler aranıyor …"),
     "Lade {title} der Vorgängersiedlung {qid} …": (
         "Loading {title} of predecessor settlement {qid} …", "Önceki yerleşim {qid}: {title} yükleniyor …"),

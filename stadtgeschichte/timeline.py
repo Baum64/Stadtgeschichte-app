@@ -22,6 +22,7 @@ import math
 import re
 from dataclasses import dataclass, field
 
+from .felder import FIELD_GROUPS, FIELDS, NO_FIELD_COLOR
 from .i18n import MONTHS, decade_suffix_tr, format_int, get_lang, ordinal_en, tr
 
 # --------------------------------------------------------------------------------------
@@ -359,6 +360,14 @@ class Entry:
     # (oder das einzige Datum ist)? Für die Bauwerk-Pfeile, unabhängig vom Anzeigetext.
     start_known: bool = True
     end_known: bool = False
+    # Fachgebiet für die Farbe (Schlüssel aus ``felder.FIELDS``, "" = ohne) und alle Gebiete
+    field: str = ""
+    fields: tuple[str, ...] = ()
+
+    @property
+    def field_titles(self) -> str:
+        """"Religion, Wissenschaft & Ingenieurwesen", das Gebiet der Farbe zuerst."""
+        return ", ".join(tr(FIELDS[f][0]) for f in self.fields)
 
     def link(self, *names: str) -> str:
         """Erste URL unter einem der Namen, sonst ""."""
@@ -520,6 +529,7 @@ class Timeline:
     errors: dict[str, str] = field(default_factory=dict)
     stats: dict[str, CategoryStats] = field(default_factory=dict)
     sources: dict[str, str] = field(default_factory=dict)
+    has_fields: bool = False  # Fachgebiete geladen (sonst Farben je Spur)
 
     def sorted_entries(self) -> list[Entry]:
         return sorted(self.entries, key=lambda e: (e.start_year, e.end_year, e.label))
@@ -669,16 +679,39 @@ BUILDING_CSS = (
 )
 
 
-def vis_items(entries: list[Entry], compact_buildings: bool = False) -> list[dict]:
+# Farben nach Fachgebiet: Punkte und Bauwerk-Pfeile bekommen ihre Farbe über die Klasse
+# "feld-…" (vis gibt Inline-Styles nicht an den Punkt weiter).
+def _field_css() -> str:
+    css = ".vis-item.vis-point.vis-selected{background-color:#fff785 !important;}"
+    for key, color in [*((k, c) for k, (_t, c) in FIELDS.items()), ("ohne", NO_FIELD_COLOR)]:
+        cls = f"feld-{key}"
+        css += (f".vis-item.vis-dot.{cls}{{border-color:{color};}}"
+                f".vis-item.vis-dot.bau-start.{cls}{{border-left-color:{color} !important;}}"
+                f".vis-item.vis-dot.bau-ende.{cls}{{border-right-color:{color} !important;}}"
+                f".vis-item.vis-range.bau-von.{cls}::before{{border-left-color:{color};}}"
+                f".vis-item.vis-range.bau-bis.{cls}::after{{border-right-color:{color};}}")
+    return css
+
+
+FIELD_CSS = _field_css()
+
+
+def vis_items(entries: list[Entry], compact_buildings: bool = False, by_field: bool = False) -> list[dict]:
     """Einträge als vis.js-Items. Texte werden HTML-escaped (vis setzt sie als HTML).
 
     ``compact_buildings``: genau datierte Bauwerke ohne bekanntes Ende als Punkt beim Beginn
     statt als Balken bis heute. Mit Beginn und Ende bleibt es immer ein Balken.
+    ``by_field``: Personen, Ereignisse, Sport und Bauwerke nach Fachgebiet statt nach Spur
+    färben, auch Punkte hinterlegen.
     """
     now_ms = iso_to_ms(today_iso(), end_of_day=True)
     items = []
     for e in entries:
         color = GROUP_COLORS.get(e.group, "#555555")
+        themed = by_field and e.group in FIELD_GROUPS
+        if themed:
+            color = FIELDS[e.field][1] if e.field else NO_FIELD_COLOR
+        field_class = f"feld-{e.field or 'ohne'}" if themed else ""
         label = html.escape(e.label)
         tooltip = (
             f"<b>{label}</b><br>{html.escape(e.date_label)}"
@@ -688,6 +721,8 @@ def vis_items(entries: list[Entry], compact_buildings: bool = False) -> list[dic
             tooltip += f"<br><span style='color:#777'>{html.escape(e.type_label)}</span>"
         if e.description:
             tooltip += f"<br><i>{html.escape(e.description)}</i>"
+        if themed and e.fields:
+            tooltip += f"<br>{html.escape(tr('Fachgebiet: {fields}', fields=e.field_titles))}"
         tooltip += f"<br><span style='color:#777'>{html.escape(tr('Klick: Details und Links'))}</span>"
         item = {
             "id": e.id,
@@ -701,11 +736,14 @@ def vis_items(entries: list[Entry], compact_buildings: bool = False) -> list[dic
             building and compact_buildings and not e.fuzzy and not e.end_known)
         if as_point:
             year = e.date_label if e.precision == PRECISION_YEAR else year_label(parse_iso(e.start)[0])
-            content = label if year in e.label else f"{label} <span style='color:#888'>({html.escape(year)})</span>"
+            muted = "#444" if themed else "#888"  # auf farbigem Grund dunkler
+            content = label if year in e.label else f"{label} <span style='color:{muted}'>({html.escape(year)})</span>"
             item.update(type="point", content=content + badge)
-            item["style"] = f"color:#222; border-color:{color};" + COMPACT_STYLE
-            if building:
-                item["className"] = "bau-start" if e.start_known else "bau-ende"
+            background = f" background-color:{_rgba(color, 0.3)}; border-radius:3px;" if themed else ""
+            item["style"] = f"color:#222; border-color:{color};" + background + COMPACT_STYLE
+            classes = [("bau-start" if e.start_known else "bau-ende") if building else "", field_class]
+            if any(classes):
+                item["className"] = " ".join(c for c in classes if c)
             items.append(item)
             continue
         end_ms = now_ms if e.ongoing else iso_to_ms(e.end, end_of_day=True)
@@ -715,7 +753,8 @@ def vis_items(entries: list[Entry], compact_buildings: bool = False) -> list[dic
             # unscharf: hell und gestrichelt
             style = f"background-color:{_rgba(color, 0.18)}; border:1px dashed {color}; color:#222;"
         else:
-            style = f"background-color:{_rgba(color, 0.55)}; border:1px solid {color}; color:#111;"
+            alpha = 0.4 if themed else 0.55  # heller, damit Schrift und W↗ lesbar bleiben
+            style = f"background-color:{_rgba(color, alpha)}; border:1px solid {color}; color:#111;"
         if e.ongoing:
             style += (f"background-image:linear-gradient(to right, transparent 80%, "
                       f"{_rgba('#ffffff', 0.7)}); border-right-style:dotted;")
@@ -723,6 +762,8 @@ def vis_items(entries: list[Entry], compact_buildings: bool = False) -> list[dic
         if building:
             item["className"] = " ".join(["bau-balken"] + [
                 name for name, has in (("bau-von", e.start_known), ("bau-bis", e.end_known)) if has])
+        if field_class:
+            item["className"] = " ".join(c for c in (item.get("className"), field_class) if c)
         items.append(item)
     return items
 
@@ -752,6 +793,79 @@ def _wiki_badge(e: Entry) -> str:
 
 POPULATION_ITEM_ID = "einwohner"
 POPULATION_CLASS = "stadt-einwohnerkurve"
+POPULATION_GROUP_CLASS = "stadt-einwohner"
+
+# Maße der Einwohner-Spur in px. Kurve (im Eintrag) und Y-Achse (in der Spurbeschriftung)
+# rechnen mit denselben Werten, damit Teilstriche und Messwerte auf gleicher Höhe liegen.
+POPULATION_AXIS_MARGIN = 8  # vis-Option margin.axis: Abstand des Eintrags vom oberen Spurrand
+POPULATION_HEIGHT = 84  # Höhe des Eintrags
+POPULATION_ITEM_MARGIN = 3  # vis-Option margin.item.vertical
+# vis macht die Spur so hoch: Abstand oben + Eintrag + halber Eintragsabstand
+POPULATION_LANE_HEIGHT = POPULATION_AXIS_MARGIN + POPULATION_HEIGHT + POPULATION_ITEM_MARGIN / 2
+_PLOT_TOP = 6  # y des obersten Teilstrichs im Eintrag
+_PLOT_BOTTOM = POPULATION_HEIGHT - 4  # y der Nulllinie im Eintrag
+
+
+def population_ticks(vmax: float) -> list[int]:
+    """Runde Teilstriche von 0 bis zum ersten Wert ab ``vmax`` (höchstens vier Schritte)."""
+    vmax = max(vmax, 1)
+    magnitude = 10 ** math.floor(math.log10(vmax / 4))
+    step = next(f * magnitude for f in (1, 2, 2.5, 5, 10, 20) if f * magnitude * 4 >= vmax)
+    step = max(1, math.ceil(step))
+    return [i * step for i in range(math.ceil(vmax / step) + 1)]
+
+
+def _population_y(value: float, top: float) -> float:
+    return _PLOT_BOTTOM - value / top * (_PLOT_BOTTOM - _PLOT_TOP)
+
+
+def _short_number(value: int) -> str:
+    """Kurzform für schmale Bildschirme: 20000 -> "20k", 2500000 -> "2,5M"."""
+    for size, suffix in ((1_000_000, "M"), (1_000, "k")):
+        if value >= size:
+            text = f"{value / size:.2f}".rstrip("0").rstrip(".")
+            return (text if get_lang() == "en" else text.replace(".", ",")) + suffix
+    return str(value)
+
+
+def _population_axis(title: str, vmax: float, compact: bool) -> str:
+    """Spurbeschriftung der Einwohner-Spur: Titel und Y-Achse am rechten Rand der Spalte.
+
+    Die Spalte steht beim Zoomen und Verschieben fest. Ihre feste Höhe hält die Spur auch
+    dann offen, wenn die Kurve aus dem sichtbaren Zeitraum läuft (sonst springt alles
+    darunter nach oben). Dazu Hilfslinien über die ganze Breite der Spur.
+    """
+    ticks = population_ticks(vmax)
+    top = ticks[-1]
+    ys = [POPULATION_AXIS_MARGIN + _population_y(v, top) for v in ticks]
+    labels = "".join(
+        f'<span class="ew-wert" style="top:{y - 6:.1f}px">'
+        f"{_short_number(v) if compact else format_int(v)}</span>"
+        for v, y in zip(ticks, ys)
+    )
+    line = f'<span class="ew-achse" style="top:{ys[-1]:.1f}px; height:{ys[0] - ys[-1]:.1f}px"></span>'
+    label = f".vis-labelset .vis-label.{POPULATION_GROUP_CLASS}"
+    width = 50 if compact else 134
+    title_css = ("left:1px; top:0; bottom:0; writing-mode:vertical-rl; transform:rotate(180deg);"
+                 " text-align:center; font-size:11px; line-height:13px;"
+                 if compact else "left:5px; top:6px;")
+    grid = ",".join(
+        f"linear-gradient(rgba(0,0,0,0.08),rgba(0,0,0,0.08)) 0 {y - 0.5:.1f}px / 100% 1px no-repeat"
+        for y in ys
+    )
+    css = (
+        # überschreibt auch die hochkant gestellte Beschriftung der Handy-Ansicht
+        f"{label} .vis-inner{{display:block; writing-mode:horizontal-tb; transform:none; padding:0;"
+        f" width:{width}px; height:{POPULATION_LANE_HEIGHT}px;}}"
+        f"{label} .ew-titel{{position:absolute; {title_css}}}"
+        f"{label} .ew-wert{{position:absolute; right:7px; font-size:10px; line-height:12px;"
+        " color:#666; white-space:nowrap;}"
+        f"{label} .ew-wert::after{{content:''; position:absolute; right:-7px; top:6px; width:4px;"
+        " border-top:1px solid #999;}"
+        f"{label} .ew-achse{{position:absolute; right:0; border-right:1px solid #999;}}"
+        f".vis-foreground .vis-group.{POPULATION_GROUP_CLASS}{{background:{grid};}}"
+    )
+    return f'<span class="ew-titel">{title}</span>{labels}{line}<style>{css}</style>'
 
 
 def year_to_ms(year: float) -> int:
@@ -761,14 +875,15 @@ def year_to_ms(year: float) -> int:
     return int((days_from_civil(y, 1, 1) + (year - y) * length) * MS_PER_DAY)
 
 
-def vis_population_item(population: list[tuple[float, int, str]], height_px: int = 72) -> dict | None:
+def vis_population_item(population: list[tuple[float, int, str]]) -> dict | None:
     """Einwohnerkurve als Eintrag in der eigenen Spur "Einwohner".
 
     Der Eintrag reicht vom ersten bis zum letzten Stichtag; die Kurve ist ein SVG-Hintergrund
     mit ``preserveAspectRatio="none"`` über die volle Breite. Beim Zoomen und Verschieben
     dehnt vis den Eintrag mit der Zeitachse, also bleibt die Kurve exakt auf den richtigen
     Jahren. Linienstärke und Messpunkte verzerren dank ``vector-effect: non-scaling-stroke``
-    nicht. Y-Achse von 0 bis knapp über dem Höchstwert; die Werte stehen im Tooltip.
+    nicht. Y-Achse von 0 bis zum obersten Teilstrich (``population_ticks``); beschriftet ist sie
+    in der Spurbeschriftung (``vis_groups``), die Werte stehen im Tooltip.
     """
     if not population:
         return None
@@ -782,7 +897,6 @@ def vis_population_item(population: list[tuple[float, int, str]], height_px: int
              + "<br>".join(html.escape(x) for x in lines))
     hint = tr("Linie: monotone kubische Interpolation · Klick: Details")
     title += f"<br><span style='color:#777'>{html.escape(hint)}</span>"
-    summary = html.escape(tr("Einwohner · max. {value}", value=format_int(max(ys))))
     if len(population) == 1:
         return {"id": POPULATION_ITEM_ID, "group": "einwohner", "type": "point", "start": year_to_ms(xs[0]),
                 "content": f"{html.escape(tr('Einwohner: {value}', value=format_int(ys[0])))} "
@@ -794,17 +908,19 @@ def vis_population_item(population: list[tuple[float, int, str]], height_px: int
         cx, cy = xs, ys
     x0, x1 = xs[0], xs[-1]
 
+    top = population_ticks(vmax)[-1]
+
     def pt(x, y):
-        return f"{(x - x0) / (x1 - x0) * 1000:.2f},{100 - y / vmax * 92:.2f}"
+        return f"{(x - x0) / (x1 - x0) * 1000:.2f},{_population_y(y, top):.2f}"
 
     line = "M" + " L".join(pt(x, y) for x, y in zip(cx, cy))
-    area = line + " L1000,100 L0,100 Z"
+    area = line + f" L1000,{_PLOT_BOTTOM} L0,{_PLOT_BOTTOM} Z"
     dots = "".join(
         f'<path d="M{pt(x, y)} l0,0" stroke="{color}" stroke-width="6" stroke-linecap="round" '
         f'vector-effect="non-scaling-stroke"/>' for x, y in zip(xs, ys)
     )
     svg = (
-        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 100" preserveAspectRatio="none">'
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 {POPULATION_HEIGHT}" preserveAspectRatio="none">'
         f'<path d="{area}" fill="{_rgba(color, 0.15)}"/>'
         f'<path d="{line}" fill="none" stroke="{color}" stroke-width="2" vector-effect="non-scaling-stroke"/>'
         f"{dots}</svg>"
@@ -822,11 +938,13 @@ def vis_population_item(population: list[tuple[float, int, str]], height_px: int
         "start": year_to_ms(x0),
         "end": year_to_ms(x1),
         "className": POPULATION_CLASS,
-        "content": (f"<style>{css}</style>"
-                    f"<span style='background-color:rgba(255,255,255,0.75); padding:0 2px'>{summary}</span>"),
+        # Ohne dies kappt vis breite Balken auf das Dreifache der Fensterbreite; die Kurve
+        # würde in den gekappten Balken gestaucht und beim Verschieben gegen die Achse wandern.
+        "limitSize": False,
+        "content": f"<style>{css}</style>",
         "title": title,
-        "style": (f"height:{height_px}px; border:1px solid {_rgba(color, 0.35)}; color:#123;"
-                  " font-size:11px; line-height:11px;"),
+        # ohne Rahmen: die Kurve reicht genau vom ersten bis zum letzten Stichtag
+        "style": f"height:{POPULATION_HEIGHT}px; border-width:0; box-sizing:border-box; border-radius:0;",
     }
 
 
@@ -838,8 +956,11 @@ VERTICAL_LABEL_CSS = (
 )
 
 
-def vis_groups(entries: list[Entry], extra: tuple[str, ...] = (), vertical: bool = False) -> list[dict]:
+def vis_groups(entries: list[Entry], extra: tuple[str, ...] = (), vertical: bool = False,
+               population: list[tuple[float, int, str]] | None = None, by_field: bool = False) -> list[dict]:
     """Spuren in fester Reihenfolge; ``extra`` für Spuren ohne Entry (z. B. "einwohner").
+
+    ``population``: Messwerte der Einwohner-Spur; ab zwei Werten bekommt sie eine Y-Achse.
 
     ``vertical``: Spurbeschriftungen um 90° gedreht (von unten nach oben), damit die linke
     Spalte auf schmalen Bildschirmen kaum Platz braucht.
@@ -854,8 +975,13 @@ def vis_groups(entries: list[Entry], extra: tuple[str, ...] = (), vertical: bool
     # Die <style>-Elemente stecken in den Spurbeschriftungen: die sind immer im DOM,
     # Einträge außerhalb des sichtbaren Zeitraums dagegen nicht.
     for group in groups:
+        if group["id"] == "einwohner" and population and len(population) > 1:
+            group["content"] = _population_axis(group["content"], max(p[1] for p in population), vertical)
+            group["className"] = POPULATION_GROUP_CLASS
         if group["id"] == "bauwerke":
             group["content"] += f"<style>{BUILDING_CSS}</style>"
+    if by_field and groups:
+        groups[0]["content"] += f"<style>{FIELD_CSS}</style>"
     if vertical and groups:
         groups[0]["content"] += f"<style>{VERTICAL_LABEL_CSS}</style>"
     return groups

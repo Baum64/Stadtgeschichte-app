@@ -70,11 +70,21 @@ dauerhaften Betrieb bitte eine echte Kontakt-URL oder E-Mail eintragen.
   vis-timeline jedem Balken über seine ganze Dauer eine eigene Zeile gibt. Tooltip, Details
   und Tabelle zeigen weiter den ganzen Zeitraum; Bauwerke mit Beginn und Ende sowie nur auf
   Jahrzehnt/Jahrhundert genaue bleiben Balken (in Pfeilhöhe).
+- **Farben nach Fachgebiet** (Personen, Ereignisse, Sport, Bauwerke): Wissenschaft &
+  Ingenieurwesen grün, Politik rosa, Religion violett, Kunst & Sport gelb, ohne Zuordnung
+  grau; Legende über dem Zeitstrahl. Grundlage sind Berufe (P106) bzw. Typen (P31) samt
+  Oberklassen (`felder.rq`, Regeln in `felder.py`). Bei mehreren Gebieten gilt: Religion vor
+  Politik vor der Mehrheit aus Kunst & Sport und Wissenschaft; „Hochschullehrer“ sowie Adel
+  und Militär (→ Politik) zählen nur, wenn sonst nichts passt. Schulen gelten als
+  Wissenschaft, Museen als Kunst, Natur- und Technikmuseen als Wissenschaft. Tooltip, Details
+  und Tabelle nennen alle Gebiete. Gelingt die Abfrage nicht, gelten die Farben je Spur.
 - **Einwohner**: eigene Spur ganz oben im Zeitstrahl. Die Kurve (Messwerte als Punkte,
   dazwischen monoton kubisch interpoliert: glatt, ohne Über- oder Unterschwingen) ist ein
   SVG über einen Eintrag vom ersten bis zum letzten Stichtag und folgt so jedem Zoom und
-  Verschieben exakt. Y-Achse von 0 bis zum Höchstwert; die Werte stehen im Tooltip, ein
-  Klick öffnet Diagramm und Tabelle. (Ein separates Diagramm kann dem Zoom nicht folgen,
+  Verschieben exakt. Die Y-Achse (ab 0, runde Teilstriche) steht fest in der Spurspalte
+  links, Hilfslinien laufen über die ganze Breite; die Spur behält ihre Höhe, auch wenn die
+  Kurve aus dem Bild geschoben ist. Die Werte stehen im Tooltip, ein Klick öffnet Diagramm
+  und Tabelle. (Ein separates Diagramm kann dem Zoom nicht folgen,
   weil die Zeitstrahl-Komponente ihren sichtbaren Ausschnitt nicht an Python meldet.)
 - **Vorgängersiedlungen**: antike Städte, Römerlager usw., aus denen die Stadt hervorging
   (z. B. Istanbul ← Konstantinopel ← Byzantion, Antakya ← Antiochia am Orontes, Wien ←
@@ -129,6 +139,7 @@ erscheint eine Warnung für diese Kategorie, der Rest wird angezeigt. Dasselbe I
 | Sportereignisse (auf Anfrage) | `ereignisse_in.rq` | Dieselbe Abfrage, aber nur Items mit Sportart (P641); Serie (P179, P3450) für das Zusammenfassen wiederkehrender Sportereignisse |
 | Serien | `serien.rq` | Folgeabfrage per `VALUES` für die P31-/P179-/P3450-Ziele von Sportereignissen: Label und Wikipedia-Artikel der Serie |
 | Bauwerke & Institutionen | `bauwerke.rq` | Items mit P131 = Stadt und P571 Gründung/Bau und/oder P576 Auflösung/Abriss; ohne Personen |
+| Bauwerke der Stadtbezirke | `bezirke.rq`, `bauwerke_bezirke.rq` | Wie oben, aber P131 = Bezirk oder Ortsteil der Stadt. Bezirke: P150 der Stadt, Stadtteile mit P131 = Stadt oder = deckungsgleichem Gebiet (P3403, z. B. Provinz Istanbul), dazu deren Stadtteile. Eigene Grenze von 300, nach Zahl der Wikipedia-Sprachversionen; zuerst über QLever. Erscheinen in der Spur *Bauwerke & Institutionen* |
 | Zugehörigkeit | `zugehoerigkeit.rq` | P131 und P17 der Stadt, P1376 „Hauptstadt von“ und umgekehrt P36, jeweils mit P580/P582 |
 | Bürgermeister (auf Anfrage) | `buergermeister.rq` | P6 der Stadt, oder P39 bei Personen, deren Position P1001 = Stadt hat und Unterklasse von Bürgermeister (Q30185) ist; mit P580/P582. Viele Städte pflegen beides (Izmir: 43 Statements für 21 Personen): überlappende oder bis zu einem Jahr auseinanderliegende Amtszeiten derselben Person werden zusammengeführt, je Rand mit dem genauesten Datum |
 | Einwohner | `einwohner.rq` | P1082 mit Stichtag P585 |
@@ -251,6 +262,14 @@ Abfragen und Darstellung:
   zählen als eine Ausgabe. Wikidatas Serienmodell ist uneinheitlich (P179, P3450 oder
   „Ausgabe ist Instanz der Serie“, Serien teils als Klassen), deshalb dieser Weg. Andere
   wiederkehrende Ereignisse (Wahlen, Feste) werden nicht zusammengefasst.
+- **Stadtbezirke** zählen nur für Bauwerke & Institutionen, nicht für Ereignisse und Personen.
+  Maßgeblich ist die Verknüpfung in Wikidata: Ankara und Istanbul gelten dort als
+  deckungsgleich mit ihrer Provinz, daher zählen auch weit entfernte Bezirke (z. B. Polatlı);
+  für Bursa, Antalya, Gaziantep und Antakya sind keine Bezirke verknüpft (Stand 11/2026).
+- **Fachgebiete** sind eine Näherung. Etwa die Hälfte der Bauwerke und Ereignisse (Wohnhäuser,
+  Firmen, Unfälle …) bleibt grau, und die Rangfolge trifft nicht immer den Schwerpunkt: Wer
+  auch ein politisches Amt hatte, erscheint unter Politik, Lessing wegen seiner theologischen
+  Arbeit unter Religion.
 - „Bauwerke & Institutionen“ enthält alles mit P131 und P571, also auch Vereine,
   Kunstwerke oder Kirchenausstattung.
 - Große Städte brauchen beim ersten Aufruf auf WDQS bis zu ~30 s pro Abfrage, danach
@@ -265,8 +284,7 @@ Abfragen und Darstellung:
   brauchte beim ersten Aufruf rund 2,5 Minuten, danach greift der Cache. Vorgänger ohne
   Gründungs-/Auflösungsdatum (Smyrna, Mogontiacum, Nova Roma) bekommen keinen Balken,
   ihre Einträge werden trotzdem geladen.
-- **Einwohner-Spur**: keine beschriftete Y-Achse im Zeitstrahl (Werte im Tooltip und in der
-  Detailansicht). Liegen alle Werte in den letzten Jahrzehnten, ist die Kurve in der
+- **Einwohner-Spur**: Liegen alle Werte in den letzten Jahrzehnten, ist die Kurve in der
   Gesamtansicht sehr schmal; hineinzoomen.
 
 ## Spätere Erweiterung: Bilder

@@ -1,0 +1,27 @@
+# Stadtbezirke und Ortsteile der Stadt {qid}, für die Bauwerke dort (bauwerke_bezirke.rq).
+# Erste Ebene: alles in P150 "enthält Verwaltungseinheit" der Stadt (so hängen die zentralen
+# Bezirke von Izmir an der Stadt; Konak ist dabei nur als Gemeinde/Kleinstadt klassifiziert),
+# außerdem Stadtteile mit P131 = Stadt oder P131 = ein mit der Stadt deckungsgleiches Gebiet
+# (P3403: Istanbul und die Provinz Istanbul). Zweite Ebene: deren Stadtteile über P131
+# (Berlin: Ortsteil -> Bezirk -> Stadt).
+# Ergebnis: je Zeile ein Bezirk (?top) und ggf. einer seiner Teile (?part).
+# Der Klassenfilter (P31/P279*) hält Metropolregionen, Wahlkreise oder antike Städte heraus,
+# die ebenfalls über P131 verknüpft sind.
+SELECT DISTINCT ?top ?part WHERE {
+  {
+    SELECT DISTINCT ?top WHERE {
+      { wd:{qid} wdt:P150 ?top . }
+      UNION {
+        { ?top wdt:P131 wd:{qid} . } UNION { wd:{qid} wdt:P3403 ?same . ?top wdt:P131 ?same . }
+        # Stadtteil, Wohnviertel, Stadtbezirk, Ortsteil, Mahalle, türkischer Bezirk (ilçe)
+        ?top wdt:P31/wdt:P279* ?topClass .
+        VALUES ?topClass { wd:Q2983893 wd:Q123705 wd:Q4286337 wd:Q253019 wd:Q17051044 wd:Q1147395 }
+      }
+    }
+  }
+  OPTIONAL {
+    ?part wdt:P131 ?top .
+    ?part wdt:P31/wdt:P279* ?class .
+    VALUES ?class { wd:Q2983893 wd:Q123705 wd:Q4286337 wd:Q253019 wd:Q17051044 }
+  }
+}

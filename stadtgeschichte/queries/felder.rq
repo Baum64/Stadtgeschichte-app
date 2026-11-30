@@ -1,0 +1,17 @@
+# Fachgebiete: je Item aus {values} die Berufe (P106) bzw. Typen (P31), die unter einer der
+# Wurzelklassen aus felder.py liegen (P279*), mit deren Merkmal ?tag.
+SELECT DISTINCT ?item ?x ?tag WHERE {
+  {
+    VALUES ?item { {values} }
+    ?item wdt:P106 ?x .
+    VALUES (?root ?tag) { {berufe} }
+    ?x wdt:P279* ?root .
+  }
+  UNION
+  {
+    VALUES ?item { {values} }
+    ?item wdt:P31 ?x .
+    VALUES (?root ?tag) { {typen} }
+    ?x wdt:P279* ?root .
+  }
+}

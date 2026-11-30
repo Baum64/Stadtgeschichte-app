@@ -21,6 +21,7 @@ from urllib.parse import quote, unquote, urlparse
 import requests
 
 from . import __version__
+from .felder import FIELD_GROUPS, OCCUPATION_ROOTS, TYPE_ROOTS, parse_fields
 from .i18n import LANGUAGE_ORDER, capitalize, get_lang, tr
 from .timeline import (
     CategoryStats,
@@ -210,10 +211,13 @@ class WikidataClient:
                 raise WikidataError(tr("Antwort ist kein gültiges JSON")) from None
         raise WikidataError(tr("Zu viele Anfragen"))  # pragma: no cover
 
-    def sparql(self, query: str) -> SparqlResult:
-        """Führt eine Abfrage aus; probiert die konfigurierten Endpunkte der Reihe nach."""
+    def sparql(self, query: str, prefer: str = "") -> SparqlResult:
+        """Führt eine Abfrage aus; probiert die konfigurierten Endpunkte der Reihe nach.
+
+        ``prefer``: dieser Endpunkt kommt zuerst, sofern er konfiguriert ist.
+        """
         problems = []
-        for endpoint in self.config.sparql_endpoints:
+        for endpoint in sorted(self.config.sparql_endpoints, key=lambda e: e != prefer):
             name = endpoint_name(endpoint)
             remaining = self._blocked_until.get(endpoint, 0.0) - time.time()
             if remaining > 0:
@@ -651,6 +655,36 @@ def athlete_qids(rows: list[dict]) -> set[str]:
     return {q for q in athletes if 2 * sum(jobs[q].values()) >= len(jobs[q])}
 
 
+# Kategorien, deren Items ein Fachgebiet bekommen (auch für Vorgängersiedlungen, "…@Q1")
+FIELD_CATEGORIES = ("personen", "ereignisse_an", "ereignisse_in", "bauwerke", "bauwerke_bezirke")
+
+
+def field_candidates(results: dict[str, SparqlResult]) -> list[str]:
+    """QIDs aller geladenen Personen, Ereignisse und Bauwerke (ohne Sport, der steht fest)."""
+    found = {
+        _qid(_v(row, "item"))
+        for name, res in results.items() if name.split("@", 1)[0] in FIELD_CATEGORIES
+        for row in res.rows if _v(row, "item")
+    }
+    return sorted(q for q in found if QID_RE.match(q))
+
+
+def fetch_fields(qids: list[str], client: WikidataClient | None = None) -> SparqlResult:
+    """Berufe und Typen der Items, die zu einem Fachgebiet gehören (siehe ``felder.py``)."""
+    qids = [q for q in qids if QID_RE.match(q)]
+    if not qids:
+        return SparqlResult(rows=[], endpoint="")
+    client = client or WikidataClient()
+
+    def pairs(roots: dict[str, str]) -> str:
+        return " ".join(f'(wd:{q} "{tag}")' for q, tag in roots.items())
+
+    query = load_query("felder", values=" ".join(f"wd:{q}" for q in qids),
+                       berufe=pairs(OCCUPATION_ROOTS), typen=pairs(TYPE_ROOTS))
+    # wie die Bezirke zuerst an QLever: viele Items mal P279* über viele Wurzelklassen
+    return client.sparql(query, prefer=QLEVER)
+
+
 MIN_SERIES_EDITIONS = 2
 
 
@@ -999,6 +1033,38 @@ def search_cities(text: str, client: WikidataClient | None = None) -> list[City]
 
 
 # --------------------------------------------------------------------------------------
+# Stadtbezirke
+# --------------------------------------------------------------------------------------
+# Beide Abfragen gehen zuerst an QLever: Der Query Service brauchte für die Bezirksliste
+# großer Städte 35–40 s und lief bei den Bauwerken in die Zeitüberschreitung (QLever: Sekunden).
+
+
+def fetch_districts(qid: str, client: WikidataClient | None = None) -> SparqlResult:
+    """Stadtbezirke und Ortsteile von ``qid`` (siehe ``bezirke.rq``)."""
+    client = client or WikidataClient()
+    res = client.sparql(load_query("bezirke", qid=qid.upper()), prefer=QLEVER)
+    city = qid.upper()
+    rows = [{k: v for k, v in r.items() if _qid(v.get("value", "")).upper() != city} for r in res.rows]
+    return SparqlResult(rows=rows, endpoint=res.endpoint)
+
+
+def district_qids(rows: list[dict]) -> list[str]:
+    """Sortierte QIDs der Bezirke und ihrer Teile (feste Reihenfolge, damit der Cache greift)."""
+    found = {_qid(_v(r, key)).upper() for r in rows for key in ("top", "part")}
+    return sorted((q for q in found if QID_RE.match(q)), key=lambda q: int(q[1:]))
+
+
+def fetch_district_buildings(districts: list[str], client: WikidataClient | None = None) -> SparqlResult:
+    """Bauwerke/Institutionen mit P131 = einer der Bezirke. Ohne Bezirke keine Abfrage."""
+    districts = [q for q in districts if QID_RE.match(q)]
+    if not districts:
+        return SparqlResult(rows=[], endpoint="")
+    client = client or WikidataClient()
+    query = load_query("bauwerke_bezirke", values=" ".join(f"wd:{q}" for q in districts))
+    return client.sparql(query, prefer=QLEVER)
+
+
+# --------------------------------------------------------------------------------------
 # Vorgängersiedlungen (antike Städte, Römerlager …)
 # --------------------------------------------------------------------------------------
 
@@ -1069,6 +1135,12 @@ def build_timeline(qid: str, results: dict[str, SparqlResult], errors: dict[str,
     city, city_entries, st_stats = parse_stammdaten(rows.get("stammdaten", []), qid)
     stats = {"stammdaten": st_stats} if "stammdaten" in rows else {}
     entries: list[Entry] = list(city_entries)
+    if "bauwerke_bezirke" in rows:
+        # Zusammen mit den Bauwerken der Stadt auswerten (je Item ein Eintrag). Bezirke, die
+        # selbst ein Gründungsdatum haben, sind keine Bauwerke.
+        districts = set(district_qids(rows.get("bezirke", [])))
+        rows["bauwerke"] = rows.get("bauwerke", []) + [
+            r for r in rows["bauwerke_bezirke"] if _qid(_v(r, "item")) not in districts]
     parsers = {
         "ereignisse_an": parse_ereignisse_an,
         "ereignisse_in": parse_ereignisse_in,
@@ -1127,6 +1199,20 @@ def build_timeline(qid: str, results: dict[str, SparqlResult], errors: dict[str,
             if e.kind == "person" and e.qid in athletes else e
             for e in entries
         ]
+    # Fachgebiete: nach der Sportler-Zuordnung, denn die Sport-Spur hat ein festes Gebiet.
+    # Der Stadt-Eintrag (Gründung) trägt die QID der Stadt und bleibt ohne.
+    if "felder" in rows:
+        fields = parse_fields(rows["felder"])
+
+        def with_field(e: Entry) -> Entry:
+            if e.group not in FIELD_GROUPS or e.kind == "stadt":
+                return e
+            best, everything = fields.get(e.qid, ("", ()))
+            if e.group == "sport":
+                best, everything = "kunstsport", ("kunstsport", *(f for f in everything if f != "kunstsport"))
+            return dataclasses.replace(e, field=best, fields=everything)
+
+        entries = [with_field(e) for e in entries]
     population: list = []
     if "einwohner" in rows:
         population, stats["einwohner"] = parse_einwohner(rows["einwohner"])
@@ -1140,6 +1226,7 @@ def build_timeline(qid: str, results: dict[str, SparqlResult], errors: dict[str,
         city=city,
         entries=merge_duplicates(entries),
         population=population,
+        has_fields="felder" in rows,
         errors=errors,
         stats=stats,
         sources={name: res.endpoint for name, res in results.items()},
@@ -1182,6 +1269,11 @@ def get_timeline(
         except WikidataError:
             pass  # ohne Serien-Infos werden Serien trotzdem zusammengefasst, nur ohne Serienartikel
     try:
+        results["bezirke"] = fetch_districts(qid, client)
+        results["bauwerke_bezirke"] = fetch_district_buildings(district_qids(results["bezirke"].rows), client)
+    except WikidataError as e:
+        errors["bauwerke_bezirke"] = str(e)
+    try:
         results["vorgaenger"] = fetch_predecessors(qid, client)
     except WikidataError as e:
         errors["vorgaenger"] = str(e)
@@ -1196,4 +1288,8 @@ def get_timeline(
         results["sportler"] = fetch_athletes(person_candidates(results), client)
     except WikidataError as e:
         errors["sportler"] = str(e)
+    try:
+        results["felder"] = fetch_fields(field_candidates(results), client)
+    except WikidataError as e:
+        errors["felder"] = str(e)
     return build_timeline(qid, results, errors)
