@@ -10,6 +10,7 @@ from stadtgeschichte.wikidata import (
     district_qids,
     fetch_district_buildings,
     fetch_districts,
+    needs_district_search,
 )
 
 
@@ -76,3 +77,12 @@ def test_preferred_endpoint_comes_first_only_if_configured():
     Client().sparql("q")
     Client(Config(sparql_endpoints=(WDQS,))).sparql("q", prefer=QLEVER)
     assert asked == [QLEVER, WDQS, WDQS]
+
+
+def test_district_search_only_for_few_city_buildings():
+    # Mehrere Zeilen je Item (verschiedene Typen) zählen einmal.
+    few = SparqlResult([building(f"Q{i}", "x") for i in range(1, 100)] * 3, "x")
+    many = SparqlResult([building(f"Q{i}", "x") for i in range(1, 300)], "x")
+    assert needs_district_search(few)
+    assert not needs_district_search(many)
+    assert not needs_district_search(None)  # Bauwerke nicht geladen (Fehler)

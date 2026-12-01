@@ -1037,6 +1037,20 @@ def search_cities(text: str, client: WikidataClient | None = None) -> list[City]
 # --------------------------------------------------------------------------------------
 # Beide Abfragen gehen zuerst an QLever: Der Query Service brauchte für die Bezirksliste
 # großer Städte 35–40 s und lief bei den Bauwerken in die Zeitüberschreitung (QLever: Sekunden).
+#
+# Die Bauwerke-Abfrage der Bezirke kostet auch auf QLever 10–20 s. Sie lohnt nur, wenn an der
+# Stadt selbst (P131 = Stadt) wenige Bauwerke hängen, weil sie dort den Bezirken zugeordnet sind
+# (Izmir 79, Göttingen 151, Ankara 181 -> jeweils 100–250 aus den Bezirken). Städte mit vielen
+# eigenen Bauwerken gewinnen kaum etwas (Braunschweig 270 -> 5) oder haben den Zeitstrahl
+# ohnehin voll (Berlin, München, Istanbul: Limit von 300 erreicht).
+DISTRICT_SEARCH_BELOW = 200
+
+
+def needs_district_search(bauwerke: SparqlResult | None) -> bool:
+    """Bezirkssuche nur, wenn die Bauwerke der Stadt geladen sind und es wenige sind."""
+    if bauwerke is None:
+        return False
+    return len({_v(r, "item") for r in bauwerke.rows}) < DISTRICT_SEARCH_BELOW
 
 
 def fetch_districts(qid: str, client: WikidataClient | None = None) -> SparqlResult:
@@ -1268,11 +1282,12 @@ def get_timeline(
             results["serien"] = fetch_series(series_candidates(results["sport"].rows), client)
         except WikidataError:
             pass  # ohne Serien-Infos werden Serien trotzdem zusammengefasst, nur ohne Serienartikel
-    try:
-        results["bezirke"] = fetch_districts(qid, client)
-        results["bauwerke_bezirke"] = fetch_district_buildings(district_qids(results["bezirke"].rows), client)
-    except WikidataError as e:
-        errors["bauwerke_bezirke"] = str(e)
+    if needs_district_search(results.get("bauwerke")):
+        try:
+            results["bezirke"] = fetch_districts(qid, client)
+            results["bauwerke_bezirke"] = fetch_district_buildings(district_qids(results["bezirke"].rows), client)
+        except WikidataError as e:
+            errors["bauwerke_bezirke"] = str(e)
     try:
         results["vorgaenger"] = fetch_predecessors(qid, client)
     except WikidataError as e:

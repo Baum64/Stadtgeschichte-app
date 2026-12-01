@@ -65,6 +65,7 @@ from stadtgeschichte.wikidata import (
     person_candidates,
     OPTIONAL_CATEGORIES,
     fetch_predecessors,
+    needs_district_search,
     predecessor_qids,
     PREDECESSOR_CATEGORIES,
     search_cities,
@@ -248,13 +249,14 @@ def load_timeline(qid: str, optional: tuple[str, ...] = ()) -> Timeline:
             results["serien"] = cached_series(tuple(series_candidates(results["sport"].rows)), LANG)
         except WikidataError:
             pass  # Serien werden trotzdem zusammengefasst, nur ohne Serienartikel
-    bar.progress(1.0, text=tr("Lade Bauwerke der Stadtbezirke …"))
-    try:
-        results["bezirke"] = cached_districts(qid, LANG)
-        results["bauwerke_bezirke"] = cached_district_buildings(
-            tuple(district_qids(results["bezirke"].rows)), LANG)
-    except WikidataError as e:
-        errors["bauwerke_bezirke"] = str(e)
+    if needs_district_search(results.get("bauwerke")):  # nur bei wenigen Bauwerken an der Stadt
+        bar.progress(1.0, text=tr("Lade Bauwerke der Stadtbezirke …"))
+        try:
+            results["bezirke"] = cached_districts(qid, LANG)
+            results["bauwerke_bezirke"] = cached_district_buildings(
+                tuple(district_qids(results["bezirke"].rows)), LANG)
+        except WikidataError as e:
+            errors["bauwerke_bezirke"] = str(e)
     bar.progress(1.0, text=tr("Suche Vorgängersiedlungen …"))
     try:
         results["vorgaenger"] = cached_predecessors(qid, LANG)
