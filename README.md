@@ -52,6 +52,13 @@ dauerhaften Betrieb bitte eine echte Kontakt-URL oder E-Mail eintragen.
   **Sportereignisse** und **Sportler** stehen in einer eigenen Spur „↳ Sport“ unter den Ereignissen;
   wiederkehrende (z. B. Braunschweig Women's Open 2009, 2010, …) erscheinen als ein Balken
   von der ersten bis zur letzten Ausgabe, die Jahre stehen in der Beschreibung.
+- **Laden in Stufen**: Die Abfragen laufen gleichzeitig (höchstens 3 je Stadt, 5 insgesamt,
+  mehr erlaubt der Wikidata Query Service nicht) im Hintergrund. Sobald Stammdaten,
+  Zugehörigkeit, Personen, Ereignisse und Einwohner da sind, erscheint die Seite; Bauwerke
+  und Folgeabfragen (Bezirke, Vorgänger, Sportler-Erkennung, Fachgebiete) kommen nach, die
+  Seite baut sich dann einmal neu auf. Dauert die erste Gruppe länger als 10 s, wird vorab
+  gezeigt, was schon da ist. Sportler stehen bis dahin noch bei den Personen, und die
+  Farben nach Fachgebiet erscheinen erst am Ende.
 - **Nur auf Anfrage geladen**: *Bürgermeister* und *Sport* sind zunächst aus und
   werden erst beim Einschalten in der Sidebar aus Wikidata geladen (danach gecacht). Das
   verkürzt den ersten Aufruf; bei Izmir sind z. B. 48 von 71 Ereignissen Sport.
@@ -120,6 +127,7 @@ dauerhaften Betrieb bitte eine echte Kontakt-URL oder E-Mail eintragen.
 ```
 app.py                          Streamlit-Oberfläche, Caching (st.cache_data, 24 h)
 stadtgeschichte/wikidata.py     HTTP, SPARQL, Suche, Parser je Kategorie (ohne Streamlit)
+stadtgeschichte/loader.py       paralleles Laden im Hintergrund in Stufen, Abfrage-Cache
 stadtgeschichte/timeline.py     to_interval, Entry/Timeline, vis.js-Items, TimelineJS-Export
 stadtgeschichte/queries/*.rq    SPARQL-Abfragen, Platzhalter {qid}
 tests/                          pytest, Fixtures = echte Antworten für Wolfenbüttel und Mainz

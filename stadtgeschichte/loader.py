@@ -1,0 +1,251 @@
+"""Paralleles Laden im Hintergrund, damit die App in zwei Stufen anzeigen kann.
+
+Ein ``LoadJob`` lädt alles für eine Stadt: die Kategorien gleichzeitig, Folgeabfragen
+(Bezirke, Vorgänger, Sportler, Fachgebiete), sobald ihre Voraussetzungen da sind. Die App
+zeigt eine erste Stufe, sobald die Kategorien in ``FIRST_STAGE`` geladen sind, und die
+zweite, wenn der Job fertig ist. Dauert die erste Stufe zu lange, wird vorab gezeigt, was
+schon da ist. Die Threads rufen kein Streamlit auf.
+"""
+
+from __future__ import annotations
+
+import threading
+import time
+from collections import deque
+from concurrent.futures import FIRST_COMPLETED, Future, ThreadPoolExecutor, wait
+from typing import Callable
+
+from .i18n import use_lang
+from .wikidata import (
+    OPTIONAL_CATEGORIES,
+    PREDECESSOR_CATEGORIES,
+    SparqlResult,
+    WikidataClient,
+    WikidataError,
+    district_qids,
+    fetch_athletes,
+    fetch_category,
+    fetch_district_buildings,
+    fetch_districts,
+    fetch_fields,
+    fetch_predecessors,
+    fetch_series,
+    field_candidates,
+    needs_district_search,
+    person_candidates,
+    predecessor_qids,
+    series_candidates,
+)
+
+# Der Wikidata Query Service erlaubt 5 gleichzeitige Abfragen je IP-Adresse, und alle
+# Sitzungen der App teilen sich eine. Je Stadt nur 3, damit eine zweite Stadt nicht wartet.
+MAX_PARALLEL = 5
+PARALLEL_PER_JOB = 3
+
+# Reihenfolge, in der die Kategorien starten: Was die erste Stufe braucht, zuerst.
+BASE_ORDER = ("stammdaten", "personen", "ereignisse_in", "ereignisse_an", "einwohner",
+              "zugehoerigkeit", "bauwerke", "vorgaenger")
+FIRST_STAGE = ("stammdaten", "personen", "ereignisse_in", "ereignisse_an", "einwohner", "zugehoerigkeit")
+# Hängt eine Abfrage der ersten Stufe, wird nach dieser Zeit gezeigt, was da ist
+# (Stammdaten müssen immer da sein, sonst fehlt der Kopf der Seite).
+FIRST_STAGE_PATIENCE = 10.0
+
+# Ladestufen eines Jobs, aufsteigend
+WAITING, EARLY, FIRST, COMPLETE = range(4)
+
+QUERY_TTL = 24 * 3600
+ERROR_TTL = 60  # Ladevorgänge mit Fehlern früher wiederholen
+
+
+class QueryCache:
+    """Führt Abfragen in einem gemeinsamen Thread-Pool aus und merkt sich die Ergebnisse.
+
+    Läuft dieselbe Abfrage schon, wird auf sie gewartet. Fehler werden nicht gespeichert.
+    """
+
+    def __init__(self, workers: int = MAX_PARALLEL, ttl: float = QUERY_TTL):
+        self.ttl = ttl
+        self._pool = ThreadPoolExecutor(max_workers=workers, thread_name_prefix="wikidata")
+        self._entries: dict[tuple, tuple[float, Future]] = {}
+        self._lock = threading.Lock()
+
+    def submit(self, key: tuple, lang: str, fn: Callable[[], SparqlResult]) -> Future:
+        def run() -> SparqlResult:
+            with use_lang(lang):  # Namen und Fehlertexte hängen von der Sprache ab
+                return fn()
+
+        key = (lang, *key)
+        with self._lock:
+            now = time.monotonic()
+            entry = self._entries.get(key)
+            if entry:
+                created, future = entry
+                failed = future.done() and future.exception() is not None
+                if not failed and now - created < self.ttl:
+                    return future
+            future = self._pool.submit(run)
+            self._entries[key] = (now, future)
+            return future
+
+    def clear(self) -> None:
+        with self._lock:
+            self._entries.clear()
+
+
+class LoadJob:
+    """Lädt alle Daten einer Stadt in einem eigenen Thread."""
+
+    def __init__(self, qid: str, optional: tuple[str, ...], lang: str,
+                 client: WikidataClient, queries: QueryCache):
+        self.qid, self.lang = qid, lang
+        self._client, self._queries = client, queries
+        self._lock = threading.Lock()
+        self._done = threading.Event()
+        self._results: dict[str, SparqlResult] = {}
+        self._errors: dict[str, str] = {}
+        self._finished: set[str] = set()
+        self._shown: tuple[dict, dict, int] | None = None
+        self._queue: deque[tuple[str, tuple, Callable[[], SparqlResult]]] = deque()
+        self._running: dict[Future, str] = {}
+        self.started = time.monotonic()
+        self.ended = 0.0
+        for name in (*BASE_ORDER, *(n for n in OPTIONAL_CATEGORIES if n in optional)):
+            if name == "vorgaenger":
+                self._add(name, (name, qid), lambda: fetch_predecessors(qid, client))
+            else:
+                self._add_category(name, qid, name)
+        threading.Thread(target=self._run, name=f"laden-{qid}", daemon=True).start()
+
+    # -- Zustand für die Oberfläche ------------------------------------------------------
+
+    @property
+    def done(self) -> bool:
+        return self._done.is_set()
+
+    def wait(self, timeout: float | None = None) -> bool:
+        return self._done.wait(timeout)
+
+    def stage(self) -> int:
+        with self._lock:
+            return self._stage()
+
+    def _stage(self) -> int:
+        if self.done:
+            return COMPLETE
+        if "stammdaten" not in self._finished:
+            return WAITING
+        if self._finished.issuperset(FIRST_STAGE):
+            return FIRST
+        return EARLY if time.monotonic() - self.started >= FIRST_STAGE_PATIENCE else WAITING
+
+    def view(self) -> tuple[dict[str, SparqlResult], dict[str, str], int]:
+        """(Ergebnisse, Fehler, Stufe). Innerhalb einer Stufe bleibt es beim Stand des ersten
+        Aufrufs, damit sich der Zeitstrahl nicht bei jeder fertigen Abfrage neu aufbaut.
+        """
+        with self._lock:
+            stage = self._stage()
+            if stage == COMPLETE or self._shown is None or stage > self._shown[2]:
+                self._shown = (dict(self._results), dict(self._errors), stage)
+            results, errors, stage = self._shown
+            return dict(results), dict(errors), stage
+
+    def progress(self) -> tuple[float, list[str]]:
+        """Anteil der bisher bekannten Abfragen, die fertig sind, und die laufenden."""
+        with self._lock:
+            running = list(self._running.values())
+            total = len(self._finished) + len(running) + len(self._queue)
+            return (len(self._finished) / total if total else 0.0), running
+
+    # -- Ablauf --------------------------------------------------------------------------
+
+    def _add(self, name: str, key: tuple, fn: Callable[[], SparqlResult]) -> None:
+        self._queue.append((name, key, fn))
+
+    def _add_category(self, result_name: str, qid: str, category: str) -> None:
+        client = self._client
+        self._add(result_name, ("kategorie", qid, category), lambda: fetch_category(qid, category, client))
+
+    def _add_list(self, name: str, qids: list[str], fetch) -> None:
+        client = self._client
+        self._add(name, (name, tuple(qids)), lambda: fetch(qids, client))
+
+    def _run(self) -> None:
+        try:
+            self._drain()
+            # Zum Schluss, denn beide brauchen alle geladenen Personen, Ereignisse, Bauwerke
+            with self._lock:
+                self._add_list("sportler", person_candidates(self._results), fetch_athletes)
+                self._add_list("felder", field_candidates(self._results), fetch_fields)
+            self._drain()
+        finally:
+            with self._lock:
+                self.ended = time.monotonic()
+                self._done.set()
+
+    def _drain(self) -> None:
+        while True:
+            with self._lock:
+                while self._queue and len(self._running) < PARALLEL_PER_JOB:
+                    name, key, fn = self._queue.popleft()
+                    self._running[self._queries.submit(key, self.lang, fn)] = name
+                running = list(self._running)
+            if not running:
+                return
+            completed, _ = wait(running, return_when=FIRST_COMPLETED)
+            with self._lock, use_lang(self.lang):
+                for future in completed:
+                    self._finish(self._running.pop(future), future)
+
+    def _finish(self, name: str, future: Future) -> None:
+        self._finished.add(name)
+        try:
+            result = future.result()
+        except Exception as e:  # ein Fehler darf die übrigen Abfragen nicht stoppen
+            message = str(e) if isinstance(e, WikidataError) else f"{e.__class__.__name__}: {e}"
+            if name == "bezirke":
+                self._errors["bauwerke_bezirke"] = message
+            elif name != "serien":  # Serien werden auch ohne Serienartikel zusammengefasst
+                self._errors[name] = message
+            return
+        self._results[name] = result
+        self._follow_up(name, result)
+
+    def _follow_up(self, name: str, result: SparqlResult) -> None:
+        qid, client = self.qid, self._client
+        if name == "sport":
+            self._add_list("serien", series_candidates(result.rows), fetch_series)
+        elif name == "bauwerke" and needs_district_search(result):
+            self._add("bezirke", ("bezirke", qid), lambda: fetch_districts(qid, client))
+        elif name == "bezirke":
+            self._add_list("bauwerke_bezirke", district_qids(result.rows), fetch_district_buildings)
+        elif name == "vorgaenger":
+            for pre in predecessor_qids(result.rows):
+                for category in PREDECESSOR_CATEGORIES:
+                    self._add_category(f"{category}@{pre}", pre, category)
+
+
+class Loader:
+    """Ein Ladevorgang je Stadt, Sprache und Auswahl, über alle Sitzungen geteilt."""
+
+    def __init__(self, client: WikidataClient):
+        self.client = client
+        self.queries = QueryCache()
+        self._jobs: dict[tuple, LoadJob] = {}
+        self._lock = threading.Lock()
+
+    def job(self, qid: str, optional: tuple[str, ...], lang: str) -> LoadJob:
+        key = (qid, tuple(sorted(optional)), lang)
+        with self._lock:
+            job = self._jobs.get(key)
+            if job and job.done:
+                ttl = ERROR_TTL if job.view()[1] else self.queries.ttl
+                if time.monotonic() - job.ended >= ttl:
+                    job = None
+            if job is None:
+                job = self._jobs[key] = LoadJob(qid, optional, lang, self.client, self.queries)
+            return job
+
+    def clear(self) -> None:
+        with self._lock:
+            self._jobs.clear()
+        self.queries.clear()

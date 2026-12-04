@@ -225,11 +225,6 @@ TEXTS: dict[str, tuple[str, str]] = {
         "(denetlenen: en yüksek dereceli ve bitiş tarihi olmayan ülke P17, sınıf P31/P279* = insan yerleşimi)."),
     # --- App: Laden
     "Lade Daten aus Wikidata …": ("Loading data from Wikidata …", "Wikidata'dan veriler yükleniyor …"),
-    "Lade {title} …": ("Loading {title} …", "{title} yükleniyor …"),
-    "Lade Serien wiederkehrender Sportereignisse …": (
-        "Loading series of recurring sports events …", "Yinelenen spor etkinliklerinin serileri yükleniyor …"),
-    "Suche Sportler unter den Personen …": (
-        "Identifying athletes among the people …", "Kişiler arasındaki sporcular belirleniyor …"),
     "Sportler-Erkennung": ("Athlete detection", "Sporcu tespiti"),
     "Sportereignisse und Sportler. Sportler erscheinen nur hier, nicht bei den Personen.": (
         "Sports events and athletes. Athletes appear only here, not under People.",
@@ -243,13 +238,7 @@ TEXTS: dict[str, tuple[str, str]] = {
     "Fachgebiet": ("Field", "Alan"),
     "Fachgebiete": ("Fields", "Alanlar"),
     "Fachgebiet: {fields}": ("Field: {fields}", "Alan: {fields}"),
-    "Lade Fachgebiete …": ("Loading fields …", "Alanlar yükleniyor …"),
-    "Lade Bauwerke der Stadtbezirke …": (
-        "Loading buildings in the city districts …", "Şehrin ilçelerindeki yapılar yükleniyor …"),
     "Bauwerke der Stadtbezirke": ("Buildings in the city districts", "Şehrin ilçelerindeki yapılar"),
-    "Suche Vorgängersiedlungen …": ("Looking for predecessor settlements …", "Önceki yerleşimler aranıyor …"),
-    "Lade {title} der Vorgängersiedlung {qid} …": (
-        "Loading {title} of predecessor settlement {qid} …", "Önceki yerleşim {qid}: {title} yükleniyor …"),
     "{title} der Vorgängersiedlung {name}": (
         "{title} of predecessor settlement {name}", "Önceki yerleşim {name}: {title}"),
     "**{title}** konnte nicht geladen werden. {error}": (
@@ -312,6 +301,13 @@ TEXTS: dict[str, tuple[str, str]] = {
         "Clear the cache and query everything from Wikidata again",
         "Önbelleği temizle ve her şeyi Wikidata'dan yeniden sorgula"),
     # --- App: Zeitstrahl
+    "Lade Daten aus Wikidata:": ("Loading data from Wikidata:", "Wikidata'dan veriler yükleniyor:"),
+    "Erste Ergebnisse. Es wird noch geladen:": (
+        "First results. Still loading:", "İlk sonuçlar. Yükleme sürüyor:"),
+    "{title} (Vorgängersiedlung)": ("{title} (predecessor settlement)", "{title} (önceki yerleşim)"),
+    "Der Zeitstrahl erscheint, sobald Daten da sind.": (
+        "The timeline appears as soon as data has arrived.", "Veriler gelince zaman çizelgesi görünecek."),
+    "wird geladen …": ("loading …", "yükleniyor …"),
     "Zeitstrahl": ("Timeline", "Zaman çizelgesi"),
     "Wikidata enthält für diese Stadt keine datierten Einträge in den abgefragten Kategorien.": (
         "Wikidata has no dated entries for this city in the queried categories.",

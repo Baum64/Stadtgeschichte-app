@@ -10,6 +10,7 @@ import dataclasses
 import html
 import json
 import logging
+import time
 
 import pandas as pd
 import plotly.graph_objects as go
@@ -43,33 +44,19 @@ from stadtgeschichte.timeline import (
     vis_population_item,
     year_label,
 )
+from stadtgeschichte.loader import COMPLETE, WAITING, LoadJob, Loader
 from stadtgeschichte.wikidata import (
     CATEGORIES,
+    OPTIONAL_CATEGORIES,
     QID_RE,
     City,
     Config,
-    SparqlResult,
     WikidataClient,
     WikidataError,
     build_timeline,
     countries_phrase,
-    district_qids,
     endpoint_name,
-    fetch_athletes,
-    fetch_category,
-    fetch_district_buildings,
-    fetch_districts,
-    fetch_fields,
-    field_candidates,
-    fetch_series,
-    person_candidates,
-    OPTIONAL_CATEGORIES,
-    fetch_predecessors,
-    needs_district_search,
-    predecessor_qids,
-    PREDECESSOR_CATEGORIES,
     search_cities,
-    series_candidates,
 )
 
 # Sprache: beim ersten Aufruf aus ?lang=…, danach aus der Auswahl oben auf der Seite.
@@ -185,104 +172,51 @@ def cached_search(text: str, lang: str) -> list[City]:
         return search_cities(text, get_client())
 
 
-@st.cache_data(ttl=CACHE_TTL, show_spinner=False)
-def cached_category(qid: str, name: str, lang: str) -> SparqlResult:
-    with use_lang(lang):
-        return fetch_category(qid, name, get_client())
+@st.cache_resource
+def get_loader() -> Loader:
+    """Lädt im Hintergrund und cacht die Abfragen (gemeinsam für alle Sitzungen)."""
+    return Loader(get_client())
 
 
-@st.cache_data(ttl=CACHE_TTL, show_spinner=False)
-def cached_series(qids: tuple[str, ...], lang: str) -> SparqlResult:
-    with use_lang(lang):
-        return fetch_series(list(qids), get_client())
+# Namen der Abfragen, die keine eigene Kategorie sind
+STEP_TITLES = {
+    "serien": "Sportereignisse", "bezirke": "Bauwerke der Stadtbezirke",
+    "bauwerke_bezirke": "Bauwerke der Stadtbezirke", "vorgaenger": "Vorgängersiedlungen",
+    "sportler": "Sportler-Erkennung", "felder": "Fachgebiete",
+}
 
 
-@st.cache_data(ttl=CACHE_TTL, show_spinner=False)
-def cached_athletes(qids: tuple[str, ...], lang: str) -> SparqlResult:
-    with use_lang(lang):
-        return fetch_athletes(list(qids), get_client())
+def step_title(name: str) -> str:
+    base = name.split("@", 1)[0]
+    title = tr(STEP_TITLES.get(base, CATEGORIES.get(base, base)))
+    return tr("{title} (Vorgängersiedlung)", title=title) if "@" in name else title
 
 
-@st.cache_data(ttl=CACHE_TTL, show_spinner=False)
-def cached_districts(qid: str, lang: str) -> SparqlResult:
-    with use_lang(lang):
-        return fetch_districts(qid, get_client())
+def loading_text(job: LoadJob, text: str) -> tuple[float, str]:
+    fraction, running = job.progress()
+    titles = ", ".join(dict.fromkeys(step_title(n) for n in running))
+    return fraction, f"{text} {titles} …" if titles else f"{text} …"
 
 
-@st.cache_data(ttl=CACHE_TTL, show_spinner=False)
-def cached_district_buildings(qids: tuple[str, ...], lang: str) -> SparqlResult:
-    with use_lang(lang):
-        return fetch_district_buildings(list(qids), get_client())
-
-
-@st.cache_data(ttl=CACHE_TTL, show_spinner=False)
-def cached_fields(qids: tuple[str, ...], lang: str) -> SparqlResult:
-    with use_lang(lang):
-        return fetch_fields(list(qids), get_client())
-
-
-@st.cache_data(ttl=CACHE_TTL, show_spinner=False)
-def cached_predecessors(qid: str, lang: str) -> SparqlResult:
-    with use_lang(lang):
-        return fetch_predecessors(qid, get_client())
-
-
-def load_timeline(qid: str, optional: tuple[str, ...] = ()) -> Timeline:
-    """Lädt jede Kategorie einzeln (einzeln gecacht); Fehler bleiben pro Kategorie.
-
-    Kategorien aus ``OPTIONAL_CATEGORIES`` (Bürgermeister, Sport) nur, wenn in ``optional``.
-    """
-    results: dict[str, SparqlResult] = {}
-    errors: dict[str, str] = {}
+def wait_for_first_stage(job: LoadJob) -> None:
+    if job.stage() > WAITING:
+        return
     bar = st.progress(0.0, text=tr("Lade Daten aus Wikidata …"))
-    for i, (name, title) in enumerate(CATEGORIES.items()):
-        if name in OPTIONAL_CATEGORIES and name not in optional:
-            continue
-        bar.progress(i / len(CATEGORIES), text=tr("Lade {title} …", title=tr(title)))
-        try:
-            results[name] = cached_category(qid, name, LANG)
-        except WikidataError as e:
-            errors[name] = str(e)
-    if "sport" in results:
-        bar.progress(1.0, text=tr("Lade Serien wiederkehrender Sportereignisse …"))
-        try:
-            results["serien"] = cached_series(tuple(series_candidates(results["sport"].rows)), LANG)
-        except WikidataError:
-            pass  # Serien werden trotzdem zusammengefasst, nur ohne Serienartikel
-    if needs_district_search(results.get("bauwerke")):  # nur bei wenigen Bauwerken an der Stadt
-        bar.progress(1.0, text=tr("Lade Bauwerke der Stadtbezirke …"))
-        try:
-            results["bezirke"] = cached_districts(qid, LANG)
-            results["bauwerke_bezirke"] = cached_district_buildings(
-                tuple(district_qids(results["bezirke"].rows)), LANG)
-        except WikidataError as e:
-            errors["bauwerke_bezirke"] = str(e)
-    bar.progress(1.0, text=tr("Suche Vorgängersiedlungen …"))
-    try:
-        results["vorgaenger"] = cached_predecessors(qid, LANG)
-    except WikidataError as e:
-        errors["vorgaenger"] = str(e)
-    else:
-        for pre in predecessor_qids(results["vorgaenger"].rows):
-            for name in PREDECESSOR_CATEGORIES:
-                bar.progress(1.0, text=tr("Lade {title} der Vorgängersiedlung {qid} …",
-                                          title=tr(CATEGORIES[name]), qid=pre))
-                try:
-                    results[f"{name}@{pre}"] = cached_category(pre, name, LANG)
-                except WikidataError as e:
-                    errors[f"{name}@{pre}"] = str(e)
-    bar.progress(1.0, text=tr("Suche Sportler unter den Personen …"))
-    try:
-        results["sportler"] = cached_athletes(tuple(person_candidates(results)), LANG)
-    except WikidataError as e:
-        errors["sportler"] = str(e)
-    bar.progress(1.0, text=tr("Lade Fachgebiete …"))
-    try:
-        results["felder"] = cached_fields(tuple(field_candidates(results)), LANG)
-    except WikidataError as e:
-        errors["felder"] = str(e)
+    while job.stage() == WAITING:
+        fraction, text = loading_text(job, tr("Lade Daten aus Wikidata:"))
+        bar.progress(fraction, text=text)
+        time.sleep(0.25)
     bar.empty()
-    return build_timeline(qid, results, errors)
+
+
+@st.fragment(run_every=1.0)
+def loading_status(job: LoadJob, lang: str, shown: int) -> None:
+    """Fortschritt beim Nachladen; baut die Seite neu auf, sobald die nächste Stufe da ist."""
+    set_lang(lang)  # Läufe nur des Fragments setzen die Sprache nicht selbst
+    if job.stage() > shown:
+        st.rerun()
+    fraction, text = loading_text(job, tr("Erste Ergebnisse. Es wird noch geladen:"))
+    st.progress(fraction, text=text)
 
 
 # --------------------------------------------------------------------------------------
@@ -328,6 +262,26 @@ def language_changed() -> None:
     # erster Treffer die gerade angezeigte Stadt ersetzen.
     if st.query_params.get("qid"):
         st.session_state["suchtext"] = ""
+
+
+def stable_slider(label: str, name: str, low: int, high: int, initial, **kwargs):
+    """Schieberegler, dessen Grenzen sich zwischen den Ladestufen ändern dürfen.
+
+    Neue Grenzen ergeben ein neues Widget. Hatte man selbst etwas eingestellt, bleibt es
+    (in den neuen Grenzen) erhalten, sonst gilt wieder ``initial``.
+    """
+    def clamp(v):
+        return tuple(map(clamp, v)) if isinstance(v, tuple) else max(low, min(high, v))
+
+    memo = st.session_state.get(f"regler:{name}")
+    if memo is None or memo["bounds"] != (low, high):
+        changed = memo is not None and memo["value"] != memo["initial"]
+        start = clamp(memo["value"]) if changed else initial
+        memo = {"bounds": (low, high), "initial": initial, "start": start, "value": start}
+        st.session_state[f"regler:{name}"] = memo
+    memo["value"] = st.slider(label, min_value=low, max_value=high, value=memo["start"],
+                              key=f"{name}:{low}:{high}", **kwargs)
+    return memo["value"]
 
 
 def is_phone() -> bool:
@@ -435,7 +389,11 @@ if check == []:
 
 # Optionale Kategorien nur laden, wenn ihr Schalter in der Sidebar an ist (Standard: aus).
 LOAD_KEYS = {name: f"lade:{name}" for name in OPTIONAL_CATEGORIES}
-tl = load_timeline(qid, tuple(n for n, key in LOAD_KEYS.items() if st.session_state.get(key, False)))
+job = get_loader().job(qid, tuple(n for n, key in LOAD_KEYS.items() if st.session_state.get(key, False)), LANG)
+wait_for_first_stage(job)
+results, errors, stage = job.view()
+complete = stage == COMPLETE
+tl = build_timeline(qid, results, errors)
 city = tl.city
 
 def error_title(key: str) -> str:
@@ -491,6 +449,9 @@ with pic:
                       file=md_link(city.image_file, city.image_page_url),
                       source=md_link("Wikimedia Commons", city.image_page_url)))
 
+if not complete:
+    loading_status(job, LANG, stage)
+
 # --- Sidebar --------------------------------------------------------------------------
 
 present = [g for g in GROUPS if any(e.group == g for e in tl.entries)]
@@ -513,7 +474,7 @@ with filter_box:
                 help_text = tr("Sportereignisse und Sportler. Sportler erscheinen nur hier, nicht bei den Personen.") + " " + help_text
             if st.checkbox(label, value=False, key=LOAD_KEYS[g], help=help_text):
                 shown.add(g)
-                if g not in present:
+                if g not in present and complete:
                     st.caption(tr("Keine datierten Einträge in Wikidata."))
         elif g in present and st.checkbox(tr(title), value=True, key=f"grp:{g}"):
             shown.add(g)
@@ -527,9 +488,9 @@ with filter_box:
     persons = sorted((e for e in tl.entries if e.group == "personen"), key=lambda e: -e.weight)
     top_persons: set[str] = set()
     if "personen" in shown and len(persons) > 5:
-        n_persons = st.slider(
-            tr("Personen: die bekanntesten"), min_value=5, max_value=len(persons),
-            value=min(30, len(persons)), step=5, key=f"personen:{qid}",
+        n_persons = stable_slider(
+            tr("Personen: die bekanntesten"), f"personen:{qid}", 5, len(persons), min(30, len(persons)),
+            step=5,
             help=tr("Nach Zahl der Wikipedia-Sprachversionen. Weniger Personen = niedrigere Spur."),
         )
         top_persons = {e.id for e in persons[:n_persons]}
@@ -545,7 +506,7 @@ with filter_box:
     lo, hi = tl.year_range()
     if lo >= hi:
         lo = hi - 1
-    period = st.slider(tr("Zeitraum (Jahre)"), min_value=lo, max_value=hi, value=(lo, hi), key=f"zeitraum:{qid}")
+    period = stable_slider(tr("Zeitraum (Jahre)"), f"zeitraum:{qid}", lo, hi, (lo, hi))
     st.caption(tr("{start} bis {end}", start=year_label(period[0]), end=year_label(period[1])))
     st.divider()
     used = sorted({endpoint_name(u) for u in tl.sources.values() if u})
@@ -553,6 +514,7 @@ with filter_box:
         st.caption(tr("Abgefragt über: {names}", names=", ".join(used)))
     if st.button(tr("Daten neu laden"), help=tr("Cache leeren und alles neu aus Wikidata abfragen")):
         st.cache_data.clear()
+        get_loader().clear()
         st.rerun()
     st.caption(f"{tr('Stadtgeschichte')} {__version__}")
 
@@ -571,6 +533,11 @@ def visible(e: Entry) -> bool:
 entries = [e for e in tl.sorted_entries() if visible(e)]
 by_id = {e.id: e for e in entries}
 state = st.session_state.setdefault(f"auswahl:{qid}", {"nonce": 0, "vis": None, "tab": None, "current": None})
+# Zeitstrahl und Tabelle werden je Ladestufe neu aufgebaut (sonst zeigte eine ausgewählte
+# Tabellenzeile danach auf einen anderen Eintrag). Die Auswahl selbst bleibt.
+if state.get("stage", stage) != stage:
+    state.update(vis=None, tab=None)
+state["stage"] = stage
 
 # --- Zeitstrahl -----------------------------------------------------------------------
 
@@ -590,7 +557,9 @@ def field_legend() -> None:
 
 
 vis_selected = None
-if not tl.entries:
+if not tl.entries and not complete:
+    st.info(tr("Der Zeitstrahl erscheint, sobald Daten da sind."))
+elif not tl.entries:
     st.info(tr("Wikidata enthält für diese Stadt keine datierten Einträge in den abgefragten Kategorien."))
 elif not entries:
     st.info(tr("Keine Einträge für die gewählten Filter."))
@@ -645,7 +614,7 @@ else:
     groups = vis_groups(entries, ("einwohner",) if pop_item else (), vertical=PHONE,
                         population=tl.population, by_field=by_field)
     vis_selected = vis_timeline(items, groups, options,
-                                key=f"zeitstrahl:{qid}:{LANG}:{state['nonce']}")
+                                key=f"zeitstrahl:{qid}:{LANG}:{stage}:{state['nonce']}")
     if PHONE:
         st.caption(tr(
             "Zwei Finger: zoomen · Wischen: verschieben · Antippen: Details. Bauwerke: ▶ Beginn, ◀ Ende. "
@@ -749,7 +718,7 @@ if entries:
         },
         on_select="rerun",
         selection_mode="single-row",
-        key=f"tabelle:{qid}:{state['nonce']}",
+        key=f"tabelle:{qid}:{stage}:{state['nonce']}",
     )
     rows = event.selection.rows if event and event.selection else []
     if rows:
@@ -842,10 +811,12 @@ with st.expander(tr("Datenlage in Wikidata")):
     stat_rows = []
     for name, title in CATEGORIES.items():
         s = tl.stats.get(name)
+        pending = not complete and name not in tl.errors and (name not in LOAD_KEYS or st.session_state.get(LOAD_KEYS[name]))
         stat_rows.append(stat_row(
             tr(title), s.found if s else None, s.dated if s else None, precision_counts(s) if s else "",
             endpoint_name(tl.sources[name]) if name in tl.sources
-            else (tr("Fehler") if name in tl.errors else tr("nicht geladen (Schalter in der Sidebar)")),
+            else (tr("Fehler") if name in tl.errors else tr("wird geladen …") if pending
+                  else tr("nicht geladen (Schalter in der Sidebar)")),
         ))
     if "vorgaenger" in tl.stats:
         s = tl.stats["vorgaenger"]

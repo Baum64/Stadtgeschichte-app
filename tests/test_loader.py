@@ -1,0 +1,106 @@
+"""Paralleles Laden im Hintergrund in zwei Stufen."""
+
+import threading
+
+import pytest
+
+from stadtgeschichte import loader as loader_module
+from stadtgeschichte.loader import BASE_ORDER, COMPLETE, EARLY, FIRST, FIRST_STAGE, WAITING, Loader
+from stadtgeschichte.wikidata import SparqlResult, WikidataError
+
+
+class Fake:
+    """Ersetzt die Abfragefunktionen; Kategorien in ``hold`` warten auf ``release``."""
+
+    def __init__(self, monkeypatch, hold=(), fail=()):
+        self.hold, self.fail = set(hold), set(fail)
+        self.calls, self.release = [], threading.Event()
+        monkeypatch.setattr(loader_module, "fetch_category", lambda q, name, c: self.run(name))
+        for name, attr in (("vorgaenger", "fetch_predecessors"), ("bezirke", "fetch_districts"),
+                           ("bauwerke_bezirke", "fetch_district_buildings"), ("sportler", "fetch_athletes"),
+                           ("felder", "fetch_fields"), ("serien", "fetch_series")):
+            monkeypatch.setattr(loader_module, attr, lambda *a, name=name: self.run(name))
+
+    def run(self, name):
+        self.calls.append(name)
+        if name in self.hold:
+            assert self.release.wait(5)
+        if name in self.fail:
+            raise WikidataError("kaputt")
+        return SparqlResult([], "fake")
+
+
+def wait_until(condition):
+    pause = threading.Event()
+    for _ in range(500):
+        if condition():
+            return
+        pause.wait(0.01)
+    pytest.fail("Bedingung nicht erreicht")
+
+
+def test_first_stage_does_not_wait_for_slow_buildings(monkeypatch):
+    fake = Fake(monkeypatch, hold={"bauwerke"})
+    job = Loader(client=None).job("Q1", (), "de")
+    wait_until(lambda: job.stage() == FIRST)
+    results, errors, stage = job.view()
+    assert stage == FIRST and not errors and set(FIRST_STAGE) <= set(results) and "bauwerke" not in results
+    fake.release.set()
+    assert job.wait(5)
+    results, errors, stage = job.view()
+    assert stage == COMPLETE and not errors
+    # Folgeabfragen: Bezirke wegen weniger Bauwerke, Sportler und Fachgebiete zum Schluss
+    assert {*BASE_ORDER, "bezirke", "bauwerke_bezirke", "sportler", "felder"} == set(results)
+    assert set(fake.calls[-2:]) == {"sportler", "felder"}
+
+
+def test_early_view_if_a_first_stage_query_hangs(monkeypatch):
+    fake = Fake(monkeypatch, hold={"zugehoerigkeit"})
+    monkeypatch.setattr(loader_module, "FIRST_STAGE_PATIENCE", 3600)
+    job = Loader(client=None).job("Q1", (), "de")
+    wait_until(lambda: "stammdaten" in fake.calls)
+    assert job.stage() == WAITING
+    monkeypatch.setattr(loader_module, "FIRST_STAGE_PATIENCE", 0)
+    wait_until(lambda: job.stage() == EARLY)
+    assert "zugehoerigkeit" not in job.view()[0]
+    fake.release.set()
+    assert job.wait(5) and "zugehoerigkeit" in job.view()[0]
+
+
+def test_view_stays_the_same_within_a_stage(monkeypatch):
+    fake = Fake(monkeypatch, hold={"bauwerke", "vorgaenger"})
+    job = Loader(client=None).job("Q1", (), "de")
+    wait_until(lambda: job.stage() == FIRST)
+    first = set(job.view()[0])
+    fake.hold.discard("vorgaenger")
+    assert set(job.view()[0]) == first
+    fake.release.set()
+    assert job.wait(5)
+    assert set(job.view()[0]) > first
+
+
+def test_errors_stay_per_query_and_are_not_cached(monkeypatch):
+    fake = Fake(monkeypatch, fail={"personen", "bezirke"})
+    loader = Loader(client=None)
+    job = loader.job("Q1", (), "de")
+    assert job.wait(5)
+    results, errors, _ = job.view()
+    assert set(errors) == {"personen", "bauwerke_bezirke"} and "bauwerke" in results
+    assert loader.job("Q1", (), "de") is job  # nicht bei jedem Klick neu versuchen
+    job.ended -= loader_module.ERROR_TTL
+    fake.calls.clear()
+    again = loader.job("Q1", (), "de")
+    assert again is not job and again.wait(5)
+    assert sorted(fake.calls) == ["bezirke", "personen"]  # alles andere kommt aus dem Cache
+
+
+def test_optional_category_reuses_cached_queries(monkeypatch):
+    fake = Fake(monkeypatch)
+    loader = Loader(client=None)
+    assert loader.job("Q1", (), "de").wait(5)
+    fake.calls.clear()
+    assert loader.job("Q1", ("sport",), "de").wait(5)
+    assert sorted(fake.calls) == ["serien", "sport"]
+    loader.clear()
+    fake.calls.clear()
+    assert loader.job("Q1", (), "de").wait(5) and "stammdaten" in fake.calls
