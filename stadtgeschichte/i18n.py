@@ -250,6 +250,18 @@ TEXTS: dict[str, tuple[str, str]] = {
         "{title} of predecessor settlement {name}", "Önceki yerleşim {name}: {title}"),
     "**{title}** konnte nicht geladen werden. {error}": (
         "**{title}** could not be loaded. {error}", "**{title}** yüklenemedi. {error}"),
+    "Erneut versuchen": ("Try again", "Yeniden dene"),
+    "Fragt nur die fehlenden Teile neu ab.": (
+        "Only the missing parts are requested again.", "Yalnızca eksik kısımlar yeniden istenir."),
+    "Wikidata ist gerade ausgelastet und bittet, etwas zu warten.": (
+        "Wikidata is busy right now and asks us to wait a little.",
+        "Wikidata şu anda yoğun ve biraz beklemeyi istiyor."),
+    "Wikidata hat nicht rechtzeitig geantwortet, meist wegen hoher Last.": (
+        "Wikidata did not answer in time, usually because of high load.",
+        "Wikidata zamanında yanıt vermedi, genellikle yoğunluk nedeniyle."),
+    "Keine Verbindung zu Wikidata.": ("No connection to Wikidata.", "Wikidata'ya bağlantı yok."),
+    "Die Antwort von Wikidata ließ sich nicht verarbeiten.": (
+        "The response from Wikidata could not be processed.", "Wikidata'nın yanıtı işlenemedi."),
     # --- App: Stadtkopf
     "Commons-Kategorie": ("Commons category", "Commons kategorisi"),
     "Karte": ("Map", "Harita"),

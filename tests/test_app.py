@@ -100,8 +100,11 @@ def test_failed_follow_up_is_a_hint_not_a_warning(run_app, monkeypatch):
     monkeypatch.setattr(loader_module, "fetch_category",
                         lambda q, name, c: fail() if name == "personen" else fixture(f"wolfenbuettel_{name}"))
     at = run_app(qid="Q4122")
-    warnings = [w.value for w in at.warning]
-    assert len(warnings) == 1 and "Personen" in warnings[0]  # Kategorie fehlt: Warnung
+    # Kategorie fehlt: Hinweis mit Grund in Alltagssprache, ohne technische Details
+    problems = [m.value for m in at.markdown if "konnte nicht geladen werden" in m.value]
+    assert len(problems) == 1 and "Personen" in problems[0] and "ausgelastet" in problems[0]
+    assert "429" not in problems[0] and "QLever" not in problems[0]
+    assert "Erneut versuchen" in [b.label for b in at.button]
     hints = [c.value for c in at.caption if "Gerade nicht verfügbar" in c.value]
     assert hints and "Fachgebiete" in hints[0] and "429" not in hints[0]
 

@@ -324,6 +324,20 @@ class Loader:
                 job = self._jobs[key] = LoadJob(qid, optional, lang, self.client, self.queries)
             return job
 
+    def retry(self, qid: str, optional: tuple[str, ...], lang: str) -> bool:
+        """Einen fertigen Ladevorgang mit Fehlern verwerfen, damit der nächste neu fragt.
+
+        Erfolgreiche Abfragen kommen dann aus dem Speicher, nur die fehlgeschlagenen gehen
+        neu hinaus (``QueryCache`` behält keine Fehler). Rückgabe: ob verworfen wurde.
+        """
+        key = (qid, tuple(sorted(optional)), lang)
+        with self._lock:
+            job = self._jobs.get(key)
+            if job and job.done and job.view()[1]:
+                del self._jobs[key]
+                return True
+            return False
+
     def clear(self) -> None:
         with self._lock:
             self._jobs.clear()

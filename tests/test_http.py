@@ -256,3 +256,26 @@ def test_sparql_without_cache_still_raises(tmp_path):
     c, _ = wd({WDQS: [Response(500, text="x")]}, None, sparql_endpoints=(WDQS,))
     with pytest.raises(WikidataError, match="HTTP 500"):
         c.sparql("ASK {}")
+
+
+@pytest.mark.parametrize("lang", ["de", "en", "tr"])
+def test_error_reasons_in_every_language(lang):
+    from stadtgeschichte.i18n import use_lang
+    from stadtgeschichte.wikidata import BUSY, OFFLINE, OTHER, SLOW, error_reason, friendly_error
+
+    with use_lang(lang):
+        throttled = tr_("{name}: drosselt, nächster Versuch in {seconds} s", name="WDQS", seconds=99)
+        timeout = tr_("Zeitüberschreitung nach {seconds} s", seconds=60)
+        network = tr_("Netzwerkfehler: {error}", error="ConnectionError")
+        assert error_reason(f"QLever: {throttled}") == BUSY
+        assert error_reason("Wikidata Query Service: HTTP 429, Retry-After 120 s") == BUSY
+        assert error_reason(f"Wikidata Query Service: {timeout}") == SLOW
+        assert error_reason("HTTP 502: <html>") == SLOW
+        assert error_reason(network) == OFFLINE
+        assert error_reason("ValueError: kaputt") == OTHER
+        assert "429" not in friendly_error("HTTP 429")
+
+
+def tr_(template, **kw):
+    from stadtgeschichte.i18n import tr
+    return tr(template, **kw)

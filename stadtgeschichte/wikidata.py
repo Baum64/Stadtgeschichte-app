@@ -92,6 +92,38 @@ _QUERY_FILES = {
 # bestehenden Code und die Tests.
 WikidataError = SourceError
 
+# Gründe für Fehler, wie sie Besucher sehen (die Rohtexte stehen in der Diagnose, ?debug=1)
+BUSY, SLOW, OFFLINE, OTHER = "ausgelastet", "langsam", "offline", "sonstiges"
+_REASONS = {
+    BUSY: "Wikidata ist gerade ausgelastet und bittet, etwas zu warten.",
+    SLOW: "Wikidata hat nicht rechtzeitig geantwortet, meist wegen hoher Last.",
+    OFFLINE: "Keine Verbindung zu Wikidata.",
+    OTHER: "Die Antwort von Wikidata ließ sich nicht verarbeiten.",
+}
+
+
+def _marker(template: str) -> str:
+    """Längstes festes Stück einer Meldung in der aktuellen Sprache ("drosselt, nächster …")."""
+    return max(re.split(r"\{\w+\}", tr(template)), key=len).strip()
+
+
+def error_reason(message: str) -> str:
+    """Ordnet eine Fehlermeldung ein: BUSY, SLOW, OFFLINE oder OTHER (unabhängig von der Sprache)."""
+    if "429" in message or "Retry-After" in message or "HTTP 503" in message \
+            or _marker("{name}: drosselt, nächster Versuch in {seconds} s") in message \
+            or _marker("Zu viele Anfragen") in message:
+        return BUSY
+    if re.search(r"HTTP 50[024]", message) or _marker("Zeitüberschreitung nach {seconds} s") in message:
+        return SLOW
+    if _marker("Netzwerkfehler: {error}") in message:
+        return OFFLINE
+    return OTHER
+
+
+def friendly_error(message: str) -> str:
+    """Satz für Besucher statt technischer Meldung."""
+    return tr(_REASONS[error_reason(message)])
+
 
 # --------------------------------------------------------------------------------------
 # Konfiguration und HTTP

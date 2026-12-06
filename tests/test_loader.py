@@ -169,3 +169,18 @@ def test_local_names_only_for_cities_in_france_italy_denmark(monkeypatch):
         france if name == "stammdaten" else fake.population if name == "einwohner" else [], "fake"))
     job = Loader(client=None).job("Q2", (), "de")
     assert job.wait(5) and "lokal" in job.view()[0] and local_calls == ["fr"]
+
+
+def test_retry_drops_only_finished_jobs_with_errors(monkeypatch):
+    fake = Fake(monkeypatch, fail={"personen"})
+    loader = Loader(client=None)
+    job = loader.job("Q1", (), "de")
+    assert job.wait(5) and "personen" in job.view()[1]
+    calls = len(fake.calls)
+    assert loader.retry("Q1", (), "de")
+    fake.fail.clear()
+    again = loader.job("Q1", (), "de")
+    assert again is not job and again.wait(5) and not again.view()[1]
+    # nur die fehlgeschlagene Abfrage ging neu hinaus, der Rest kam aus dem Speicher
+    assert fake.calls[calls:] == ["personen"]
+    assert not loader.retry("Q1", (), "de")  # ohne Fehler: nichts zu tun

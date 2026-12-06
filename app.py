@@ -58,6 +58,7 @@ from stadtgeschichte.wikidata import (
     build_timeline,
     countries_phrase,
     endpoint_name,
+    friendly_error,
     search_cities,
 )
 
@@ -220,10 +221,16 @@ STEP_TITLES = {
 }
 
 
-def step_title(name: str) -> str:
-    base = name.split("@", 1)[0]
+def step_title(name: str, predecessors=()) -> str:
+    """Titel einer Abfrage, auch zu Vorgängersiedlungen ("bauwerke@Q16869"): mit deren Namen,
+    wenn ``predecessors`` (aus ``city.predecessors``) ihn kennt."""
+    base, _, pre = name.partition("@")
     title = tr(STEP_TITLES.get(base, CATEGORIES.get(base, base)))
-    return tr("{title} (Vorgängersiedlung)", title=title) if "@" in name else title
+    if not pre:
+        return title
+    label = next((lbl for q, lbl, *_ in predecessors if q == pre), "")
+    return (tr("{title} der Vorgängersiedlung {name}", title=title, name=label) if label
+            else tr("{title} (Vorgängersiedlung)", title=title))
 
 
 def loading_text(job: LoadJob, text: str) -> tuple[float, str]:
@@ -374,7 +381,7 @@ if text:
     try:
         cities = cached_search(text, LANG)
     except WikidataError as e:
-        st.warning(tr("Die Suche ist gerade nicht möglich: {error}", error=e))
+        st.warning(tr("Die Suche ist gerade nicht möglich: {error}", error=friendly_error(str(e))))
         cities = None
     if cities == []:
         if QID_RE.match(text):
@@ -411,7 +418,7 @@ try:
     check = cached_search(qid, LANG)
 except WikidataError as e:
     st.warning(tr("Konnte nicht prüfen, ob {qid} in {countries} liegt: {error}",
-                  qid=qid, countries=COUNTRY_TEXT, error=e))
+                  qid=qid, countries=COUNTRY_TEXT, error=friendly_error(str(e))))
     check = None
 if check == []:
     st.error(tr(
@@ -423,36 +430,36 @@ if check == []:
 
 # Optionale Kategorien nur laden, wenn ihr Schalter in der Sidebar an ist (Standard: aus).
 LOAD_KEYS = {name: f"lade:{name}" for name in OPTIONAL_CATEGORIES}
-job = get_loader().job(qid, tuple(n for n, key in LOAD_KEYS.items() if st.session_state.get(key, False)), LANG)
+OPTIONAL = tuple(n for n, key in LOAD_KEYS.items() if st.session_state.get(key, False))
+job = get_loader().job(qid, OPTIONAL, LANG)
 wait_for_first_stage(job)
 results, errors, stage = job.view()
 complete = stage == COMPLETE
 tl = build_timeline(qid, results, errors)
 city = tl.city
 
-def error_title(key: str) -> str:
-    """Kategorie-Name für Warnungen, auch für Abfragen zu Vorgängersiedlungen ("bauwerke@Q16869")."""
-    if "@" in key:
-        name, pre = key.split("@", 1)
-        label = next((lbl for q, lbl, *_ in city.predecessors if q == pre), pre)
-        return tr("{title} der Vorgängersiedlung {name}", title=tr(CATEGORIES.get(name, name)), name=label)
-    return tr({"vorgaenger": "Vorgängersiedlungen", "sportler": "Sportler-Erkennung",
-               "bauwerke_bezirke": "Bauwerke der Stadtbezirke", "felder": "Fachgebiete",
-               "lokal": "Namen in der Landessprache"}.get(key, CATEGORIES.get(key, key)))
+def retry_failed() -> None:
+    get_loader().retry(qid, OPTIONAL, LANG)
 
 
 # Fehlt eine Kategorie, fehlt ein Teil des Zeitstrahls: Warnung. Folgeabfragen (Fachgebiete,
-# Sportler-Erkennung, Bezirke, Vorgänger) ergänzen nur: ein unauffälliger Hinweis, die
-# Fehlertexte stehen in der Diagnose (?debug=1).
+# Sportler-Erkennung, Bezirke, Vorgänger) ergänzen nur: ein unauffälliger Hinweis. Die
+# technischen Fehlertexte stehen nur in der Diagnose (?debug=1).
 minor = [name for name in tl.errors if name not in CATEGORIES]
-for name, msg in tl.errors.items():
-    if name not in minor:
-        st.warning(tr("**{title}** konnte nicht geladen werden. {error}", title=error_title(name), error=msg),
-                   icon=":material/warning:")
+major = [name for name in tl.errors if name not in minor]
+if major:
+    with st.container(border=True):
+        for name in major:
+            st.markdown(":material/warning: " + tr(
+                "**{title}** konnte nicht geladen werden. {error}",
+                title=step_title(name, city.predecessors), error=friendly_error(tl.errors[name])))
+        if complete:
+            st.button(tr("Erneut versuchen"), icon=":material/refresh:", on_click=retry_failed,
+                      help=tr("Fragt nur die fehlenden Teile neu ab."))
 if minor:
     st.caption(":material/info: " + tr(
         "Gerade nicht verfügbar: {names}. Beim nächsten Aufruf wird es erneut versucht.",
-        names=", ".join(dict.fromkeys(error_title(n) for n in minor))))
+        names=", ".join(dict.fromkeys(step_title(n, city.predecessors) for n in minor))))
 
 # --- Kopf -----------------------------------------------------------------------------
 
