@@ -180,9 +180,20 @@ def _file_cache() -> FileCache | None:
     return FileCache(settings.get("path") or None, max_bytes=int(settings.get("max_mb", 256)) * 1024 * 1024)
 
 
+# Keys der Datenquellen: Abschnitt -> Name des Eintrags in den Secrets
+SOURCE_KEYS = {"europeana": "wskey", "ddb": "api_key"}
+
+
+def source_key(source: str) -> str:
+    """API-Key einer Quelle aus den Secrets ("" wenn keiner hinterlegt ist). Nie anzeigen oder loggen."""
+    return str(_secrets(source).get(SOURCE_KEYS[source], "")).strip()
+
+
 @st.cache_resource
 def get_client() -> WikidataClient:
     client = WikidataClient(Config.from_mapping(_secrets()), cache=_file_cache())
+    for source in SOURCE_KEYS:  # Keys aus allen Fehlermeldungen schwärzen
+        client.http.register_secret(source_key(source))
     # Beispielstädte aus dem Repo in den Datei-Cache (einmal je Prozess; neuere Einträge bleiben)
     snapshot.load_all(client.http.cache)
     return client
@@ -888,6 +899,8 @@ if DEBUG:
             st.caption(tr("Datei-Cache: {count} Einträge, {mib} MiB", count=count, mib=f"{size / 2**20:.1f}"))
         else:
             st.caption(tr("Datei-Cache aus"))
+        st.caption(tr("API-Keys: {keys}", keys=", ".join(
+            f"{name} {tr('hinterlegt') if source_key(name) else tr('fehlt')}" for name in SOURCE_KEYS)))
 
 # --- Fußzeile -------------------------------------------------------------------------
 

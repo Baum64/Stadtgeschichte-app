@@ -43,8 +43,10 @@ def run_app(monkeypatch):
     st.cache_resource.clear()
     st.cache_data.clear()
 
-    def run(**params) -> AppTest:
+    def run(secrets: dict | None = None, **params) -> AppTest:
         at = AppTest.from_file(str(ROOT / "app.py"), default_timeout=30)
+        for section, values in (secrets or {}).items():
+            at.secrets[section] = values
         for key, value in params.items():
             at.query_params[key] = value
         at.run()
@@ -122,3 +124,13 @@ def test_shipped_snapshots_are_readable_and_cover_the_examples():
         assert data["qid"] == qid and len(data["entries"]) > 10
         # nur Wikidata-Antworten, keine Keys
         assert all(len(e) == 4 for e in data["entries"])
+
+
+def test_api_key_status_without_revealing_the_key(run_app):
+    key = "geheimer-test-key-42"
+    at = run_app(secrets={"europeana": {"wskey": key}}, qid="Q4122", debug="1")
+    panel = next(e for e in at.expander if e.label == "Diagnose")
+    captions = " ".join(c.value for c in panel.caption)
+    assert "europeana hinterlegt" in captions and "ddb fehlt" in captions
+    page = " ".join(str(getattr(el, "value", "")) for el in at.main) + " ".join(c.value for c in at.caption)
+    assert key not in page

@@ -255,6 +255,12 @@ Namen in Anführungszeichen, bei Bauwerken ergänzt um den Ortsnamen
 für eine GND eine Seite hat, garantiert nur P13049; daher keine selbst gebauten
 GND-Links. Ereignisse bekommen nur Wikipedia-Links.
 
+**API-Keys** (für das Bildraster, S6): in `.streamlit/secrets.toml` unter `[europeana]
+wskey` bzw. `[ddb] api_key` (Vorlage: `secrets.toml.example`; auf Streamlit Cloud unter
+„Settings → Secrets“). Die Keys erscheinen nie in Oberfläche, Log oder Fehlermeldungen
+(`CachedClient.register_secret`); mit `?debug=1` zeigt die Diagnose nur „hinterlegt“ oder
+„fehlt“.
+
 ## Datumsgenauigkeit
 
 `to_interval(time, precision)` in `stadtgeschichte/timeline.py`:
