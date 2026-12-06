@@ -1,6 +1,6 @@
 # Stadtgeschichte
 
-Streamlit-App, die die Geschichte einer Stadt in **der EU (alle 27 Länder) oder der Türkei**
+Streamlit-App, die die Geschichte einer Stadt in **der EU (alle 27 Länder), der Türkei oder der Ukraine**
 als Zeitstrahl zeigt – mit Fakten aus
 [Wikidata](https://www.wikidata.org/). Jeder Eintrag verlinkt auf den passenden
 Wikipedia-Artikel (deutsch, sonst englisch, türkisch, in der Landessprache, sonst Wikidata).
@@ -256,7 +256,7 @@ Snapshots gibt es bisher nur für Deutsch (`--lang de en tr` baut weitere Sprach
 | Landessprache | `lokal.rq` | Nur Städte außerhalb DE/AT/IE/TR, je Landessprache eine Abfrage (Belgien: nl, dann fr): Label, Beschreibung, Wikipedia-Artikel (`schema:about` + `schema:isPartOf`) in der Landessprache für Items ohne Label oder Artikel (`VALUES`, Häppchen zu 400) |
 | Vorgängersiedlungen | `vorgaenger.rq` | P1365 ersetzt / P155 Vorgänger an der Stadt, umgekehrt P1366 / P156; nur menschliche Siedlungen (P31/P279* Q486972), damit Verwaltungseinheiten wie „Reichsgau Wien“ herausfallen; P571/P576 für den Balken. Der Kette wird bis zu 3 Stufen gefolgt, höchstens 4 Vorgänger; für jeden werden `ereignisse_an`, `ereignisse_in`, `bauwerke`, `personen` geladen |
 | Archive (Stadt, Bauwerke, Personen, Bürgermeister) | `stammdaten.rq`, `bauwerke.rq`, `personen.rq`, `buergermeister.rq` | P7704 Europeana-Entität, P13049 DDB-Person (GND), P13081 DDB-Institution |
-| Suche | `suche.rq` | P17 ∈ erlaubte Länder, Standard EU-27 und Türkei (bester Rang, ohne P582), P31/P279* ∈ {Q486972 menschliche Siedlung, Q15284 Gemeinde, Q2261863 schwedische *stad*} – die Gemeindeklassen vieler Länder hängen in Wikidata nicht unter Siedlung (Bologna, Madrid, Toledo, Évora, Schäßburg, Mdina), *stad* unter keinem von beiden (Visby). Eine Gemeinde, in der ein Treffer davor liegt (P131), fällt weg („Gemeinde Stockholm“ neben Stockholm) |
+| Suche | `suche.rq` | P17 ∈ erlaubte Länder, Standard EU-27, Türkei und Ukraine (bester Rang, ohne P582), P31/P279* ∈ {Q486972 menschliche Siedlung, Q15284 Gemeinde, Q2261863 schwedische *stad*} – die Gemeindeklassen vieler Länder hängen in Wikidata nicht unter Siedlung (Bologna, Madrid, Toledo, Évora, Schäßburg, Mdina), *stad* unter keinem von beiden (Visby). Eine Gemeinde, in der ein Treffer davor liegt (P131), fällt weg („Gemeinde Stockholm“ neben Stockholm) |
 
 Datumswerte kommen immer über den vollen Wertknoten (`psv:`/`pqv:` → `wikibase:timeValue`
 und `wikibase:timePrecision`), nie über `wdt:`. Deprecated Statements werden ignoriert, an
@@ -266,8 +266,8 @@ Wikipedia-Artikel: deutsch, englisch, türkisch, Landessprache.
 
 ## Länder
 
-Erlaubt sind standardmäßig die 27 EU-Länder und die Türkei (`COUNTRIES` in
-`stadtgeschichte/wikidata.py`; in den Texten „in der EU oder der Türkei“). Abweichend in
+Erlaubt sind standardmäßig die 27 EU-Länder, die Türkei und die Ukraine (`COUNTRIES` in
+`stadtgeschichte/wikidata.py`; in den Texten „in der EU, der Türkei oder der Ukraine“). Abweichend in
 `.streamlit/secrets.toml`:
 
 ```toml
@@ -284,7 +284,7 @@ Beschreibungen und Wikipedia-Artikel:
 
 - **Türkisch** steht in allen Grundabfragen (auch Oberflächensprache). Bei Izmir verlinken
   so 51 von 280 Einträgen auf tr.wikipedia statt auf Wikidata.
-- **Die übrigen EU-Sprachen** (`LOCAL_LANGS`, z. B. Französisch, Polnisch, Griechisch;
+- **Die übrigen EU-Sprachen und Ukrainisch** (`LOCAL_LANGS`, z. B. Französisch, Polnisch, Griechisch;
   Belgien Niederländisch und Französisch, Finnland Finnisch und Schwedisch, Luxemburg
   Luxemburgisch und Französisch): eine Folgeabfrage `lokal.rq` je Sprache am Ende, nur für
   Städte in diesen Ländern und nur für Items, denen Label oder Wikipedia-Artikel (de/en/tr)
@@ -296,7 +296,9 @@ Beschreibungen und Wikipedia-Artikel:
 Die Stadtsuche nutzt `wbsearchentities` in der Oberflächensprache. Im Probeaufruf (12/2026,
 93 Suchen, je Land eine große, eine mittlere und eine kleine Stadt) fand sie in allen
 28 Ländern die Stadt, auch über deutsche Namen (Krumau, Schäßburg, Kaschau) und in
-Landesschrift (Θεσσαλονίκη, Копривщица, Kőszeg). Gleichnamige Orte anderer Länder können
+Landesschrift (Θεσσαλονίκη, Копривщица, Kőszeg). Die Ukraine (16 Suchen, auch Київ, Львів,
+Ужгород und Schreibweisen wie Lemberg, Czernowitz, Kyiv) fand ebenso überall die Stadt;
+Sewastopol zählt wie in Wikidata (bester Rang P17) zur Ukraine. Gleichnamige Orte anderer Länder können
 vorn stehen („Eger“ ist auch Cheb, „Melnik“ auch Mělník). Europeana-Suchen gelten für alle
 Länder, die DDB-Suche nur für Deutschland und Österreich.
 

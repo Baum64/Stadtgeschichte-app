@@ -59,7 +59,7 @@ DEFAULT_CONTACT = "https://github.com/Baum64/Stadtgeschichte-app"
 # Platzhalter aus älteren Vorlagen: gilt nicht als Kontakt (Warnung im Log)
 PLACEHOLDER_CONTACT = "https://example.org/stadtgeschichte-kontakt"
 
-# Erlaubte Länder (P17, bester Rang, ohne Enddatum): die EU-27 und die Türkei, mit Namen für
+# Erlaubte Länder (P17, bester Rang, ohne Enddatum): die EU-27, die Türkei und die Ukraine, mit Namen für
 # die Oberfläche. Mit Artikel, wo das Deutsche ihn verlangt ("in der Türkei", "in den
 # Niederlanden"). Reihenfolge = Anzeige; QIDs per Probeaufruf geprüft (12/2026).
 COUNTRIES: dict[str, str] = {
@@ -68,9 +68,9 @@ COUNTRIES: dict[str, str] = {
     "Q38": "Italien", "Q224": "Kroatien", "Q211": "Lettland", "Q37": "Litauen", "Q32": "Luxemburg",
     "Q233": "Malta", "Q55": "den Niederlanden", "Q36": "Polen", "Q45": "Portugal", "Q218": "Rumänien",
     "Q34": "Schweden", "Q214": "der Slowakei", "Q215": "Slowenien", "Q29": "Spanien", "Q213": "Tschechien",
-    "Q28": "Ungarn", "Q229": "Zypern", "Q43": "der Türkei",
+    "Q28": "Ungarn", "Q229": "Zypern", "Q43": "der Türkei", "Q212": "der Ukraine",
 }
-EU_COUNTRIES = frozenset(COUNTRIES) - {"Q43"}
+EU_COUNTRIES = frozenset(COUNTRIES) - {"Q43", "Q212"}
 # Landessprachen je Land für die Folgeabfrage "lokal", in dieser Reihenfolge. Deutsch, Englisch
 # und Türkisch stehen in allen Grundabfragen (Österreich, Irland ohne eigene Sprache; Irisch
 # bringt kaum Artikel). Mehrsprachige Länder: alle Amtssprachen mit nennenswerter Wikipedia.
@@ -79,7 +79,7 @@ LOCAL_LANGS: dict[str, tuple[str, ...]] = {
     "Q142": ("fr",), "Q41": ("el",), "Q38": ("it",), "Q224": ("hr",), "Q211": ("lv",), "Q37": ("lt",),
     "Q32": ("lb", "fr"), "Q233": ("mt",), "Q55": ("nl",), "Q36": ("pl",), "Q45": ("pt",), "Q218": ("ro",),
     "Q34": ("sv",), "Q214": ("sk",), "Q215": ("sl",), "Q29": ("es",), "Q213": ("cs",), "Q28": ("hu",),
-    "Q229": ("el",),
+    "Q229": ("el",), "Q212": ("uk",),
 }
 # Wikipedia-Spalten der Zeilen: ?dewiki, ?enwiki, ?trwiki aus den Grundabfragen,
 # ?frwiki, ?plwiki usw. ergänzt "lokal" (siehe apply_local)
@@ -92,8 +92,8 @@ DDB_COUNTRIES = {"Q183", "Q40"}
 def countries_phrase(countries=None, conj: str = "oder") -> str:
     """"der EU oder der Türkei" bzw. "Deutschland, Österreich oder der Türkei" für "… in {phrase}"."""
     countries = tuple(countries or COUNTRIES)
-    if set(countries) == set(COUNTRIES):  # 28 Namen wären zu lang
-        return tr("der EU und der Türkei" if conj == "und" else "der EU oder der Türkei")
+    if set(countries) == set(COUNTRIES):  # 29 Namen wären zu lang
+        return tr("der EU, der Türkei und der Ukraine" if conj == "und" else "der EU, der Türkei oder der Ukraine")
     names = [tr(COUNTRIES.get(q, q)) for q in countries]
     return names[0] if len(names) == 1 else ", ".join(names[:-1]) + f" {tr(conj)} " + names[-1]
 QID_RE = re.compile(r"^[Qq][1-9]\d*$")

@@ -21,11 +21,11 @@ LANGUAGE_ORDER: dict[str, tuple[str, ...]] = {
     "en": ("en", "de", "tr"),
     "tr": ("tr", "en", "de"),
 }
-# Weitere Landessprachen der EU-Länder (wikidata.LOCAL_LANGS): nur als Rückfall für Labels,
+# Weitere Landessprachen der EU-Länder und der Ukraine (wikidata.LOCAL_LANGS): nur als Rückfall für Labels,
 # Beschreibungen und Wikipedia-Artikel, nach den Oberflächensprachen (Folgeabfrage "lokal").
 # Reihenfolge: grob nach Größe der Wikipedia.
 FALLBACK_LANGS: tuple[str, ...] = ("fr", "it", "es", "pl", "nl", "pt", "sv", "cs", "hu", "fi", "ro", "el",
-                                   "da", "bg", "sk", "hr", "lt", "sl", "et", "lv", "lb", "mt")
+                                   "da", "bg", "sk", "hr", "lt", "sl", "et", "lv", "lb", "mt", "uk")
 
 MONTHS: dict[str, tuple[str, ...]] = {
     "de": ("Januar", "Februar", "März", "April", "Mai", "Juni",
@@ -123,8 +123,9 @@ TEXTS: dict[str, tuple[str, str]] = {
     "Tschechien": ("Czechia", "Çekya"),
     "Ungarn": ("Hungary", "Macaristan"),
     "Zypern": ("Cyprus", "Kıbrıs"),
-    "der EU oder der Türkei": ("the EU or Turkey", "AB veya Türkiye"),
-    "der EU und der Türkei": ("the EU and Turkey", "AB ve Türkiye"),
+    "der Ukraine": ("Ukraine", "Ukrayna"),
+    "der EU, der Türkei oder der Ukraine": ("the EU, Turkey or Ukraine", "AB, Türkiye veya Ukrayna"),
+    "der EU, der Türkei und der Ukraine": ("the EU, Turkey and Ukraine", "AB, Türkiye ve Ukrayna"),
     "und": ("and", "ve"),
     "oder": ("or", "veya"),
     # --- Datumsangaben
