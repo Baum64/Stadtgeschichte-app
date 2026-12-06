@@ -5,10 +5,15 @@ import pytest
 from stadtgeschichte.felder import FIELDS, OCCUPATION_ROOTS, TYPE_ROOTS, assign_field, parse_fields
 from stadtgeschichte.i18n import use_lang
 from stadtgeschichte.timeline import vis_groups, vis_items
+from stadtgeschichte.http import CachedClient, FileCache
 from stadtgeschichte.wikidata import (
-    QLEVER,
+    ATHLETE_ROOT,
+    SPORT_ROOT,
     SparqlResult,
+    athlete_qids,
     build_timeline,
+    class_roots,
+    fetch_athletes,
     fetch_fields,
     field_candidates,
 )
@@ -59,22 +64,56 @@ def test_parse_fields_combines_tags_per_occupation():
 
 
 class FakeClient:
-    def __init__(self):
-        self.calls = []
+    """Antwortet auf item_klassen.rq und klassen_wurzeln.rq aus kleinen Tabellen."""
+
+    def __init__(self, classes, supers, cache=None):
+        self.classes, self.supers, self.calls = classes, supers, []
+        self.http = CachedClient("Test/1", cache=cache) if cache else None
 
     def sparql(self, query, prefer=""):
-        self.calls.append((query, prefer))
-        return SparqlResult([], "fake")
+        self.calls.append(query)
+        uri = lambda q: {"value": ENTITY + q}
+        if "?item ?prop ?x" in query:
+            rows = [{"item": uri(i), "prop": {"value": p}, "x": uri(x)}
+                    for i, p, x in self.classes if f"wd:{i} " in query + " "]
+        else:
+            rows = [{"x": uri(x), "root": uri(r)} for x, rs in self.supers.items() for r in rs
+                    if f"wd:{x} " in query + " "]
+        return SparqlResult(rows, "fake")
 
 
-def test_fields_query():
-    client = FakeClient()
+# Q900: Theologe (Beruf, unter Geistlicher Q2259532); Q16970: Kirchengebäude (Typ, selbst Wurzel)
+CLASSES = [("Q1", "P106", "Q900"), ("Q1", "P31", "Q5"), ("Q2", "P31", "Q16970"), ("Q3", "P106", "Q16970")]
+SUPERS = {"Q900": ["Q2259532"], "Q16970": ["Q16970"], "Q5": []}
+
+
+def test_fields_from_direct_classes_and_their_roots():
+    client = FakeClient(CLASSES, SUPERS)
     assert fetch_fields([], client).rows == [] and not client.calls
-    fetch_fields(["Q1", "kein } qid"], client)
-    query, prefer = client.calls[0]
-    assert "VALUES ?item { wd:Q1 }" in query and '(wd:Q901 "wissenschaft")' in query
-    assert "{values}" not in query and "{berufe}" not in query and "{typen}" not in query
-    assert prefer == QLEVER
+    res = fetch_fields(["Q1", "Q2", "Q3", "kein } qid"], client)
+    assert "VALUES ?item { wd:Q1 wd:Q2 wd:Q3 }" in client.calls[0] and "wdt:P279" not in client.calls[0]
+    assert "?x wdt:P279* ?root" in client.calls[1] and "wd:Q2259532" in client.calls[1]
+    # Q3 hat "Kirchengebäude" als Beruf: Typ-Wurzeln zählen nur für P31
+    assert parse_fields(res.rows) == {"Q1": ("religion", ("religion",)), "Q2": ("religion", ("religion",))}
+
+
+def test_class_roots_are_cached_per_class(tmp_path):
+    cache = FileCache(tmp_path / "c.sqlite")
+    first = FakeClient(CLASSES, SUPERS, cache)
+    assert class_roots(["Q900", "Q16970"], first) == {"Q900": {"Q2259532"}, "Q16970": {"Q16970"}}
+    assert len(first.calls) == 1
+    later = FakeClient(CLASSES, SUPERS, FileCache(tmp_path / "c.sqlite"))  # z. B. nach Neustart
+    assert class_roots(["Q16970", "Q5"], later) == {"Q16970": {"Q16970"}, "Q5": set()}
+    assert len(later.calls) == 1 and "VALUES ?x { wd:Q5 }" in later.calls[0]  # nur die unbekannte Klasse
+
+
+def test_athletes_from_occupation_roots():
+    classes = [("Q1", "P106", "Q10"), ("Q1", "P106", "Q11"), ("Q2", "P106", "Q12")]
+    supers = {"Q10": [ATHLETE_ROOT, SPORT_ROOT], "Q11": [SPORT_ROOT], "Q12": ["Q82955"]}
+    res = fetch_athletes(["Q1", "Q2"], FakeClient(classes, supers))
+    assert {(r["item"]["value"][-2:], r["occ"]["value"][-3:], r["athlet"]["value"], r["sport"]["value"])
+            for r in res.rows} == {("Q1", "Q10", "true", "true"), ("Q1", "Q11", "false", "true")}
+    assert athlete_qids(res.rows) == {"Q1"}
 
 
 def test_entries_get_fields_and_colors():

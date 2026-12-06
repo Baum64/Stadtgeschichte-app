@@ -1,0 +1,8 @@
+# Direkte Klassen der Items aus {values}: Berufe (P106) und Typen (P31), ohne Pfade.
+# Die Oberklassen (P279*) holt klassen_wurzeln.rq je Klasse, gecacht (siehe wikidata.class_roots).
+SELECT ?item ?prop ?x WHERE {
+  VALUES ?item { {values} }
+  { ?item wdt:P106 ?x . BIND("P106" AS ?prop) }
+  UNION
+  { ?item wdt:P31 ?x . BIND("P31" AS ?prop) }
+}

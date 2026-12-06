@@ -612,13 +612,98 @@ def person_candidates(results: dict[str, SparqlResult]) -> list[str]:
     })
 
 
+# --------------------------------------------------------------------------------------
+# Klassen: Oberklassen (P279*) je Klasse statt je Item, gecacht
+# --------------------------------------------------------------------------------------
+# Früher prüften felder.rq und sportler.rq für jedes Item den Pfad P279* zu ~60 Wurzelklassen
+# in einer Abfrage. Das brauchte bis 43 s und scheiterte oft auf beiden Endpunkten
+# (06.12.2026). Jetzt zwei billige Schritte: Item -> direkte Klassen (item_klassen.rq), Klasse ->
+# Wurzelklassen (klassen_wurzeln.rq, aufwärts von der gebundenen Klasse). Das Ergebnis je
+# Klasse bleibt 30 Tage im Datei-Cache; eine weitere Stadt fragt nur unbekannte Klassen ab.
+
+ATHLETE_ROOT = "Q2066131"  # Sportler
+SPORT_ROOT = "Q50995749"  # Sportperson (auch Trainer, Funktionäre)
+CLASS_ROOTS: tuple[str, ...] = tuple(sorted(set(OCCUPATION_ROOTS) | set(TYPE_ROOTS) | {ATHLETE_ROOT, SPORT_ROOT},
+                                            key=lambda q: int(q[1:])))
+CLASS_TTL = 30 * 24 * 3600
+CLASS_BATCH = 200  # Klassen je Abfrage
+
+
+def _values(qids) -> str:
+    return " ".join(f"wd:{q}" for q in qids)
+
+
+def fetch_item_classes(qids: list[str], client: WikidataClient) -> tuple[SparqlResult, list[tuple[str, str, str]]]:
+    """Direkte Klassen der Items: (Rohergebnis, [(item, "P106"/"P31", Klasse)])."""
+    res = client.sparql(load_query("item_klassen", values=_values(qids)))
+    triples = []
+    for row in res.rows:
+        item, x, prop = _qid(_v(row, "item")), _qid(_v(row, "x")), _v(row, "prop")
+        if QID_RE.match(item) and QID_RE.match(x) and prop in ("P106", "P31"):
+            triples.append((item, prop, x))
+    return res, triples
+
+
+def class_roots(classes, client: WikidataClient) -> dict[str, frozenset[str]]:
+    """Je Klasse die Wurzelklassen aus ``CLASS_ROOTS``, die Oberklassen (oder sie selbst) sind.
+
+    Je Klasse 30 Tage im Datei-Cache (``client.http``, falls vorhanden). Der Schlüssel enthält
+    die Wurzelliste: Ändert sie sich in ``felder.py``, wird neu gefragt.
+    """
+    version = cache_key("klassen-wurzeln", CLASS_ROOTS)[:16]
+    http = getattr(client, "http", None)
+    out: dict[str, frozenset[str]] = {}
+    missing = []
+    for c in dict.fromkeys(classes):
+        hit = http.cached(cache_key("klasse", version, c)) if http else None
+        if hit is not None:
+            out[c] = frozenset(hit.data)
+        else:
+            missing.append(c)
+    for i in range(0, len(missing), CLASS_BATCH):
+        batch = missing[i:i + CLASS_BATCH]
+        res = client.sparql(load_query("klassen_wurzeln", values=_values(batch),
+                                       roots=", ".join(f"wd:{r}" for r in CLASS_ROOTS)))
+        found: dict[str, set[str]] = defaultdict(set)
+        for row in res.rows:
+            found[_qid(_v(row, "x"))].add(_qid(_v(row, "root")))
+        for c in batch:
+            out[c] = frozenset(found.get(c, ()))
+            if http:
+                http.store(cache_key("klasse", version, c), sorted(out[c]), CLASS_TTL)
+    return out
+
+
+def _uri(qid: str) -> dict:
+    return {"type": "uri", "value": ENTITY + qid}
+
+
 def fetch_athletes(qids: list[str], client: WikidataClient | None = None) -> SparqlResult:
-    """Berufe der Personen unter ``qids``, die (auch) Sportler sind."""
+    """Berufe der Personen unter ``qids``, die (auch) Sportler sind.
+
+    Zeilen wie früher aus sportler.rq: item, occ, athlet ("true"/"false": Unterklasse von
+    Sportler Q2066131), sport (Unterklasse von Sportperson Q50995749).
+    """
     qids = [q for q in qids if QID_RE.match(q)]
     if not qids:
         return SparqlResult(rows=[], endpoint="")
     client = client or WikidataClient()
-    return client.sparql(load_query("sportler", values=" ".join(f"wd:{q}" for q in qids)))
+    started = time.monotonic()
+    res, triples = fetch_item_classes(qids, client)
+    jobs: dict[str, list[str]] = defaultdict(list)
+    for item, prop, x in triples:
+        if prop == "P106" and x not in jobs[item]:
+            jobs[item].append(x)
+    roots = class_roots([x for occ in jobs.values() for x in occ], client)
+    rows = []
+    for item, occupations in jobs.items():
+        if not any(ATHLETE_ROOT in roots.get(x, ()) for x in occupations):
+            continue
+        for x in occupations:
+            rows.append({"item": _uri(item), "occ": _uri(x),
+                         "athlet": {"value": str(ATHLETE_ROOT in roots.get(x, ())).lower()},
+                         "sport": {"value": str(SPORT_ROOT in roots.get(x, ())).lower()}})
+    return SparqlResult(rows=rows, endpoint=res.endpoint, cache=res.cache, seconds=time.monotonic() - started)
 
 
 def athlete_qids(rows: list[dict]) -> set[str]:
@@ -653,19 +738,25 @@ def field_candidates(results: dict[str, SparqlResult]) -> list[str]:
 
 
 def fetch_fields(qids: list[str], client: WikidataClient | None = None) -> SparqlResult:
-    """Berufe und Typen der Items, die zu einem Fachgebiet gehören (siehe ``felder.py``)."""
+    """Berufe und Typen der Items, die zu einem Fachgebiet gehören (siehe ``felder.py``).
+
+    Zeilen wie früher aus felder.rq: item, x (Beruf bzw. Typ), tag (Merkmal der Wurzelklasse;
+    Berufe zählen nur mit ``OCCUPATION_ROOTS``, Typen nur mit ``TYPE_ROOTS``).
+    """
     qids = [q for q in qids if QID_RE.match(q)]
     if not qids:
         return SparqlResult(rows=[], endpoint="")
     client = client or WikidataClient()
-
-    def pairs(roots: dict[str, str]) -> str:
-        return " ".join(f'(wd:{q} "{tag}")' for q, tag in roots.items())
-
-    query = load_query("felder", values=" ".join(f"wd:{q}" for q in qids),
-                       berufe=pairs(OCCUPATION_ROOTS), typen=pairs(TYPE_ROOTS))
-    # wie die Bezirke zuerst an QLever: viele Items mal P279* über viele Wurzelklassen
-    return client.sparql(query, prefer=QLEVER)
+    started = time.monotonic()
+    res, triples = fetch_item_classes(qids, client)
+    roots = class_roots([x for _, _, x in triples], client)
+    rows = []
+    for item, prop, x in triples:
+        table = OCCUPATION_ROOTS if prop == "P106" else TYPE_ROOTS
+        for root in sorted(roots.get(x, ())):
+            if root in table:
+                rows.append({"item": _uri(item), "x": _uri(x), "tag": {"value": table[root]}})
+    return SparqlResult(rows=rows, endpoint=res.endpoint, cache=res.cache, seconds=time.monotonic() - started)
 
 
 MIN_SERIES_EDITIONS = 2
