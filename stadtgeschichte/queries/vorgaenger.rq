@@ -3,7 +3,7 @@
 # P156 "Nachfolger" am Vorgänger. Nur menschliche Siedlungen (P31/P279* Q486972), damit
 # Verwaltungseinheiten wie "Reichsgau Wien" oder "Vilâyet Konstantinopel" herausfallen.
 # Die App folgt der Kette mehrstufig (Istanbul -> Konstantinopel -> Byzantion).
-SELECT ?city ?pre ?preLabel ?preDescription ?inc ?incp ?dis ?disp ?dewiki ?enwiki ?trwiki WHERE {
+SELECT ?city ?pre ?preLabel ?preDescription ?inc ?incp ?dis ?disp ?dewiki ?enwiki ?trwiki ?frwiki ?itwiki ?dawiki WHERE {
   VALUES ?city { {values} }
   { ?city wdt:P1365|wdt:P155 ?pre . } UNION { ?pre wdt:P1366|wdt:P156 ?city . }
   FILTER(?pre != ?city)
@@ -16,12 +16,21 @@ SELECT ?city ?pre ?preLabel ?preDescription ?inc ?incp ?dis ?disp ?dewiki ?enwik
   OPTIONAL { ?pre rdfs:label ?l_mul . FILTER(LANG(?l_mul) = "mul") }
   OPTIONAL { ?pre rdfs:label ?l_en . FILTER(LANG(?l_en) = "en") }
   OPTIONAL { ?pre rdfs:label ?l_tr . FILTER(LANG(?l_tr) = "tr") }
+  OPTIONAL { ?pre rdfs:label ?l_fr . FILTER(LANG(?l_fr) = "fr") }
+  OPTIONAL { ?pre rdfs:label ?l_it . FILTER(LANG(?l_it) = "it") }
+  OPTIONAL { ?pre rdfs:label ?l_da . FILTER(LANG(?l_da) = "da") }
   OPTIONAL { ?pre schema:description ?d_de . FILTER(LANG(?d_de) = "de") }
   OPTIONAL { ?pre schema:description ?d_en . FILTER(LANG(?d_en) = "en") }
   OPTIONAL { ?pre schema:description ?d_tr . FILTER(LANG(?d_tr) = "tr") }
-  BIND(COALESCE(?l_de, ?l_mul, ?l_en, ?l_tr) AS ?preLabel)
-  BIND(COALESCE(?d_de, ?d_en, ?d_tr) AS ?preDescription)
+  OPTIONAL { ?pre schema:description ?d_fr . FILTER(LANG(?d_fr) = "fr") }
+  OPTIONAL { ?pre schema:description ?d_it . FILTER(LANG(?d_it) = "it") }
+  OPTIONAL { ?pre schema:description ?d_da . FILTER(LANG(?d_da) = "da") }
+  BIND(COALESCE(?l_de, ?l_mul, ?l_en, ?l_tr, ?l_fr, ?l_it, ?l_da) AS ?preLabel)
+  BIND(COALESCE(?d_de, ?d_en, ?d_tr, ?d_fr, ?d_it, ?d_da) AS ?preDescription)
   OPTIONAL { ?dewiki schema:about ?pre ; schema:isPartOf <https://de.wikipedia.org/> . }
   OPTIONAL { ?enwiki schema:about ?pre ; schema:isPartOf <https://en.wikipedia.org/> . }
   OPTIONAL { ?trwiki schema:about ?pre ; schema:isPartOf <https://tr.wikipedia.org/> . }
+  OPTIONAL { ?frwiki schema:about ?pre ; schema:isPartOf <https://fr.wikipedia.org/> . }
+  OPTIONAL { ?itwiki schema:about ?pre ; schema:isPartOf <https://it.wikipedia.org/> . }
+  OPTIONAL { ?dawiki schema:about ?pre ; schema:isPartOf <https://da.wikipedia.org/> . }
 }

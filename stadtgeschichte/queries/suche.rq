@@ -7,25 +7,40 @@ SELECT DISTINCT ?item ?itemLabel ?itemDescription ?country ?countryLabel ?admin 
   ?item p:P17 ?cs . ?cs ps:P17 ?country ; a wikibase:BestRank .
   VALUES ?country { {countries} }
   MINUS { ?cs pq:P582 ?countryEnd . }
-  ?item wdt:P31/wdt:P279* wd:Q486972 .
+  # Siedlung (Q486972); Gemeinden in Italien (Q747074) und Frankreich (Q484170) hängen in
+  # Wikidata nicht darunter (Bologna, viele französische Orte haben nur diese Klasse).
+  ?item wdt:P31/wdt:P279* ?siedlung .
+  FILTER(?siedlung IN (wd:Q486972, wd:Q747074, wd:Q484170))
   OPTIONAL {
     ?item p:P131 ?as . ?as ps:P131 ?admin ; a wikibase:BestRank .
     OPTIONAL { ?admin rdfs:label ?al_de . FILTER(LANG(?al_de) = "de") }
     OPTIONAL { ?admin rdfs:label ?al_en . FILTER(LANG(?al_en) = "en") }
     OPTIONAL { ?admin rdfs:label ?al_tr . FILTER(LANG(?al_tr) = "tr") }
+    OPTIONAL { ?admin rdfs:label ?al_fr . FILTER(LANG(?al_fr) = "fr") }
+    OPTIONAL { ?admin rdfs:label ?al_it . FILTER(LANG(?al_it) = "it") }
+    OPTIONAL { ?admin rdfs:label ?al_da . FILTER(LANG(?al_da) = "da") }
   }
   OPTIONAL { ?country rdfs:label ?cl_de . FILTER(LANG(?cl_de) = "de") }
   OPTIONAL { ?country rdfs:label ?cl_en . FILTER(LANG(?cl_en) = "en") }
   OPTIONAL { ?country rdfs:label ?cl_tr . FILTER(LANG(?cl_tr) = "tr") }
+  OPTIONAL { ?country rdfs:label ?cl_fr . FILTER(LANG(?cl_fr) = "fr") }
+  OPTIONAL { ?country rdfs:label ?cl_it . FILTER(LANG(?cl_it) = "it") }
+  OPTIONAL { ?country rdfs:label ?cl_da . FILTER(LANG(?cl_da) = "da") }
   OPTIONAL { ?item rdfs:label ?l_de . FILTER(LANG(?l_de) = "de") }
   OPTIONAL { ?item rdfs:label ?l_mul . FILTER(LANG(?l_mul) = "mul") }
   OPTIONAL { ?item rdfs:label ?l_en . FILTER(LANG(?l_en) = "en") }
   OPTIONAL { ?item rdfs:label ?l_tr . FILTER(LANG(?l_tr) = "tr") }
+  OPTIONAL { ?item rdfs:label ?l_fr . FILTER(LANG(?l_fr) = "fr") }
+  OPTIONAL { ?item rdfs:label ?l_it . FILTER(LANG(?l_it) = "it") }
+  OPTIONAL { ?item rdfs:label ?l_da . FILTER(LANG(?l_da) = "da") }
   OPTIONAL { ?item schema:description ?d_de . FILTER(LANG(?d_de) = "de") }
   OPTIONAL { ?item schema:description ?d_en . FILTER(LANG(?d_en) = "en") }
   OPTIONAL { ?item schema:description ?d_tr . FILTER(LANG(?d_tr) = "tr") }
-  BIND(COALESCE(?l_de, ?l_mul, ?l_en, ?l_tr) AS ?itemLabel)
-  BIND(COALESCE(?d_de, ?d_en, ?d_tr) AS ?itemDescription)
-  BIND(COALESCE(?al_de, ?al_en, ?al_tr, "") AS ?adminLabel)
-  BIND(COALESCE(?cl_de, ?cl_en, ?cl_tr, "") AS ?countryLabel)
+  OPTIONAL { ?item schema:description ?d_fr . FILTER(LANG(?d_fr) = "fr") }
+  OPTIONAL { ?item schema:description ?d_it . FILTER(LANG(?d_it) = "it") }
+  OPTIONAL { ?item schema:description ?d_da . FILTER(LANG(?d_da) = "da") }
+  BIND(COALESCE(?l_de, ?l_mul, ?l_en, ?l_tr, ?l_fr, ?l_it, ?l_da) AS ?itemLabel)
+  BIND(COALESCE(?d_de, ?d_en, ?d_tr, ?d_fr, ?d_it, ?d_da) AS ?itemDescription)
+  BIND(COALESCE(?al_de, ?al_en, ?al_tr, ?al_fr, ?al_it, ?al_da, "") AS ?adminLabel)
+  BIND(COALESCE(?cl_de, ?cl_en, ?cl_tr, ?cl_fr, ?cl_it, ?cl_da, "") AS ?countryLabel)
 }

@@ -1,14 +1,20 @@
 # Mögliche Serien ({values}: P31-Typen und P179/P3450-Ziele von Sportereignissen):
 # Label und Wikipedia-Artikel. Die App nimmt das Item, dessen Name dem aus den Ausgaben
 # abgeleiteten Seriennamen entspricht (z. B. "Braunschweig Women's Open").
-SELECT ?series ?seriesLabel ?dewiki ?enwiki ?trwiki WHERE {
+SELECT ?series ?seriesLabel ?dewiki ?enwiki ?trwiki ?frwiki ?itwiki ?dawiki WHERE {
   VALUES ?series { {values} }
   OPTIONAL { ?series rdfs:label ?l_de . FILTER(LANG(?l_de) = "de") }
   OPTIONAL { ?series rdfs:label ?l_mul . FILTER(LANG(?l_mul) = "mul") }
   OPTIONAL { ?series rdfs:label ?l_en . FILTER(LANG(?l_en) = "en") }
   OPTIONAL { ?series rdfs:label ?l_tr . FILTER(LANG(?l_tr) = "tr") }
-  BIND(COALESCE(?l_de, ?l_mul, ?l_en, ?l_tr) AS ?seriesLabel)
+  OPTIONAL { ?series rdfs:label ?l_fr . FILTER(LANG(?l_fr) = "fr") }
+  OPTIONAL { ?series rdfs:label ?l_it . FILTER(LANG(?l_it) = "it") }
+  OPTIONAL { ?series rdfs:label ?l_da . FILTER(LANG(?l_da) = "da") }
+  BIND(COALESCE(?l_de, ?l_mul, ?l_en, ?l_tr, ?l_fr, ?l_it, ?l_da) AS ?seriesLabel)
   OPTIONAL { ?dewiki schema:about ?series ; schema:isPartOf <https://de.wikipedia.org/> . }
   OPTIONAL { ?enwiki schema:about ?series ; schema:isPartOf <https://en.wikipedia.org/> . }
   OPTIONAL { ?trwiki schema:about ?series ; schema:isPartOf <https://tr.wikipedia.org/> . }
+  OPTIONAL { ?frwiki schema:about ?series ; schema:isPartOf <https://fr.wikipedia.org/> . }
+  OPTIONAL { ?itwiki schema:about ?series ; schema:isPartOf <https://it.wikipedia.org/> . }
+  OPTIONAL { ?dawiki schema:about ?series ; schema:isPartOf <https://da.wikipedia.org/> . }
 }

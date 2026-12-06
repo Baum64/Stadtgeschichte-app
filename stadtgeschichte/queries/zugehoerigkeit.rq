@@ -3,7 +3,7 @@
 #   P1376 (ist Hauptstadt von) und umgekehrt P36 (Hauptstadt) anderer Items = Stadt.
 # Der Rang-Filter steht in jedem Zweig direkt hinter dem Statement: außerhalb der UNION
 # wertet Blazegraph (WDQS) ihn sonst ungebunden aus -> 504-Timeout.
-SELECT ?stmt ?prop ?item ?itemLabel ?itemDescription ?start ?startp ?end ?endp ?dewiki ?enwiki ?trwiki WHERE {
+SELECT ?stmt ?prop ?item ?itemLabel ?itemDescription ?start ?startp ?end ?endp ?dewiki ?enwiki ?trwiki ?frwiki ?itwiki ?dawiki WHERE {
   {
     wd:{qid} p:P131 ?stmt . ?stmt ps:P131 ?item ; wikibase:rank ?rank . BIND("P131" AS ?prop)
     FILTER(?rank != wikibase:DeprecatedRank)
@@ -23,12 +23,21 @@ SELECT ?stmt ?prop ?item ?itemLabel ?itemDescription ?start ?startp ?end ?endp ?
   OPTIONAL { ?item rdfs:label ?l_mul . FILTER(LANG(?l_mul) = "mul") }
   OPTIONAL { ?item rdfs:label ?l_en . FILTER(LANG(?l_en) = "en") }
   OPTIONAL { ?item rdfs:label ?l_tr . FILTER(LANG(?l_tr) = "tr") }
+  OPTIONAL { ?item rdfs:label ?l_fr . FILTER(LANG(?l_fr) = "fr") }
+  OPTIONAL { ?item rdfs:label ?l_it . FILTER(LANG(?l_it) = "it") }
+  OPTIONAL { ?item rdfs:label ?l_da . FILTER(LANG(?l_da) = "da") }
   OPTIONAL { ?item schema:description ?d_de . FILTER(LANG(?d_de) = "de") }
   OPTIONAL { ?item schema:description ?d_en . FILTER(LANG(?d_en) = "en") }
   OPTIONAL { ?item schema:description ?d_tr . FILTER(LANG(?d_tr) = "tr") }
-  BIND(COALESCE(?l_de, ?l_mul, ?l_en, ?l_tr) AS ?itemLabel)
-  BIND(COALESCE(?d_de, ?d_en, ?d_tr) AS ?itemDescription)
+  OPTIONAL { ?item schema:description ?d_fr . FILTER(LANG(?d_fr) = "fr") }
+  OPTIONAL { ?item schema:description ?d_it . FILTER(LANG(?d_it) = "it") }
+  OPTIONAL { ?item schema:description ?d_da . FILTER(LANG(?d_da) = "da") }
+  BIND(COALESCE(?l_de, ?l_mul, ?l_en, ?l_tr, ?l_fr, ?l_it, ?l_da) AS ?itemLabel)
+  BIND(COALESCE(?d_de, ?d_en, ?d_tr, ?d_fr, ?d_it, ?d_da) AS ?itemDescription)
   OPTIONAL { ?dewiki schema:about ?item ; schema:isPartOf <https://de.wikipedia.org/> . }
   OPTIONAL { ?enwiki schema:about ?item ; schema:isPartOf <https://en.wikipedia.org/> . }
   OPTIONAL { ?trwiki schema:about ?item ; schema:isPartOf <https://tr.wikipedia.org/> . }
+  OPTIONAL { ?frwiki schema:about ?item ; schema:isPartOf <https://fr.wikipedia.org/> . }
+  OPTIONAL { ?itwiki schema:about ?item ; schema:isPartOf <https://it.wikipedia.org/> . }
+  OPTIONAL { ?dawiki schema:about ?item ; schema:isPartOf <https://da.wikipedia.org/> . }
 }

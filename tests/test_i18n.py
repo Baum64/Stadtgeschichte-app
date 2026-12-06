@@ -93,10 +93,11 @@ def test_helpers_and_default_language():
     assert format_int(52000) == "52.000"
     with use_lang("en"):
         assert format_int(52000) == "52,000"
-        assert countries_phrase() == "Germany, Austria or Turkey"
+        assert countries_phrase() == "Germany, Austria, Denmark, France, Italy or Turkey"
         assert wiki_url("de", "en", "Q1", "tr") == "en"
     with use_lang("tr"):
-        assert countries_phrase(conj="und") == "Almanya, Avusturya ve Türkiye"
+        assert countries_phrase(["Q183", "Q40", "Q43"], conj="und") == "Almanya, Avusturya ve Türkiye"
+        assert countries_phrase(["Q142", "Q38", "Q35"]) == "Fransa, İtalya veya Danimarka"
         assert wiki_url("de", "en", "Q1", "tr") == "tr"
         assert wiki_url("de", "", "Q1", "") == "de"
         assert capitalize("ikamet yeri") == "İkamet yeri"
@@ -105,9 +106,9 @@ def test_helpers_and_default_language():
 
 
 @pytest.mark.parametrize("lang, labels, types", [
-    ("de", "?l_de, ?l_mul, ?l_en, ?l_tr", "?tl_de, ?tl_en, ?tl_tr"),
-    ("en", "?l_en, ?l_mul, ?l_de, ?l_tr", "?tl_en, ?tl_de, ?tl_tr"),
-    ("tr", "?l_tr, ?l_mul, ?l_en, ?l_de", "?tl_tr, ?tl_en, ?tl_de"),
+    ("de", "?l_de, ?l_mul, ?l_en, ?l_tr, ?l_fr, ?l_it, ?l_da", "?tl_de, ?tl_en, ?tl_tr, ?tl_fr, ?tl_it, ?tl_da"),
+    ("en", "?l_en, ?l_mul, ?l_de, ?l_tr, ?l_fr, ?l_it, ?l_da", "?tl_en, ?tl_de, ?tl_tr, ?tl_fr, ?tl_it, ?tl_da"),
+    ("tr", "?l_tr, ?l_mul, ?l_en, ?l_de, ?l_fr, ?l_it, ?l_da", "?tl_tr, ?tl_en, ?tl_de, ?tl_fr, ?tl_it, ?tl_da"),
 ])
 def test_query_label_order(lang, labels, types):
     with use_lang(lang):

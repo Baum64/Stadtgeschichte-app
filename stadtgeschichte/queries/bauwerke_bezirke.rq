@@ -3,7 +3,7 @@
 # Wikipedia-Sprachversionen. Eigene Abfrage, damit die Bezirke den Einträgen mit
 # P131 = Stadt keine Plätze wegnehmen.
 SELECT ?item ?itemLabel ?itemDescription ?type ?typeLabel
-       ?p571 ?p571p ?p576 ?p576p ?dewiki ?enwiki ?trwiki ?europeana ?ddbPerson ?ddbOrg WHERE {
+       ?p571 ?p571p ?p576 ?p576p ?dewiki ?enwiki ?trwiki ?frwiki ?itwiki ?dawiki ?europeana ?ddbPerson ?ddbOrg WHERE {
   {
     SELECT DISTINCT ?item ?sitelinks WHERE {
       VALUES ?district { {values} }
@@ -20,17 +20,26 @@ SELECT ?item ?itemLabel ?itemDescription ?type ?typeLabel
   OPTIONAL { ?item wdt:P31 ?type .
              OPTIONAL { ?type rdfs:label ?tl_de . FILTER(LANG(?tl_de) = "de") }
              OPTIONAL { ?type rdfs:label ?tl_en . FILTER(LANG(?tl_en) = "en") }
-             OPTIONAL { ?type rdfs:label ?tl_tr . FILTER(LANG(?tl_tr) = "tr") } }
-  BIND(COALESCE(?tl_de, ?tl_en, ?tl_tr) AS ?typeLabel)
+             OPTIONAL { ?type rdfs:label ?tl_tr . FILTER(LANG(?tl_tr) = "tr") }
+             OPTIONAL { ?type rdfs:label ?tl_fr . FILTER(LANG(?tl_fr) = "fr") }
+             OPTIONAL { ?type rdfs:label ?tl_it . FILTER(LANG(?tl_it) = "it") }
+             OPTIONAL { ?type rdfs:label ?tl_da . FILTER(LANG(?tl_da) = "da") } }
+  BIND(COALESCE(?tl_de, ?tl_en, ?tl_tr, ?tl_fr, ?tl_it, ?tl_da) AS ?typeLabel)
   OPTIONAL { ?item rdfs:label ?l_de . FILTER(LANG(?l_de) = "de") }
   OPTIONAL { ?item rdfs:label ?l_mul . FILTER(LANG(?l_mul) = "mul") }
   OPTIONAL { ?item rdfs:label ?l_en . FILTER(LANG(?l_en) = "en") }
   OPTIONAL { ?item rdfs:label ?l_tr . FILTER(LANG(?l_tr) = "tr") }
+  OPTIONAL { ?item rdfs:label ?l_fr . FILTER(LANG(?l_fr) = "fr") }
+  OPTIONAL { ?item rdfs:label ?l_it . FILTER(LANG(?l_it) = "it") }
+  OPTIONAL { ?item rdfs:label ?l_da . FILTER(LANG(?l_da) = "da") }
   OPTIONAL { ?item schema:description ?d_de . FILTER(LANG(?d_de) = "de") }
   OPTIONAL { ?item schema:description ?d_en . FILTER(LANG(?d_en) = "en") }
   OPTIONAL { ?item schema:description ?d_tr . FILTER(LANG(?d_tr) = "tr") }
-  BIND(COALESCE(?l_de, ?l_mul, ?l_en, ?l_tr) AS ?itemLabel)
-  BIND(COALESCE(?d_de, ?d_en, ?d_tr) AS ?itemDescription)
+  OPTIONAL { ?item schema:description ?d_fr . FILTER(LANG(?d_fr) = "fr") }
+  OPTIONAL { ?item schema:description ?d_it . FILTER(LANG(?d_it) = "it") }
+  OPTIONAL { ?item schema:description ?d_da . FILTER(LANG(?d_da) = "da") }
+  BIND(COALESCE(?l_de, ?l_mul, ?l_en, ?l_tr, ?l_fr, ?l_it, ?l_da) AS ?itemLabel)
+  BIND(COALESCE(?d_de, ?d_en, ?d_tr, ?d_fr, ?d_it, ?d_da) AS ?itemDescription)
   # Archiv-IDs: Europeana-Entität (P7704), DDB-Person (P13049), DDB-Institution (P13081)
   OPTIONAL { ?item wdt:P7704 ?europeana . }
   OPTIONAL { ?item wdt:P13049 ?ddbPerson . }
@@ -38,4 +47,7 @@ SELECT ?item ?itemLabel ?itemDescription ?type ?typeLabel
   OPTIONAL { ?dewiki schema:about ?item ; schema:isPartOf <https://de.wikipedia.org/> . }
   OPTIONAL { ?enwiki schema:about ?item ; schema:isPartOf <https://en.wikipedia.org/> . }
   OPTIONAL { ?trwiki schema:about ?item ; schema:isPartOf <https://tr.wikipedia.org/> . }
+  OPTIONAL { ?frwiki schema:about ?item ; schema:isPartOf <https://fr.wikipedia.org/> . }
+  OPTIONAL { ?itwiki schema:about ?item ; schema:isPartOf <https://it.wikipedia.org/> . }
+  OPTIONAL { ?dawiki schema:about ?item ; schema:isPartOf <https://da.wikipedia.org/> . }
 }

@@ -21,6 +21,9 @@ LANGUAGE_ORDER: dict[str, tuple[str, ...]] = {
     "en": ("en", "de", "tr"),
     "tr": ("tr", "en", "de"),
 }
+# Weitere Landessprachen (Frankreich, Italien, Dänemark): nur als Rückfall für Labels,
+# Beschreibungen und Wikipedia-Artikel, nach den Oberflächensprachen.
+FALLBACK_LANGS: tuple[str, ...] = ("fr", "it", "da")
 
 MONTHS: dict[str, tuple[str, ...]] = {
     "de": ("Januar", "Februar", "März", "April", "Mai", "Juni",
@@ -93,6 +96,9 @@ TEXTS: dict[str, tuple[str, str]] = {
     "Deutschland": ("Germany", "Almanya"),
     "Österreich": ("Austria", "Avusturya"),
     "der Türkei": ("Turkey", "Türkiye"),
+    "Dänemark": ("Denmark", "Danimarka"),
+    "Frankreich": ("France", "Fransa"),
+    "Italien": ("Italy", "İtalya"),
     "und": ("and", "ve"),
     "oder": ("or", "veya"),
     # --- Datumsangaben

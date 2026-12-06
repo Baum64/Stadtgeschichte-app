@@ -23,7 +23,7 @@ import requests
 from . import __version__
 from .http import TTL_WIKIDATA, Blocked, CachedClient, FileCache, SourceError, cache_key
 from .felder import FIELD_GROUPS, OCCUPATION_ROOTS, TYPE_ROOTS, parse_fields
-from .i18n import LANGUAGE_ORDER, capitalize, get_lang, tr
+from .i18n import FALLBACK_LANGS, LANGUAGE_ORDER, capitalize, get_lang, tr
 from .timeline import (
     CategoryStats,
     CityInfo,
@@ -48,15 +48,18 @@ ENTITY = "http://www.wikidata.org/entity/"
 PLACEHOLDER_CONTACT = "https://example.org/stadtgeschichte-kontakt"
 
 # Erlaubte Länder (P17, bester Rang, ohne Enddatum) mit Namen für die Oberfläche.
-# Mit Artikel, wo das Deutsche ihn verlangt ("in der Türkei").
-COUNTRIES: dict[str, str] = {"Q183": "Deutschland", "Q40": "Österreich", "Q43": "der Türkei"}
+# Mit Artikel, wo das Deutsche ihn verlangt ("in der Türkei"). Reihenfolge = Anzeige.
+COUNTRIES: dict[str, str] = {"Q183": "Deutschland", "Q40": "Österreich", "Q35": "Dänemark",
+                             "Q142": "Frankreich", "Q38": "Italien", "Q43": "der Türkei"}
+# Wikipedia-Sprachversionen, die die Abfragen holen (Spalten ?dewiki, ?enwiki, …)
+WIKI_LANGS: tuple[str, ...] = ("de", "en", "tr", *FALLBACK_LANGS)
 # Die Deutsche Digitale Bibliothek lohnt als Suche nur für diese Länder; direkte DDB-Einträge
 # (P13049/P13081) werden immer gezeigt.
 DDB_COUNTRIES = {"Q183", "Q40"}
 
 
 def countries_phrase(countries=None, conj: str = "oder") -> str:
-    """"Deutschland, Österreich oder der Türkei" für Texte wie "… in {phrase}"."""
+    """"Deutschland, Österreich, … oder der Türkei" für Texte wie "… in {phrase}"."""
     names = [tr(COUNTRIES.get(q, q)) for q in (countries or COUNTRIES)]
     return names[0] if len(names) == 1 else ", ".join(names[:-1]) + f" {tr(conj)} " + names[-1]
 QID_RE = re.compile(r"^[Qq][1-9]\d*$")
@@ -269,20 +272,20 @@ class WikidataClient:
 
 
 _COALESCE_RE = re.compile(r"COALESCE\(([^()]*)\)")
-_LANG_VAR_RE = re.compile(r"\?\w+_(de|mul|en|tr)")
+_LANG_VAR_RE = re.compile(r"\?\w+_(de|mul|en|tr|fr|it|da)")
 
 
 def localize_query(text: str) -> str:
     """Ordnet in ``COALESCE(?l_de, ?l_mul, …)`` die Sprachen nach der aktuellen Sprache.
 
     Die Abfragen sind für Deutsch geschrieben. Sonst steht die gewählte Sprache vorn,
-    gefolgt von "mul" (sprachübergreifender Name) und den übrigen. Andere Argumente
-    (z. B. ``""``) bleiben am Ende.
+    gefolgt von "mul" (sprachübergreifender Name) und den übrigen, zuletzt die weiteren
+    Landessprachen (``FALLBACK_LANGS``). Andere Argumente (z. B. ``""``) bleiben am Ende.
     """
     if get_lang() == "de":
         return text
     first, *rest = LANGUAGE_ORDER[get_lang()]
-    order = (first, "mul", *rest)
+    order = (first, "mul", *rest, *FALLBACK_LANGS)
 
     def reorder(match: re.Match) -> str:
         args = [a.strip() for a in match.group(1).split(",")]
@@ -363,15 +366,27 @@ def _latest(values) -> DateValue | None:
     return max(values, key=lambda d: (d.year, d.precision)) if values else None
 
 
-def pick_article(dewiki: str, enwiki: str, trwiki: str = "") -> str:
-    """Wikipedia-Artikel in der aktuellen Sprache, sonst in der nächsten vorhandenen, sonst ""."""
-    urls = {"de": dewiki, "en": enwiki, "tr": trwiki}
-    return next((urls[lang] for lang in LANGUAGE_ORDER[get_lang()] if urls[lang]), "")
+def pick_article(dewiki: str, enwiki: str, trwiki: str = "", **others: str) -> str:
+    """Wikipedia-Artikel in der aktuellen Sprache, sonst in der nächsten vorhandenen, sonst "".
+
+    ``others``: weitere Sprachversionen als ``frwiki=…`` usw., nach den Oberflächensprachen.
+    """
+    urls = {"de": dewiki, "en": enwiki, "tr": trwiki, **{k.removesuffix("wiki"): v for k, v in others.items()}}
+    return next((urls[lang] for lang in (*LANGUAGE_ORDER[get_lang()], *FALLBACK_LANGS) if urls.get(lang)), "")
 
 
-def wiki_url(dewiki: str, enwiki: str, qid: str, trwiki: str = "") -> str:
-    """Wikipedia-Artikel (Deutsch: de, en, tr), sonst die Wikidata-Seite."""
-    return pick_article(dewiki, enwiki, trwiki) or f"https://www.wikidata.org/wiki/{qid}"
+def wiki_url(dewiki: str, enwiki: str, qid: str, trwiki: str = "", **others: str) -> str:
+    """Wikipedia-Artikel (Deutsch: de, en, tr, fr, it, da), sonst die Wikidata-Seite."""
+    return pick_article(dewiki, enwiki, trwiki, **others) or f"https://www.wikidata.org/wiki/{qid}"
+
+
+def _all_wikis(wikis: dict[str, str]) -> dict[str, str]:
+    return {f"{lang}wiki": wikis.get(f"{lang}wiki", "") for lang in WIKI_LANGS}
+
+
+def _wikis(row: dict) -> dict[str, str]:
+    """Alle Wikipedia-Spalten einer Zeile als ``{"dewiki": url, …}`` (fehlende leer)."""
+    return {f"{lang}wiki": _v(row, f"{lang}wiki") for lang in WIKI_LANGS}
 
 
 EUROPEANA_ENTITY = "https://data.europeana.eu/"  # Formatter-URL von P7704
@@ -421,9 +436,7 @@ class _Item:
     qid: str
     label: str = ""
     description: str = ""
-    dewiki: str = ""
-    enwiki: str = ""
-    trwiki: str = ""
+    wikis: dict[str, str] = field(default_factory=dict)  # {"dewiki": url, …}
     types: list[str] = field(default_factory=list)
     dates: dict[str, set] = field(default_factory=lambda: defaultdict(set))
     extra: dict[str, str] = field(default_factory=dict)
@@ -432,9 +445,9 @@ class _Item:
                 desc_key: str = "itemDescription") -> None:
         self.label = self.label or _v(row, label_key)
         self.description = self.description or _v(row, desc_key)
-        self.dewiki = self.dewiki or _v(row, "dewiki")
-        self.enwiki = self.enwiki or _v(row, "enwiki")
-        self.trwiki = self.trwiki or _v(row, "trwiki")
+        for col, url in _wikis(row).items():
+            if url and not self.wikis.get(col):
+                self.wikis[col] = url
         t = _v(row, "typeLabel")
         if t and t not in self.types:
             self.types.append(t)
@@ -457,10 +470,10 @@ class _Item:
             qid=self.qid,
             label=self.label or self.qid,
             description=self.description,
-            wiki_url=wiki_url(self.dewiki, self.enwiki, self.qid, self.trwiki),
+            wiki_url=wiki_url(qid=self.qid, **_all_wikis(self.wikis)),
             wikidata_url=f"https://www.wikidata.org/wiki/{self.qid}",
             type_label=", ".join(self.types[:3]),
-            has_wikipedia=bool(self.dewiki or self.enwiki or self.trwiki),
+            has_wikipedia=any(self.wikis.values()),
         )
 
 
@@ -513,7 +526,7 @@ def parse_stammdaten(rows: list[dict], qid: str) -> tuple[CityInfo, list[Entry],
         if f == "self":
             city.label = _v(row, "valueLabel") or qid
             city.description = _v(row, "valueDescription")
-            city.wiki_url = pick_article(_v(row, "dewiki"), _v(row, "enwiki"), _v(row, "trwiki"))
+            city.wiki_url = pick_article(**_wikis(row))
             for col in ("europeana", "ddbPerson", "ddbOrg"):
                 if _v(row, col):
                     self_ids.setdefault(col, _v(row, col))
@@ -852,11 +865,10 @@ def _series_info(rows: list[dict]) -> dict[str, dict]:
         label = _v(row, "seriesLabel")
         if not label:
             continue
-        info = out.setdefault(_norm(label), {"qid": _qid(_v(row, "series")), "label": label,
-                                              "dewiki": "", "enwiki": "", "trwiki": ""})
-        info["dewiki"] = info["dewiki"] or _v(row, "dewiki")
-        info["enwiki"] = info["enwiki"] or _v(row, "enwiki")
-        info["trwiki"] = info["trwiki"] or _v(row, "trwiki")
+        info = out.setdefault(_norm(label), {"qid": _qid(_v(row, "series")), "label": label, "wikis": {}})
+        for col, url in _wikis(row).items():
+            if url and not info["wikis"].get(col):
+                info["wikis"][col] = url
     return out
 
 
@@ -867,8 +879,8 @@ def _series_entry(members: list[tuple[_Item, Entry]], info: dict | None, group: 
     label = info["label"] if info else series_stem(members[0][0].label)
     if info:
         qid = info["qid"]
-        url = wiki_url(info["dewiki"], info["enwiki"], qid, info["trwiki"])
-        has_wp = bool(info["dewiki"] or info["enwiki"] or info["trwiki"])
+        url = wiki_url(qid=qid, **_all_wikis(info["wikis"]))
+        has_wp = any(info["wikis"].values())
     else:  # kein Serien-Item gefunden: Link zur jüngsten Ausgabe
         qid = last.qid
         url, has_wp = last.wiki_url, last.has_wikipedia
@@ -1123,8 +1135,8 @@ def search_cities(text: str, client: WikidataClient | None = None) -> list[City]
     """Sucht Städte/Siedlungen in den erlaubten Ländern (``Config.countries``).
 
     Freitext geht an ``wbsearchentities`` (de, 20 Treffer), die Treffer werden per SPARQL
-    auf P17 ∈ erlaubte Länder (Standard: Deutschland, Österreich, Türkei) und P31/P279*
-    menschliche Siedlung gefiltert.
+    auf P17 ∈ erlaubte Länder (Standard: ``COUNTRIES``) und P31/P279* menschliche Siedlung
+    bzw. Gemeinde in Italien/Frankreich gefiltert.
     Eine QID (z. B. ``Q4122``) wird direkt geprüft.
     """
     text = (text or "").strip()

@@ -1,9 +1,10 @@
 # Stadtgeschichte
 
-Streamlit-App, die die Geschichte einer Stadt in **Deutschland, Österreich oder der Türkei** als
-Zeitstrahl zeigt – mit Fakten aus [Wikidata](https://www.wikidata.org/). Jeder Eintrag
-verlinkt auf den passenden Wikipedia-Artikel (deutsch, sonst englisch, sonst türkisch, sonst
-Wikidata).
+Streamlit-App, die die Geschichte einer Stadt in **Deutschland, Österreich, Dänemark,
+Frankreich, Italien oder der Türkei** als Zeitstrahl zeigt – mit Fakten aus
+[Wikidata](https://www.wikidata.org/). Jeder Eintrag verlinkt auf den passenden
+Wikipedia-Artikel (deutsch, sonst englisch, türkisch, französisch, italienisch, dänisch,
+sonst Wikidata).
 Ist ein Datum nur auf Jahrzehnt oder Jahrhundert genau bekannt, erscheint der Eintrag als
 Zeitintervall statt als Punkt.
 
@@ -205,26 +206,35 @@ Snapshots gibt es bisher nur für Deutsch (`--lang de en tr` baut weitere Sprach
 | Fachgebiete | `item_klassen.rq`, `klassen_wurzeln.rq` | Zwei Schritte statt `P279*` je Item: direkte Klassen (P106, P31) aller Items, dann je Klasse die Wurzelklassen aus `felder.py` über `P279*` (aufwärts, `FILTER IN` statt `VALUES`: auf WDQS 2 s statt Abbruch nach 48 s). Das Ergebnis je Klasse bleibt 30 Tage im Datei-Cache, weitere Städte fragen nur unbekannte Klassen ab |
 | Vorgängersiedlungen | `vorgaenger.rq` | P1365 ersetzt / P155 Vorgänger an der Stadt, umgekehrt P1366 / P156; nur menschliche Siedlungen (P31/P279* Q486972), damit Verwaltungseinheiten wie „Reichsgau Wien“ herausfallen; P571/P576 für den Balken. Der Kette wird bis zu 3 Stufen gefolgt, höchstens 4 Vorgänger; für jeden werden `ereignisse_an`, `ereignisse_in`, `bauwerke`, `personen` geladen |
 | Archive (Stadt, Bauwerke, Personen, Bürgermeister) | `stammdaten.rq`, `bauwerke.rq`, `personen.rq`, `buergermeister.rq` | P7704 Europeana-Entität, P13049 DDB-Person (GND), P13081 DDB-Institution |
-| Suche | `suche.rq` | P17 ∈ erlaubte Länder, Standard {Q183 Deutschland, Q40 Österreich, Q43 Türkei} (bester Rang, ohne P582), P31/P279* Q486972 menschliche Siedlung |
+| Suche | `suche.rq` | P17 ∈ erlaubte Länder, Standard {Q183 Deutschland, Q40 Österreich, Q35 Dänemark, Q142 Frankreich, Q38 Italien, Q43 Türkei} (bester Rang, ohne P582), P31/P279* ∈ {Q486972 menschliche Siedlung, Q747074 Gemeinde in Italien, Q484170 Gemeinde in Frankreich} – die beiden Gemeindeklassen hängen in Wikidata nicht unter Siedlung (Bologna, viele französische Orte) |
 
 Datumswerte kommen immer über den vollen Wertknoten (`psv:`/`pqv:` → `wikibase:timeValue`
 und `wikibase:timePrecision`), nie über `wdt:`. Deprecated Statements werden ignoriert, an
 Ereignis- und Bauwerk-Items zählt nur der beste Rang. Labels und Beschreibungen: deutsch, sonst `mul`, sonst
-englisch, sonst türkisch, sonst die QID. Wikipedia-Artikel: deutsch, englisch, türkisch.
+englisch, sonst türkisch, französisch, italienisch, dänisch, sonst die QID. Wikipedia-Artikel:
+deutsch, englisch, türkisch, französisch, italienisch, dänisch.
 
 ## Länder
 
-Erlaubt sind standardmäßig Deutschland (Q183), Österreich (Q40) und die Türkei (Q43)
-(`COUNTRIES` in `stadtgeschichte/wikidata.py`). Abweichend in `.streamlit/secrets.toml`:
+Erlaubt sind standardmäßig Deutschland (Q183), Österreich (Q40), Dänemark (Q35),
+Frankreich (Q142), Italien (Q38) und die Türkei (Q43) (`COUNTRIES` in
+`stadtgeschichte/wikidata.py`). Abweichend in `.streamlit/secrets.toml`:
 
 ```toml
 [wikidata]
 countries = ["Q183", "Q40"]   # z. B. nur Deutschland und Österreich
 ```
 
-Ein weiteres Land braucht nur einen Eintrag in `COUNTRIES` (Name für die Texte, mit Artikel
-wo nötig). Für die Türkei kommen türkische Wikipedia-Artikel und Labels als Rückfall hinzu:
-Bei Izmir verlinken so 51 von 280 Einträgen auf tr.wikipedia statt auf Wikidata.
+Ein weiteres Land braucht einen Eintrag in `COUNTRIES` (Name für die Texte, mit Artikel
+wo nötig) und dessen Namen in `i18n.TEXTS`. Landessprachen kommen als Rückfall für Labels,
+Beschreibungen und Wikipedia-Artikel hinzu: Türkisch (auch Oberflächensprache), dazu
+Französisch, Italienisch und Dänisch (`i18n.FALLBACK_LANGS`, nach den Oberflächensprachen).
+Bei Izmir verlinken so 51 von 280 Einträgen auf tr.wikipedia statt auf Wikidata. Die
+Rückfälle gelten für alle Städte; je Sprache sind das drei `OPTIONAL` je Item, die
+Abfragen bleiben dadurch eindeutig (höchstens ein Label je Sprache). Die Stadtsuche nutzt
+`wbsearchentities` in der Oberflächensprache; Orte, die nur ein Label in der Landessprache
+haben, findet man über die QID. Europeana-Suchen gelten für alle Länder, die DDB-Suche nur
+für Deutschland und Österreich.
 
 ## Europeana und Deutsche Digitale Bibliothek
 
