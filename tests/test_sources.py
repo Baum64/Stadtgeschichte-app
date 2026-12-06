@@ -42,8 +42,10 @@ def test_helpers():
     assert phrases(ImageQuery(("Trinitatiskirche", 'Wolfen"büttel'))) == '"Trinitatiskirche" AND "Wolfen büttel"'
     page = to_page({"total": 3, "next": "c2", "pictures": [
         {"source": "ddb", "id": "X", "title": "T", "thumb_url": "u", "page_url": "p", "license": "CC0",
-         "segments": ["medien"]}]})
-    assert page.pictures[0].segments == ("medien",) and page.next == "c2"
+         "segments": ["medien", "archive"]}], "counts": {"archive": 2, "museen": 3}})
+    # Cache von vor 0.3.0: Medien und Archive gehören heute zu Museen
+    assert page.pictures[0].segments == ("museen",) and page.next == "c2"
+    assert page.counts == {"museen": 5}
     json.dumps({"total": 3, "pictures": []})  # gecachte Form ist JSON
 
 
@@ -76,7 +78,7 @@ def test_europeana_search_key_only_in_header_and_never_cached(tmp_path):
                                                                       ("museen",))
     assert p.page_url == "https://hdl.handle.net/10934/RM0001.COLLECT.126221"
     assert p.portal_url == "https://www.europeana.eu/item/90402/RP_P_OB_48_521"
-    assert page.counts == {"museen": 171, "medien": 22, "bibliotheken": 55}
+    assert page.counts == {"museen": 193, "bibliotheken": 55}  # Medien zählen zu Museen
     for _method, _url, kw in session.calls:
         assert kw["headers"] == {"X-Api-Key": KEY}
         assert KEY not in json.dumps(kw["params"])
@@ -92,9 +94,8 @@ def test_europeana_search_key_only_in_header_and_never_cached(tmp_path):
 def test_europeana_theme_filter():
     providers = ["Rijksmuseum", "Deutsche Fotothek", "Stadtverein"]
     assert europeana.theme_filter(frozenset(), providers) == ""
-    assert europeana.theme_filter(frozenset({"museen"}), providers) == 'DATA_PROVIDER:("Rijksmuseum") OR TYPE:(3D)'
-    assert europeana.theme_filter(frozenset({"medien"}), providers) == \
-        'DATA_PROVIDER:("Deutsche Fotothek") OR TYPE:(SOUND OR VIDEO)'
+    assert europeana.theme_filter(frozenset({"museen"}), providers) == \
+        'DATA_PROVIDER:("Rijksmuseum" OR "Deutsche Fotothek") OR TYPE:(3D OR SOUND OR VIDEO)'
     assert europeana.theme_filter(frozenset({"sonstiges"}), providers) == 'DATA_PROVIDER:("Stadtverein")'
     assert europeana.theme_filter(frozenset({"politik"}), providers) == "-"  # nichts passt
 
@@ -140,7 +141,7 @@ def test_ddb_search_parses_and_pages(tmp_path):
     assert (p.license, p.year, p.creator, p.segments) == ("CC BY-SA 3.0 DE", "1826–1875", "Wehrt, August",
                                                          ("bibliotheken",))
     assert p.page_url == "https://www.deutsche-digitale-bibliothek.de/item/JVWPY2ZN3WZALSU6U2DUKI2OAFUN6HBB"
-    assert page.counts == {"bibliotheken": 39202, "museen": 856, "sonstiges": 7, "medien": 0}
+    assert page.counts == {"bibliotheken": 39202, "museen": 856, "sonstiges": 7}
     assert page.next == 12 and page.total == 30
     facets, items = (kw["params"] for _m, _u, kw in session.calls)
     assert facets["rows"] == 0 and "sector_fct:(sec_02)" not in facets["fq"]
@@ -152,7 +153,7 @@ def test_ddb_search_parses_and_pages(tmp_path):
 
 def test_ddb_theme_filter():
     assert ddb.theme_filter(frozenset()) == ""
-    assert ddb.theme_filter(frozenset({"archive", "museen"})) == "sector_fct:(sec_01 OR sec_06)"
+    assert ddb.theme_filter(frozenset({"museen"})) == "sector_fct:(sec_01 OR sec_05 OR sec_06)"
     assert ddb.theme_filter(frozenset({"religion"})) == "-"
 
 

@@ -100,7 +100,7 @@ def search(query: ImageQuery, key: str, http: CachedClient, cursor: str = "*", r
                           headers=headers, source="europeana")
     themes = theme_filter(query.themes, facets["providers"])
     if themes == "-":
-        return Page(counts=facets["counts"])
+        return to_page({"counts": facets["counts"]})
     params = {**base, "query": f"({text}) AND ({themes})" if themes else text, "rows": rows, "cursor": cursor,
               "profile": "minimal"}
     data = fetch_cached(http, ("europeana", params), API, params, _parse_items, headers=headers, source="europeana")

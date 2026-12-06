@@ -3,7 +3,8 @@
 Verallgemeinert ``felder.py``: Beide nutzen dieselbe Klassenabfrage je Stadt (direkte
 Klassen der Items, ``item_klassen.rq``, dann je Klasse die Wurzelklassen per ``P279*``,
 30 Tage gecacht; siehe ``wikidata.fetch_fields``). Die Fachgebiete bestimmen die **Farbe**
-(4 Obergruppen, eine je Eintrag), die Themen den **Filter** (mehrere je Eintrag möglich).
+intern die Sportler-Erkennung, die Themen **Farbe und Filter** (mehrere je Eintrag möglich,
+die Farbe nach dem spezifischsten, siehe ``COLOR_PRIORITY``).
 
 Zuordnung je Quelle:
 
@@ -13,8 +14,7 @@ Zuordnung je Quelle:
 - **Europeana**: Facetten ``TYPE`` und ``DATA_PROVIDER``/``PROVIDER``. Die Namen der
   Datengeber liefert die API auf Englisch („Herzog August Library“, „State Archives of
   Baden-Württemberg“, „Deutsche Fotothek“; Probeaufruf 06.12.2026), daher Stichwörter.
-- **DDB**: Sparten-Facette, sobald ein DDB-Key da ist (ohne Key nicht prüfbar, daher
-  bewusst noch keine Codes).
+- **DDB**: Sparten-Facette ``sector_fct`` (siehe ``sources/ddb.py``).
 
 Alle QIDs am 06.12.2026 per ``wbgetentities`` geprüft (Label de/en).
 """
@@ -45,12 +45,6 @@ SEGMENTS: dict[str, Segment] = {
                "Q811165", "Q57821", "Q12280", "Q12518", "Q82117"),
         europeana_providers=r"heritage|monument|denkmal|architect|archaeolog|carare",
     ),
-    "archive": Segment(
-        "Archive & Urkunden",
-        occupations=("Q635734",),  # Archivar
-        types=("Q166118", "Q49848"),  # Archiv, Dokument
-        europeana_providers=r"archiv|archive",
-    ),
     "bibliotheken": Segment(
         "Bibliotheken & Drucke",
         # Bibliothekar, Drucker, Verleger, Schriftsteller
@@ -61,21 +55,17 @@ SEGMENTS: dict[str, Segment] = {
         europeana_types=("TEXT",),
     ),
     "museen": Segment(
-        "Museen & Kunst",
-        # Künstler, bildender Künstler, Musiker, Schauspieler
-        occupations=("Q483501", "Q3391743", "Q639669", "Q33999"),
-        # Museum, Kunstwerk, Skulptur, Gemälde, Theatergebäude, Opernhaus, Festival, Ausstellung
-        types=("Q33506", "Q838948", "Q860861", "Q3305213", "Q24354", "Q153562", "Q132241", "Q464980"),
-        europeana_providers=r"museum|musée|museo|muzeum|albertina|gallery|galerie",
-        europeana_types=("3D",),
-    ),
-    "medien": Segment(
-        "Medien (Foto, Film, Ton)",
-        occupations=("Q33231", "Q2526255", "Q1930187"),  # Fotograf, Filmregisseur, Journalist
-        # Fotografie, Film, Kino, Hörfunksender, Rundfunkveranstalter
-        types=("Q125191", "Q11424", "Q41253", "Q14350", "Q15265344"),
-        europeana_providers=r"fotothek|photo|film|sound|audiovisual|media ?librar|mediathek",
-        europeana_types=("VIDEO", "SOUND"),
+        "Museen, Archive & Medien",
+        # Künstler, bildender Künstler, Musiker, Schauspieler, Archivar, Fotograf,
+        # Filmregisseur, Journalist
+        occupations=("Q483501", "Q3391743", "Q639669", "Q33999", "Q635734", "Q33231", "Q2526255", "Q1930187"),
+        # Museum, Kunstwerk, Skulptur, Gemälde, Theatergebäude, Opernhaus, Festival, Ausstellung,
+        # Archiv, Dokument, Fotografie, Film, Kino, Hörfunksender, Rundfunkveranstalter
+        types=("Q33506", "Q838948", "Q860861", "Q3305213", "Q24354", "Q153562", "Q132241", "Q464980",
+               "Q166118", "Q49848", "Q125191", "Q11424", "Q41253", "Q14350", "Q15265344"),
+        europeana_providers=r"museum|musée|museo|muzeum|albertina|gallery|galerie|archiv|archive"
+                            r"|fotothek|photo|film|sound|audiovisual|media ?librar|mediathek",
+        europeana_types=("3D", "VIDEO", "SOUND"),
     ),
     "politik": Segment(
         "Politik, Verwaltung, Militär",
@@ -115,6 +105,9 @@ SEGMENTS: dict[str, Segment] = {
     ),
 }
 OTHER = "sonstiges"
+# Frühere Themen, die heute in einem anderen aufgehen (alte Links ?themen=…, Snapshots,
+# Bild-Cache): Archive & Urkunden und Medien gehören seit 0.3.0 zu Museen.
+ALIASES: dict[str, str] = {"archive": "museen", "medien": "museen"}
 OTHER_TITLE = "Sonstiges"
 TITLES: dict[str, str] = {**{k: s.title for k, s in SEGMENTS.items()}, OTHER: OTHER_TITLE}
 
@@ -139,14 +132,12 @@ GROUP_SEGMENTS: dict[str, tuple[str, ...]] = {
 }
 
 # Farben im Zeitstrahl. Ähnliche Themen haben ähnliche Farben:
-#   Gedächtnis und Kultur warm (Archive dunkelbraun, Bibliotheken ocker, Museen orange,
-#   Medien gold, Architektur ziegelrot), Gesellschaft rot bis violett (Politik, Religion),
+#   Gedächtnis und Kultur warm (Bibliotheken ocker, Museen/Archive/Medien orange,
+#   Architektur ziegelrot), Gesellschaft rot bis violett (Politik, Religion),
 #   Wissen und Arbeit grün bis blau (Bildung grün, Sport türkis, Wirtschaft blau).
 THEME_COLORS: dict[str, str] = {
-    "archive": "#7f4f24",
     "bibliotheken": "#a9773a",
     "museen": "#e08a00",
-    "medien": "#d9b300",
     "architektur": "#c4502f",
     "politik": "#d6336c",
     "religion": "#7048c4",
@@ -157,11 +148,11 @@ THEME_COLORS: dict[str, str] = {
 }
 # Hat ein Eintrag mehrere Themen, bestimmt das erste dieser Liste die Farbe: spezifische
 # vor allgemeinen (jede Kirche ist auch ein Bauwerk, also zählt Religion vor Architektur).
-COLOR_PRIORITY = ("religion", "politik", "sport", "museen", "medien", "bildung", "wirtschaft",
-                  "bibliotheken", "archive", "architektur")
+COLOR_PRIORITY = ("religion", "politik", "sport", "museen", "bildung", "wirtschaft", "bibliotheken",
+                  "architektur")
 # Reihenfolge in Legende und Filter: nach Farbfamilien
-DISPLAY_ORDER = ("archive", "bibliotheken", "museen", "medien", "architektur", "politik", "religion",
-                 "bildung", "sport", "wirtschaft", OTHER)
+DISPLAY_ORDER = ("bibliotheken", "museen", "architektur", "politik", "religion", "bildung", "sport",
+                 "wirtschaft", OTHER)
 # Merkmal in den Zeilen von fetch_fields (neben den Fachgebiets-Merkmalen)
 TAG_PREFIX = "thema:"
 
@@ -170,14 +161,26 @@ def tag(segment: str) -> str:
     return TAG_PREFIX + segment
 
 
+def canonical(key: str) -> str:
+    """Heutiger Schlüssel eines Themas (frühere über ALIASES); unbekannte bleiben, wie sie sind."""
+    return ALIASES.get(key, key)
+
+
+def normalize(keys) -> tuple[str, ...]:
+    """Bekannte Themen in der Reihenfolge von SEGMENTS, frühere Schlüssel umgeleitet."""
+    found = {canonical(k) for k in keys}
+    return tuple(k for k in SEGMENTS if k in found)
+
+
 def parse_segments(rows: list[dict]) -> dict[str, tuple[str, ...]]:
     """Zeilen aus ``fetch_fields`` (item, tag) -> QID: Themen in der Reihenfolge von SEGMENTS."""
     found: dict[str, set[str]] = defaultdict(set)
     for row in rows:
         item = row.get("item", {}).get("value", "")
         value = row.get("tag", {}).get("value", "")
-        if item and value.startswith(TAG_PREFIX) and value[len(TAG_PREFIX):] in SEGMENTS:
-            found[item.rsplit("/", 1)[-1]].add(value[len(TAG_PREFIX):])
+        key = canonical(value[len(TAG_PREFIX):]) if value.startswith(TAG_PREFIX) else ""
+        if item and key in SEGMENTS:
+            found[item.rsplit("/", 1)[-1]].add(key)
     return {qid: tuple(k for k in SEGMENTS if k in segs) for qid, segs in found.items()}
 
 
@@ -217,7 +220,7 @@ def count(all_segments: list[tuple[str, ...]]) -> Counter:
 # Reihenfolge = Vorrang bei Datengebern, auf die mehrere Muster passen
 # ("Leipzig University Library": Bibliothek vor Bildung; "Museum of Architecture …": Museum;
 # "Media library of Art … of Humboldt University": Medien vor Bibliothek, Probeaufruf 06.12.2026)
-_PROVIDER_ORDER = ("archive", "medien", "bibliotheken", "museen", "architektur", "bildung")
+_PROVIDER_ORDER = ("museen", "bibliotheken", "architektur", "bildung")
 _PROVIDER_RE = {k: re.compile(SEGMENTS[k].europeana_providers, re.IGNORECASE) for k in _PROVIDER_ORDER}
 # Allgemeine Aggregatoren sagen nichts über das Thema („Deutsche Digitale Bibliothek“ ist keine
 # Bibliothek im Sinne des Themas); Fach-Aggregatoren wie „Archives Portal Europe“ dagegen schon

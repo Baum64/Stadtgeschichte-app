@@ -37,6 +37,8 @@ def test_segment_definitions_are_consistent():
 
 
 def test_parse_segments_keeps_segment_order_and_ignores_field_tags():
+    # Snapshots von vor 0.3.0 enthalten noch "archive" und "medien": heute Museen
+    assert parse_segments([row("Q5", "Q1", tag("archive")), row("Q5", "Q2", tag("medien"))]) == {"Q5": ("museen",)}
     rows = [row("Q1", "Q10", tag("religion")), row("Q1", "Q11", tag("architektur")),
             row("Q1", "Q10", "religion"),  # Fachgebiet, kein Thema
             row("Q2", "Q12", tag("unbekannt")), row("Q3", "Q13", tag("sport"))]
@@ -47,7 +49,7 @@ def test_entry_segments_add_fixed_themes_per_track():
     assert entry_segments("personen", ()) == ()
     assert entry_segments("buergermeister", ()) == ("politik",)
     assert entry_segments("personen", ("bildung",), kind="buergermeister") == ("politik", "bildung")
-    assert entry_segments("zugehoerigkeit", ("archive",)) == ("archive", "politik")
+    assert entry_segments("zugehoerigkeit", ("museen",)) == ("museen", "politik")
     assert entry_segments("sport", ("bildung", "sport")) == ("bildung", "sport")
 
 
@@ -102,15 +104,15 @@ def test_entries_get_segments_in_build_timeline():
 @pytest.mark.parametrize("data_provider, provider, type_, expected", [
     # Namen wie im Probeaufruf (Europeana liefert englische Namen)
     ("Herzog August Library", "", "TEXT", "bibliotheken"),
-    ("State Archives of Baden-Württemberg", "Archives Portal Europe", "TEXT", "archive"),
-    ("Deutsche Fotothek", "Deutsche Digitale Bibliothek", "IMAGE", "medien"),
+    ("State Archives of Baden-Württemberg", "Archives Portal Europe", "TEXT", "museen"),
+    ("Deutsche Fotothek", "Deutsche Digitale Bibliothek", "IMAGE", "museen"),
     ("Leipzig University Library", "", "TEXT", "bibliotheken"),  # Bibliothek vor Bildung
     ("Albertina", "", "IMAGE", "museen"),
-    ("Media library of Art and Visual History of Humboldt University of Berlin", "", "IMAGE", "medien"),
-    ("Unbekannt e.V.", "Archives Portal Europe", "IMAGE", "archive"),  # Fach-Aggregator als Rückfall
+    ("Media library of Art and Visual History of Humboldt University of Berlin", "", "IMAGE", "museen"),
+    ("Unbekannt e.V.", "Archives Portal Europe", "IMAGE", "museen"),  # Fach-Aggregator als Rückfall
     ("Unbekannt e.V.", "German Digital Library", "IMAGE", OTHER),  # allgemeiner Aggregator zählt nicht
     ("Unbekannt e.V.", "Deutsche Digitale Bibliothek", "TEXT", "bibliotheken"),  # aber TYPE
-    ("Unbekannt e.V.", "", "SOUND", "medien"),
+    ("Unbekannt e.V.", "", "SOUND", "museen"),
     ("Unbekannt e.V.", "", "IMAGE", OTHER),
 ])
 def test_europeana_segment(data_provider, provider, type_, expected):
@@ -126,5 +128,5 @@ def test_europeana_counts_from_data_provider_facet():
             {"label": "Stadtverein", "count": 7},
         ]},
     ]
-    assert europeana_counts(facets) == {"bibliotheken": 1200, "medien": 300, OTHER: 7}
+    assert europeana_counts(facets) == {"bibliotheken": 1200, "museen": 300, OTHER: 7}
     assert europeana_counts([]) == {}

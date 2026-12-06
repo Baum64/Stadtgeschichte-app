@@ -15,7 +15,7 @@ from streamlit.testing.v1 import AppTest
 
 from stadtgeschichte import loader as loader_module
 from stadtgeschichte import wikidata, wikipedia
-from stadtgeschichte.segments import DISPLAY_ORDER
+from stadtgeschichte.segments import DISPLAY_ORDER, THEME_COLORS
 from stadtgeschichte.wikidata import City, SparqlResult
 from stadtgeschichte.wikipedia import ImageInfo, Summary
 
@@ -244,39 +244,52 @@ def themed_fields(qids, client=None):
 
 
 def theme_pills(at):
-    return next(b for b in at.sidebar.get("button_group") if b.label == "Themen")
+    """Die Legende über dem Inhalt ist der Themenfilter (nicht mehr in der Sidebar)."""
+    assert not any(b.key == "themen" for b in at.sidebar.get("button_group"))
+    return next(b for b in at.main.get("button_group") if b.key == "themen")
 
 
-def test_theme_filter_from_url_in_all_views(run_app, monkeypatch):
+def test_theme_legend_is_the_filter(run_app, monkeypatch):
     monkeypatch.setattr(loader_module, "fetch_fields", themed_fields)
     full = run_app(qid="Q4122", ansicht="tabelle")
     total = full.dataframe[0].value
     assert "Themen" in total.columns
     pills = theme_pills(full)
-    assert len(pills.options) == 11 and pills.value == list(DISPLAY_ORDER)  # Standard: alle gewählt
+    # nur Themen, die in der Stadt vorkommen (mit Trefferzahl); alle gewählt
+    offered = list(pills.value)
+    assert offered == [k for k in DISPLAY_ORDER if k in offered] and len(pills.options) == len(offered)
+    assert "religion" in offered and "sonstiges" in offered and "sport" not in offered
+    assert pills.options[offered.index("religion")].startswith("Religion · ")
+    # Farben je Pill über CSS (Index der Pill -> Themenfarbe)
+    css = "".join(h.proto.body for h in full.get("html"))
+    i = offered.index("religion")
+    assert f'[id$="-{i}"]::before{{background:{THEME_COLORS["religion"]}' in css
     at = run_app(qid="Q4122", ansicht="tabelle", themen="religion,quatsch")
     assert theme_pills(at).value == ["religion"]  # Unbekanntes aus der URL wird ignoriert
     table = at.dataframe[0].value
     assert 0 < len(table) < len(total)
     assert any("Religion" in t for t in table["Themen"])
-    # Thematische Spuren nur mit Religion; Rahmen (Zugehörigkeit, Einwohner) bleibt
     none = run_app(qid="Q4122", ansicht="tabelle", themen="-")
     assert theme_pills(none).value == []
     assert len(none.dataframe[0].value) < len(table)
     assert not any("Religion" in t for t in none.dataframe[0].value["Themen"])
 
 
-def test_theme_deselect_writes_url(run_app, monkeypatch):
+def test_theme_click_writes_url_and_keeps_absent_themes(run_app, monkeypatch):
     monkeypatch.setattr(loader_module, "fetch_fields", themed_fields)
     at = run_app(qid="Q4122", ansicht="tabelle")
     assert "themen" not in at.query_params
+    offered = list(theme_pills(at).value)
+    theme_pills(at).set_value([k for k in offered if k != "religion"]).run()
     rest = [k for k in DISPLAY_ORDER if k != "religion"]
-    theme_pills(at).set_value(rest).run()
     assert at.query_params["themen"] in (",".join(rest), rest)
     assert not any("Religion" in t for t in at.dataframe[0].value["Themen"])
+    assert theme_pills(at).value == [k for k in offered if k != "religion"]
+    # alle angebotenen ab: Themen ohne Einträge bleiben gewählt (für die Bilder)
     theme_pills(at).set_value([]).run()
-    assert at.query_params["themen"] in ("-", ["-"])
-    theme_pills(at).set_value(list(DISPLAY_ORDER)).run()
+    absent = [k for k in DISPLAY_ORDER if k not in offered]
+    assert at.query_params["themen"] in (",".join(absent), absent)
+    theme_pills(at).set_value(offered).run()
     assert "themen" not in at.query_params
 
 
@@ -386,6 +399,7 @@ def nearby(monkeypatch):
 def test_nearby_view_around_city(run_app, nearby):
     at = run_app(qid="Q4122", ansicht="naehe")
     assert nearby and nearby[0][2] == "de"
+    assert not any(b.key == "themen" for b in at.get("button_group"))  # filtert nicht nach Themen
     table = at.dataframe[0].value
     assert "Wolfenbüttel" not in list(table["Ort"])  # Mittelpunkt nicht als Treffer
     assert list(table["Ort"][:2]) == ["Marienkirche (Wolfenbüttel)", "Abgerissenes Tor"]

@@ -19,6 +19,7 @@ from dataclasses import dataclass, field
 from typing import Any, Callable
 
 from ..http import TTL_IMAGES, CachedClient, SourceError, cache_key
+from ..segments import canonical, normalize
 
 log = logging.getLogger(__name__)
 
@@ -129,8 +130,11 @@ def fetch_cached(http: CachedClient, key_parts: tuple, url: str, params: dict, p
 
 def to_page(data: dict) -> Page:
     """Gecachte, bereinigte Form (JSON) -> Page."""
-    pictures = tuple(Picture(**{**p, "segments": tuple(p.get("segments", ()))}) for p in data.get("pictures", []))
-    return Page(pictures, int(data.get("total", 0)), data.get("next"), dict(data.get("counts", {})))
+    pictures = tuple(Picture(**{**p, "segments": normalize(p.get("segments", ()))}) for p in data.get("pictures", []))
+    counts: dict[str, int] = {}
+    for key, n in data.get("counts", {}).items():  # Cache von vor 0.3.0: Archive, Medien -> Museen
+        counts[canonical(key)] = counts.get(canonical(key), 0) + int(n)
+    return Page(pictures, int(data.get("total", 0)), data.get("next"), counts)
 
 
 def quoted(text: str) -> str:

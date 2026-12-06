@@ -31,8 +31,8 @@ API = "https://api.deutsche-digitale-bibliothek.de/2/search/index/search/select"
 ITEM = "https://www.deutsche-digitale-bibliothek.de/item/"
 IIIF = "https://iiif.deutsche-digitale-bibliothek.de/image/2/{uuid}/full/!{size},{size}/0/default.jpg"
 SECTORS: dict[str, str] = {
-    "sec_01": "archive", "sec_02": "bibliotheken", "sec_03": "architektur", "sec_04": "bildung",
-    "sec_05": "medien", "sec_06": "museen", "sec_07": OTHER,
+    "sec_01": "museen", "sec_02": "bibliotheken", "sec_03": "architektur", "sec_04": "bildung",
+    "sec_05": "museen", "sec_06": "museen", "sec_07": OTHER,  # Archiv, Mediathek, Museum: ein Thema
 }
 OPEN_LICENSE_URLS = (
     "http://creativecommons.org/publicdomain/mark/1.0/",

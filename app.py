@@ -51,7 +51,7 @@ from stadtgeschichte import naehe, snapshot
 from stadtgeschichte.http import FileCache, SourceError
 from stadtgeschichte.snapshot import EXAMPLES
 from stadtgeschichte.loader import COMPLETE, WAITING, LoadJob, Loader
-from stadtgeschichte.segments import DISPLAY_ORDER, THEME_COLORS, TITLES, primary
+from stadtgeschichte.segments import DISPLAY_ORDER, THEME_COLORS, TITLES
 from stadtgeschichte.segments import count as count_segments
 from stadtgeschichte.segments import matches as segment_matches
 from stadtgeschichte.sources import ImageQuery, Page, Picture
@@ -425,12 +425,20 @@ def themes_from_url() -> list[str]:
 
 
 def themes_changed() -> None:
-    """Nur Abweichungen von „alle“ in die URL."""
-    chosen = st.session_state.get("themen") or []
-    if set(chosen) >= set(DISPLAY_ORDER):
+    """Klick in der Legende: Abwahl merken; nur Abweichungen von „alle“ in die URL.
+
+    Die Legende zeigt nur Themen, die in der Stadt vorkommen. Abgewählte, die (noch) nicht
+    vorkommen, bleiben abgewählt (``themen_aus``), etwa während des Ladens.
+    """
+    offered = set(st.session_state.get("themen_angebot", ()))
+    picked = set(st.session_state.get("themen") or [])
+    off = (set(st.session_state.get("themen_aus", ())) - offered) | (offered - picked)
+    st.session_state["themen_aus"] = off
+    chosen = [k for k in DISPLAY_ORDER if k not in off]
+    if len(chosen) == len(DISPLAY_ORDER):
         st.query_params.pop("themen", None)
     else:
-        st.query_params["themen"] = ",".join(k for k in DISPLAY_ORDER if k in chosen) or NO_THEMES
+        st.query_params["themen"] = ",".join(chosen) or NO_THEMES
 
 
 def period_changed(key: str, low: int, high: int) -> None:
@@ -686,22 +694,6 @@ filter_box = st.expander(tr("Anzeige und Filter"), icon=":material/tune:") if PH
 with filter_box:
     if not PHONE:
         st.header(tr("Filter"))
-    # Themen: alle gewählt; abgewählte verschwinden aus Zeitstrahl, Karte, Tabelle und
-    # Bildern. Trefferzahlen über die thematischen Spuren; Abweichung in der URL (?themen=…)
-    if "themen" not in st.session_state:
-        st.session_state["themen"] = themes_from_url()
-    theme_counts = count_segments([e.segments for e in tl.entries if e.group in THEMED_GROUPS])
-    chosen_themes = set(st.pills(
-        tr("Themen"), list(DISPLAY_ORDER), selection_mode="multi", key="themen", on_change=themes_changed,
-        format_func=lambda k: f"{tr(TITLES[k])} · {format_int(theme_counts.get(k, 0))}",
-        help=tr("Themen abwählen, die nicht interessieren: Ihre Einträge verschwinden aus Zeitstrahl, Karte, "
-                "Tabelle und Bildern. Ein Eintrag mit mehreren Themen bleibt, solange eines davon gewählt ist; "
-                "die Farbe im Zeitstrahl richtet sich nach dem spezifischsten. Zugehörigkeit, Vorgänger und "
-                "Einwohner bleiben immer. Grundlage: Berufe, Typen und Denkmalstatus in Wikidata."),
-    ) or [])
-    all_themes = chosen_themes >= set(DISPLAY_ORDER)
-    if not tl.has_fields and not complete:
-        st.caption(tr("Themen werden noch zugeordnet …"))
     st.caption(tr("Kategorien"))
     shown = set()
     for g, title in GROUPS.items():
@@ -780,6 +772,52 @@ HELP_DESKTOP = (
     "Einwohner: Kurve folgt dem Zoom; Werte im Tooltip, Klick für Diagramm und Tabelle."
 )
 
+THEME_HELP = (
+    "Legende = Filter: Ein Thema anklicken blendet seine Einträge in Zeitstrahl, Karte, Tabelle und "
+    "Bildern aus, ein zweiter Klick wieder ein. Ein Eintrag mit mehreren Themen bleibt, solange eines davon "
+    "gewählt ist; die Farbe richtet sich nach dem spezifischsten. Zugehörigkeit, Vorgänger und Einwohner "
+    "bleiben immer. Grundlage: Berufe, Typen und Denkmalstatus in Wikidata."
+)
+THEMED_VIEWS = ("zeitstrahl", "karte", "tabelle", "bilder")
+
+
+def theme_css(offered: list[str]) -> str:
+    """Pills der Legende in den Themenfarben: Farbfeld vor dem Namen, gewählt farbig hinterlegt,
+    abgewählt blass mit leerem Feld. Streamlit vergibt je Pill die id „…-<Index>“ und setzt
+    ``data-selected`` an gewählte (Streamlit 1.67)."""
+    pill = '.st-key-themen [data-variant="pills"]'
+    css = (f"{pill}::before{{content:'';display:inline-block;width:0.8em;height:0.8em;border-radius:3px;"
+           f"margin-right:0.45em;border:1.5px solid currentColor;flex:none}}"
+           f"{pill}:not([data-selected]){{opacity:0.55}}"
+           f"{pill}:not([data-selected])::before{{background:transparent !important}}")
+    for i, key in enumerate(offered):
+        color = THEME_COLORS[key]
+        css += (f'{pill}[id$="-{i}"]{{border-color:{color}}}'
+                f'{pill}[id$="-{i}"][data-selected]{{background:{color}22}}'
+                f'{pill}[id$="-{i}"]::before{{background:{color};border-color:{color}}}')
+    return f"<style>{css}</style>"
+
+
+def theme_legend_filter() -> None:
+    """Legende über dem Inhalt, zugleich Filter: die Themen der Stadt mit Trefferzahl."""
+    if not tl.has_fields:
+        if not complete:
+            st.caption(tr("Themen werden noch zugeordnet …"))
+        return
+    counts = count_segments([e.segments for e in tl.entries if e.group in THEMED_GROUPS])
+    offered = [k for k in DISPLAY_ORDER if counts.get(k)]
+    if not offered:
+        return
+    # Wert aus der gemerkten Abwahl, damit neu dazukommende Themen (beim Laden) gewählt erscheinen
+    st.session_state["themen_angebot"] = offered
+    st.session_state["themen"] = [k for k in offered if k not in deselected]
+    st.html(theme_css(offered))
+    st.pills(
+        tr("Themen"), offered, selection_mode="multi", key="themen", on_change=themes_changed,
+        format_func=lambda k: f"{tr(TITLES[k])} · {format_int(counts[k])}", label_visibility="collapsed",
+    )
+
+
 # Bürgermeister stehen in der Personen-Spur, zählen aber nicht gegen „die bekanntesten“
 persons = sorted((e for e in tl.entries if e.group == "personen" and e.kind != "buergermeister"),
                  key=lambda e: -e.weight)
@@ -810,6 +848,19 @@ with st.container(horizontal=True, vertical_alignment="center", gap="small"):
     if view == "zeitstrahl":
         with st.popover(tr("Bedienung"), icon=":material/help:"):
             st.markdown(tr(HELP_PHONE if PHONE else HELP_DESKTOP).replace(" · ", "  \n").replace("; ", "  \n"))
+            st.markdown(tr(THEME_HELP))
+
+# --- Themen: Legende über dem Inhalt ist zugleich der Filter -------------------------------
+# Alle gewählt; ein Klick blendet ein Thema in Zeitstrahl, Karte, Tabelle und Bildern aus.
+# Abweichung in der URL (?themen=…). Gefiltert wird erst, wenn die Themen zugeordnet sind
+# (sonst stünde alles unter „Sonstiges“).
+if "themen_aus" not in st.session_state:
+    st.session_state["themen_aus"] = set(DISPLAY_ORDER) - set(themes_from_url())
+deselected: set[str] = set(st.session_state["themen_aus"])
+chosen_themes = set(DISPLAY_ORDER) - deselected
+all_themes = not deselected
+if view in THEMED_VIEWS:
+    theme_legend_filter()
 
 
 def visible(e: Entry) -> bool:
@@ -834,19 +885,6 @@ state = st.session_state.setdefault(f"auswahl:{qid}", {"nonce": 0, "current": No
 if state.get("stage", stage) != stage:
     state["seen"] = {}
 state["stage"] = stage
-
-def theme_legend(shown: list[Entry]) -> None:
-    """Farbfelder der Themen, die im Zeitstrahl vorkommen; Namen in normaler Textfarbe."""
-    used = {primary(e.segments) for e in shown if e.group in THEMED_GROUPS}
-    chips = "".join(
-        '<span style="display:inline-flex; align-items:center; gap:0.35em; white-space:nowrap">'
-        f'<span style="width:0.9em; height:0.9em; border-radius:3px; border:1px solid {THEME_COLORS[k]};'
-        f' background:{THEME_COLORS[k]}66"></span>{html.escape(tr(TITLES[k]))}</span>'
-        for k in DISPLAY_ORDER if k in used
-    )
-    if chips:
-        st.html(f'<div style="display:flex; flex-wrap:wrap; gap:0.25em 1.2em; font-size:0.875rem">{chips}</div>')
-
 
 def empty_hint() -> bool:
     """Hinweis, wenn nichts anzuzeigen ist (für alle Ansichten gleich). Rückgabe: ob leer."""
@@ -902,8 +940,6 @@ def show_timeline() -> str | None:
         options["format"]["minorLabels"].update(month="MM", weekday="D")
         options["format"]["majorLabels"].update(weekday="MM.YYYY", day="MM.YYYY", week="MM.YYYY")
     by_theme = tl.has_fields and any(e.group in THEMED_GROUPS for e in entries)
-    if by_theme:
-        theme_legend(entries)
     items = vis_items(entries, compact_buildings, by_theme)
     if pop_item:
         items.insert(0, pop_item)

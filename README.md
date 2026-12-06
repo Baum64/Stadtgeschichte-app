@@ -120,25 +120,27 @@ cp .streamlit/secrets.toml.example .streamlit/secrets.toml
   vis-timeline jedem Balken über seine ganze Dauer eine eigene Zeile gibt. Tooltip, Details
   und Tabelle zeigen weiter den ganzen Zeitraum; Bauwerke mit Beginn und Ende sowie nur auf
   Jahrzehnt/Jahrhundert genaue bleiben Balken (in Pfeilhöhe).
-- **Themen** (oben in der Sidebar): Archive & Urkunden, Bibliotheken & Drucke, Museen & Kunst,
-  Medien (Foto, Film, Ton), Architektur & Denkmäler, Politik/Verwaltung/Militär, Religion,
-  Bildung & Wissenschaft, Sport, Wirtschaft & Industrie, Sonstiges – jeweils mit Trefferzahl.
-  **Alle sind gewählt; wer ein Thema abwählt, blendet dessen Einträge** in Zeitstrahl, Karte,
-  Tabelle und Bildern aus. Ein Eintrag kann mehrere Themen haben (eine Kirche ist Architektur und
-  Religion) und bleibt, solange eines davon gewählt ist. Gefiltert werden Ereignisse, Sport,
-  Bauwerke und Personen; Zugehörigkeit, Vorgänger und Einwohner bleiben immer. Grundlage:
-  Berufe (P106) und Typen (P31) samt Oberklassen (`item_klassen.rq` + `klassen_wurzeln.rq`),
-  dazu Denkmalstatus (P1435, jeder Wert zählt als Architektur & Denkmäler); Bürgermeister und
-  Zugehörigkeit zählen immer zu Politik, die Sport-Spur zu Sport. Regeln und geprüfte QIDs in
-  `stadtgeschichte/segments.py`. Auswahl in der URL nur, wenn nicht alle gewählt sind
-  (`?themen=religion,museen`, `?themen=-` = keines).
-- **Farben nach Thema** (Ereignisse, Sport, Bauwerke, Personen), Legende über dem Zeitstrahl.
-  Ähnliche Themen haben ähnliche Farben: Archive, Bibliotheken, Museen und Medien in Braun-,
-  Ocker- und Goldtönen, Architektur ziegelrot, Politik rosa, Religion violett, Bildung grün,
-  Sport türkis, Wirtschaft blau, Sonstiges grau. Hat ein Eintrag mehrere Themen, färbt das
-  spezifischste (Religion vor Politik, Sport, Museen, Medien, Bildung, Wirtschaft,
-  Bibliotheken, Archive, Architektur); Tooltip und Tabelle nennen alle. Ohne Themen (Abfrage
-  gescheitert oder noch nicht da) gelten die Farben je Spur.
+- **Themen = Legende = Filter**: Über Zeitstrahl, Karte, Tabelle und Bildern steht die
+  Legende der Themen, die in der Stadt vorkommen, mit Farbfeld und Trefferzahl: Bibliotheken &
+  Drucke, Museen/Archive & Medien, Architektur & Denkmäler, Politik/Verwaltung/Militär,
+  Religion, Bildung & Wissenschaft, Sport, Wirtschaft & Industrie, Sonstiges. **Alle sind
+  gewählt; ein Klick blendet ein Thema aus** (blass, leeres Farbfeld), ein zweiter wieder ein.
+  Eine eigene Themenliste in der Sidebar gibt es nicht mehr. Ein Eintrag kann mehrere Themen
+  haben (eine Kirche ist Architektur und Religion) und bleibt, solange eines davon gewählt ist.
+  Gefiltert werden Ereignisse, Sport, Bauwerke und Personen; Zugehörigkeit, Vorgänger und
+  Einwohner bleiben immer. Grundlage: Berufe (P106) und Typen (P31) samt Oberklassen
+  (`item_klassen.rq` + `klassen_wurzeln.rq`), dazu Denkmalstatus (P1435, jeder Wert zählt als
+  Architektur & Denkmäler); Bürgermeister und Zugehörigkeit zählen immer zu Politik, die
+  Sport-Spur zu Sport. Regeln und geprüfte QIDs in `stadtgeschichte/segments.py`. Auswahl in der
+  URL nur, wenn nicht alle gewählt sind (`?themen=religion,museen`, `?themen=-` = keines);
+  frühere Schlüssel `archive` und `medien` gelten als `museen`.
+- **Farben nach Thema** (Ereignisse, Sport, Bauwerke, Personen). Ähnliche Themen haben ähnliche
+  Farben: Bibliotheken ocker, Museen/Archive/Medien orange, Architektur ziegelrot, Politik rosa,
+  Religion violett, Bildung grün, Sport türkis, Wirtschaft blau, Sonstiges grau. Hat ein
+  Eintrag mehrere Themen, färbt das spezifischste (Religion vor Politik, Sport, Museen,
+  Bildung, Wirtschaft, Bibliotheken, Architektur); Tooltip und Tabelle nennen alle. Ohne
+  Themen (Abfrage gescheitert oder noch nicht da) gelten die Farben je Spur, und die Legende
+  fehlt.
 - **Einwohner**: eigene Spur zwischen Bauwerken und Personen. Die Kurve (Messwerte als Punkte,
   dazwischen monoton kubisch interpoliert: glatt, ohne Über- oder Unterschwingen) ist ein
   SVG über einen Eintrag vom ersten bis zum letzten Stichtag und folgt so jedem Zoom und
@@ -448,7 +450,7 @@ Raster läuft neu, `st.fragment`). Gesucht wird erst, wenn die Ansicht offen ist
 - **Nur frei nachnutzbare Bilder:** Public Domain, CC0, CC BY, CC BY-SA. Jedes Bild zeigt
   Lizenz (mit Link), Datengeber, Jahr bzw. Zeitraum und „Zum Objekt ↗“ (Original beim
   Datengeber; bei Europeana zusätzlich die Europeana-Seite). Ohne erkennbare Lizenz kein Bild.
-- **Themenfilter** wirkt auch hier (serverseitig über Datengeber bzw. Sparten); unter dem
+- **Themen-Legende** filtert auch hier (serverseitig über Datengeber bzw. Sparten: Archiv, Mediathek und Museum gehören zu Museen); unter dem
   Raster stehen die Trefferzahlen je Thema aus den Facetten von Europeana und DDB.
 - **Nur Bilder** (Schalter, Standard an): ohne Texte wie Drucke und Akten.
 - **Nur Vorschaubilder** (Europeana-Thumbnail-API, DDB-IIIF mit 320 px, Commons `thumburl`);

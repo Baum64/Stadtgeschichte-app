@@ -275,18 +275,18 @@ TEXTS: dict[str, tuple[str, str]] = {
     # --- Themen (segments.py)
     "Themen": ("Topics", "Konular"),
     "Themen: {themes}": ("Topics: {themes}", "Konular: {themes}"),
-    "Themen abwählen, die nicht interessieren: Ihre Einträge verschwinden aus Zeitstrahl, Karte, "
-    "Tabelle und Bildern. Ein Eintrag mit mehreren Themen bleibt, solange eines davon gewählt ist; "
-    "die Farbe im Zeitstrahl richtet sich nach dem spezifischsten. Zugehörigkeit, Vorgänger und "
-    "Einwohner bleiben immer. Grundlage: Berufe, Typen und Denkmalstatus in Wikidata.": (
-        "Deselect topics you are not interested in: their entries disappear from the timeline, map, table "
-        "and images. An entry with several topics stays as long as one of them is selected; its colour in the "
-        "timeline follows the most specific one. Affiliation, predecessors and population always stay. "
+    "Legende = Filter: Ein Thema anklicken blendet seine Einträge in Zeitstrahl, Karte, Tabelle und "
+    "Bildern aus, ein zweiter Klick wieder ein. Ein Eintrag mit mehreren Themen bleibt, solange eines davon "
+    "gewählt ist; die Farbe richtet sich nach dem spezifischsten. Zugehörigkeit, Vorgänger und Einwohner "
+    "bleiben immer. Grundlage: Berufe, Typen und Denkmalstatus in Wikidata.": (
+        "Legend = filter: clicking a topic hides its entries in the timeline, map, table and images, a second "
+        "click shows them again. An entry with several topics stays as long as one of them is selected; its "
+        "colour follows the most specific one. Affiliation, predecessors and population always stay. "
         "Based on occupations, types and heritage status in Wikidata.",
-        "İlgilenmediğiniz konuların seçimini kaldırın: kayıtları zaman çizelgesinden, haritadan, tablodan ve "
-        "görsellerden kaybolur. Birden fazla konusu olan bir kayıt, bunlardan biri seçili olduğu sürece kalır; "
-        "zaman çizelgesindeki rengi en özgül olana göre belirlenir. Bağlılık, önceki yerleşimler ve nüfus her "
-        "zaman kalır. Dayanak: Wikidata'daki meslekler, türler ve koruma statüsü."),
+        "Açıklama = filtre: bir konuya tıklamak kayıtlarını zaman çizelgesinde, haritada, tabloda ve "
+        "görsellerde gizler, ikinci tıklama yeniden gösterir. Birden fazla konusu olan bir kayıt, bunlardan "
+        "biri seçili olduğu sürece kalır; rengi en özgül olana göre belirlenir. Bağlılık, önceki yerleşimler "
+        "ve nüfus her zaman kalır. Dayanak: Wikidata'daki meslekler, türler ve koruma statüsü."),
     "Themen werden noch zugeordnet …": ("Topics are still being assigned …", "Konular henüz atanıyor …"),
     "Nichts gewählt = alle. Ein Eintrag kann zu mehreren Themen gehören. "
     "Grundlage: Berufe, Typen und Denkmalstatus in Wikidata.": (
@@ -295,10 +295,8 @@ TEXTS: dict[str, tuple[str, str]] = {
         "Seçim yok = tümü. Bir kayıt birden fazla konuya ait olabilir. "
         "Dayanak: Wikidata'daki meslekler, türler ve koruma statüsü."),
     "Architektur & Denkmäler": ("Architecture & monuments", "Mimari ve anıtlar"),
-    "Archive & Urkunden": ("Archives & records", "Arşivler ve belgeler"),
     "Bibliotheken & Drucke": ("Libraries & printing", "Kütüphaneler ve basılı eserler"),
-    "Museen & Kunst": ("Museums & art", "Müzeler ve sanat"),
-    "Medien (Foto, Film, Ton)": ("Media (photo, film, sound)", "Medya (fotoğraf, film, ses)"),
+    "Museen, Archive & Medien": ("Museums, archives & media", "Müzeler, arşivler ve medya"),
     "Politik, Verwaltung, Militär": ("Politics, administration, military", "Siyaset, yönetim, askeriye"),
     "Wirtschaft & Industrie": ("Economy & industry", "Ekonomi ve sanayi"),
     "Bildung & Wissenschaft": ("Education & science", "Eğitim ve bilim"),
