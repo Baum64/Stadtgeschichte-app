@@ -1012,6 +1012,16 @@ def fetch_images(qids: list[str], client: WikidataClient | None = None) -> dict[
     return out
 
 
+def fetch_place_dates(qids: list[str], client: WikidataClient | None = None) -> list[dict]:
+    """Zeilen aus naehe_daten.rq (Jahre der Orte in der Nähe), in Häppchen; Auswertung in naehe.py."""
+    qids = list(dict.fromkeys(q for q in qids if QID_RE.match(q)))
+    client = client or WikidataClient()
+    rows: list[dict] = []
+    for i in range(0, len(qids), LOCAL_BATCH):
+        rows.extend(client.sparql(load_query("naehe_daten", values=_values(qids[i:i + LOCAL_BATCH]))).rows)
+    return rows
+
+
 MIN_SERIES_EDITIONS = 2
 
 

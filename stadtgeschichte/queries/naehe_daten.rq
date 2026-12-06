@@ -1,0 +1,8 @@
+# Jahre der Orte in der Nähe ({values}): Gründung/Bau (P571), Auflösung/Abriss (P576),
+# Zeitpunkt (P585), Beginn/Ende (P580/P582). Eine Zeile je Wert; ausgewertet in naehe.py.
+SELECT ?item ?prop (YEAR(?datum) AS ?jahr) WHERE {
+  VALUES ?item { {values} }
+  VALUES ?prop { wdt:P571 wdt:P576 wdt:P585 wdt:P580 wdt:P582 }
+  ?item ?prop ?datum .
+  FILTER(isLiteral(?datum))
+}
