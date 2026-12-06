@@ -46,7 +46,7 @@ def client(script, **cfg):
 def test_user_agent_follows_wikimedia_policy():
     c, _ = client({})
     ua = c.session.headers["User-Agent"]
-    assert ua.startswith("StadtgeschichteApp/0.1.0 (https://example.org/kontakt) python-requests/")
+    assert ua.startswith("StadtgeschichteApp/0.3.0 (https://example.org/kontakt) python-requests/")
 
 
 def test_placeholder_contact_is_logged(caplog):
