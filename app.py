@@ -49,6 +49,15 @@ from stadtgeschichte import snapshot
 from stadtgeschichte.http import FileCache
 from stadtgeschichte.snapshot import EXAMPLES
 from stadtgeschichte.loader import COMPLETE, WAITING, LoadJob, Loader
+from stadtgeschichte.wikipedia import (
+    COMMONS_API,
+    TEXT_LICENSE,
+    ImageInfo,
+    Summary,
+    fetch_image_info,
+    fetch_summary,
+    wiki_api,
+)
 from stadtgeschichte.wikidata import (
     CATEGORIES,
     MAP_GROUPS,
@@ -213,6 +222,16 @@ def cached_search(text: str, lang: str) -> list[City]:
         return search_cities(text, get_client())
 
 
+@st.cache_data(ttl=CACHE_TTL, show_spinner=False)
+def cached_summary(url: str) -> Summary | None:
+    return fetch_summary(url, get_client().http)
+
+
+@st.cache_data(ttl=CACHE_TTL, show_spinner=False)
+def cached_image(file: str, api: str = COMMONS_API, width: int = 480) -> ImageInfo | None:
+    return fetch_image_info(file, get_client().http, api, width)
+
+
 @st.cache_resource
 def get_loader() -> Loader:
     """Lädt im Hintergrund und cacht die Abfragen (gemeinsam für alle Sitzungen)."""
@@ -297,6 +316,15 @@ def archive_md(links) -> str:
     """Europeana/DDB-Links als Markdown; direkte Einträge vor Suchen."""
     ordered = sorted(links, key=lambda nl: nl[0].endswith("-Suche"))
     return " · ".join(md_link(tr(ARCHIVE_NAMES.get(n, n)), u) for n, u in ordered)
+
+
+def image_with_credit(info: ImageInfo) -> None:
+    """Bild immer mit Urheber, Lizenz und Link zur Dateiseite (Quelle)."""
+    st.image(info.thumb_url, width="stretch")
+    license_md = md_link(info.license, info.license_url) if info.license_url else info.license
+    source = md_link(tr("Dateiseite"), info.page_url)
+    st.caption(tr("Bild: {artist} · {license} · {source}", artist=info.artist, license=license_md, source=source)
+               if info.artist else tr("Bild: {license} · {source}", license=license_md, source=source))
 
 
 def set_qid(qid: str) -> None:
@@ -522,11 +550,13 @@ with head:
         pre_md = " · ".join(md_link(lbl, url) + (f" ({dates})" if dates else "") for _q, lbl, url, dates in city.predecessors)
         st.markdown(tr("**Vorgängersiedlungen:** {links}", links=pre_md))
 with pic:
-    if city.image_url:
-        st.image(city.image_url, width="stretch")
-        st.caption(tr("Bild: {file} – Quelle: {source} (Lizenz siehe Dateiseite)",
-                      file=md_link(city.image_file, city.image_page_url),
-                      source=md_link("Wikimedia Commons", city.image_page_url)))
+    if city.image_file:
+        # Nur mit Lizenzangabe zeigen; ohne (API gestört) bleibt der Link zur Dateiseite
+        info = cached_image(city.image_file, COMMONS_API, 480 if PHONE else 800)
+        if info:
+            image_with_credit(info)
+        else:
+            st.markdown(md_link(tr("Bild bei Wikimedia Commons"), city.image_page_url))
 
 if not complete:
     loading_status(job, LANG, stage)
@@ -934,15 +964,30 @@ def entry_detail(e: Entry) -> None:
     st.caption(meta)
     if e.fields:
         st.caption(tr("Fachgebiet: {fields}", fields=e.field_titles))
-    if e.description:
-        st.write(e.description)
-    links = []
+    summary = image = None
     if e.has_wikipedia:
-        links.append(md_link(wiki_name(e.wiki_url), e.wiki_url))
-    links.append(md_link(f"Wikidata ({e.qid})" if e.qid else "Wikidata", e.wikidata_url))
-    st.markdown(" · ".join(links))
-    if e.links:
-        st.markdown(tr("**Archive:** {links}", links=archive_md(e.links)))
+        with st.spinner(tr("Lade Zusammenfassung aus Wikipedia …")):
+            summary = cached_summary(e.wiki_url)
+            if summary and summary.image_file:
+                image = cached_image(summary.image_file, wiki_api(summary.lang), 480)
+    text, side = st.columns([3, 2], gap="medium") if image else (st.container(), None)
+    with text:
+        if e.description:
+            st.write(e.description)
+        if summary:
+            st.write(summary.extract)
+            st.caption(tr("Text: {article} · {license}", article=md_link(wiki_name(summary.url), summary.url),
+                          license=md_link(*TEXT_LICENSE)))
+        links = []
+        if e.has_wikipedia:
+            links.append(md_link(wiki_name(e.wiki_url), e.wiki_url))
+        links.append(md_link(f"Wikidata ({e.qid})" if e.qid else "Wikidata", e.wikidata_url))
+        st.markdown(" · ".join(links))
+        if e.links:
+            st.markdown(tr("**Archive:** {links}", links=archive_md(e.links)))
+    if side:
+        with side:
+            image_with_credit(image)
 
 
 # Handy: neue Auswahl als Overlay, sonst stünden die Details außer Sicht (unter dem

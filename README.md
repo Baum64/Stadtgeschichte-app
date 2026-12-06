@@ -72,6 +72,14 @@ eine Warnung ins Log. Für dauerhaften Betrieb bitte eine echte Kontakt-URL oder
   50 km von der Stadt entfernt gelten als falsch zugeordnet und fehlen. Kartenkacheln:
   CARTO (Daten © OpenStreetMap-Mitwirkende), die lädt der Browser beim Öffnen der Karte von
   dort.
+- **Details** zu einem Eintrag: Datum mit Genauigkeit, Kategorie, Typ, Wikidata-Beschreibung,
+  dazu die **Wikipedia-Zusammenfassung** (REST `page/summary` des verlinkten Artikels, also
+  in der Oberflächensprache, sonst Englisch usw.) mit Quellenangabe (CC BY-SA 4.0) und das
+  Artikelbild. Links zu Wikipedia, Wikidata und Archiven.
+- **Bilder nur mit Lizenz**: Stadtbild und Artikelbilder kommen mit Urheber, Lizenz (verlinkt)
+  und Link zur Dateiseite (`imageinfo` + `extmetadata`). Fehlt die Lizenzangabe, erscheint
+  statt des Bildes nur der Link zur Dateiseite. Zusammenfassungen und Bildangaben bleiben
+  7 Tage im Datei-Cache (`stadtgeschichte/wikipedia.py`).
 - **Fehler**: Fehlt eine Kategorie, steht der Grund in Alltagssprache da (ausgelastet, zu
   langsam, keine Verbindung) mit „Erneut versuchen“; das fragt nur die fehlenden Teile neu ab.
   Technische Meldungen nur in der Diagnose (`?debug=1`).
@@ -162,6 +170,7 @@ stadtgeschichte/http.py         gemeinsame HTTP-Schicht: Datei-Cache (SQLite), D
 stadtgeschichte/wikidata.py     SPARQL mit Ausweich-Endpunkten, Suche, Parser je Kategorie
 stadtgeschichte/loader.py       paralleles Laden im Hintergrund in Stufen, Abfrage-Cache
 stadtgeschichte/snapshot.py     mitgelieferte Daten der Beispielstädte (snapshots/*.json.gz)
+stadtgeschichte/wikipedia.py    Wikipedia-Zusammenfassungen, Bildangaben (Lizenz, Urheber)
 stadtgeschichte/timeline.py     to_interval, Entry/Timeline, vis.js-Items, TimelineJS-Export
 stadtgeschichte/queries/*.rq    SPARQL-Abfragen, Platzhalter {qid}
 tests/                          pytest, Fixtures = echte Antworten für Wolfenbüttel und Mainz

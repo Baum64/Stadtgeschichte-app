@@ -251,6 +251,14 @@ TEXTS: dict[str, tuple[str, str]] = {
     "**{title}** konnte nicht geladen werden. {error}": (
         "**{title}** could not be loaded. {error}", "**{title}** yüklenemedi. {error}"),
     "Erneut versuchen": ("Try again", "Yeniden dene"),
+    # --- App: Bilder und Zusammenfassungen
+    "Dateiseite": ("file page", "dosya sayfası"),
+    "Bild: {artist} · {license} · {source}": ("Image: {artist} · {license} · {source}",
+                                             "Görsel: {artist} · {license} · {source}"),
+    "Bild: {license} · {source}": ("Image: {license} · {source}", "Görsel: {license} · {source}"),
+    "Bild bei Wikimedia Commons": ("Image on Wikimedia Commons", "Wikimedia Commons'taki görsel"),
+    "Lade Zusammenfassung aus Wikipedia …": ("Loading summary from Wikipedia …", "Wikipedia'dan özet yükleniyor …"),
+    "Text: {article} · {license}": ("Text: {article} · {license}", "Metin: {article} · {license}"),
     # --- App: Ansichten
     "Ansicht": ("View", "Görünüm"),
     "Tabelle": ("Table", "Tablo"),
@@ -294,9 +302,6 @@ TEXTS: dict[str, tuple[str, str]] = {
     "**Mehr zur Geschichte:** {link}": ("**More on the history:** {link}", "**Tarihçe için:** {link}"),
     "**Vorgängersiedlungen:** {links}": ("**Predecessor settlements:** {links}", "**Önceki yerleşimler:** {links}"),
     "Bild": ("Picture", "Görsel"),
-    "Bild: {file} – Quelle: {source} (Lizenz siehe Dateiseite)": (
-        "Picture: {file} – source: {source} (see file page for the licence)",
-        "Görsel: {file} – kaynak: {source} (lisans için dosya sayfasına bakın)"),
     "Suche in Europeana": ("Search Europeana", "Europeana'da ara"),
     "Suche in der DDB": ("Search the DDB", "DDB'de ara"),
     # --- App: Anzeige und Filter

@@ -14,8 +14,12 @@ import streamlit as st
 from streamlit.testing.v1 import AppTest
 
 from stadtgeschichte import loader as loader_module
-from stadtgeschichte import wikidata
+from stadtgeschichte import wikidata, wikipedia
 from stadtgeschichte.wikidata import City, SparqlResult
+from stadtgeschichte.wikipedia import ImageInfo, Summary
+
+IMAGE = ImageInfo("https://upload.wikimedia.org/x/480px-a.jpg", "https://commons.wikimedia.org/wiki/File:A.jpg",
+                  "CC BY-SA 3.0", "https://creativecommons.org/licenses/by-sa/3.0/", "User:Brunswyk")
 
 ROOT = Path(__file__).resolve().parent.parent
 FIXTURES = ROOT / "tests" / "fixtures"
@@ -40,6 +44,11 @@ def run_app(monkeypatch):
         monkeypatch.setattr(loader_module, attr, lambda *a: SparqlResult([], "fixture"))
     monkeypatch.setattr(wikidata, "search_cities",
                         lambda text, client=None: [WOLFENBUETTEL] if text.upper() == "Q4122" else [])
+    # Wikipedia/Commons: feste Antworten statt Netz
+    monkeypatch.setattr(wikipedia, "fetch_image_info", lambda file, http, api=None, width=480: IMAGE)
+    monkeypatch.setattr(wikipedia, "fetch_summary", lambda url, http: Summary(
+        "Schloss Wolfenbüttel", "Das Schloss ist das zweitgrößte erhaltene Schloss in Niedersachsen.", url, "de",
+        "Wolfenbuettel Schloss (2006).jpg"))
     st.cache_resource.clear()
     st.cache_data.clear()
 
@@ -176,3 +185,30 @@ def test_view_switch_writes_url(run_app):
     at.get("button_group")[0].set_value("tabelle").run()
     assert at.query_params["ansicht"] == ["tabelle"] or at.query_params["ansicht"] == "tabelle"
     assert any("Eintrag" in d.value.columns for d in at.dataframe)
+
+
+def test_city_image_always_with_license_and_source(run_app):
+    at = run_app(qid="Q4122")
+    credit = next(c.value for c in at.caption if c.value.startswith("Bild:"))
+    assert "User:Brunswyk" in credit and "CC BY-SA 3.0" in credit and "commons.wikimedia.org" in credit
+
+
+def test_city_image_without_license_is_only_a_link(run_app, monkeypatch):
+    monkeypatch.setattr(wikipedia, "fetch_image_info", lambda *a, **k: None)
+    at = run_app(qid="Q4122")
+    assert not at.get("imgs") and not any(c.value.startswith("Bild:") for c in at.caption)
+    assert any("Bild bei Wikimedia Commons" in m.value for m in at.markdown)
+
+
+def test_detail_card_with_wikipedia_summary(run_app):
+    at = run_app(qid="Q4122", ansicht="tabelle")
+    table = at.dataframe[0].value
+    row = next(i for i, url in enumerate(table["Artikel"]) if "de.wikipedia.org" in str(url))
+    # Zeile auswählen wie im Browser
+    from streamlit.testing.v1.element_tree import Dataframe  # noqa: F401
+    at.session_state[at.dataframe[0].key] = {"selection": {"rows": [row], "columns": []}}
+    at.run()
+    texts = " ".join(m.value for m in at.markdown)
+    assert "zweitgrößte erhaltene Schloss" in texts
+    captions = " ".join(c.value for c in at.caption)
+    assert "CC BY-SA 4.0" in captions and "Bild: User:Brunswyk" in captions
