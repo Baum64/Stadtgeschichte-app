@@ -283,8 +283,22 @@ def fetch_category(qid: str, name: str, client: WikidataClient | None = None) ->
     if name not in CATEGORIES:
         raise ValueError(f"Unbekannte Kategorie: {name}")
     client = client or WikidataClient()
+    if name == "personen":
+        return fetch_persons(qid.upper(), client)
     file, params = _QUERY_FILES.get(name, (name, {}))
     return client.sparql(load_query(file, qid=qid.upper(), **params))
+
+
+def fetch_persons(qid: str, client: WikidataClient) -> SparqlResult:
+    """Personen in zwei Schritten: Auswahl der bekanntesten, dann deren Details."""
+    started = time.monotonic()
+    chosen = client.sparql(load_query("personen_auswahl", qid=qid))
+    qids = [q for q in (_qid(_v(r, "item")) for r in chosen.rows) if QID_RE.match(q)]
+    if not qids:
+        return SparqlResult(rows=[], endpoint=chosen.endpoint, cache=chosen.cache)
+    details = client.sparql(load_query("personen", qid=qid, values=" ".join(f"wd:{q}" for q in qids)))
+    return SparqlResult(rows=details.rows, endpoint=details.endpoint, cache=details.cache,
+                        seconds=time.monotonic() - started)
 
 
 # --------------------------------------------------------------------------------------
