@@ -231,3 +231,39 @@ def test_display_options_in_popover_not_sidebar(run_app):
     assert "Handy-Ansicht" not in [t.label for t in at.sidebar.toggle]
     assert "Handy-Ansicht" in [t.label for t in at.toggle]
     assert any(s.label == "Personen: die bekanntesten" for s in at.slider)
+
+
+def themed_fields(qids, client=None):
+    """Jedes dritte Item: Thema Religion (wie fetch_fields: item, x, tag)."""
+    uri = lambda q: {"value": f"http://www.wikidata.org/entity/{q}"}
+    return SparqlResult([{"item": uri(q), "x": uri("Q16970"), "tag": {"value": "thema:religion"}}
+                         for q in qids[::3]], "fixture")
+
+
+def theme_pills(at):
+    return next(b for b in at.sidebar.get("button_group") if b.label == "Themen")
+
+
+def test_theme_filter_from_url_in_all_views(run_app, monkeypatch):
+    monkeypatch.setattr(loader_module, "fetch_fields", themed_fields)
+    full = run_app(qid="Q4122", ansicht="tabelle")
+    total = full.dataframe[0].value
+    assert "Themen" in total.columns
+    pills = theme_pills(full)
+    assert pills.value == [] and len(pills.options) == 11
+    at = run_app(qid="Q4122", ansicht="tabelle", themen="religion,quatsch")
+    assert theme_pills(at).value == ["religion"]  # Unbekanntes aus der URL wird ignoriert
+    table = at.dataframe[0].value
+    assert 0 < len(table) < len(total)
+    assert all("Religion" in t or t == "" for t in table["Themen"])  # "": Stadt selbst
+    assert any("Religion" in t for t in table["Themen"])
+
+
+def test_theme_filter_writes_url_and_other(run_app, monkeypatch):
+    monkeypatch.setattr(loader_module, "fetch_fields", themed_fields)
+    at = run_app(qid="Q4122", ansicht="tabelle")
+    theme_pills(at).set_value(["sonstiges"]).run()
+    assert at.query_params["themen"] in ("sonstiges", ["sonstiges"])
+    assert set(at.dataframe[0].value["Themen"]) - {""} == {"Sonstiges"}
+    theme_pills(at).set_value([]).run()
+    assert "themen" not in at.query_params

@@ -123,6 +123,15 @@ cp .streamlit/secrets.toml.example .streamlit/secrets.toml
   und Militär (→ Politik) zählen nur, wenn sonst nichts passt. Schulen gelten als
   Wissenschaft, Museen als Kunst, Natur- und Technikmuseen als Wissenschaft. Tooltip, Details
   und Tabelle nennen alle Gebiete. Gelingt die Abfrage nicht, gelten die Farben je Spur.
+- **Themen** (Filter oben in der Sidebar, Mehrfachauswahl mit Trefferzahl): Architektur &
+  Denkmäler, Archive & Urkunden, Bibliotheken & Drucke, Museen & Kunst, Medien (Foto, Film,
+  Ton), Politik/Verwaltung/Militär, Religion, Wirtschaft & Industrie, Bildung & Wissenschaft,
+  Sport, Sonstiges. Ein Eintrag kann mehrere Themen haben (eine Kirche ist Architektur und
+  Religion), nichts gewählt = alles. Grundlage wie bei den Fachgebieten: Berufe und Typen samt
+  Oberklassen, dazu Denkmalstatus (P1435, jeder Wert zählt als Architektur & Denkmäler);
+  Bürgermeister und Zugehörigkeit zählen immer zu Politik, die Sport-Spur zu Sport. Regeln und
+  geprüfte QIDs in `stadtgeschichte/segments.py`. Die Farben bleiben bei den 4 Fachgebieten,
+  damit der Zeitstrahl lesbar bleibt. Auswahl in der URL (`?themen=religion,museen`).
 - **Einwohner**: eigene Spur ganz oben im Zeitstrahl. Die Kurve (Messwerte als Punkte,
   dazwischen monoton kubisch interpoliert: glatt, ohne Über- oder Unterschwingen) ist ein
   SVG über einen Eintrag vom ersten bis zum letzten Stichtag und folgt so jedem Zoom und
@@ -141,7 +150,7 @@ cp .streamlit/secrets.toml.example .streamlit/secrets.toml
   Bibliothek (siehe unten).
 - **Tabelle**: alle Einträge chronologisch, Zeile anklicken für Details. Spalten Europeana
   und DDB enthalten nur direkte Einträge.
-- **Sidebar = Filter**: Kategorien, „nur Einträge mit Wikipedia-Artikel“, Einträge der
+- **Sidebar = Filter**: Themen, Kategorien, „nur Einträge mit Wikipedia-Artikel“, Einträge der
   Vorgängersiedlungen, Zeitraum. Die Filter gelten für Zeitstrahl, Karte, Einwohnerkurve,
   Tabelle und Export. Ein eigener Zeitraum steht in der URL (`?von=1700&bis=1800`) und gilt
   beim Öffnen des Links; beim Wechsel der Stadt fällt er weg.
@@ -196,7 +205,7 @@ erscheint eine Warnung für diese Kategorie, der Rest wird angezeigt. Dasselbe I
 **Veraltete Daten sofort, Erneuerung im Hintergrund:** Ist ein Eintrag im Datei-Cache älter
 als 24 h (aber jünger als 30 Tage), zeigt die App ihn sofort an und fragt im Hintergrund neu
 (je Abfrage nur einmal gleichzeitig). Gelingt das nicht, bleibt der alte Stand. Die
-Oberklassen-Zuordnung für Fachgebiete gilt 30 Tage und wird in Häppchen zu 25 Klassen gefragt;
+Oberklassen-Zuordnung für Fachgebiete und Themen gilt 30 Tage und wird in Häppchen zu 25 Klassen gefragt;
 was ein Häppchen ergab, bleibt auch dann gespeichert, wenn ein späteres scheitert.
 
 **Snapshots der Beispielstädte:** Für Wolfenbüttel, Steyr, Mainz und Izmir liegen unter
@@ -231,7 +240,7 @@ Snapshots gibt es bisher nur für Deutsch (`--lang de en tr` baut weitere Sprach
 | Einwohner | `einwohner.rq` | P1082 mit Stichtag P585 |
 | Personen | `personen_auswahl.rq`, `personen.rq` | Menschen (Q5) mit P19 Geburtsort, P20 Sterbeort, P551 Wohnsitz oder P937 Wirkungsort = Stadt; die 100 mit den meisten Wikipedia-Sprachversionen (`wikibase:sitelinks`); Lebensdaten P569/P570, Zeitraum P580/P582 an P551/P937. Zwei Abfragen: erst die Auswahl, dann die Details per `VALUES` (in einer Abfrage plant Blazegraph die Details schlecht: Wolfenbüttel 60 s Abbruch statt 1,7 s + 6,4 s) |
 | Sportler | `item_klassen.rq`, `klassen_wurzeln.rq` | Folgeabfrage per `VALUES` für alle geladenen Personen: Berufe (P106); Sportler ist, wer einen Beruf unter Sportler Q2066131 hat, „Sport“ sind Berufe unter Sportperson Q50995749 |
-| Fachgebiete | `item_klassen.rq`, `klassen_wurzeln.rq` | Zwei Schritte statt `P279*` je Item: direkte Klassen (P106, P31) aller Items, dann je Klasse die Wurzelklassen aus `felder.py` über `P279*` (aufwärts, `FILTER IN` statt `VALUES`: auf WDQS 2 s statt Abbruch nach 48 s). Das Ergebnis je Klasse bleibt 30 Tage im Datei-Cache, weitere Städte fragen nur unbekannte Klassen ab |
+| Fachgebiete und Themen | `item_klassen.rq`, `klassen_wurzeln.rq` | Zwei Schritte statt `P279*` je Item: direkte Klassen (P106, P31) und Denkmalstatus (P1435) aller Items, dann je Klasse die Wurzelklassen aus `felder.py` und `segments.py` über `P279*` (aufwärts, `FILTER IN` statt `VALUES`: auf WDQS 2 s statt Abbruch nach 48 s). Das Ergebnis je Klasse bleibt 30 Tage im Datei-Cache, weitere Städte fragen nur unbekannte Klassen ab |
 | Landessprache | `lokal.rq` | Nur Städte in Frankreich, Italien, Dänemark: Label, Beschreibung, Wikipedia-Artikel (`schema:about` + `schema:isPartOf`) in der Landessprache für Items ohne Label oder Artikel (`VALUES`, Häppchen zu 400) |
 | Vorgängersiedlungen | `vorgaenger.rq` | P1365 ersetzt / P155 Vorgänger an der Stadt, umgekehrt P1366 / P156; nur menschliche Siedlungen (P31/P279* Q486972), damit Verwaltungseinheiten wie „Reichsgau Wien“ herausfallen; P571/P576 für den Balken. Der Kette wird bis zu 3 Stufen gefolgt, höchstens 4 Vorgänger; für jeden werden `ereignisse_an`, `ereignisse_in`, `bauwerke`, `personen` geladen |
 | Archive (Stadt, Bauwerke, Personen, Bürgermeister) | `stammdaten.rq`, `bauwerke.rq`, `personen.rq`, `buergermeister.rq` | P7704 Europeana-Entität, P13049 DDB-Person (GND), P13081 DDB-Institution |
@@ -381,6 +390,10 @@ Abfragen und Darstellung:
   Firmen, Unfälle …) bleibt grau, und die Rangfolge trifft nicht immer den Schwerpunkt: Wer
   auch ein politisches Amt hatte, erscheint unter Politik, Lessing wegen seiner theologischen
   Arbeit unter Religion.
+- **Themen** sind ebenso eine Näherung: Was keine passende Oberklasse hat, landet unter
+  „Sonstiges“ (Wolfenbüttel: 13 von 143 Einträgen, Stand 12/2026). Europeana-Datengeber
+  werden über Stichwörter im (englischen) Namen zugeordnet; allgemeine Aggregatoren wie die
+  Deutsche Digitale Bibliothek zählen dabei nicht als Bibliothek.
 - „Bauwerke & Institutionen“ enthält alles mit P131 und P571, also auch Vereine,
   Kunstwerke oder Kirchenausstattung.
 - Große Städte brauchen beim ersten Aufruf auf WDQS bis zu ~30 s pro Abfrage, danach

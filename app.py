@@ -49,6 +49,9 @@ from stadtgeschichte import snapshot
 from stadtgeschichte.http import FileCache
 from stadtgeschichte.snapshot import EXAMPLES
 from stadtgeschichte.loader import COMPLETE, WAITING, LoadJob, Loader
+from stadtgeschichte.segments import OTHER, SEGMENTS, TITLES
+from stadtgeschichte.segments import count as count_segments
+from stadtgeschichte.segments import matches as segment_matches
 from stadtgeschichte.wikipedia import (
     COMMONS_API,
     TEXT_LICENSE,
@@ -342,6 +345,18 @@ def url_period() -> tuple[int, int] | None:
     return (start, end) if start <= end else None
 
 
+def themes_from_url() -> list[str]:
+    return [k for k in st.query_params.get("themen", "").split(",") if k in TITLES]
+
+
+def themes_changed() -> None:
+    chosen = st.session_state.get("themen") or []
+    if chosen:
+        st.query_params["themen"] = ",".join(chosen)
+    else:
+        st.query_params.pop("themen", None)
+
+
 def period_changed(key: str, low: int, high: int) -> None:
     """Nur eigene Änderungen am Regler kommen in die URL (nicht das Zuschneiden beim Laden)."""
     start, end = st.session_state[key]
@@ -595,6 +610,18 @@ filter_box = st.expander(tr("Anzeige und Filter"), icon=":material/tune:") if PH
 with filter_box:
     if not PHONE:
         st.header(tr("Filter"))
+    # Themen: Trefferzahlen über alle geladenen Einträge; Auswahl in der URL (?themen=…)
+    if "themen" not in st.session_state:
+        st.session_state["themen"] = themes_from_url()
+    theme_counts = count_segments([e.segments for e in tl.entries if e.kind != "stadt"])
+    chosen_themes = set(st.pills(
+        tr("Themen"), [*SEGMENTS, OTHER], selection_mode="multi", key="themen", on_change=themes_changed,
+        format_func=lambda k: f"{tr(TITLES[k])} · {format_int(theme_counts.get(k, 0))}",
+        help=tr("Nichts gewählt = alle. Ein Eintrag kann zu mehreren Themen gehören. "
+                "Grundlage: Berufe, Typen und Denkmalstatus in Wikidata."),
+    ) or [])
+    if not tl.has_fields and not complete:
+        st.caption(tr("Themen werden noch zugeordnet …"))
     st.caption(tr("Kategorien"))
     shown = set()
     for g, title in GROUPS.items():
@@ -707,6 +734,7 @@ def visible(e: Entry) -> bool:
         and (e.group != "personen" or e.id in top_persons)
         and (include_pre or not e.source or e.group == "vorgaenger")
         and (e.has_wikipedia or not only_wiki)
+        and (e.kind == "stadt" or segment_matches(e.segments, chosen_themes))
         and e.start_year < period[1] + 1
         and e.end_year > period[0]
     )
@@ -874,13 +902,13 @@ def show_table() -> str | None:
     COL_DATE, COL_ENTRY, COL_CATEGORY, COL_TYPE, COL_DESCRIPTION, COL_PRECISION, COL_ARTICLE = (
         tr("Datum"), tr("Eintrag"), tr("Kategorie"), tr("Typ"), tr("Beschreibung"), tr("Genauigkeit"),
         tr("Artikel"))
-    COL_FIELD = tr("Fachgebiet")
+    COL_THEMES = tr("Themen")
     df = pd.DataFrame([
         {
             COL_DATE: e.date_label,
             COL_ENTRY: e.label,
             COL_CATEGORY: e.group_title,
-            COL_FIELD: e.field_titles,
+            COL_THEMES: e.segment_titles if e.kind != "stadt" else "",
             COL_TYPE: e.type_label,
             COL_DESCRIPTION: e.description,
             COL_PRECISION: precision_word(e.precision),
@@ -899,7 +927,7 @@ def show_table() -> str | None:
         placeholder="",
         # Handy: nur die wichtigsten Spalten, der Rest steht in den Details zur angetippten Zeile
         column_order=[COL_DATE, COL_ENTRY, COL_ARTICLE] if PHONE else
-                     [COL_DATE, COL_ENTRY, COL_CATEGORY, *([COL_FIELD] if tl.has_fields else []), COL_TYPE,
+                     [COL_DATE, COL_ENTRY, COL_CATEGORY, *([COL_THEMES] if tl.has_fields else []), COL_TYPE,
                       COL_DESCRIPTION, COL_PRECISION, COL_ARTICLE,
                       "Wikidata", "Europeana", "DDB"],
         column_config={
@@ -995,6 +1023,8 @@ def entry_detail(e: Entry) -> None:
     st.caption(meta)
     if e.fields:
         st.caption(tr("Fachgebiet: {fields}", fields=e.field_titles))
+    if e.kind != "stadt" and tl.has_fields:
+        st.caption(tr("Themen: {themes}", themes=e.segment_titles))
     summary = image = None
     if e.has_wikipedia:
         with st.spinner(tr("Lade Zusammenfassung aus Wikipedia …")):
