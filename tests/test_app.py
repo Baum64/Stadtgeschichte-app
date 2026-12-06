@@ -75,7 +75,9 @@ def test_start_page_without_city(run_app):
 def test_city_page_renders(run_app):
     at = run_app(qid="Q4122")
     assert at.header[0].value == "Wolfenbüttel"
-    assert "Zeitstrahl" in [s.value for s in at.subheader]
+    assert at.get("button_group"), "Umschalter Zeitstrahl/Karte/Tabelle fehlt"
+    # Standardansicht: Zeitstrahl, keine Eintragstabelle (nur die Datenlage)
+    assert all("Eintrag" not in d.value.columns for d in at.dataframe)
     assert not at.warning
     facts = {m.label: m.value for m in at.metric}
     assert "Gründung" not in facts  # Wolfenbüttel hat in Wikidata kein P571: keine leere Kennzahl
@@ -141,3 +143,36 @@ def test_api_key_status_without_revealing_the_key(run_app):
     assert "europeana hinterlegt" in captions and "ddb fehlt" in captions
     page = " ".join(str(getattr(el, "value", "")) for el in at.main) + " ".join(c.value for c in at.caption)
     assert key not in page
+
+
+def test_table_view_from_url(run_app):
+    at = run_app(qid="Q4122", ansicht="tabelle")
+    table = at.dataframe[0].value
+    assert len(table) > 50 and "Eintrag" in table.columns
+    assert "TimelineJS-Export (JSON)" in [b.label for b in at.get("download_button")]
+
+
+def test_map_view_loads_coordinates_only_when_opened(run_app, monkeypatch):
+    asked = []
+
+    def coords(qids, client=None):
+        asked.append(len(qids))
+        # Schloss Wolfenbüttel in der Stadt, ein Ausreißer in Berlin (wird weggelassen)
+        return {q: ((52.1626, 10.5316) if i % 2 else (52.52, 13.40)) for i, q in enumerate(qids)}
+
+    monkeypatch.setattr(wikidata, "fetch_coordinates", coords)
+    run_app(qid="Q4122")
+    assert asked == []  # Zeitstrahl: keine Koordinatenabfrage
+    at = run_app(qid="Q4122", ansicht="karte")
+    assert asked and asked[0] > 10
+    chart = at.get("plotly_chart")
+    assert chart, "Karte fehlt"
+    caption = next(c.value for c in at.caption if "Koordinaten in Wikidata" in c.value)
+    assert "OpenStreetMap" in caption
+
+
+def test_view_switch_writes_url(run_app):
+    at = run_app(qid="Q4122")
+    at.get("button_group")[0].set_value("tabelle").run()
+    assert at.query_params["ansicht"] == ["tabelle"] or at.query_params["ansicht"] == "tabelle"
+    assert any("Eintrag" in d.value.columns for d in at.dataframe)

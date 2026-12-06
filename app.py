@@ -10,6 +10,7 @@ import dataclasses
 import html
 import json
 import logging
+import math
 import time
 
 import pandas as pd
@@ -28,6 +29,7 @@ from stadtgeschichte.i18n import (
     use_lang,
 )
 from stadtgeschichte.timeline import (
+    GROUP_COLORS,
     GROUPS,
     Entry,
     Timeline,
@@ -49,6 +51,8 @@ from stadtgeschichte.snapshot import EXAMPLES
 from stadtgeschichte.loader import COMPLETE, WAITING, LoadJob, Loader
 from stadtgeschichte.wikidata import (
     CATEGORIES,
+    MAP_GROUPS,
+    MAP_RADIUS_KM,
     OPTIONAL_CATEGORIES,
     QID_RE,
     City,
@@ -57,7 +61,9 @@ from stadtgeschichte.wikidata import (
     WikidataError,
     build_timeline,
     countries_phrase,
+    distance_km,
     endpoint_name,
+    fetch_coordinates,
     friendly_error,
     search_cities,
 )
@@ -607,16 +613,38 @@ def visible(e: Entry) -> bool:
 
 entries = [e for e in tl.sorted_entries() if visible(e)]
 by_id = {e.id: e for e in entries}
-state = st.session_state.setdefault(f"auswahl:{qid}", {"nonce": 0, "vis": None, "tab": None, "current": None})
-# Zeitstrahl und Tabelle werden je Ladestufe neu aufgebaut (sonst zeigte eine ausgewählte
-# Tabellenzeile danach auf einen anderen Eintrag). Die Auswahl selbst bleibt.
+state = st.session_state.setdefault(f"auswahl:{qid}", {"nonce": 0, "current": None, "seen": {}, "view": None})
+# Zeitstrahl, Karte und Tabelle werden je Ladestufe neu aufgebaut (sonst zeigte eine
+# ausgewählte Tabellenzeile danach auf einen anderen Eintrag). Die Auswahl selbst bleibt.
 if state.get("stage", stage) != stage:
-    state.update(vis=None, tab=None)
+    state["seen"] = {}
 state["stage"] = stage
 
-# --- Zeitstrahl -----------------------------------------------------------------------
+# --- Ansicht: Zeitstrahl, Karte, Tabelle (in der URL: ?ansicht=karte) -------------------
 
-st.subheader(tr("Zeitstrahl"))
+VIEWS = {
+    "zeitstrahl": ("Zeitstrahl", ":material/view_timeline:"),
+    "karte": ("Karte", ":material/map:"),
+    "tabelle": ("Tabelle", ":material/table_rows:"),
+}
+# URL-Abgleich von Hand: bind="query-params" schriebe mit format_func die übersetzte
+# Beschriftung samt Icon in die URL statt des Schlüssels.
+if "ansicht" not in st.session_state:
+    st.session_state["ansicht"] = st.query_params.get("ansicht") if st.query_params.get("ansicht") in VIEWS \
+        else "zeitstrahl"
+
+
+def view_changed() -> None:
+    if st.session_state.get("ansicht", "zeitstrahl") == "zeitstrahl":
+        st.query_params.pop("ansicht", None)
+    else:
+        st.query_params["ansicht"] = st.session_state["ansicht"]
+
+
+view = st.segmented_control(
+    tr("Ansicht"), list(VIEWS), required=True, key="ansicht", on_change=view_changed,
+    format_func=lambda v: f"{VIEWS[v][1]} {tr(VIEWS[v][0])}", label_visibility="collapsed",
+) or "zeitstrahl"
 
 
 def field_legend() -> None:
@@ -631,14 +659,22 @@ def field_legend() -> None:
     st.html(f'<div style="display:flex; flex-wrap:wrap; gap:0.25em 1.2em; font-size:0.875rem">{chips}</div>')
 
 
-vis_selected = None
-if not tl.entries and not complete:
-    st.info(tr("Der Zeitstrahl erscheint, sobald Daten da sind."))
-elif not tl.entries:
-    st.info(tr("Wikidata enthält für diese Stadt keine datierten Einträge in den abgefragten Kategorien."))
-elif not entries:
-    st.info(tr("Keine Einträge für die gewählten Filter."))
-else:
+def empty_hint() -> bool:
+    """Hinweis, wenn nichts anzuzeigen ist (für alle Ansichten gleich). Rückgabe: ob leer."""
+    if not tl.entries and not complete:
+        st.info(tr("Der Zeitstrahl erscheint, sobald Daten da sind."))
+    elif not tl.entries:
+        st.info(tr("Wikidata enthält für diese Stadt keine datierten Einträge in den abgefragten Kategorien."))
+    elif not entries:
+        st.info(tr("Keine Einträge für die gewählten Filter."))
+    else:
+        return False
+    return True
+
+
+def show_timeline() -> str | None:
+    if empty_hint():
+        return None
     start_ms = iso_to_ms(iso(period[0]))
     end_ms = iso_to_ms(iso(period[1], 12, 31), end_of_day=True)
     span = max(end_ms - start_ms, 365 * 86_400_000)
@@ -688,8 +724,7 @@ else:
         items = [{k: v for k, v in it.items() if k != "title"} for it in items]
     groups = vis_groups(entries, ("einwohner",) if pop_item else (), vertical=PHONE,
                         population=tl.population, by_field=by_field)
-    vis_selected = vis_timeline(items, groups, options,
-                                key=f"zeitstrahl:{qid}:{LANG}:{stage}:{state['nonce']}")
+    selected = vis_timeline(items, groups, options, key=f"zeitstrahl:{qid}:{LANG}:{stage}:{state['nonce']}")
     if PHONE:
         st.caption(tr(
             "Zwei Finger: zoomen · Wischen: verschieben · Antippen: Details. Bauwerke: ▶ Beginn, ◀ Ende. "
@@ -706,47 +741,75 @@ else:
             "Personen: Balken = Zeit am Wohn-/Wirkungsort, wenn bekannt, sonst Lebensdaten. W↗ = Wikipedia. "
             "Einwohner: Kurve folgt dem Zoom; Werte im Tooltip, Klick für Diagramm und Tabelle."
         ))
+    return selected
 
-# --- Einwohner im Detail ---------------------------------------------------------------
+
+@st.cache_data(ttl=CACHE_TTL, show_spinner=False)
+def cached_coordinates(qids: tuple[str, ...]) -> dict[str, tuple[float, float]]:
+    return fetch_coordinates(list(qids), get_client())
 
 
-def show_population_detail() -> None:
-    """Diagramm (Zeitraum der Messwerte) und Tabelle der Einwohnerzahlen."""
-    xs = [p[0] for p in tl.population]
-    ys = [p[1] for p in tl.population]
+def map_zoom(points: list[tuple[float, float]]) -> float:
+    """Zoomstufe, bei der alle Punkte ungefähr ins Bild passen."""
+    lats, lons = [p[0] for p in points], [p[1] for p in points]
+    extent = max(max(lats) - min(lats), (max(lons) - min(lons)) * 0.6, 0.004)
+    return max(3.0, min(15.0, math.log2(360 / extent) - 1.2))
+
+
+def show_map() -> str | None:
+    if empty_hint():
+        return None
+    placed = [e for e in entries if e.group in MAP_GROUPS and e.qid]
+    if not placed:
+        st.info(tr("Keine Einträge mit Ort für die gewählten Filter."))
+        return None
     try:
-        cx, cy = cubic_interpolate(xs, ys)
-    except ValueError:  # z. B. doppelte Stichtage: dann nur Messwerte verbinden
-        cx, cy = xs, ys
-    fig = go.Figure([
-        go.Scatter(x=cx, y=cy, mode="lines", line={"color": "#2f7ab9", "width": 2},
-                   hoverinfo="skip", name=tr("kubisch interpoliert")),
-        go.Scatter(x=xs, y=ys, customdata=[p[2] for p in tl.population], mode="markers",
-                   marker={"color": "#2f7ab9", "size": 7}, name="Wikidata",
-                   hovertemplate=tr("{date}: {value} Einwohner", date="%{customdata}", value="%{y:,.0f}")
-                   + "<extra></extra>"),
-    ])
-    fig.update_xaxes(tickformat="d")
-    fig.update_yaxes(title=tr("Einwohner"), rangemode="tozero")
-    fig.update_layout(height=260, margin={"l": 10, "r": 10, "t": 10, "b": 10},
-                      separators=".," if LANG == "en" else ",.", showlegend=False)
-    if PHONE:  # sonst fängt das Diagramm das Wischen ab und die Seite lässt sich nicht scrollen
-        fig.update_xaxes(fixedrange=True)
-        fig.update_yaxes(fixedrange=True)
-    st.plotly_chart(fig, width="stretch", config={"displaylogo": False, "displayModeBar": not PHONE})
-    st.dataframe(pd.DataFrame([{tr("Stichtag"): label, tr("Einwohner"): format_int(v)}
-                               for _, v, label in tl.population]), hide_index=True)
-    st.caption(tr("{count} Einwohnerzahlen in Wikidata (P1082 mit Stichtag P585); "
-                  "Punkte = Messwerte, Linie = monotone kubische Interpolation.", count=len(xs)))
+        with st.spinner(tr("Lade Koordinaten aus Wikidata …")):
+            coords = cached_coordinates(tuple(sorted({e.qid for e in placed})))
+    except WikidataError as e:
+        st.warning(tr("Die Karte ist gerade nicht verfügbar. {error}", error=friendly_error(str(e))))
+        return None
+    center = city.coord
+    points = [(e, coords[e.qid]) for e in placed if e.qid in coords
+              and (not center or distance_km(center, coords[e.qid]) <= MAP_RADIUS_KM)]
+    if not points:
+        st.info(tr("Für die gewählten Einträge kennt Wikidata keine Koordinaten."))
+        return None
+    fig = go.Figure()
+    for group in MAP_GROUPS:
+        members = [(e, p) for e, p in points if e.group == group]
+        if not members:
+            continue
+        fig.add_trace(go.Scattermap(
+            lat=[p[0] for _, p in members], lon=[p[1] for _, p in members], mode="markers",
+            marker={"size": 11, "color": GROUP_COLORS.get(group, "#555555"), "opacity": 0.85},
+            name=tr(GROUPS[group]), customdata=[e.id for e, _ in members],
+            text=[f"{html.escape(e.label)}<br>{html.escape(e.date_label)}" for e, _ in members],
+            hovertemplate="%{text}<extra></extra>",
+        ))
+    middle = center or (sum(p[0] for _, p in points) / len(points), sum(p[1] for _, p in points) / len(points))
+    fig.update_layout(
+        map={"style": "carto-positron", "center": {"lat": middle[0], "lon": middle[1]},
+             "zoom": map_zoom([p for _, p in points] + ([center] if center else []))},
+        height=380 if PHONE else 560, margin={"l": 0, "r": 0, "t": 0, "b": 0},
+        legend={"orientation": "h", "yanchor": "bottom", "y": 0.01, "xanchor": "left", "x": 0.01,
+                "bgcolor": "rgba(255,255,255,0.8)"},
+    )
+    event = st.plotly_chart(fig, on_select="rerun", selection_mode="points", key=f"karte:{qid}:{stage}:{state['nonce']}",
+                            config={"displaylogo": False, "scrollZoom": not PHONE, "displayModeBar": not PHONE})
+    st.caption(tr("{shown} von {total} Einträgen mit Ort haben Koordinaten in Wikidata (P625). "
+                  "Punkt anklicken für Details. Kartendaten: © OpenStreetMap-Mitwirkende, © CARTO.",
+                  shown=len(points), total=len(placed)))
+    chosen = event.selection.points if event and event.selection else []
+    if chosen:
+        data = chosen[0].get("customdata")
+        return data[0] if isinstance(data, list) else data
+    return None
 
 
-# --- Details und Tabelle --------------------------------------------------------------
-
-detail = st.container()
-
-st.subheader(tr("Alle Einträge (chronologisch)"))
-table_selected = None
-if entries:
+def show_table() -> str | None:
+    if empty_hint():
+        return None
     COL_DATE, COL_ENTRY, COL_CATEGORY, COL_TYPE, COL_DESCRIPTION, COL_PRECISION, COL_ARTICLE = (
         tr("Datum"), tr("Eintrag"), tr("Kategorie"), tr("Typ"), tr("Beschreibung"), tr("Genauigkeit"),
         tr("Artikel"))
@@ -796,8 +859,6 @@ if entries:
         key=f"tabelle:{qid}:{stage}:{state['nonce']}",
     )
     rows = event.selection.rows if event and event.selection else []
-    if rows:
-        table_selected = df.iloc[rows[0]]["id"]
     st.caption(tr("{shown} von {total} Einträgen.", shown=len(entries), total=len(tl.entries)) + " "
                + (tr("Zeile antippen für Details.") if PHONE else tr("Zeile anklicken für Details.")))
     st.download_button(
@@ -808,20 +869,61 @@ if entries:
         help=tr("Die gefilterten Einträge im TimelineJS3-Format, z. B. für eine statische Seite"),
         icon=":material/download:",
     )
+    return df.iloc[rows[0]]["id"] if rows else None
 
-# Welche Auswahl gilt? Die Quelle, die sich in diesem Durchlauf geändert hat.
+
+selected = {"zeitstrahl": show_timeline, "karte": show_map, "tabelle": show_table}[view]()
+
+# Welche Auswahl gilt? Die der gezeigten Ansicht, wenn sie sich geändert hat. Beim Wechsel
+# der Ansicht startet deren Widget leer: das ist keine Änderung, die Auswahl bleibt.
 previous = state["current"]
-if vis_selected != state["vis"]:
-    state["current"] = vis_selected
-elif table_selected != state["tab"]:
-    state["current"] = table_selected
-state["vis"], state["tab"] = vis_selected, table_selected
+if state["view"] != view:
+    state["seen"].pop(view, None)
+    state["view"] = view
+if view in state["seen"] and selected != state["seen"][view]:
+    state["current"] = selected
+state["seen"][view] = selected
 current = by_id.get(state["current"] or "")
 population_selected = state["current"] == POPULATION_ITEM_ID and bool(tl.population)
 
+# --- Einwohner im Detail ---------------------------------------------------------------
+
+
+def show_population_detail() -> None:
+    """Diagramm (Zeitraum der Messwerte) und Tabelle der Einwohnerzahlen."""
+    xs = [p[0] for p in tl.population]
+    ys = [p[1] for p in tl.population]
+    try:
+        cx, cy = cubic_interpolate(xs, ys)
+    except ValueError:  # z. B. doppelte Stichtage: dann nur Messwerte verbinden
+        cx, cy = xs, ys
+    fig = go.Figure([
+        go.Scatter(x=cx, y=cy, mode="lines", line={"color": "#2f7ab9", "width": 2},
+                   hoverinfo="skip", name=tr("kubisch interpoliert")),
+        go.Scatter(x=xs, y=ys, customdata=[p[2] for p in tl.population], mode="markers",
+                   marker={"color": "#2f7ab9", "size": 7}, name="Wikidata",
+                   hovertemplate=tr("{date}: {value} Einwohner", date="%{customdata}", value="%{y:,.0f}")
+                   + "<extra></extra>"),
+    ])
+    fig.update_xaxes(tickformat="d")
+    fig.update_yaxes(title=tr("Einwohner"), rangemode="tozero")
+    fig.update_layout(height=260, margin={"l": 10, "r": 10, "t": 10, "b": 10},
+                      separators=".," if LANG == "en" else ",.", showlegend=False)
+    if PHONE:  # sonst fängt das Diagramm das Wischen ab und die Seite lässt sich nicht scrollen
+        fig.update_xaxes(fixedrange=True)
+        fig.update_yaxes(fixedrange=True)
+    st.plotly_chart(fig, width="stretch", config={"displaylogo": False, "displayModeBar": not PHONE})
+    st.dataframe(pd.DataFrame([{tr("Stichtag"): label, tr("Einwohner"): format_int(v)}
+                               for _, v, label in tl.population]), hide_index=True)
+    st.caption(tr("{count} Einwohnerzahlen in Wikidata (P1082 mit Stichtag P585); "
+                  "Punkte = Messwerte, Linie = monotone kubische Interpolation.", count=len(xs)))
+
+
+# --- Details --------------------------------------------------------------------------
+
 
 def clear_selection() -> None:
-    state.update(nonce=state["nonce"] + 1, vis=None, tab=None, current=None)
+    state.update(nonce=state["nonce"] + 1, seen={}, current=None)
 
 
 def entry_detail(e: Entry) -> None:
@@ -843,9 +945,9 @@ def entry_detail(e: Entry) -> None:
         st.markdown(tr("**Archive:** {links}", links=archive_md(e.links)))
 
 
-# Handy: neue Auswahl als Overlay, sonst stünden die Details außer Sicht (über der Tabelle,
-# unter dem Zeitstrahl). Nur bei einer Änderung öffnen, damit es nicht bei jedem Filter-
-# wechsel wieder aufgeht; danach stehen die Details wie am Rechner unter dem Zeitstrahl.
+# Handy: neue Auswahl als Overlay, sonst stünden die Details außer Sicht (unter dem
+# Zeitstrahl bzw. der Tabelle). Nur bei einer Änderung öffnen, damit es nicht bei jedem
+# Filterwechsel wieder aufgeht; danach stehen die Details wie am Rechner darunter.
 in_dialog = PHONE and state["current"] != previous and bool(current or population_selected)
 if in_dialog:
     if current:
@@ -853,22 +955,21 @@ if in_dialog:
     else:
         st.dialog(tr("Einwohner von {city}", city=city.label), width="large")(show_population_detail)()
 
-with detail:
-    if in_dialog:
-        pass
-    elif current:
-        with st.container(border=True):
-            st.markdown(f"### {current.label}")
-            entry_detail(current)
-            st.button(tr("Auswahl aufheben"), icon=":material/close:", on_click=clear_selection)
-    elif population_selected:
-        with st.container(border=True):
-            st.markdown("### " + tr("Einwohner von {city}", city=city.label))
-            show_population_detail()
-            st.button(tr("Auswahl aufheben"), icon=":material/close:", key="pop_close", on_click=clear_selection)
-    elif entries:
-        st.caption(tr("Tippe auf einen Eintrag im Zeitstrahl oder in der Tabelle, um Details zu sehen.") if PHONE
-                   else tr("Klicke auf einen Eintrag im Zeitstrahl oder in der Tabelle, um Details zu sehen."))
+if in_dialog:
+    pass
+elif current:
+    with st.container(border=True):
+        st.markdown(f"### {current.label}")
+        entry_detail(current)
+        st.button(tr("Auswahl aufheben"), icon=":material/close:", on_click=clear_selection)
+elif population_selected:
+    with st.container(border=True):
+        st.markdown("### " + tr("Einwohner von {city}", city=city.label))
+        show_population_detail()
+        st.button(tr("Auswahl aufheben"), icon=":material/close:", key="pop_close", on_click=clear_selection)
+elif entries:
+    st.caption(tr("Tippe auf einen Eintrag, um Details zu sehen.") if PHONE
+               else tr("Klicke auf einen Eintrag, um Details zu sehen."))
 
 # --- Datenlage ------------------------------------------------------------------------
 

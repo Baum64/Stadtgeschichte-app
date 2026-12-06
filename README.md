@@ -61,6 +61,20 @@ eine Warnung ins Log. Für dauerhaften Betrieb bitte eine echte Kontakt-URL oder
 - **Suche**: Name eingeben (Vorschläge über `wbsearchentities`, gefiltert auf Siedlungen in
   den erlaubten Ländern) oder direkt eine QID wie `Q4122`. Die Auswahl landet in der URL (`?qid=…`) und ist
   damit teilbar.
+- **Kopf**: Name, Beschreibung, Kennzahlen (Ersterwähnung, Gründung, Einwohner mit Stichtag,
+  Zahl der Einträge), Links, Stadtbild.
+- **Ansichten** *Zeitstrahl · Karte · Tabelle* (Umschalter über dem Inhalt, in der URL als
+  `?ansicht=karte` bzw. `?ansicht=tabelle`). Die Auswahl eines Eintrags bleibt beim Wechsel
+  erhalten; Details stehen darunter (Handy: als Overlay).
+- **Karte**: Bauwerke, Ereignisse, Sport und Vorgängersiedlungen mit Koordinaten (P625), Farbe
+  nach Kategorie, Klick zeigt Details. Die Koordinaten werden erst beim Öffnen der Karte
+  abgefragt (`koordinaten.rq`, Wolfenbüttel: 39 von 53 Orten in 0,8 s); Punkte weiter als
+  50 km von der Stadt entfernt gelten als falsch zugeordnet und fehlen. Kartenkacheln:
+  CARTO (Daten © OpenStreetMap-Mitwirkende), die lädt der Browser beim Öffnen der Karte von
+  dort.
+- **Fehler**: Fehlt eine Kategorie, steht der Grund in Alltagssprache da (ausgelastet, zu
+  langsam, keine Verbindung) mit „Erneut versuchen“; das fragt nur die fehlenden Teile neu ab.
+  Technische Meldungen nur in der Diagnose (`?debug=1`).
 - **Zeitstrahl**: Spuren *Zugehörigkeit*, *Bürgermeister*, *Personen*, *Ereignisse*, *Bauwerke &
   Institutionen*. Punkte = Tag/Monat/Jahr; Balken = Zeitraum; hell und gestrichelt = nur
   Jahrzehnt/Jahrhundert bekannt; nach rechts ausgeblendet = bis heute. **Mausrad zoomt** –

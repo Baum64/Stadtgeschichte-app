@@ -937,6 +937,46 @@ def apply_local(rows: dict[str, list[dict]], local_rows: list[dict]) -> dict[str
     return out
 
 
+# --------------------------------------------------------------------------------------
+# Koordinaten für die Karte
+# --------------------------------------------------------------------------------------
+# Kategorien mit Ort (Personen und Zugehörigkeiten haben keinen eigenen)
+MAP_GROUPS = ("bauwerke", "ereignisse", "sport", "vorgaenger")
+MAP_RADIUS_KM = 50  # weiter entfernt: vermutlich falsch zugeordnet (Ereignis "in" der Stadt)
+_POINT_RE = re.compile(r"Point\(\s*(-?[\d.]+(?:[eE]-?\d+)?)\s+(-?[\d.]+(?:[eE]-?\d+)?)\s*\)")
+
+
+def parse_point(wkt: str) -> tuple[float, float] | None:
+    """``Point(lon lat)`` -> (lat, lon); andere Himmelskörper (``<…> Point(…)``) -> None."""
+    if wkt.startswith("<"):
+        return None
+    m = _POINT_RE.search(wkt)
+    return (float(m.group(2)), float(m.group(1))) if m else None
+
+
+def distance_km(a: tuple[float, float], b: tuple[float, float]) -> float:
+    """Großkreisentfernung in km."""
+    from math import asin, cos, radians, sin, sqrt
+
+    (lat1, lon1), (lat2, lon2) = a, b
+    h = sin(radians(lat2 - lat1) / 2) ** 2 + cos(radians(lat1)) * cos(radians(lat2)) * sin(radians(lon2 - lon1) / 2) ** 2
+    return 2 * 6371 * asin(sqrt(h))
+
+
+def fetch_coordinates(qids: list[str], client: WikidataClient | None = None) -> dict[str, tuple[float, float]]:
+    """(lat, lon) je QID mit P625; mehrere Werte: der erste. In Häppchen, gecacht wie jede Abfrage."""
+    qids = list(dict.fromkeys(q for q in qids if QID_RE.match(q)))
+    client = client or WikidataClient()
+    out: dict[str, tuple[float, float]] = {}
+    for i in range(0, len(qids), LOCAL_BATCH):
+        res = client.sparql(load_query("koordinaten", values=_values(qids[i:i + LOCAL_BATCH])))
+        for row in res.rows:
+            point = parse_point(_v(row, "coord"))
+            if point:
+                out.setdefault(_qid(_v(row, "item")), point)
+    return out
+
+
 MIN_SERIES_EDITIONS = 2
 
 

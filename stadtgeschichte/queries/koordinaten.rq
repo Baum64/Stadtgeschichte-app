@@ -1,0 +1,6 @@
+# Koordinaten (P625) für die Karte, nur für die Items im Zeitstrahl ({values}).
+# Erst beim Öffnen der Karte abgefragt; in den Grundabfragen kostete jede weitere Spalte Zeit.
+SELECT ?item ?coord WHERE {
+  VALUES ?item { {values} }
+  ?item wdt:P625 ?coord .
+}

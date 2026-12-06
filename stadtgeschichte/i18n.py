@@ -251,6 +251,26 @@ TEXTS: dict[str, tuple[str, str]] = {
     "**{title}** konnte nicht geladen werden. {error}": (
         "**{title}** could not be loaded. {error}", "**{title}** yüklenemedi. {error}"),
     "Erneut versuchen": ("Try again", "Yeniden dene"),
+    # --- App: Ansichten
+    "Ansicht": ("View", "Görünüm"),
+    "Tabelle": ("Table", "Tablo"),
+    "Lade Koordinaten aus Wikidata …": ("Loading coordinates from Wikidata …", "Koordinatlar Wikidata'dan yükleniyor …"),
+    "Die Karte ist gerade nicht verfügbar. {error}": (
+        "The map is currently unavailable. {error}", "Harita şu anda kullanılamıyor. {error}"),
+    "Keine Einträge mit Ort für die gewählten Filter.": (
+        "No entries with a location for the selected filters.", "Seçilen filtreler için konumu olan kayıt yok."),
+    "Für die gewählten Einträge kennt Wikidata keine Koordinaten.": (
+        "Wikidata has no coordinates for the selected entries.", "Wikidata'da seçilen kayıtlar için koordinat yok."),
+    "{shown} von {total} Einträgen mit Ort haben Koordinaten in Wikidata (P625). "
+    "Punkt anklicken für Details. Kartendaten: © OpenStreetMap-Mitwirkende, © CARTO.": (
+        "{shown} of {total} entries with a location have coordinates in Wikidata (P625). "
+        "Click a point for details. Map data: © OpenStreetMap contributors, © CARTO.",
+        "Konumu olan {total} kaydın {shown} tanesinin Wikidata'da koordinatı var (P625). "
+        "Ayrıntılar için bir noktaya tıklayın. Harita verileri: © OpenStreetMap katkıcıları, © CARTO."),
+    "Tippe auf einen Eintrag, um Details zu sehen.": (
+        "Tap an entry to see details.", "Ayrıntıları görmek için bir kayda dokunun."),
+    "Klicke auf einen Eintrag, um Details zu sehen.": (
+        "Click an entry to see details.", "Ayrıntıları görmek için bir kayda tıklayın."),
     "laut Wikidata ({prop})": ("according to Wikidata ({prop})", "Wikidata'ya göre ({prop})"),
     "Stand: {date}": ("As of {date}", "Tarih: {date}"),
     "Einträge": ("Entries", "Kayıtlar"),
@@ -380,13 +400,6 @@ TEXTS: dict[str, tuple[str, str]] = {
         "**{date}** · Precision: {precision}", "**{date}** · Hassasiyet: {precision}"),
     " (unscharf)": (" (approximate)", " (yaklaşık)"),
     "Auswahl aufheben": ("Clear selection", "Seçimi kaldır"),
-    "Tippe auf einen Eintrag im Zeitstrahl oder in der Tabelle, um Details zu sehen.": (
-        "Tap an entry in the timeline or in the table to see details.",
-        "Ayrıntılar için zaman çizelgesinde veya tabloda bir kayda dokunun."),
-    "Klicke auf einen Eintrag im Zeitstrahl oder in der Tabelle, um Details zu sehen.": (
-        "Click an entry in the timeline or in the table to see details.",
-        "Ayrıntılar için zaman çizelgesinde veya tabloda bir kayda tıklayın."),
-    "Alle Einträge (chronologisch)": ("All entries (chronological)", "Tüm kayıtlar (kronolojik)"),
     "Datum": ("Date", "Tarih"),
     "Eintrag": ("Entry", "Kayıt"),
     "Kategorie": ("Category", "Kategori"),
