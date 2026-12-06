@@ -15,13 +15,27 @@ Python 3.11 oder neuer (entwickelt mit 3.14).
 
 ```bash
 python3 -m venv .venv
-.venv/bin/pip install -r requirements.txt
+.venv/bin/pip install -r requirements-dev.txt   # Laufzeit + pytest
 .venv/bin/streamlit run app.py
 ```
 
-Direktlink auf eine Stadt: `http://localhost:8501/?qid=Q4122`
+Direktlink auf eine Stadt: `http://localhost:8501/?qid=Q4122`. Mit `&debug=1` erscheinen
+technische Bedienelemente, derzeit „Daten neu laden“ (leert den Cache für **alle** Sitzungen).
 
-Tests (offline, gegen gespeicherte Wikidata-Antworten):
+`requirements.txt` enthält nur die Laufzeit-Pakete (für Streamlit Community Cloud), mit
+Obergrenze bei der nächsten Hauptversion; `requirements-dev.txt` ergänzt `pytest`.
+Auf Streamlit Cloud in den *Advanced settings* eine Python-Version ab 3.11 wählen und unter
+*Secrets* den Inhalt der `secrets.toml` (mindestens `[wikidata] contact`) eintragen.
+
+Ladezeiten messen (ohne Streamlit, fragt Wikidata wirklich ab):
+
+```bash
+.venv/bin/python scripts/benchmark.py Q4122 Q2773            # je Quelle + Ladeablauf
+.venv/bin/python scripts/benchmark.py Q4122 --no-serial       # nur Ladeablauf kalt/warm
+```
+
+Tests (offline, gegen gespeicherte Wikidata-Antworten; `tests/test_app.py` lässt die ganze
+App mit Streamlits `AppTest` gegen diese Antworten laufen):
 
 ```bash
 .venv/bin/python -m pytest
@@ -36,8 +50,8 @@ Vorlage kopieren und `contact` eintragen:
 cp .streamlit/secrets.toml.example .streamlit/secrets.toml
 ```
 
-Ohne diese Datei läuft die App mit einem Platzhalter (`https://example.org/…`). Für
-dauerhaften Betrieb bitte eine echte Kontakt-URL oder E-Mail eintragen.
+Ohne diese Datei läuft die App mit einem Platzhalter (`https://example.org/…`) und schreibt
+eine Warnung ins Log. Für dauerhaften Betrieb bitte eine echte Kontakt-URL oder E-Mail eintragen.
 
 ## Bedienung
 

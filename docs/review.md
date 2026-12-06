@@ -213,7 +213,20 @@ Beschriftung noch Zoom ohne Neuaufbau gleich gut. Grenze: Die Komponente meldet 
 angeklickten Eintrag, nicht den sichtbaren Ausschnitt. „Zeitraum wählen“ heißt deshalb:
 Klick auf eine Epoche (Zugehörigkeit), einen Balken oder den Zeitraum-Regler.
 
-### Offene Entscheidungen
+### Entscheidungen (06.12.2026)
+
+Alle Empfehlungen übernommen: Paketname `stadtgeschichte/` bleibt; Datei-Cache (SQLite) und
+Snapshots der Beispielstädte; Europeana standardmäßig nur nachnutzbare Objekte; Segmente als
+Filter, Farben bei 4–5 Obergruppen; kein Browser-Standort; Zielwerte wie unter 6. API-Keys für
+Europeana/DDB: noch offen, Bildraster startet mit Commons.
+
+### Umsetzungsstand
+
+| Schritt | Stand | Commits |
+|---|---|---|
+| S1 Absichern | ✔ H4 (`st.iframe`, Versionsgrenzen), M6 (Neu laden nur `?debug=1`), N1 (Loader), M13 (UA-Warnung), N4 (`requirements-dev.txt`, README). Neu: `tests/test_app.py` (App offline per `AppTest`). 378 Tests grün. | `b9f15f0` … |
+
+### Ursprünglich offene Entscheidungen
 
 1. **Paketname:** `stadtgeschichte/` behalten (empfohlen) oder auf `glamsync/` umbenennen?
 2. **Datei-Cache + Snapshots** (SQLite, nur stdlib; Snapshot-JSON der Beispielstädte im
