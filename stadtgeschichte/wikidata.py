@@ -10,6 +10,7 @@ from __future__ import annotations
 import dataclasses
 import logging
 import re
+import threading
 import time
 from collections import defaultdict
 from dataclasses import dataclass, field
@@ -174,6 +175,12 @@ class WikidataClient:
             max_retry_wait=self.config.max_retry_wait, default_retry_wait=self.config.default_retry_wait,
             sleep=sleep,
         )
+        # Erneuerung veralteter Einträge im Hintergrund (Tests ersetzen _spawn, um sie direkt
+        # auszuführen); je Abfrage höchstens eine gleichzeitig.
+        self._spawn: Callable[[Callable[[], None]], None] = (
+            lambda fn: threading.Thread(target=fn, name="erneuern", daemon=True).start())
+        self._refreshing: set[str] = set()
+        self._refresh_lock = threading.Lock()
         if self.config.contact == PLACEHOLDER_CONTACT:
             # Wikimedia verlangt eine echte Kontaktangabe im User-Agent
             # (https://meta.wikimedia.org/wiki/User-Agent_policy); sonst drohen Sperren.
@@ -188,13 +195,39 @@ class WikidataClient:
         """Führt eine Abfrage aus; probiert die konfigurierten Endpunkte der Reihe nach.
 
         ``prefer``: dieser Endpunkt kommt zuerst, sofern er konfiguriert ist.
-        Der Datei-Cache gilt je Abfragetext, gleich welcher Endpunkt geantwortet hat. Antwortet
-        keiner, wird ein abgelaufener Eintrag als Notreserve genommen (``cache="veraltet"``).
+        Der Datei-Cache gilt je Abfragetext, gleich welcher Endpunkt geantwortet hat. Ein
+        abgelaufener Eintrag (bis 30 Tage, auch aus einem Snapshot) wird sofort zurückgegeben
+        (``cache="veraltet"``) und im Hintergrund erneuert: Geschichte ändert sich selten, eine
+        Live-Abfrage kostet 1–60 s.
         """
         key = cache_key("sparql", query)
         hit = self.http.cached(key)
         if hit:
             return SparqlResult(rows=hit.data["rows"], endpoint=hit.data["endpoint"], cache=hit.cache)
+        old = self.http.stale(key)
+        if old:
+            self._refresh_later(key, query, prefer, ttl)
+            return SparqlResult(rows=old.data["rows"], endpoint=old.data["endpoint"], cache=old.cache)
+        return self._sparql_network(key, query, prefer, ttl)
+
+    def _refresh_later(self, key: str, query: str, prefer: str, ttl: float) -> None:
+        with self._refresh_lock:
+            if key in self._refreshing:
+                return
+            self._refreshing.add(key)
+
+        def run() -> None:
+            try:
+                self._sparql_network(key, query, prefer, ttl)
+            except Exception as e:  # im Hintergrund nie abstürzen; der veraltete Eintrag bleibt
+                log.info("Erneuern im Hintergrund fehlgeschlagen (bleibt veraltet): %s", e)
+            finally:
+                with self._refresh_lock:
+                    self._refreshing.discard(key)
+
+        self._spawn(run)
+
+    def _sparql_network(self, key: str, query: str, prefer: str, ttl: float) -> SparqlResult:
         problems = []
         for endpoint in sorted(self.config.sparql_endpoints, key=lambda e: e != prefer):
             name = endpoint_name(endpoint)
@@ -214,10 +247,6 @@ class WikidataClient:
                 continue
             self.http.store(key, {"rows": rows, "endpoint": endpoint}, ttl)
             return SparqlResult(rows=rows, endpoint=endpoint, cache=fetched.cache, seconds=fetched.seconds)
-        old = self.http.stale(key)
-        if old:
-            log.warning("SPARQL: kein Endpunkt erreichbar (%s), nutze veralteten Cache", "; ".join(problems))
-            return SparqlResult(rows=old.data["rows"], endpoint=old.data["endpoint"], cache=old.cache)
         raise WikidataError("; ".join(problems) or tr("Kein SPARQL-Endpunkt konfiguriert"))
 
     def search_entities(self, text: str, limit: int = 20) -> list[dict]:
@@ -640,7 +669,9 @@ SPORT_ROOT = "Q50995749"  # Sportperson (auch Trainer, Funktionäre)
 CLASS_ROOTS: tuple[str, ...] = tuple(sorted(set(OCCUPATION_ROOTS) | set(TYPE_ROOTS) | {ATHLETE_ROOT, SPORT_ROOT},
                                             key=lambda q: int(q[1:])))
 CLASS_TTL = 30 * 24 * 3600
-CLASS_BATCH = 200  # Klassen je Abfrage
+# Klassen je Abfrage. Klein halten: Bei Überlast schafft WDQS 200 Klassen nicht in 60 s, 20 in
+# 1–7 s. Jedes Häppchen landet sofort im Cache, ein neuer Versuch macht beim Rest weiter.
+CLASS_BATCH = 25
 
 
 def _values(qids) -> str:
@@ -669,7 +700,8 @@ def class_roots(classes, client: WikidataClient) -> dict[str, frozenset[str]]:
     out: dict[str, frozenset[str]] = {}
     missing = []
     for c in dict.fromkeys(classes):
-        hit = http.cached(cache_key("klasse", version, c)) if http else None
+        key = cache_key("klasse", version, c)
+        hit = (http.cached(key) or http.stale(key)) if http else None  # Hierarchie ändert sich selten
         if hit is not None:
             out[c] = frozenset(hit.data)
         else:

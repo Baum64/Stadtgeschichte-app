@@ -205,6 +205,37 @@ class FileCache:
             self._db.execute("DELETE FROM cache")
             self._db.commit()
 
+    def export(self) -> list[tuple[str, float, float, Any]]:
+        """Alle Einträge als (Schlüssel, gespeichert, läuft ab, Wert), z. B. für Snapshots."""
+        if self._db is None:
+            return []
+        with self._lock:
+            rows = self._db.execute("SELECT key, stored, expires, body FROM cache ORDER BY key").fetchall()
+        return [(k, stored, expires, json.loads(zlib.decompress(body))) for k, stored, expires, body in rows]
+
+    def seed(self, entries, *, now: float | None = None) -> int:
+        """Einträge übernehmen (z. B. aus einem Snapshot), ohne neuere zu überschreiben.
+
+        Abgelaufene Einträge gelten ab jetzt als gerade abgelaufen: Sie sind damit noch
+        ``stale_grace`` lang als veraltete Daten nutzbar (sofort zeigen, im Hintergrund
+        erneuern), auch wenn der Snapshot selbst älter ist. Rückgabe: Zahl übernommener Einträge.
+        """
+        if self._db is None:
+            return 0
+        now = time.time() if now is None else now
+        taken = 0
+        with self._lock:
+            for key, stored, expires, value in entries:
+                body = zlib.compress(json.dumps(value, ensure_ascii=False).encode("utf-8"), 6)
+                cur = self._db.execute(
+                    "INSERT INTO cache VALUES (?, ?, ?, ?, ?) ON CONFLICT(key) DO UPDATE SET"
+                    " stored = excluded.stored, expires = excluded.expires, size = excluded.size,"
+                    " body = excluded.body WHERE excluded.stored > cache.stored",
+                    (key, stored, max(expires, now), len(body), body))
+                taken += cur.rowcount
+            self._db.commit()
+        return taken
+
     def stats(self) -> tuple[int, int]:
         """(Einträge, Bytes)."""
         if self._db is None:

@@ -195,14 +195,61 @@ def test_sparql_cache_is_independent_of_the_endpoint(tmp_path):
     assert res.cache == FILE and res.endpoint == WDQS and len(res.rows) == 1 and session2.calls == []
 
 
-def test_sparql_uses_stale_answer_if_all_endpoints_fail(tmp_path, monkeypatch):
+def test_stale_answer_comes_at_once_and_is_refreshed_in_background(tmp_path, monkeypatch):
     cache = FileCache(tmp_path / "c.sqlite")
-    c, _ = wd({WDQS: [Response(data=OK), Response(500, text="x")], QLEVER: [Response(500, text="y")]}, cache)
+    newer = {"results": {"bindings": [{"x": {"value": "2"}}]}}
+    c, session = wd({WDQS: [Response(data=OK), Response(data=newer)]}, cache)
+    later = []
+    c._spawn = later.append  # Hintergrund-Erneuerung erst auf Kommando
+    c.sparql("ASK {}", ttl=10)
+    now = time.time()
+    monkeypatch.setattr(http.time, "time", lambda: now + 20)  # abgelaufen
+    res = c.sparql("ASK {}", ttl=10)
+    assert res.cache == STALE and res.rows[0]["x"]["value"] == "1" and len(session.calls) == 1
+    c.sparql("ASK {}", ttl=10)
+    assert len(later) == 1  # nur eine Erneuerung je Abfrage gleichzeitig
+    later[0]()
+    fresh = c.sparql("ASK {}", ttl=10)
+    assert fresh.cache == FILE and fresh.rows[0]["x"]["value"] == "2" and len(session.calls) == 2
+
+
+def test_failed_background_refresh_keeps_stale_answer(tmp_path, monkeypatch):
+    cache = FileCache(tmp_path / "c.sqlite")
+    c, _ = wd({WDQS: [Response(data=OK)] + [Response(500, text="x")] * 2,
+               QLEVER: [Response(500, text="y")] * 2}, cache)
+    c._spawn = lambda fn: fn()
     c.sparql("ASK {}", ttl=10)
     now = time.time()
     monkeypatch.setattr(http.time, "time", lambda: now + 20)
-    res = c.sparql("ASK {}", ttl=10)
-    assert res.cache == STALE and len(res.rows) == 1
+    assert c.sparql("ASK {}", ttl=10).cache == STALE  # Erneuerung scheitert leise
+    assert c.sparql("ASK {}", ttl=10).cache == STALE and not c._refreshing
+
+
+def test_seed_does_not_overwrite_newer_and_keeps_old_entries_usable(tmp_path):
+    cache = FileCache(tmp_path / "c.sqlite")
+    now = time.time()
+    cache.set("neu", "lokal", ttl=100)
+    taken = cache.seed([("neu", now - 1000, now - 900, "snapshot"),  # älter als lokal: bleibt lokal
+                        ("alt", now - 90 * 86400, now - 89 * 86400, "aus dem Snapshot")], now=now)
+    assert taken == 1 and cache.get("neu")[0] == "lokal"
+    assert cache.get("alt") is None  # abgelaufen ...
+    assert cache.get("alt", allow_stale=True)[0] == "aus dem Snapshot"  # ... aber als veraltet nutzbar
+    assert [e[0] for e in cache.export()] == ["alt", "neu"]
+
+
+def test_snapshot_round_trip(tmp_path):
+    from stadtgeschichte import snapshot
+
+    source = FileCache(tmp_path / "a.sqlite")
+    source.set("k1", {"rows": [1]}, ttl=60)
+    path = tmp_path / "snap" / "Q1.json.gz"
+    snapshot.save(path, source.export(), qid="Q1")
+    assert path.read_bytes()[4:8] == bytes(4)  # gzip-Kopf ohne Zeitstempel
+    data = snapshot.read(path)
+    assert data["qid"] == "Q1" and data["entries"][0][0] == "k1"
+    target = FileCache(tmp_path / "b.sqlite")
+    assert snapshot.load_all(target, path.parent) == 1 and target.get("k1")[0] == {"rows": [1]}
+    assert snapshot.load_all(None, path.parent) == 0
 
 
 def test_sparql_without_cache_still_raises(tmp_path):
