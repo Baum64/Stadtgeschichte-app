@@ -106,7 +106,7 @@ SEGMENTS: dict[str, Segment] = {
 }
 OTHER = "sonstiges"
 # Frühere Themen, die heute in einem anderen aufgehen (alte Links ?themen=…, Snapshots,
-# Bild-Cache): Archive & Urkunden und Medien gehören seit 0.3.0 zu Museen.
+# Bild-Cache): Archive & Urkunden und Medien gehören seit 0.3.1 zu Museen.
 ALIASES: dict[str, str] = {"archive": "museen", "medien": "museen"}
 OTHER_TITLE = "Sonstiges"
 TITLES: dict[str, str] = {**{k: s.title for k, s in SEGMENTS.items()}, OTHER: OTHER_TITLE}

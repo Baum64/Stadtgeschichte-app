@@ -1,3 +1,3 @@
-"""Stadtgeschichte: Zeitstrahl zur Geschichte von Städten in Deutschland, Österreich, Dänemark, Frankreich, Italien und der Türkei aus Wikidata."""
+"""Stadtgeschichte: Zeitstrahl zur Geschichte von Städten in der EU, der Türkei und der Ukraine aus Wikidata."""
 
-__version__ = "0.3.0"
+__version__ = "0.3.1"

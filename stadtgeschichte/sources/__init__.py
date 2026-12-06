@@ -132,7 +132,7 @@ def to_page(data: dict) -> Page:
     """Gecachte, bereinigte Form (JSON) -> Page."""
     pictures = tuple(Picture(**{**p, "segments": normalize(p.get("segments", ()))}) for p in data.get("pictures", []))
     counts: dict[str, int] = {}
-    for key, n in data.get("counts", {}).items():  # Cache von vor 0.3.0: Archive, Medien -> Museen
+    for key, n in data.get("counts", {}).items():  # Cache von vor 0.3.1: Archive, Medien -> Museen
         counts[canonical(key)] = counts.get(canonical(key), 0) + int(n)
     return Page(pictures, int(data.get("total", 0)), data.get("next"), counts)
 

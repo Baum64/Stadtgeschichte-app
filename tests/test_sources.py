@@ -43,7 +43,7 @@ def test_helpers():
     page = to_page({"total": 3, "next": "c2", "pictures": [
         {"source": "ddb", "id": "X", "title": "T", "thumb_url": "u", "page_url": "p", "license": "CC0",
          "segments": ["medien", "archive"]}], "counts": {"archive": 2, "museen": 3}})
-    # Cache von vor 0.3.0: Medien und Archive gehören heute zu Museen
+    # Cache von vor 0.3.1: Medien und Archive gehören heute zu Museen
     assert page.pictures[0].segments == ("museen",) and page.next == "c2"
     assert page.counts == {"museen": 5}
     json.dumps({"total": 3, "pictures": []})  # gecachte Form ist JSON

@@ -1,8 +1,11 @@
 """HTTP-Verhalten ohne Netz: User-Agent, Retry-After, ein Retry, Ausweichen auf den Spiegel."""
 
+import re
+
 import pytest
 import requests
 
+from stadtgeschichte import __version__
 from stadtgeschichte.wikidata import QLEVER, WDQS, Config, WikidataClient, WikidataError, load_query
 
 OK = {"head": {"vars": []}, "results": {"bindings": [{"x": {"type": "literal", "value": "1"}}]}}
@@ -46,7 +49,8 @@ def client(script, **cfg):
 def test_user_agent_follows_wikimedia_policy():
     c, _ = client({})
     ua = c.session.headers["User-Agent"]
-    assert ua.startswith("StadtgeschichteApp/0.3.0 (https://example.org/kontakt) python-requests/")
+    assert re.fullmatch(r"\d+\.\d+\.\d+", __version__)
+    assert ua.startswith(f"StadtgeschichteApp/{__version__} (https://example.org/kontakt) python-requests/")
 
 
 def test_placeholder_contact_is_logged(caplog):

@@ -37,7 +37,7 @@ def test_segment_definitions_are_consistent():
 
 
 def test_parse_segments_keeps_segment_order_and_ignores_field_tags():
-    # Snapshots von vor 0.3.0 enthalten noch "archive" und "medien": heute Museen
+    # Snapshots von vor 0.3.1 enthalten noch "archive" und "medien": heute Museen
     assert parse_segments([row("Q5", "Q1", tag("archive")), row("Q5", "Q2", tag("medien"))]) == {"Q5": ("museen",)}
     rows = [row("Q1", "Q10", tag("religion")), row("Q1", "Q11", tag("architektur")),
             row("Q1", "Q10", "religion"),  # Fachgebiet, kein Thema
