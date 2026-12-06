@@ -92,7 +92,7 @@ CATEGORIES: dict[str, str] = {
     "einwohner": "Einwohner",
 }
 # Nur auf Anfrage geladen (in der App per Sidebar), um die normale Ladezeit zu senken.
-OPTIONAL_CATEGORIES = ("buergermeister", "sport")
+OPTIONAL_CATEGORIES = ("sport",)
 # Kategorien, die eine gemeinsame Abfragedatei mit Zusatz-Platzhaltern nutzen
 _QUERY_FILES = {
     "ereignisse_in": ("ereignisse_in", {"sportfilter": "MINUS { ?item wdt:P641 ?anySport . }"}),
@@ -1187,9 +1187,12 @@ def parse_buergermeister(rows: list[dict]) -> tuple[list[Entry], CategoryStats]:
             start = _pick(starts, latest=False) if starts else None
             end = None if ongoing or not ends else _pick(ends, latest=True)
             it = cluster[0][0]
+            # In der Personen-Spur; kind="buergermeister" markiert das Amt (Thema Politik,
+            # zählt nicht gegen „die bekanntesten Personen“)
             e = make_entry(
-                id=f"buergermeister:{person}:{n}", kind="buergermeister", group="buergermeister",
-                start=start, end=end, open_end=True, links=it.archive_links(), **it.entry_kwargs(),
+                id=f"buergermeister:{person}:{n}", kind="buergermeister", group="personen",
+                start=start, end=end, open_end=True, links=it.archive_links(),
+                **{**it.entry_kwargs(), "type_label": tr("Bürgermeister")},
             )
             if e:
                 entries.append(e)
@@ -1584,7 +1587,7 @@ def build_timeline(qid: str, results: dict[str, SparqlResult], errors: dict[str,
     # Stadt-Einträge (Gründung, Ersterwähnung) bleiben ohne und werden immer gezeigt.
     themes = parse_segments(rows["felder"]) if "felder" in rows else {}
     entries = [e if e.kind == "stadt" else
-               dataclasses.replace(e, segments=entry_segments(e.group, themes.get(e.qid, ())))
+               dataclasses.replace(e, segments=entry_segments(e.group, themes.get(e.qid, ()), e.kind))
                for e in entries]
     population: list = []
     if "einwohner" in rows:

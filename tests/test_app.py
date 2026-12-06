@@ -15,6 +15,7 @@ from streamlit.testing.v1 import AppTest
 
 from stadtgeschichte import loader as loader_module
 from stadtgeschichte import wikidata, wikipedia
+from stadtgeschichte.segments import DISPLAY_ORDER
 from stadtgeschichte.wikidata import City, SparqlResult
 from stadtgeschichte.wikipedia import ImageInfo, Summary
 
@@ -122,7 +123,7 @@ def test_failed_follow_up_is_a_hint_not_a_warning(run_app, monkeypatch):
     assert "429" not in problems[0] and "QLever" not in problems[0]
     assert "Erneut versuchen" in [b.label for b in at.button]
     hints = [c.value for c in at.caption if "Gerade nicht verfügbar" in c.value]
-    assert hints and "Fachgebiete" in hints[0] and "429" not in hints[0]
+    assert hints and "Themen" in hints[0] and "429" not in hints[0]
 
 
 def test_snapshots_are_seeded_once_at_start(run_app, monkeypatch):
@@ -234,6 +235,7 @@ def test_display_options_in_popover_not_sidebar(run_app):
     assert any(s.label == "Personen: die bekanntesten" for s in at.slider)
 
 
+
 def themed_fields(qids, client=None):
     """Jedes dritte Item: Thema Religion (wie fetch_fields: item, x, tag)."""
     uri = lambda q: {"value": f"http://www.wikidata.org/entity/{q}"}
@@ -251,22 +253,30 @@ def test_theme_filter_from_url_in_all_views(run_app, monkeypatch):
     total = full.dataframe[0].value
     assert "Themen" in total.columns
     pills = theme_pills(full)
-    assert pills.value == [] and len(pills.options) == 11
+    assert len(pills.options) == 11 and pills.value == list(DISPLAY_ORDER)  # Standard: alle gewählt
     at = run_app(qid="Q4122", ansicht="tabelle", themen="religion,quatsch")
     assert theme_pills(at).value == ["religion"]  # Unbekanntes aus der URL wird ignoriert
     table = at.dataframe[0].value
     assert 0 < len(table) < len(total)
-    assert all("Religion" in t or t == "" for t in table["Themen"])  # "": Stadt selbst
     assert any("Religion" in t for t in table["Themen"])
+    # Thematische Spuren nur mit Religion; Rahmen (Zugehörigkeit, Einwohner) bleibt
+    none = run_app(qid="Q4122", ansicht="tabelle", themen="-")
+    assert theme_pills(none).value == []
+    assert len(none.dataframe[0].value) < len(table)
+    assert not any("Religion" in t for t in none.dataframe[0].value["Themen"])
 
 
-def test_theme_filter_writes_url_and_other(run_app, monkeypatch):
+def test_theme_deselect_writes_url(run_app, monkeypatch):
     monkeypatch.setattr(loader_module, "fetch_fields", themed_fields)
     at = run_app(qid="Q4122", ansicht="tabelle")
-    theme_pills(at).set_value(["sonstiges"]).run()
-    assert at.query_params["themen"] in ("sonstiges", ["sonstiges"])
-    assert set(at.dataframe[0].value["Themen"]) - {""} == {"Sonstiges"}
+    assert "themen" not in at.query_params
+    rest = [k for k in DISPLAY_ORDER if k != "religion"]
+    theme_pills(at).set_value(rest).run()
+    assert at.query_params["themen"] in (",".join(rest), rest)
+    assert not any("Religion" in t for t in at.dataframe[0].value["Themen"])
     theme_pills(at).set_value([]).run()
+    assert at.query_params["themen"] in ("-", ["-"])
+    theme_pills(at).set_value(list(DISPLAY_ORDER)).run()
     assert "themen" not in at.query_params
 
 

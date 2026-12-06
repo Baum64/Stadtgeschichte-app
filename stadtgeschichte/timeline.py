@@ -22,9 +22,9 @@ import math
 import re
 from dataclasses import dataclass, field
 
-from .felder import FIELD_GROUPS, FIELDS, NO_FIELD_COLOR
+from .felder import FIELDS
 from .i18n import MONTHS, decade_suffix_tr, format_int, get_lang, ordinal_en, tr
-from .segments import OTHER_TITLE, TITLES
+from .segments import OTHER_TITLE, THEME_COLORS, TITLES, primary
 
 # --------------------------------------------------------------------------------------
 # Genauigkeiten
@@ -297,19 +297,20 @@ def today_iso() -> str:
 # Modell
 # --------------------------------------------------------------------------------------
 
-# Spuren in der Reihenfolge, in der sie im Zeitstrahl erscheinen.
-# Eine spätere Quelle "Bilder" (Europeana, DDB, Commons) wird hier als weitere Spur
-# ergänzt; sie liefert normale Entry-Objekte mit group="bilder".
+# Spuren in der Reihenfolge, in der sie im Zeitstrahl erscheinen: oben der Rahmen
+# (Zugehörigkeit, Vorgänger) und die Ereignisse, darunter Bauwerke, Einwohner, Personen.
+# Bürgermeister stehen bei den Personen (kind="buergermeister").
 GROUPS: dict[str, str] = {
-    "einwohner": "Einwohner",
-    "vorgaenger": "Vorgängersiedlungen",
     "zugehoerigkeit": "Zugehörigkeit",
-    "buergermeister": "Bürgermeister",
-    "personen": "Personen",
+    "vorgaenger": "Vorgängersiedlungen",
     "ereignisse": "Ereignisse",
     "sport": "Sport",
     "bauwerke": "Bauwerke & Institutionen",
+    "einwohner": "Einwohner",
+    "personen": "Personen",
 }
+# Spuren, deren Einträge nach Thema gefärbt und gefiltert werden (der Rahmen nicht)
+THEMED_GROUPS = ("ereignisse", "sport", "bauwerke", "personen")
 # Beschriftung der Spur im Zeitstrahl, wenn sie vom Titel abweicht (Untergruppe)
 LANE_LABELS: dict[str, str] = {"sport": "↳ Sport"}
 
@@ -318,7 +319,6 @@ GROUP_COLORS: dict[str, str] = {
     "einwohner": "#2f7ab9",
     "vorgaenger": "#8c6d46",
     "zugehoerigkeit": "#7b5ea7",
-    "buergermeister": "#c0504d",
     "personen": "#c58a1f",
     "sport": "#5b9bd5",
     "ereignisse": "#2f7ab9",
@@ -685,12 +685,12 @@ BUILDING_CSS = (
 )
 
 
-# Farben nach Fachgebiet: Punkte und Bauwerk-Pfeile bekommen ihre Farbe über die Klasse
-# "feld-…" (vis gibt Inline-Styles nicht an den Punkt weiter).
-def _field_css() -> str:
+# Farben nach Thema: Punkte und Bauwerk-Pfeile bekommen ihre Farbe über die Klasse
+# "thema-…" (vis gibt Inline-Styles nicht an den Punkt weiter).
+def _theme_css() -> str:
     css = ".vis-item.vis-point.vis-selected{background-color:#fff785 !important;}"
-    for key, color in [*((k, c) for k, (_t, c) in FIELDS.items()), ("ohne", NO_FIELD_COLOR)]:
-        cls = f"feld-{key}"
+    for key, color in THEME_COLORS.items():
+        cls = f"thema-{key}"
         css += (f".vis-item.vis-dot.{cls}{{border-color:{color};}}"
                 f".vis-item.vis-dot.bau-start.{cls}{{border-left-color:{color} !important;}}"
                 f".vis-item.vis-dot.bau-ende.{cls}{{border-right-color:{color} !important;}}"
@@ -699,25 +699,26 @@ def _field_css() -> str:
     return css
 
 
-FIELD_CSS = _field_css()
+THEME_CSS = _theme_css()
 
 
-def vis_items(entries: list[Entry], compact_buildings: bool = False, by_field: bool = False) -> list[dict]:
+def vis_items(entries: list[Entry], compact_buildings: bool = False, by_theme: bool = False) -> list[dict]:
     """Einträge als vis.js-Items. Texte werden HTML-escaped (vis setzt sie als HTML).
 
     ``compact_buildings``: genau datierte Bauwerke ohne bekanntes Ende als Punkt beim Beginn
     statt als Balken bis heute. Mit Beginn und Ende bleibt es immer ein Balken.
-    ``by_field``: Personen, Ereignisse, Sport und Bauwerke nach Fachgebiet statt nach Spur
-    färben, auch Punkte hinterlegen.
+    ``by_theme``: Ereignisse, Sport, Bauwerke und Personen nach Thema statt nach Spur färben
+    (``segments.primary``), auch Punkte hinterlegen.
     """
     now_ms = iso_to_ms(today_iso(), end_of_day=True)
     items = []
     for e in entries:
         color = GROUP_COLORS.get(e.group, "#555555")
-        themed = by_field and e.group in FIELD_GROUPS
+        themed = by_theme and e.group in THEMED_GROUPS
+        theme = primary(e.segments) if themed else ""
         if themed:
-            color = FIELDS[e.field][1] if e.field else NO_FIELD_COLOR
-        field_class = f"feld-{e.field or 'ohne'}" if themed else ""
+            color = THEME_COLORS[theme]
+        theme_class = f"thema-{theme}" if themed else ""
         label = html.escape(e.label)
         tooltip = (
             f"<b>{label}</b><br>{html.escape(e.date_label)}"
@@ -727,8 +728,8 @@ def vis_items(entries: list[Entry], compact_buildings: bool = False, by_field: b
             tooltip += f"<br><span style='color:#777'>{html.escape(e.type_label)}</span>"
         if e.description:
             tooltip += f"<br><i>{html.escape(e.description)}</i>"
-        if themed and e.fields:
-            tooltip += f"<br>{html.escape(tr('Fachgebiet: {fields}', fields=e.field_titles))}"
+        if themed:
+            tooltip += f"<br>{html.escape(tr('Themen: {themes}', themes=e.segment_titles))}"
         tooltip += f"<br><span style='color:#777'>{html.escape(tr('Klick: Details und Links'))}</span>"
         item = {
             "id": e.id,
@@ -747,7 +748,7 @@ def vis_items(entries: list[Entry], compact_buildings: bool = False, by_field: b
             item.update(type="point", content=content + badge)
             background = f" background-color:{_rgba(color, 0.3)}; border-radius:3px;" if themed else ""
             item["style"] = f"color:#222; border-color:{color};" + background + COMPACT_STYLE
-            classes = [("bau-start" if e.start_known else "bau-ende") if building else "", field_class]
+            classes = [("bau-start" if e.start_known else "bau-ende") if building else "", theme_class]
             if any(classes):
                 item["className"] = " ".join(c for c in classes if c)
             items.append(item)
@@ -768,8 +769,8 @@ def vis_items(entries: list[Entry], compact_buildings: bool = False, by_field: b
         if building:
             item["className"] = " ".join(["bau-balken"] + [
                 name for name, has in (("bau-von", e.start_known), ("bau-bis", e.end_known)) if has])
-        if field_class:
-            item["className"] = " ".join(c for c in (item.get("className"), field_class) if c)
+        if theme_class:
+            item["className"] = " ".join(c for c in (item.get("className"), theme_class) if c)
         items.append(item)
     return items
 
@@ -963,7 +964,7 @@ VERTICAL_LABEL_CSS = (
 
 
 def vis_groups(entries: list[Entry], extra: tuple[str, ...] = (), vertical: bool = False,
-               population: list[tuple[float, int, str]] | None = None, by_field: bool = False) -> list[dict]:
+               population: list[tuple[float, int, str]] | None = None, by_theme: bool = False) -> list[dict]:
     """Spuren in fester Reihenfolge; ``extra`` für Spuren ohne Entry (z. B. "einwohner").
 
     ``population``: Messwerte der Einwohner-Spur; ab zwei Werten bekommt sie eine Y-Achse.
@@ -986,8 +987,8 @@ def vis_groups(entries: list[Entry], extra: tuple[str, ...] = (), vertical: bool
             group["className"] = POPULATION_GROUP_CLASS
         if group["id"] == "bauwerke":
             group["content"] += f"<style>{BUILDING_CSS}</style>"
-    if by_field and groups:
-        groups[0]["content"] += f"<style>{FIELD_CSS}</style>"
+    if by_theme and groups:
+        groups[0]["content"] += f"<style>{THEME_CSS}</style>"
     if vertical and groups:
         groups[0]["content"] += f"<style>{VERTICAL_LABEL_CSS}</style>"
     return groups

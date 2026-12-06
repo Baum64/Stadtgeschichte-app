@@ -46,6 +46,7 @@ def test_parse_segments_keeps_segment_order_and_ignores_field_tags():
 def test_entry_segments_add_fixed_themes_per_track():
     assert entry_segments("personen", ()) == ()
     assert entry_segments("buergermeister", ()) == ("politik",)
+    assert entry_segments("personen", ("bildung",), kind="buergermeister") == ("politik", "bildung")
     assert entry_segments("zugehoerigkeit", ("archive",)) == ("archive", "politik")
     assert entry_segments("sport", ("bildung", "sport")) == ("bildung", "sport")
 
@@ -83,15 +84,15 @@ def test_fetch_fields_emits_theme_tags_and_heritage():
 def test_entries_get_segments_in_build_timeline():
     res = results("wolfenbuettel")
     plain = build_timeline("Q4122", res)
-    assert all(e.segments == () for e in plain.entries if e.group in ("personen", "bauwerke"))
-    person = next(e for e in plain.entries if e.group == "personen")
+    assert all(e.segments == () for e in plain.entries if e.group in ("personen", "bauwerke") and e.kind != "buergermeister")
+    person = next(e for e in plain.entries if e.kind == "person")
     res["felder"] = SparqlResult([row(person.qid, "Q10", tag("bildung")), row(person.qid, "Q10", "wissenschaft"),
                                   row("Q4122", "Q11", tag("politik"))], "x")
     tl = build_timeline("Q4122", res)
     by_id = {e.id: e for e in tl.entries}
     assert by_id[person.id].segments == ("bildung",)
     assert all(e.segments == () for e in tl.entries if e.kind == "stadt")
-    assert all("politik" in e.segments for e in tl.entries if e.group == "buergermeister")
+    assert all("politik" in e.segments for e in tl.entries if e.kind == "buergermeister")
     with use_lang("en"):
         assert by_id[person.id].segment_titles == "Education & science"
     other = next(e for e in tl.entries if e.kind != "stadt" and not e.segments)

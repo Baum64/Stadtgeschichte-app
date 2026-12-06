@@ -130,12 +130,38 @@ SEGMENT_ROOTS: frozenset[str] = frozenset(OCCUPATION_SEGMENTS) | frozenset(TYPE_
 
 # Denkmalstatus (P1435) mit beliebigem Wert
 HERITAGE_SEGMENT = "architektur"
-# Spuren mit festen Themen (zusätzlich zu denen aus den Klassen)
+# Spuren bzw. Arten (Entry.kind) mit festen Themen (zusätzlich zu denen aus den Klassen);
+# Bürgermeister stehen in der Personen-Spur, erkennbar an kind="buergermeister"
 GROUP_SEGMENTS: dict[str, tuple[str, ...]] = {
     "zugehoerigkeit": ("politik",),
     "buergermeister": ("politik",),
     "sport": ("sport",),
 }
+
+# Farben im Zeitstrahl. Ähnliche Themen haben ähnliche Farben:
+#   Gedächtnis und Kultur warm (Archive dunkelbraun, Bibliotheken ocker, Museen orange,
+#   Medien gold, Architektur ziegelrot), Gesellschaft rot bis violett (Politik, Religion),
+#   Wissen und Arbeit grün bis blau (Bildung grün, Sport türkis, Wirtschaft blau).
+THEME_COLORS: dict[str, str] = {
+    "archive": "#7f4f24",
+    "bibliotheken": "#a9773a",
+    "museen": "#e08a00",
+    "medien": "#d9b300",
+    "architektur": "#c4502f",
+    "politik": "#d6336c",
+    "religion": "#7048c4",
+    "bildung": "#2e9e4f",
+    "sport": "#159a9c",
+    "wirtschaft": "#2b6cb0",
+    OTHER: "#8a8a8a",
+}
+# Hat ein Eintrag mehrere Themen, bestimmt das erste dieser Liste die Farbe: spezifische
+# vor allgemeinen (jede Kirche ist auch ein Bauwerk, also zählt Religion vor Architektur).
+COLOR_PRIORITY = ("religion", "politik", "sport", "museen", "medien", "bildung", "wirtschaft",
+                  "bibliotheken", "archive", "architektur")
+# Reihenfolge in Legende und Filter: nach Farbfamilien
+DISPLAY_ORDER = ("archive", "bibliotheken", "museen", "medien", "architektur", "politik", "religion",
+                 "bildung", "sport", "wirtschaft", OTHER)
 # Merkmal in den Zeilen von fetch_fields (neben den Fachgebiets-Merkmalen)
 TAG_PREFIX = "thema:"
 
@@ -155,17 +181,26 @@ def parse_segments(rows: list[dict]) -> dict[str, tuple[str, ...]]:
     return {qid: tuple(k for k in SEGMENTS if k in segs) for qid, segs in found.items()}
 
 
-def entry_segments(group: str, from_classes: tuple[str, ...]) -> tuple[str, ...]:
-    """Themen eines Eintrags: aus den Klassen und fest je Spur; leer = „Sonstiges“."""
-    segs = set(from_classes) | set(GROUP_SEGMENTS.get(group, ()))
+def entry_segments(group: str, from_classes: tuple[str, ...], kind: str = "") -> tuple[str, ...]:
+    """Themen eines Eintrags: aus den Klassen und fest je Spur bzw. Art; leer = „Sonstiges“."""
+    segs = set(from_classes) | set(GROUP_SEGMENTS.get(group, ())) | set(GROUP_SEGMENTS.get(kind, ()))
     return tuple(k for k in SEGMENTS if k in segs)
 
 
-def matches(segments: tuple[str, ...], selected: set[str]) -> bool:
-    """Filter: nichts gewählt = alles; sonst mindestens ein gewähltes Thema (oder „Sonstiges“)."""
+def matches(segments: tuple[str, ...], selected: set[str], empty_means_all: bool = True) -> bool:
+    """Mindestens ein gewähltes Thema (ohne Thema: „Sonstiges“ gewählt).
+
+    ``empty_means_all``: nichts gewählt = alles (Tabelle, Bilder). Im Zeitstrahl gilt die
+    Abwahl wörtlich: nichts gewählt = keine thematischen Einträge.
+    """
     if not selected:
-        return True
+        return empty_means_all
     return bool(set(segments) & selected) or (OTHER in selected and not segments)
+
+
+def primary(segments: tuple[str, ...]) -> str:
+    """Thema für die Farbe (siehe COLOR_PRIORITY); ohne Thema OTHER."""
+    return next((k for k in COLOR_PRIORITY if k in segments), OTHER)
 
 
 def count(all_segments: list[tuple[str, ...]]) -> Counter:

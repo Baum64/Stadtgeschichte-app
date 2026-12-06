@@ -29,7 +29,7 @@ def test_who_counts_as_athlete():
 def test_athletes_move_to_sport_group():
     res = results("wolfenbuettel")
     before = build_timeline("Q4122", res)
-    person = next(e for e in before.entries if e.group == "personen")
+    person = next(e for e in before.entries if e.kind == "person")
     assert person.qid in person_candidates(res)
     res["sportler"] = SparqlResult(jobs(person.qid, "athlet"), "fixture")
     after = build_timeline("Q4122", res)

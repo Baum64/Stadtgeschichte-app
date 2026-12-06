@@ -83,8 +83,12 @@ cp .streamlit/secrets.toml.example .streamlit/secrets.toml
 - **Fehler**: Fehlt eine Kategorie, steht der Grund in Alltagssprache da (ausgelastet, zu
   langsam, keine Verbindung) mit „Erneut versuchen“; das fragt nur die fehlenden Teile neu ab.
   Technische Meldungen nur in der Diagnose (`?debug=1`).
-- **Zeitstrahl**: Spuren *Zugehörigkeit*, *Bürgermeister*, *Personen*, *Ereignisse*, *Bauwerke &
-  Institutionen*. Punkte = Tag/Monat/Jahr; Balken = Zeitraum; hell und gestrichelt = nur
+- **Zeitstrahl**: Spuren von oben nach unten *Zugehörigkeit* (und Vorgänger), *Ereignisse*
+  (darunter *Sport*), *Bauwerke & Institutionen*, *Einwohner*, *Personen*. Bürgermeister haben
+  keine eigene Spur, sie stehen mit dem Typ „Bürgermeister“ bei den Personen und zählen nicht
+  zum Regler „die bekanntesten“. Die senkrechte Scrollleiste sitzt am rechten Rand des
+  Zeitstrahls (vis-timeline setzt sie links neben die Spurnamen; die App blendet diese aus und
+  koppelt eine eigene rechts daran). Punkte = Tag/Monat/Jahr; Balken = Zeitraum; hell und gestrichelt = nur
   Jahrzehnt/Jahrhundert bekannt; nach rechts ausgeblendet = bis heute. **Mausrad zoomt** –
   über den Einträgen und direkt auf der Zeitachse (nach oben hinein, nach unten heraus).
   Ziehen verschiebt seitlich bzw. blättert hoch/runter. Klick zeigt Details.
@@ -95,11 +99,11 @@ cp .streamlit/secrets.toml.example .streamlit/secrets.toml
   mehr erlaubt der Wikidata Query Service nicht) im Hintergrund. Sobald die schnellen
   Abfragen da sind (Stammdaten, Zugehörigkeit, Ereignisse an der Stadt, Einwohner), erscheint
   der Zeitstrahl; Personen, Ereignisse in der Stadt, Bauwerke und Vorgänger kommen in einem
-  zweiten Schritt, Folgeabfragen (Bezirke, Sportler-Erkennung, Fachgebiete) am Ende. Dauert
+  zweiten Schritt, Folgeabfragen (Bezirke, Sportler-Erkennung, Themen) am Ende. Dauert
   die erste Gruppe länger als 3 s, wird vorab gezeigt, was schon da ist. Scheitert eine
   Folgeabfrage, erscheint nur ein Hinweis; fehlt eine ganze Kategorie, eine Warnung.
-- **Nur auf Anfrage geladen**: *Bürgermeister* und *Sport* sind zunächst aus und
-  werden erst beim Einschalten in der Sidebar aus Wikidata geladen (danach gecacht). Das
+- **Nur auf Anfrage geladen**: *Sport* ist zunächst aus und wird erst beim Einschalten in
+  der Sidebar aus Wikidata geladen (danach gecacht). Das
   verkürzt den ersten Aufruf; bei Izmir sind z. B. 48 von 71 Ereignissen Sport.
   Alle Einträge haben kompakte Zeilen (12 px Schrift, ~24 px Zeilenhöhe). **W↗** am Eintrag
   öffnet den Wikipedia-Artikel (deutsch, sonst englisch, sonst türkisch) in einem neuen Tab, sofern es
@@ -116,24 +120,26 @@ cp .streamlit/secrets.toml.example .streamlit/secrets.toml
   vis-timeline jedem Balken über seine ganze Dauer eine eigene Zeile gibt. Tooltip, Details
   und Tabelle zeigen weiter den ganzen Zeitraum; Bauwerke mit Beginn und Ende sowie nur auf
   Jahrzehnt/Jahrhundert genaue bleiben Balken (in Pfeilhöhe).
-- **Farben nach Fachgebiet** (Personen, Ereignisse, Sport, Bauwerke): Wissenschaft &
-  Ingenieurwesen grün, Politik rosa, Religion violett, Kunst & Sport gelb, ohne Zuordnung
-  grau; Legende über dem Zeitstrahl. Grundlage sind Berufe (P106) bzw. Typen (P31) samt
-  Oberklassen (`item_klassen.rq` + `klassen_wurzeln.rq`, Regeln in `felder.py`). Bei mehreren Gebieten gilt: Religion vor
-  Politik vor der Mehrheit aus Kunst & Sport und Wissenschaft; „Hochschullehrer“ sowie Adel
-  und Militär (→ Politik) zählen nur, wenn sonst nichts passt. Schulen gelten als
-  Wissenschaft, Museen als Kunst, Natur- und Technikmuseen als Wissenschaft. Tooltip, Details
-  und Tabelle nennen alle Gebiete. Gelingt die Abfrage nicht, gelten die Farben je Spur.
-- **Themen** (Filter oben in der Sidebar, Mehrfachauswahl mit Trefferzahl): Architektur &
-  Denkmäler, Archive & Urkunden, Bibliotheken & Drucke, Museen & Kunst, Medien (Foto, Film,
-  Ton), Politik/Verwaltung/Militär, Religion, Wirtschaft & Industrie, Bildung & Wissenschaft,
-  Sport, Sonstiges. Ein Eintrag kann mehrere Themen haben (eine Kirche ist Architektur und
-  Religion), nichts gewählt = alles. Grundlage wie bei den Fachgebieten: Berufe und Typen samt
-  Oberklassen, dazu Denkmalstatus (P1435, jeder Wert zählt als Architektur & Denkmäler);
-  Bürgermeister und Zugehörigkeit zählen immer zu Politik, die Sport-Spur zu Sport. Regeln und
-  geprüfte QIDs in `stadtgeschichte/segments.py`. Die Farben bleiben bei den 4 Fachgebieten,
-  damit der Zeitstrahl lesbar bleibt. Auswahl in der URL (`?themen=religion,museen`).
-- **Einwohner**: eigene Spur ganz oben im Zeitstrahl. Die Kurve (Messwerte als Punkte,
+- **Themen** (oben in der Sidebar): Archive & Urkunden, Bibliotheken & Drucke, Museen & Kunst,
+  Medien (Foto, Film, Ton), Architektur & Denkmäler, Politik/Verwaltung/Militär, Religion,
+  Bildung & Wissenschaft, Sport, Wirtschaft & Industrie, Sonstiges – jeweils mit Trefferzahl.
+  **Alle sind gewählt; wer ein Thema abwählt, blendet dessen Einträge** in Zeitstrahl, Karte,
+  Tabelle und Bildern aus. Ein Eintrag kann mehrere Themen haben (eine Kirche ist Architektur und
+  Religion) und bleibt, solange eines davon gewählt ist. Gefiltert werden Ereignisse, Sport,
+  Bauwerke und Personen; Zugehörigkeit, Vorgänger und Einwohner bleiben immer. Grundlage:
+  Berufe (P106) und Typen (P31) samt Oberklassen (`item_klassen.rq` + `klassen_wurzeln.rq`),
+  dazu Denkmalstatus (P1435, jeder Wert zählt als Architektur & Denkmäler); Bürgermeister und
+  Zugehörigkeit zählen immer zu Politik, die Sport-Spur zu Sport. Regeln und geprüfte QIDs in
+  `stadtgeschichte/segments.py`. Auswahl in der URL nur, wenn nicht alle gewählt sind
+  (`?themen=religion,museen`, `?themen=-` = keines).
+- **Farben nach Thema** (Ereignisse, Sport, Bauwerke, Personen), Legende über dem Zeitstrahl.
+  Ähnliche Themen haben ähnliche Farben: Archive, Bibliotheken, Museen und Medien in Braun-,
+  Ocker- und Goldtönen, Architektur ziegelrot, Politik rosa, Religion violett, Bildung grün,
+  Sport türkis, Wirtschaft blau, Sonstiges grau. Hat ein Eintrag mehrere Themen, färbt das
+  spezifischste (Religion vor Politik, Sport, Museen, Medien, Bildung, Wirtschaft,
+  Bibliotheken, Archive, Architektur); Tooltip und Tabelle nennen alle. Ohne Themen (Abfrage
+  gescheitert oder noch nicht da) gelten die Farben je Spur.
+- **Einwohner**: eigene Spur zwischen Bauwerken und Personen. Die Kurve (Messwerte als Punkte,
   dazwischen monoton kubisch interpoliert: glatt, ohne Über- oder Unterschwingen) ist ein
   SVG über einen Eintrag vom ersten bis zum letzten Stichtag und folgt so jedem Zoom und
   Verschieben exakt. Die Y-Achse (ab 0, runde Teilstriche) steht fest in der Spurspalte
@@ -391,14 +397,13 @@ Abfragen und Darstellung:
   Maßgeblich ist die Verknüpfung in Wikidata: Ankara und Istanbul gelten dort als
   deckungsgleich mit ihrer Provinz, daher zählen auch weit entfernte Bezirke (z. B. Polatlı);
   für Bursa, Antalya, Gaziantep und Antakya sind keine Bezirke verknüpft (Stand 11/2026).
-- **Fachgebiete** sind eine Näherung. Etwa die Hälfte der Bauwerke und Ereignisse (Wohnhäuser,
-  Firmen, Unfälle …) bleibt grau, und die Rangfolge trifft nicht immer den Schwerpunkt: Wer
-  auch ein politisches Amt hatte, erscheint unter Politik, Lessing wegen seiner theologischen
-  Arbeit unter Religion.
-- **Themen** sind ebenso eine Näherung: Was keine passende Oberklasse hat, landet unter
-  „Sonstiges“ (Wolfenbüttel: 13 von 143 Einträgen, Stand 12/2026). Europeana-Datengeber
-  werden über Stichwörter im (englischen) Namen zugeordnet; allgemeine Aggregatoren wie die
-  Deutsche Digitale Bibliothek zählen dabei nicht als Bibliothek.
+- **Themen** sind eine Näherung: Was keine passende Oberklasse hat, landet unter „Sonstiges“
+  (Wolfenbüttel: 13 von 143 Einträgen, Stand 12/2026), und die Farbe nach dem spezifischsten
+  Thema trifft nicht immer den Schwerpunkt (Lessing erscheint wegen seiner theologischen Arbeit
+  violett). Europeana-Datengeber werden über Stichwörter im (englischen) Namen zugeordnet;
+  allgemeine Aggregatoren wie die Deutsche Digitale Bibliothek zählen dabei nicht als Bibliothek.
+- **Bürgermeister**, die auch als Person mit der Stadt verbunden sind (geboren, Wirkungsort),
+  stehen zweimal in der Personen-Spur: einmal mit Amtszeit, einmal mit Lebens- bzw. Wirkungszeit.
 - „Bauwerke & Institutionen“ enthält alles mit P131 und P571, also auch Vereine,
   Kunstwerke oder Kirchenausstattung.
 - Große Städte brauchen beim ersten Aufruf auf WDQS bis zu ~30 s pro Abfrage, danach

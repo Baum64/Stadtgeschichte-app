@@ -121,32 +121,36 @@ def test_entries_get_fields_and_colors():
     plain = build_timeline("Q4122", res)
     assert not plain.has_fields
     qids = field_candidates(res)
-    person = next(e for e in plain.entries if e.group == "personen")
+    person = next(e for e in plain.entries if e.kind == "person")
     building = next(e for e in plain.entries if e.group == "bauwerke")
     assert {person.qid, building.qid} <= set(qids)
-    res["felder"] = SparqlResult([row(person.qid, "Q10", "religion"), row("Q4122", "Q11", "politik")], "x")
+    res["felder"] = SparqlResult([row(person.qid, "Q10", "religion"), row(person.qid, "Q10", "thema:religion"),
+                                  row(person.qid, "Q10", "thema:architektur"), row("Q4122", "Q11", "politik")], "x")
     tl = build_timeline("Q4122", res)
     assert tl.has_fields
     by_id = {e.id: e for e in tl.entries}
     assert by_id[person.id].field == "religion" and by_id[building.id].field == ""
     assert all(e.field == "" for e in tl.entries if e.kind == "stadt" or e.group == "zugehoerigkeit")
     with use_lang("de"):
-        items = {i["id"]: i for i in vis_items(tl.entries, True, by_field=True)}
-    assert "feld-religion" in items[person.id]["className"]
-    assert "rgba(106,76,226," in items[person.id]["style"]
-    assert "Fachgebiet: Religion" in items[person.id]["title"]
-    assert "feld-ohne" in items[building.id]["className"].split()
+        items = {i["id"]: i for i in vis_items(tl.entries, True, by_theme=True)}
+    # Farbe nach Thema: Religion vor Architektur (spezifischer)
+    assert "thema-religion" in items[person.id]["className"]
+    assert "rgba(112,72,196," in items[person.id]["style"]
+    assert "Themen: Architektur &amp; Denkmäler, Religion" in items[person.id]["title"]
+    assert "thema-sonstiges" in items[building.id]["className"].split()
+    # Zugehörigkeit (Rahmen) bleibt in der Spurfarbe
+    assert not any("thema-" in i.get("className", "") for i in items.values() if i["group"] == "zugehoerigkeit")
     for item in items.values():  # vis zerlegt Inline-Styles an ":" und ";"
         assert all(d.count(":") == 1 for d in item.get("style", "").split(";") if d.strip())
-    # ohne Fachgebiete unverändert
-    assert not any("feld-" in i.get("className", "") for i in vis_items(tl.entries, True))
-    assert "feld-religion" in vis_groups(tl.entries, by_field=True)[0]["content"]
-    assert "feld-religion" not in vis_groups(tl.entries)[0]["content"]
+    # ohne Themen unverändert
+    assert not any("thema-" in i.get("className", "") for i in vis_items(tl.entries, True))
+    assert "thema-religion" in vis_groups(tl.entries, by_theme=True)[0]["content"]
+    assert "thema-religion" not in vis_groups(tl.entries)[0]["content"]
 
 
 def test_sport_group_is_always_arts_and_sports():
     res = results("wolfenbuettel")
-    person = next(e for e in build_timeline("Q4122", res).entries if e.group == "personen")
+    person = next(e for e in build_timeline("Q4122", res).entries if e.kind == "person")
     res["sportler"] = SparqlResult([{
         "item": {"value": ENTITY + person.qid}, "occ": {"value": ENTITY + "Q1"},
         "athlet": {"value": "true"}, "sport": {"value": "true"}}], "x")

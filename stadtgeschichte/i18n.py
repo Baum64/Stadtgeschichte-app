@@ -248,6 +248,18 @@ TEXTS: dict[str, tuple[str, str]] = {
     # --- Themen (segments.py)
     "Themen": ("Topics", "Konular"),
     "Themen: {themes}": ("Topics: {themes}", "Konular: {themes}"),
+    "Themen abwählen, die nicht interessieren: Ihre Einträge verschwinden aus Zeitstrahl, Karte, "
+    "Tabelle und Bildern. Ein Eintrag mit mehreren Themen bleibt, solange eines davon gewählt ist; "
+    "die Farbe im Zeitstrahl richtet sich nach dem spezifischsten. Zugehörigkeit, Vorgänger und "
+    "Einwohner bleiben immer. Grundlage: Berufe, Typen und Denkmalstatus in Wikidata.": (
+        "Deselect topics you are not interested in: their entries disappear from the timeline, map, table "
+        "and images. An entry with several topics stays as long as one of them is selected; its colour in the "
+        "timeline follows the most specific one. Affiliation, predecessors and population always stay. "
+        "Based on occupations, types and heritage status in Wikidata.",
+        "İlgilenmediğiniz konuların seçimini kaldırın: kayıtları zaman çizelgesinden, haritadan, tablodan ve "
+        "görsellerden kaybolur. Birden fazla konusu olan bir kayıt, bunlardan biri seçili olduğu sürece kalır; "
+        "zaman çizelgesindeki rengi en özgül olana göre belirlenir. Bağlılık, önceki yerleşimler ve nüfus her "
+        "zaman kalır. Dayanak: Wikidata'daki meslekler, türler ve koruma statüsü."),
     "Themen werden noch zugeordnet …": ("Topics are still being assigned …", "Konular henüz atanıyor …"),
     "Nichts gewählt = alle. Ein Eintrag kann zu mehreren Themen gehören. "
     "Grundlage: Berufe, Typen und Denkmalstatus in Wikidata.": (

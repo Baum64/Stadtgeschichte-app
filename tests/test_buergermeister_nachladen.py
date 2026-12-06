@@ -59,7 +59,7 @@ def test_sport_split_in_query():
 
 
 def test_optional_categories_only_on_request():
-    assert OPTIONAL_CATEGORIES == ("buergermeister", "sport")
+    assert OPTIONAL_CATEGORIES == ("sport",)  # Bürgermeister gehören zu den Personen: immer geladen
     called = []
 
     def fetch(qid, name):
@@ -71,7 +71,7 @@ def test_optional_categories_only_on_request():
             return SparqlResult([], "fake")
 
     get_timeline("Q4122", client=NoPredecessors(), fetch=fetch, optional=())
-    assert "buergermeister" not in called and "sport" not in called and "ereignisse_in" in called
+    assert "buergermeister" in called and "sport" not in called and "ereignisse_in" in called
     called.clear()
     get_timeline("Q4122", client=NoPredecessors(), fetch=fetch, optional=("sport",))
-    assert "sport" in called and "buergermeister" not in called
+    assert "sport" in called

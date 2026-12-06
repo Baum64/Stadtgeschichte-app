@@ -121,9 +121,10 @@ def test_affiliation_bars(wolfenbuettel):
 
 
 def test_mayor_via_position_held(wolfenbuettel):
-    mayors = [e for e in wolfenbuettel.entries if e.group == "buergermeister"]
+    mayors = [e for e in wolfenbuettel.entries if e.kind == "buergermeister"]
     assert [m.label for m in mayors] == ["Ivica Lukanić"]  # Thomas Pink hat kein Datum
     m = mayors[0]
+    assert (m.group, m.type_label) == ("personen", "Bürgermeister")  # keine eigene Spur
     assert (m.start, m.ongoing, m.precision, m.date_label) == ("2021-11-01", True, 11, "seit 1. November 2021")
 
 
@@ -283,8 +284,9 @@ def test_vis_items(wolfenbuettel):
     assert hab["type"] == "range" and hab["end"] > hab["start"]
     fuzzy = by_id["bauwerk:Q134703593"]
     assert "dashed" in fuzzy["style"]
-    assert [g["id"] for g in vis_groups(wolfenbuettel.entries)] == [
-        "zugehoerigkeit", "buergermeister", "personen", "ereignisse", "sport", "bauwerke"]
+    # oben Rahmen und Ereignisse, darunter Bauwerke, Einwohner, Personen
+    assert [g["id"] for g in vis_groups(wolfenbuettel.entries, ("einwohner",))] == [
+        "zugehoerigkeit", "ereignisse", "sport", "bauwerke", "einwohner", "personen"]
 
 
 def test_building_arrows():
@@ -316,8 +318,9 @@ def test_vertical_lane_labels():
     tall = vis_groups([e], ("einwohner",), vertical=True)
     assert "writing-mode" not in "".join(g["content"] for g in wide)
     assert "writing-mode:vertical-rl" in tall[0]["content"]
-    assert wide[-1]["content"].startswith("Bauwerke & Institutionen<style>")
-    assert tall[-1]["content"].startswith("Bauwerke<style>")
+    assert wide[0]["content"].startswith("Bauwerke & Institutionen<style>")
+    assert tall[0]["content"].startswith("Bauwerke<style>")
+    assert [g["id"] for g in wide] == ["bauwerke", "einwohner"]
 
 
 def test_all_items_use_compact_rows(wolfenbuettel):
@@ -358,7 +361,7 @@ def test_building_archive_links(wolfenbuettel):
 
 
 def test_persons_lane(wolfenbuettel):
-    persons = [e for e in wolfenbuettel.entries if e.group == "personen"]
+    persons = [e for e in wolfenbuettel.entries if e.kind == "person"]
     assert len(persons) == 100
     assert wolfenbuettel.stats["personen"].found == 100
     lessing = by_label(wolfenbuettel, "Gotthold Ephraim Lessing")
@@ -381,7 +384,7 @@ def test_persons_lane(wolfenbuettel):
 
 
 def test_living_person_open_end(wolfenbuettel):
-    alive = [e for e in wolfenbuettel.entries if e.group == "personen" and e.ongoing]
+    alive = [e for e in wolfenbuettel.entries if e.kind == "person" and e.ongoing]
     assert alive and all(e.date_label.startswith("geb. ") for e in alive)
 
 

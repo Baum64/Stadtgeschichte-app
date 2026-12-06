@@ -20,7 +20,6 @@ import plotly.graph_objects as go
 import streamlit as st
 
 from stadtgeschichte import __version__
-from stadtgeschichte.felder import FIELD_GROUPS, FIELDS, NO_FIELD_COLOR, NO_FIELD_TITLE
 from stadtgeschichte.i18n import (
     DEFAULT_LANGUAGE,
     LANGUAGE_ORDER,
@@ -33,6 +32,7 @@ from stadtgeschichte.i18n import (
 from stadtgeschichte.timeline import (
     GROUP_COLORS,
     GROUPS,
+    THEMED_GROUPS,
     Entry,
     Timeline,
     iso,
@@ -51,7 +51,7 @@ from stadtgeschichte import naehe, snapshot
 from stadtgeschichte.http import FileCache, SourceError
 from stadtgeschichte.snapshot import EXAMPLES
 from stadtgeschichte.loader import COMPLETE, WAITING, LoadJob, Loader
-from stadtgeschichte.segments import OTHER, SEGMENTS, TITLES
+from stadtgeschichte.segments import DISPLAY_ORDER, THEME_COLORS, TITLES, primary
 from stadtgeschichte.segments import count as count_segments
 from stadtgeschichte.segments import matches as segment_matches
 from stadtgeschichte.sources import ImageQuery, Page, Picture
@@ -138,50 +138,108 @@ def vis_timeline(items: list[dict], groups: list[dict], options: dict, key: str)
     return value if isinstance(value, str) else None
 
 
-# vis-timeline wertet das Mausrad nur im Eintragsbereich aus. Dieses Skript (in einem
-# praktisch unsichtbaren iframe derselben Herkunft, ``st.iframe`` mit HTML-Text) leitet
-# Rad-Ereignisse über der Zeitachse dorthin weiter, damit man auch direkt auf der Achse
-# zoomen kann.
-_AXIS_WHEEL_JS = """
+# Zwei Ergänzungen für den Zeitstrahl, als Skript in einem praktisch unsichtbaren iframe
+# derselben Herkunft (``st.iframe`` mit HTML-Text), das den Zeitstrahl-iframe erreicht:
+#
+# 1. Mausrad über der Zeitachse: vis-timeline wertet das Rad nur im Eintragsbereich aus;
+#    das Skript leitet es dorthin weiter, damit man auch direkt auf der Achse zoomen kann.
+# 2. Scrollleiste am rechten Rand: vis-timeline setzt sie bei ``verticalScroll`` in die
+#    Spaltenbeschriftung links (CSS ``direction: rtl`` an ``.vis-left``). Das Skript blendet
+#    sie dort aus und legt eine eigene Leiste über den rechten Rand des Eintragsbereichs.
+#    Beide sind über ``scrollTop`` der linken Spalte gekoppelt: vis hört auf deren
+#    ``scroll``-Ereignis (``_setScrollTop``) und setzt sie selbst bei Rad und Ziehen
+#    (``dom.left.parentNode.scrollTop``), so bleibt alles in beide Richtungen gleich.
+_TIMELINE_JS = """
 <script>
 (function () {
   const doc = window.parent.document;
+  const WHEEL = __WHEEL__;
+  const CSS = '.vis-left.vis-panel.vis-vertical-scroll{scrollbar-width:none;}' +
+              '.vis-left.vis-panel.vis-vertical-scroll::-webkit-scrollbar{display:none;}' +
+              '.stadt-scroll{position:absolute; right:0; width:14px; overflow-x:hidden; overflow-y:auto;' +
+              ' z-index:3; background:rgba(255,255,255,0.6);}' +
+              '.stadt-scroll > div{width:1px;}';
+  function scrollbar(d) {
+    const root = d.querySelector('.vis-timeline');
+    const left = d.querySelector('.vis-panel.vis-left');
+    const center = d.querySelector('.vis-panel.vis-center');
+    if (!root || !left || !center) return;
+    if (!d.getElementById('stadt-scroll-css')) {
+      const style = d.createElement('style');
+      style.id = 'stadt-scroll-css';
+      style.textContent = CSS;
+      d.head.appendChild(style);
+    }
+    let bar = root.querySelector('.stadt-scroll');
+    if (!bar) {
+      bar = d.createElement('div');
+      bar.className = 'stadt-scroll';
+      bar.appendChild(d.createElement('div'));
+      root.appendChild(bar);
+      // Gleiche Höhe und gleicher Inhalt: beide Seiten erreichen dieselben Werte, die
+      // Gleichheitsprüfung beendet das gegenseitige Setzen.
+      bar.addEventListener('scroll', function () {
+        const l = d.querySelector('.vis-panel.vis-left');
+        if (l && l.scrollTop !== bar.scrollTop) l.scrollTop = bar.scrollTop;
+      });
+      bar.sync = function () {
+        const l = d.querySelector('.vis-panel.vis-left');
+        if (l && bar.scrollTop !== l.scrollTop) bar.scrollTop = l.scrollTop;
+      };
+    }
+    if (!left.dataset.stadtScroll) {
+      left.dataset.stadtScroll = '1';
+      left.addEventListener('scroll', function () { bar.sync(); });
+    }
+    // Lage und Höhe wie der Eintragsbereich; nur sichtbar, wenn es etwas zu scrollen gibt
+    const needed = left.classList.contains('vis-vertical-scroll') && left.scrollHeight > left.clientHeight + 1;
+    bar.style.display = needed ? 'block' : 'none';
+    if (!needed) return;
+    bar.style.top = left.offsetTop + 'px';
+    bar.style.height = left.clientHeight + 'px';
+    bar.firstChild.style.height = left.scrollHeight + 'px';
+    bar.sync();
+  }
+  function wheel(d) {
+    for (const panel of d.querySelectorAll('.vis-panel.vis-top, .vis-panel.vis-bottom')) {
+      if (panel.dataset.wheelZoom) continue;
+      panel.dataset.wheelZoom = '1';
+      panel.addEventListener('wheel', function (e) {
+        const center = d.querySelector('.vis-panel.vis-center');
+        if (!center) return;
+        e.preventDefault();
+        // wheelDeltaX/Y (veraltet, Chrome) mitgeben: vis liest zuerst wheelDelta, und
+        // Chrome berechnet es für künstliche Ereignisse sonst mit falschem Vorzeichen.
+        center.dispatchEvent(new WheelEvent('wheel', {
+          deltaX: e.deltaX, deltaY: e.deltaY, deltaMode: e.deltaMode,
+          wheelDeltaX: e.wheelDeltaX, wheelDeltaY: e.wheelDeltaY,
+          clientX: e.clientX, clientY: center.getBoundingClientRect().top + 5,
+          ctrlKey: e.ctrlKey, shiftKey: e.shiftKey, altKey: e.altKey, metaKey: e.metaKey,
+          bubbles: true, cancelable: true,
+        }));
+      }, {passive: false});
+    }
+  }
   function hook() {
     for (const f of doc.querySelectorAll('iframe[title="streamlit_timeline.st_timeline"]')) {
       let d; try { d = f.contentDocument; } catch (e) { continue; }
       if (!d) continue;
-      for (const panel of d.querySelectorAll('.vis-panel.vis-top, .vis-panel.vis-bottom')) {
-        if (panel.dataset.wheelZoom) continue;
-        panel.dataset.wheelZoom = '1';
-        panel.addEventListener('wheel', function (e) {
-          const center = d.querySelector('.vis-panel.vis-center');
-          if (!center) return;
-          e.preventDefault();
-          // wheelDeltaX/Y (veraltet, Chrome) mitgeben: vis liest zuerst wheelDelta, und
-          // Chrome berechnet es für künstliche Ereignisse sonst mit falschem Vorzeichen.
-          center.dispatchEvent(new WheelEvent('wheel', {
-            deltaX: e.deltaX, deltaY: e.deltaY, deltaMode: e.deltaMode,
-            wheelDeltaX: e.wheelDeltaX, wheelDeltaY: e.wheelDeltaY,
-            clientX: e.clientX, clientY: center.getBoundingClientRect().top + 5,
-            ctrlKey: e.ctrlKey, shiftKey: e.shiftKey, altKey: e.altKey, metaKey: e.metaKey,
-            bubbles: true, cancelable: true,
-          }));
-        }, {passive: false});
-      }
+      try { scrollbar(d); } catch (e) { /* Zeitstrahl noch nicht aufgebaut */ }
+      if (WHEEL) wheel(d);
     }
   }
   hook();
-  setInterval(hook, 1000);
+  setInterval(hook, 500);
 })();
 </script>
 """
 
 
-def enable_axis_wheel_zoom() -> None:
+def enhance_timeline(wheel: bool) -> None:
     # st.iframe statt des veralteten st.components.v1.html (laut Streamlit "removed after
     # 2026-06-01"). Höhe 0 ist nicht erlaubt; 1 px fällt nicht auf. Nur fester Text, keine
     # Eingaben von außen (st.iframe führt HTML-Text mit Zugriff auf die Seite aus).
-    st.iframe(_AXIS_WHEEL_JS, height=1, tab_index=-1)
+    st.iframe(_TIMELINE_JS.replace("__WHEEL__", "true" if wheel else "false"), height=1, tab_index=-1)
 
 
 # --------------------------------------------------------------------------------------
@@ -255,7 +313,7 @@ def get_loader() -> Loader:
 STEP_TITLES = {
     "serien": "Sportereignisse", "bezirke": "Bauwerke der Stadtbezirke",
     "bauwerke_bezirke": "Bauwerke der Stadtbezirke", "vorgaenger": "Vorgängersiedlungen",
-    "sportler": "Sportler-Erkennung", "felder": "Fachgebiete", "lokal": "Namen in der Landessprache",
+    "sportler": "Sportler-Erkennung", "felder": "Themen", "lokal": "Namen in der Landessprache",
 }
 
 
@@ -355,16 +413,24 @@ def url_period() -> tuple[int, int] | None:
     return (start, end) if start <= end else None
 
 
+NO_THEMES = "-"  # in der URL: alle Themen abgewählt
+
+
 def themes_from_url() -> list[str]:
-    return [k for k in st.query_params.get("themen", "").split(",") if k in TITLES]
+    """Gezeigte Themen aus ?themen=a,b; ohne Parameter alle, "-" = keine."""
+    raw = st.query_params.get("themen")
+    if raw is None:
+        return list(DISPLAY_ORDER)
+    return [k for k in DISPLAY_ORDER if k in raw.split(",")]
 
 
 def themes_changed() -> None:
+    """Nur Abweichungen von „alle“ in die URL."""
     chosen = st.session_state.get("themen") or []
-    if chosen:
-        st.query_params["themen"] = ",".join(chosen)
-    else:
+    if set(chosen) >= set(DISPLAY_ORDER):
         st.query_params.pop("themen", None)
+    else:
+        st.query_params["themen"] = ",".join(k for k in DISPLAY_ORDER if k in chosen) or NO_THEMES
 
 
 def period_changed(key: str, low: int, high: int) -> None:
@@ -620,16 +686,20 @@ filter_box = st.expander(tr("Anzeige und Filter"), icon=":material/tune:") if PH
 with filter_box:
     if not PHONE:
         st.header(tr("Filter"))
-    # Themen: Trefferzahlen über alle geladenen Einträge; Auswahl in der URL (?themen=…)
+    # Themen: alle gewählt; abgewählte verschwinden aus Zeitstrahl, Karte, Tabelle und
+    # Bildern. Trefferzahlen über die thematischen Spuren; Abweichung in der URL (?themen=…)
     if "themen" not in st.session_state:
         st.session_state["themen"] = themes_from_url()
-    theme_counts = count_segments([e.segments for e in tl.entries if e.kind != "stadt"])
+    theme_counts = count_segments([e.segments for e in tl.entries if e.group in THEMED_GROUPS])
     chosen_themes = set(st.pills(
-        tr("Themen"), [*SEGMENTS, OTHER], selection_mode="multi", key="themen", on_change=themes_changed,
+        tr("Themen"), list(DISPLAY_ORDER), selection_mode="multi", key="themen", on_change=themes_changed,
         format_func=lambda k: f"{tr(TITLES[k])} · {format_int(theme_counts.get(k, 0))}",
-        help=tr("Nichts gewählt = alle. Ein Eintrag kann zu mehreren Themen gehören. "
-                "Grundlage: Berufe, Typen und Denkmalstatus in Wikidata."),
+        help=tr("Themen abwählen, die nicht interessieren: Ihre Einträge verschwinden aus Zeitstrahl, Karte, "
+                "Tabelle und Bildern. Ein Eintrag mit mehreren Themen bleibt, solange eines davon gewählt ist; "
+                "die Farbe im Zeitstrahl richtet sich nach dem spezifischsten. Zugehörigkeit, Vorgänger und "
+                "Einwohner bleiben immer. Grundlage: Berufe, Typen und Denkmalstatus in Wikidata."),
     ) or [])
+    all_themes = chosen_themes >= set(DISPLAY_ORDER)
     if not tl.has_fields and not complete:
         st.caption(tr("Themen werden noch zugeordnet …"))
     st.caption(tr("Kategorien"))
@@ -710,7 +780,9 @@ HELP_DESKTOP = (
     "Einwohner: Kurve folgt dem Zoom; Werte im Tooltip, Klick für Diagramm und Tabelle."
 )
 
-persons = sorted((e for e in tl.entries if e.group == "personen"), key=lambda e: -e.weight)
+# Bürgermeister stehen in der Personen-Spur, zählen aber nicht gegen „die bekanntesten“
+persons = sorted((e for e in tl.entries if e.group == "personen" and e.kind != "buergermeister"),
+                 key=lambda e: -e.weight)
 top_persons = {e.id for e in persons}
 compact_buildings = True
 with st.container(horizontal=True, vertical_alignment="center", gap="small"):
@@ -743,10 +815,12 @@ with st.container(horizontal=True, vertical_alignment="center", gap="small"):
 def visible(e: Entry) -> bool:
     return (
         e.group in shown
-        and (e.group != "personen" or e.id in top_persons)
+        and (e.group != "personen" or e.kind == "buergermeister" or e.id in top_persons)
         and (include_pre or not e.source or e.group == "vorgaenger")
         and (e.has_wikipedia or not only_wiki)
-        and (e.kind == "stadt" or segment_matches(e.segments, chosen_themes))
+        # Themen erst filtern, wenn sie zugeordnet sind (sonst stünde alles unter „Sonstiges“)
+        and (all_themes or not tl.has_fields or e.group not in THEMED_GROUPS
+             or segment_matches(e.segments, chosen_themes, empty_means_all=False))
         and e.start_year < period[1] + 1
         and e.end_year > period[0]
     )
@@ -761,16 +835,17 @@ if state.get("stage", stage) != stage:
     state["seen"] = {}
 state["stage"] = stage
 
-def field_legend() -> None:
-    """Farbfelder der Fachgebiete; die Namen in normaler Textfarbe."""
-    keys = [*FIELDS.values(), (NO_FIELD_TITLE, NO_FIELD_COLOR)]
+def theme_legend(shown: list[Entry]) -> None:
+    """Farbfelder der Themen, die im Zeitstrahl vorkommen; Namen in normaler Textfarbe."""
+    used = {primary(e.segments) for e in shown if e.group in THEMED_GROUPS}
     chips = "".join(
         '<span style="display:inline-flex; align-items:center; gap:0.35em; white-space:nowrap">'
-        f'<span style="width:0.9em; height:0.9em; border-radius:3px; border:1px solid {color};'
-        f' background:{color}66"></span>{html.escape(tr(title))}</span>'
-        for title, color in keys
+        f'<span style="width:0.9em; height:0.9em; border-radius:3px; border:1px solid {THEME_COLORS[k]};'
+        f' background:{THEME_COLORS[k]}66"></span>{html.escape(tr(TITLES[k]))}</span>'
+        for k in DISPLAY_ORDER if k in used
     )
-    st.html(f'<div style="display:flex; flex-wrap:wrap; gap:0.25em 1.2em; font-size:0.875rem">{chips}</div>')
+    if chips:
+        st.html(f'<div style="display:flex; flex-wrap:wrap; gap:0.25em 1.2em; font-size:0.875rem">{chips}</div>')
 
 
 def empty_hint() -> bool:
@@ -826,10 +901,10 @@ def show_timeline() -> str | None:
         # Die Komponente bringt nur englische Monats- und Tagesnamen mit: sonst Zahlen zeigen.
         options["format"]["minorLabels"].update(month="MM", weekday="D")
         options["format"]["majorLabels"].update(weekday="MM.YYYY", day="MM.YYYY", week="MM.YYYY")
-    by_field = tl.has_fields and any(e.group in FIELD_GROUPS for e in entries)
-    if by_field:
-        field_legend()
-    items = vis_items(entries, compact_buildings, by_field)
+    by_theme = tl.has_fields and any(e.group in THEMED_GROUPS for e in entries)
+    if by_theme:
+        theme_legend(entries)
+    items = vis_items(entries, compact_buildings, by_theme)
     if pop_item:
         items.insert(0, pop_item)
     if PHONE:
@@ -837,10 +912,9 @@ def show_timeline() -> str | None:
         # die Details stehen ohnehin unter dem Zeitstrahl.
         items = [{k: v for k, v in it.items() if k != "title"} for it in items]
     groups = vis_groups(entries, ("einwohner",) if pop_item else (), vertical=PHONE,
-                        population=tl.population, by_field=by_field)
+                        population=tl.population, by_theme=by_theme)
     selected = vis_timeline(items, groups, options, key=f"zeitstrahl:{qid}:{LANG}:{stage}:{state['nonce']}")
-    if not PHONE:
-        enable_axis_wheel_zoom()
+    enhance_timeline(wheel=not PHONE)
     st.caption(tr("▶ Beginn · ◀ Ende · Balken = Zeitraum · hell und gestrichelt = unscharf · W↗ = Wikipedia"))
     return selected
 
@@ -986,7 +1060,8 @@ def cached_entry_images(qids: tuple[str, ...]) -> dict[str, str]:
 
 def image_query(focus: Entry | None, only_images: bool) -> ImageQuery:
     """Stadt im gewählten Zeitraum; Epoche/Stadt mit ihrem Zeitraum; sonst gezielt nach dem Eintrag."""
-    themes = frozenset(chosen_themes)
+    # alle gewählt: kein Filter; keines gewählt: ein Platzhalter, auf den keine Quelle passt
+    themes = frozenset() if all_themes else frozenset(chosen_themes) or frozenset({NO_THEMES})
     if focus is None:
         years = (int(period[0]), int(period[1])) if tuple(period) != (lo, hi) else None
         return ImageQuery((city.label,), years, themes, only_images)
@@ -1368,8 +1443,6 @@ def entry_detail(e: Entry) -> None:
                    precision=precision_word(e.precision)) + extra)
     meta = " · ".join(x for x in (e.group_title, e.type_label) if x)
     st.caption(meta)
-    if e.fields:
-        st.caption(tr("Fachgebiet: {fields}", fields=e.field_titles))
     if e.kind != "stadt" and tl.has_fields:
         st.caption(tr("Themen: {themes}", themes=e.segment_titles))
     summary = image = None
