@@ -271,6 +271,44 @@ dieser Sprache im Datei-Cache. Für die Beispielstädte lassen sich Snapshots je
 (`--lang de en tr`). Wieder aufgreifen, falls die englische oder türkische Oberfläche
 häufig genutzt wird.
 
+### Abschluss (S8): Messung vorher/nachher
+
+Gemessen am 06.12.2026 mit `scripts/benchmark.py Q4122 Q2773 --no-serial` und einem
+Einspiel-Test der Snapshots. WDQS war während der Messung weiter überlastet (502, 429,
+Zeitüberschreitungen), die kalten Zahlen sind also eher Obergrenzen.
+
+| Ziel aus dem Auftrag | Vorher (Baseline) | Nachher | Stand |
+|---|---|---|---|
+| Zeitstrahl **kalt** < 3 s | Wolfenbüttel 8,2 s, Braunschweig 20,8–64 s | **Beispielstädte: 0,01 s** (Snapshot, 1.814 Einträge in 0,1 s eingespielt). Andere Städte: Wolfenbüttel 12,5 s, Braunschweig 33,1 s | ✔ nur für die Beispielstädte; für beliebige Städte mit Live-Abfragen nicht erreichbar (siehe 1.3) |
+| **warm** < 0,5 s | 0,04 s, nur bis zum Neustart | 0,00 s im Speicher, **0,02 s nach Neustart** (Datei-Cache) | ✔ |
+| Komplett laden, kalt | 38–124 s, 2–3 Abfragen scheitern | 163 s (Wolfenbüttel, 2 Fehler) und 163 s (Braunschweig, 0 Fehler) | ✘ langsamer, weil mehr geladen wird (Themen, Landessprache, 20–38 statt 10–12 Requests); Fehler erscheinen nur als Hinweis, „Erneut versuchen“ holt nur Fehlendes |
+| Warm aus Datei, kompletter Lauf | – | Braunschweig 0 Requests; Wolfenbüttel 7 Requests, nur die kalt gescheiterten | ✔ |
+| Rechenzeit `build_timeline` + `vis_items` | 2–20 ms | 9–27 ms | unverändert |
+
+Lesart: Der Gewinn liegt beim **ersten Eindruck** (Snapshots, Datei-Cache, schnelle erste
+Stufe) und bei der **Robustheit** (Fehler gehen nicht verloren, Wiederholung holt nur
+Fehlendes). Die Gesamtzeit kalt ist gestiegen, weil S5 (Themen) und die Landessprache
+zusätzliche Abfragen brauchen; sie laufen nach der ersten Ansicht im Hintergrund.
+
+**Tests:** 598 grün, alle offline. Neu seit Beginn: App-Durchläufe (`test_app.py`), HTTP-Schicht,
+Snapshots, Wikipedia/Commons, Karte, Landessprache, Themen (`test_segments.py`), Bildquellen
+(Europeana/DDB/Commons, Lizenzfilter, Key nie im Cache, `test_sources.py`), Nähe
+(`test_naehe.py`, Standort nicht in der URL). Dedup nach Objekt-ID ist nicht umgesetzt: Die
+Quellen werden gemischt, nicht zusammengeführt (dieselbe Datei kommt aus Commons nur einmal).
+
+**Offen / nicht geprüft:**
+
+- **Darstellung im Browser** und **Streamlit Cloud** (Neustart, Secrets, Cache) nicht geprüft:
+  hier gibt es weder Browser noch Zugang zur Cloud. `AppTest` deckt alle Ansichten ab.
+- **Cloud-Secrets:** `[europeana] wskey` und `[wikidata] contact` müssen unter „Settings →
+  Secrets“ eingetragen werden; die DDB braucht keinen Key.
+- **Izmir-Snapshot** hat Lücken (Bezirks-Bauwerke, ein Ereignis, Themen, eine Person):
+  `scripts/build_snapshots.py Q35997 --merge`, wenn WDQS ruhig ist.
+- **M8** (ein Cache für alle Sprachen) bleibt zurückgestellt.
+- **DDB-Key:** nicht nötig; sollte die DDB den freien Zugang beenden, bricht nur diese Quelle
+  weg (Fehlermeldung im Raster, andere Quellen laufen weiter).
+- **Themen in „In der Nähe“** und **Commons-Kategorie (P373)** als Bildquelle: nicht umgesetzt.
+
 ### Ursprünglich offene Entscheidungen
 
 1. **Paketname:** `stadtgeschichte/` behalten (empfohlen) oder auf `glamsync/` umbenennen?
