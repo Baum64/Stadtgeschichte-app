@@ -68,14 +68,22 @@ def test_district_buildings_are_merged_without_duplicates_and_districts():
 def test_preferred_endpoint_comes_first_only_if_configured():
     asked = []
 
-    class Client(WikidataClient):
-        def _request_json(self, method, url, **kwargs):
+    class Session:
+        headers: dict = {}
+
+        def request(self, method, url, **kwargs):
             asked.append(url)
+            return Response()
+
+    class Response:
+        status_code, headers, text, content = 200, {}, "", b""
+
+        def json(self):
             return {"results": {"bindings": []}}
 
-    Client().sparql("q", prefer=QLEVER)
-    Client().sparql("q")
-    Client(Config(sparql_endpoints=(WDQS,))).sparql("q", prefer=QLEVER)
+    WikidataClient(session=Session()).sparql("q", prefer=QLEVER)
+    WikidataClient(session=Session()).sparql("q")
+    WikidataClient(Config(sparql_endpoints=(WDQS,)), session=Session()).sparql("q", prefer=QLEVER)
     assert asked == [QLEVER, WDQS, WDQS]
 
 

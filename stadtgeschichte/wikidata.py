@@ -8,7 +8,6 @@ offline gegen gespeicherte JSON-Antworten getestet.
 from __future__ import annotations
 
 import dataclasses
-import email.utils
 import logging
 import re
 import time
@@ -21,6 +20,7 @@ from urllib.parse import quote, unquote, urlparse
 import requests
 
 from . import __version__
+from .http import TTL_WIKIDATA, Blocked, CachedClient, FileCache, SourceError, cache_key
 from .felder import FIELD_GROUPS, OCCUPATION_ROOTS, TYPE_ROOTS, parse_fields
 from .i18n import LANGUAGE_ORDER, capitalize, get_lang, tr
 from .timeline import (
@@ -81,15 +81,9 @@ _QUERY_FILES = {
 }
 
 
-class WikidataError(Exception):
-    """Verständliche Fehlermeldung für die Oberfläche."""
-
-
-class _Blocked(Exception):
-    def __init__(self, status: int, retry_after: float):
-        super().__init__(f"HTTP {status}, Retry-After {retry_after:.0f} s")
-        self.status = status
-        self.retry_after = retry_after
+# Gemeinsame Fehlerklasse aller Quellen (``http.SourceError``); der Name bleibt für den
+# bestehenden Code und die Tests.
+WikidataError = SourceError
 
 
 # --------------------------------------------------------------------------------------
@@ -145,19 +139,6 @@ class Config:
         return cfg
 
 
-def _parse_retry_after(value: str | None) -> float | None:
-    if not value:
-        return None
-    value = value.strip()
-    if value.isdigit():
-        return float(value)
-    try:
-        when = email.utils.parsedate_to_datetime(value)
-    except (TypeError, ValueError):
-        return None
-    return max(0.0, when.timestamp() - time.time())
-
-
 def endpoint_name(url: str) -> str:
     host = urlparse(url).netloc
     if host == "query.wikidata.org":
@@ -169,79 +150,74 @@ def endpoint_name(url: str) -> str:
 
 @dataclass
 class SparqlResult:
+    """Zeilen einer SPARQL-Antwort. ``cache``: Herkunft ("netz", "datei", "veraltet", "" = unbekannt),
+    ``seconds``: Dauer der Anfrage (0 aus dem Cache)."""
+
     rows: list[dict]
     endpoint: str
+    cache: str = ""
+    seconds: float = 0.0
 
 
 class WikidataClient:
+    """SPARQL (mit Ausweich-Endpunkten) und Wikidata-Suche über die gemeinsame HTTP-Schicht.
+
+    ``cache``: Datei-Cache für die Antworten (``http.FileCache``); ohne ihn wird immer
+    gefragt (so in den Tests). ``self.http`` steht auch anderen Quellen zur Verfügung.
+    """
+
     def __init__(self, config: Config | None = None, session: requests.Session | None = None,
-                 sleep: Callable[[float], None] = time.sleep):
+                 sleep: Callable[[float], None] = time.sleep, cache: FileCache | None = None):
         self.config = config or Config()
-        self.session = session or requests.Session()
-        self.session.headers["User-Agent"] = self.config.user_agent
+        self.http = CachedClient(
+            self.config.user_agent, cache=cache, session=session, timeout=self.config.timeout,
+            max_retry_wait=self.config.max_retry_wait, default_retry_wait=self.config.default_retry_wait,
+            sleep=sleep,
+        )
         if self.config.contact == PLACEHOLDER_CONTACT:
             # Wikimedia verlangt eine echte Kontaktangabe im User-Agent
             # (https://meta.wikimedia.org/wiki/User-Agent_policy); sonst drohen Sperren.
             log.warning("User-Agent ohne Kontakt: in .streamlit/secrets.toml unter [wikidata] "
                         "'contact' eine URL oder E-Mail eintragen (auf Streamlit Cloud: Secrets).")
-        self._sleep = sleep
-        self._blocked_until: dict[str, float] = {}
 
-    # -- HTTP --------------------------------------------------------------------------
+    @property
+    def session(self):
+        return self.http.session
 
-    def _request_json(self, method: str, url: str, **kwargs) -> dict:
-        """Ein Request mit höchstens einem Retry bei 429/503 (Retry-After wird respektiert)."""
-        for attempt in (1, 2):
-            started = time.monotonic()
-            try:
-                r = self.session.request(method, url, timeout=self.config.timeout, **kwargs)
-            except requests.Timeout:
-                log.warning("%s %s: Zeitüberschreitung", method, url)
-                raise WikidataError(
-                    tr("Zeitüberschreitung nach {seconds} s", seconds=f"{self.config.timeout:.0f}")) from None
-            except requests.RequestException as e:
-                log.warning("%s %s: %s", method, url, e.__class__.__name__)
-                raise WikidataError(tr("Netzwerkfehler: {error}", error=e.__class__.__name__)) from None
-            log.info("%s %s -> HTTP %s in %.1f s", method, url, r.status_code, time.monotonic() - started)
-            if r.status_code in (429, 503):
-                wait = _parse_retry_after(r.headers.get("Retry-After"))
-                if attempt == 1 and (wait if wait is not None else self.config.default_retry_wait) <= self.config.max_retry_wait:
-                    self._sleep(wait if wait is not None else self.config.default_retry_wait)
-                    continue
-                raise _Blocked(r.status_code, wait if wait is not None else 60.0)
-            if r.status_code >= 400:
-                snippet = re.sub(r"\s+", " ", r.text[:300])
-                raise WikidataError(f"HTTP {r.status_code}: {snippet}")
-            try:
-                return r.json()
-            except ValueError:
-                raise WikidataError(tr("Antwort ist kein gültiges JSON")) from None
-        raise WikidataError(tr("Zu viele Anfragen"))  # pragma: no cover
-
-    def sparql(self, query: str, prefer: str = "") -> SparqlResult:
+    def sparql(self, query: str, prefer: str = "", ttl: float = TTL_WIKIDATA) -> SparqlResult:
         """Führt eine Abfrage aus; probiert die konfigurierten Endpunkte der Reihe nach.
 
         ``prefer``: dieser Endpunkt kommt zuerst, sofern er konfiguriert ist.
+        Der Datei-Cache gilt je Abfragetext, gleich welcher Endpunkt geantwortet hat. Antwortet
+        keiner, wird ein abgelaufener Eintrag als Notreserve genommen (``cache="veraltet"``).
         """
+        key = cache_key("sparql", query)
+        hit = self.http.cached(key)
+        if hit:
+            return SparqlResult(rows=hit.data["rows"], endpoint=hit.data["endpoint"], cache=hit.cache)
         problems = []
         for endpoint in sorted(self.config.sparql_endpoints, key=lambda e: e != prefer):
             name = endpoint_name(endpoint)
-            remaining = self._blocked_until.get(endpoint, 0.0) - time.time()
+            remaining = self.http.blocked_for(endpoint)
             if remaining > 0:
                 problems.append(tr("{name}: drosselt, nächster Versuch in {seconds} s",
                                    name=name, seconds=f"{remaining:.0f}"))
                 continue
             try:
-                data = self._request_json(
+                fetched = self.http.request_json(
                     "POST", endpoint, data={"query": query},
-                    headers={"Accept": "application/sparql-results+json"},
+                    headers={"Accept": "application/sparql-results+json"}, source="sparql",
                 )
-                return SparqlResult(rows=data["results"]["bindings"], endpoint=endpoint)
-            except _Blocked as b:
-                self._blocked_until[endpoint] = time.time() + b.retry_after
-                problems.append(f"{name}: {b}")
-            except (WikidataError, KeyError, TypeError) as e:
+                rows = fetched.data["results"]["bindings"]
+            except (SourceError, KeyError, TypeError) as e:
                 problems.append(f"{name}: {e}")
+                continue
+            self.http.store(key, {"rows": rows, "endpoint": endpoint}, ttl)
+            return SparqlResult(rows=rows, endpoint=endpoint, cache=fetched.cache, seconds=fetched.seconds)
+        old = self.http.stale(key)
+        if old:
+            log.warning("SPARQL: kein Endpunkt erreichbar (%s), nutze veralteten Cache", "; ".join(problems))
+            return SparqlResult(rows=old.data["rows"], endpoint=old.data["endpoint"], cache=old.cache)
         raise WikidataError("; ".join(problems) or tr("Kein SPARQL-Endpunkt konfiguriert"))
 
     def search_entities(self, text: str, limit: int = 20) -> list[dict]:
@@ -250,8 +226,8 @@ class WikidataClient:
             "type": "item", "limit": limit, "format": "json",
         }
         try:
-            data = self._request_json("GET", self.config.api_url, params=params)
-        except _Blocked as b:
+            data = self.http.get_json(self.config.api_url, params=params, ttl=TTL_WIKIDATA, source="suche").data
+        except Blocked as b:
             raise WikidataError(tr("Wikidata-Suche: {error}", error=b)) from None
         if "error" in data:
             raise WikidataError(tr("Wikidata-Suche: {error}", error=data["error"].get("info", tr("Fehler"))))
