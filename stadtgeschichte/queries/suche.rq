@@ -1,5 +1,5 @@
 # Stadtsuche: Kandidaten aus wbsearchentities ({values}) auf Siedlungen in den erlaubten
-# Ländern ({countries}, Standard: Deutschland, Österreich, Türkei) filtern.
+# Ländern ({countries}, Standard: EU-27 und Türkei) filtern.
 # Land über das Statement mit bestem Rang und ohne Enddatum (P582), damit z. B. Breslau
 # (früher Deutschland, heute Polen) nicht als deutsche Stadt erscheint.
 SELECT DISTINCT ?item ?itemLabel ?itemDescription ?country ?countryLabel ?admin ?adminLabel WHERE {
@@ -7,10 +7,12 @@ SELECT DISTINCT ?item ?itemLabel ?itemDescription ?country ?countryLabel ?admin 
   ?item p:P17 ?cs . ?cs ps:P17 ?country ; a wikibase:BestRank .
   VALUES ?country { {countries} }
   MINUS { ?cs pq:P582 ?countryEnd . }
-  # Siedlung (Q486972); Gemeinden in Italien (Q747074) und Frankreich (Q484170) hängen in
-  # Wikidata nicht darunter (Bologna, viele französische Orte haben nur diese Klasse).
+  # Siedlung (Q486972) oder Gemeinde (Q15284): Die Gemeinde-Klassen vieler Länder hängen in
+  # Wikidata nicht unter Siedlung (Italien, Frankreich, Spanien, Portugal, Rumänien, Malta,
+  # Zypern, Luxemburg: Bologna, Madrid, Toledo, Évora, Schäßburg, Mdina haben nur diese Klasse).
+  # Schwedisch "stad" (Q2261863) hängt unter keinem von beiden (Visby). Probeaufruf 12/2026.
   ?item wdt:P31/wdt:P279* ?siedlung .
-  FILTER(?siedlung IN (wd:Q486972, wd:Q747074, wd:Q484170))
+  FILTER(?siedlung IN (wd:Q486972, wd:Q15284, wd:Q2261863))
   OPTIONAL {
     ?item p:P131 ?as . ?as ps:P131 ?admin ; a wikibase:BestRank .
     OPTIONAL { ?admin rdfs:label ?al_de . FILTER(LANG(?al_de) = "de") }

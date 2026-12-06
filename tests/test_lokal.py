@@ -1,4 +1,5 @@
-"""Landessprache als Rückfall: Folgeabfrage "lokal" für Städte in Frankreich, Italien, Dänemark."""
+"""Landessprache als Rückfall: Folgeabfrage "lokal" für Städte außerhalb des deutschen, englischen
+und türkischen Sprachraums (EU-Länder)."""
 
 from stadtgeschichte.wikidata import (
     ENTITY,
@@ -8,8 +9,10 @@ from stadtgeschichte.wikidata import (
     fetch_local,
     load_query,
     local_candidates,
-    local_language,
+    local_languages,
 )
+from stadtgeschichte.i18n import FALLBACK_LANGS
+from stadtgeschichte.wikidata import COUNTRIES, LOCAL_LANGS
 
 
 def uri(q):
@@ -45,9 +48,19 @@ LOKAL = SparqlResult([
 
 
 def test_language_from_country():
-    assert local_language(STAMMDATEN) == "fr"
+    assert local_languages(STAMMDATEN) == ("fr",)
     de = SparqlResult([{"field": lit("P17"), "value": uri("Q183")}], "test")
-    assert local_language(de) == "" and local_language(None) == ""
+    assert local_languages(de) == () and local_languages(None) == ()
+    be = SparqlResult([{"field": lit("P17"), "value": uri("Q31")}], "test")
+    assert local_languages(be) == ("nl", "fr")
+
+
+def test_every_country_language_is_a_fallback():
+    assert set(LOCAL_LANGS) <= set(COUNTRIES)
+    used = {lang for langs in LOCAL_LANGS.values() for lang in langs}
+    assert used == set(FALLBACK_LANGS) and len(FALLBACK_LANGS) == len(set(FALLBACK_LANGS))
+    # ohne eigene Sprache: deutsch-, englisch-, türkischsprachig
+    assert set(COUNTRIES) - set(LOCAL_LANGS) == {"Q183", "Q40", "Q27", "Q43"}
 
 
 def test_candidates_lack_label_or_article():
@@ -87,6 +100,9 @@ def test_query_and_language_check():
     c = Client()
     fetch_local([f"Q{i}" for i in range(1, 900)], "fr", c)
     assert len(c.queries) == 3  # Häppchen zu 400
+    c.queries.clear()
+    fetch_local(["Q1"], ("nl", "fr"), c)  # Belgien: erst Niederländisch, dann Französisch
+    assert ['"nl"' in q for q in c.queries] == [True, False] and '"fr"' in c.queries[1]
     import pytest
     with pytest.raises(ValueError):
         fetch_local(["Q1"], "de\" } DROP", c)

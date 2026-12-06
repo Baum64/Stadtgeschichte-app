@@ -40,7 +40,7 @@ from .wikidata import (
     fetch_series,
     field_candidates,
     local_candidates,
-    local_language,
+    local_languages,
     needs_district_search,
     person_candidates,
     predecessor_qids,
@@ -225,10 +225,11 @@ class LoadJob:
             with self._lock:
                 self._add_list("sportler", person_candidates(self._results), fetch_athletes)
                 self._add_list("felder", field_candidates(self._results), fetch_fields)
-                lang = local_language(self._results.get("stammdaten"))
-                if lang:  # Frankreich, Italien, Dänemark: Labels und Artikel in der Landessprache
+                langs = local_languages(self._results.get("stammdaten"))
+                if langs:  # außerhalb DE/AT/IE/TR: Labels und Artikel in der Landessprache
                     qids, client = local_candidates(self._results), self._client
-                    self._add("lokal", ("lokal", lang, tuple(qids)), lambda: fetch_local(qids, lang, client))
+                    self._add("lokal", ("lokal", ",".join(langs), tuple(qids)),
+                              lambda: fetch_local(qids, langs, client))
             self._drain()
         finally:
             with self._lock:

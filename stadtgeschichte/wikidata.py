@@ -59,14 +59,30 @@ DEFAULT_CONTACT = "https://github.com/Baum64/Stadtgeschichte-app"
 # Platzhalter aus älteren Vorlagen: gilt nicht als Kontakt (Warnung im Log)
 PLACEHOLDER_CONTACT = "https://example.org/stadtgeschichte-kontakt"
 
-# Erlaubte Länder (P17, bester Rang, ohne Enddatum) mit Namen für die Oberfläche.
-# Mit Artikel, wo das Deutsche ihn verlangt ("in der Türkei"). Reihenfolge = Anzeige.
-COUNTRIES: dict[str, str] = {"Q183": "Deutschland", "Q40": "Österreich", "Q35": "Dänemark",
-                             "Q142": "Frankreich", "Q38": "Italien", "Q43": "der Türkei"}
-# Landessprache je Land für die Folgeabfrage "lokal" (Türkisch steht in allen Grundabfragen)
-LOCAL_LANGS: dict[str, str] = {"Q35": "da", "Q142": "fr", "Q38": "it"}
+# Erlaubte Länder (P17, bester Rang, ohne Enddatum): die EU-27 und die Türkei, mit Namen für
+# die Oberfläche. Mit Artikel, wo das Deutsche ihn verlangt ("in der Türkei", "in den
+# Niederlanden"). Reihenfolge = Anzeige; QIDs per Probeaufruf geprüft (12/2026).
+COUNTRIES: dict[str, str] = {
+    "Q183": "Deutschland", "Q40": "Österreich", "Q31": "Belgien", "Q219": "Bulgarien", "Q35": "Dänemark",
+    "Q191": "Estland", "Q33": "Finnland", "Q142": "Frankreich", "Q41": "Griechenland", "Q27": "Irland",
+    "Q38": "Italien", "Q224": "Kroatien", "Q211": "Lettland", "Q37": "Litauen", "Q32": "Luxemburg",
+    "Q233": "Malta", "Q55": "den Niederlanden", "Q36": "Polen", "Q45": "Portugal", "Q218": "Rumänien",
+    "Q34": "Schweden", "Q214": "der Slowakei", "Q215": "Slowenien", "Q29": "Spanien", "Q213": "Tschechien",
+    "Q28": "Ungarn", "Q229": "Zypern", "Q43": "der Türkei",
+}
+EU_COUNTRIES = frozenset(COUNTRIES) - {"Q43"}
+# Landessprachen je Land für die Folgeabfrage "lokal", in dieser Reihenfolge. Deutsch, Englisch
+# und Türkisch stehen in allen Grundabfragen (Österreich, Irland ohne eigene Sprache; Irisch
+# bringt kaum Artikel). Mehrsprachige Länder: alle Amtssprachen mit nennenswerter Wikipedia.
+LOCAL_LANGS: dict[str, tuple[str, ...]] = {
+    "Q31": ("nl", "fr"), "Q219": ("bg",), "Q35": ("da",), "Q191": ("et",), "Q33": ("fi", "sv"),
+    "Q142": ("fr",), "Q41": ("el",), "Q38": ("it",), "Q224": ("hr",), "Q211": ("lv",), "Q37": ("lt",),
+    "Q32": ("lb", "fr"), "Q233": ("mt",), "Q55": ("nl",), "Q36": ("pl",), "Q45": ("pt",), "Q218": ("ro",),
+    "Q34": ("sv",), "Q214": ("sk",), "Q215": ("sl",), "Q29": ("es",), "Q213": ("cs",), "Q28": ("hu",),
+    "Q229": ("el",),
+}
 # Wikipedia-Spalten der Zeilen: ?dewiki, ?enwiki, ?trwiki aus den Grundabfragen,
-# ?frwiki, ?itwiki, ?dawiki ergänzt "lokal" (siehe apply_local)
+# ?frwiki, ?plwiki usw. ergänzt "lokal" (siehe apply_local)
 WIKI_LANGS: tuple[str, ...] = ("de", "en", "tr", *FALLBACK_LANGS)
 # Die Deutsche Digitale Bibliothek lohnt als Suche nur für diese Länder; direkte DDB-Einträge
 # (P13049/P13081) werden immer gezeigt.
@@ -74,8 +90,11 @@ DDB_COUNTRIES = {"Q183", "Q40"}
 
 
 def countries_phrase(countries=None, conj: str = "oder") -> str:
-    """"Deutschland, Österreich, … oder der Türkei" für Texte wie "… in {phrase}"."""
-    names = [tr(COUNTRIES.get(q, q)) for q in (countries or COUNTRIES)]
+    """"der EU oder der Türkei" bzw. "Deutschland, Österreich oder der Türkei" für "… in {phrase}"."""
+    countries = tuple(countries or COUNTRIES)
+    if set(countries) == set(COUNTRIES):  # 28 Namen wären zu lang
+        return tr("der EU und der Türkei" if conj == "und" else "der EU oder der Türkei")
+    names = [tr(COUNTRIES.get(q, q)) for q in countries]
     return names[0] if len(names) == 1 else ", ".join(names[:-1]) + f" {tr(conj)} " + names[-1]
 QID_RE = re.compile(r"^[Qq][1-9]\d*$")
 
@@ -883,12 +902,12 @@ _ENTITY_COLUMNS = {"item": ("itemLabel", "itemDescription"), "value": ("valueLab
 LOCAL_BATCH = 400
 
 
-def local_language(stammdaten: SparqlResult | None) -> str:
-    """Landessprache für die Folgeabfrage "lokal", wenn die Stadt in einem solchen Land liegt."""
+def local_languages(stammdaten: SparqlResult | None) -> tuple[str, ...]:
+    """Landessprachen für die Folgeabfrage "lokal", wenn die Stadt in einem solchen Land liegt."""
     for row in stammdaten.rows if stammdaten else []:
         if _v(row, "field") == "P17" and _qid(_v(row, "value")) in LOCAL_LANGS:
             return LOCAL_LANGS[_qid(_v(row, "value"))]
-    return ""
+    return ()
 
 
 def local_candidates(results: dict[str, SparqlResult]) -> list[str]:
@@ -907,18 +926,24 @@ def local_candidates(results: dict[str, SparqlResult]) -> list[str]:
     return sorted((q for q, (label, wiki) in found.items() if not (label and wiki)), key=lambda q: int(q[1:]))
 
 
-def fetch_local(qids: list[str], lang: str, client: WikidataClient | None = None) -> SparqlResult:
-    """Label, Beschreibung, Wikipedia-Artikel in ``lang`` für ``qids`` (in Häppchen)."""
-    if lang not in FALLBACK_LANGS:
-        raise ValueError(f"Keine Landessprache: {lang!r}")
+def fetch_local(qids: list[str], langs: str | tuple[str, ...], client: WikidataClient | None = None) -> SparqlResult:
+    """Label, Beschreibung, Wikipedia-Artikel in ``langs`` für ``qids`` (in Häppchen).
+
+    Mehrere Sprachen nacheinander; die Zeilen der ersten stehen vorn und gehen in
+    ``apply_local`` vor.
+    """
+    langs = (langs,) if isinstance(langs, str) else tuple(langs)
+    if not langs or any(lang not in FALLBACK_LANGS for lang in langs):
+        raise ValueError(f"Keine Landessprache: {langs!r}")
     qids = [q for q in qids if QID_RE.match(q)]
     if not qids:
         return SparqlResult(rows=[], endpoint="")
     client = client or WikidataClient()
     started, rows, res = time.monotonic(), [], None
-    for i in range(0, len(qids), LOCAL_BATCH):
-        res = client.sparql(load_query("lokal", values=_values(qids[i:i + LOCAL_BATCH]), lang=lang))
-        rows.extend(res.rows)
+    for lang in langs:
+        for i in range(0, len(qids), LOCAL_BATCH):
+            res = client.sparql(load_query("lokal", values=_values(qids[i:i + LOCAL_BATCH]), lang=lang))
+            rows.extend(res.rows)
     return SparqlResult(rows=rows, endpoint=res.endpoint, cache=res.cache, seconds=time.monotonic() - started)
 
 
@@ -1312,19 +1337,27 @@ class City:
 
 
 def parse_search(rows: list[dict], order: list[str], hits: dict[str, dict] | None = None) -> list[City]:
-    """Treffer der Filterabfrage in der Reihenfolge von ``order`` (wbsearchentities)."""
+    """Treffer der Filterabfrage in der Reihenfolge von ``order`` (wbsearchentities).
+
+    Eine Gemeinde, in der ein weiter vorn stehender Treffer liegt (P131), fällt weg: Seit auch
+    Gemeinden zählen, käme sonst zu vielen Städten die gleichnamige Verwaltungseinheit dazu
+    („Gemeinde Stockholm“, „Hauptstadtgemeinde Sofia“, zweimal „Plowdiw“).
+    """
     hits = hits or {}
     found: dict[str, dict] = {}
     for row in rows:
         q = _qid(_v(row, "item"))
-        f = found.setdefault(q, {"admin": [], "row": row})
+        f = found.setdefault(q, {"admin": [], "admin_qids": set(), "row": row})
         a = _v(row, "adminLabel")
         if a and a not in f["admin"]:
             f["admin"].append(a)
-    cities = []
+        if _v(row, "admin"):
+            f["admin_qids"].add(_qid(_v(row, "admin")))
+    cities, containers = [], set()
     for q in order:
-        if q not in found:
+        if q not in found or q in containers:
             continue
+        containers |= found[q]["admin_qids"]
         row = found[q]["row"]
         hit = hits.get(q, {})
         cities.append(City(

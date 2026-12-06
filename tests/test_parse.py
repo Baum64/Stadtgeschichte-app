@@ -17,6 +17,7 @@ from stadtgeschichte.wikidata import (
     Config,
     SparqlResult,
     build_timeline,
+    load_query,
     parse_einwohner,
     parse_search,
     search_cities,
@@ -255,6 +256,25 @@ def test_parse_search_keeps_search_order():
     assert order == ["Q4122"]
     assert parse_search(r, ["Q90"]) == []  # Paris ist nicht in den Treffern
 
+
+
+def test_parse_search_drops_municipality_containing_earlier_hit():
+    def hit(q, label, admin=""):
+        row = {"item": {"value": f"http://www.wikidata.org/entity/{q}"}, "itemLabel": {"value": label},
+               "country": {"value": "http://www.wikidata.org/entity/Q219"}}
+        if admin:
+            row["admin"] = {"value": f"http://www.wikidata.org/entity/{admin}"}
+        return row
+    # Plowdiw (Stadt, liegt in Q4365146) und die gleichnamige Gemeinde Q4365146
+    r = [hit("Q459", "Plowdiw", "Q4365146"), hit("Q4365146", "Plowdiw", "Q1"), hit("Q7", "Plowdiw-Nord")]
+    assert [c.qid for c in parse_search(r, ["Q459", "Q4365146", "Q7"])] == ["Q459", "Q7"]
+    # steht die Gemeinde vorn, bleiben beide (die Stadt liegt nicht „über“ ihr)
+    assert [c.qid for c in parse_search(r, ["Q4365146", "Q459"])] == ["Q4365146", "Q459"]
+
+
+def test_search_accepts_municipalities():
+    q = load_query("suche", values="wd:Q2807", countries="wd:Q29")
+    assert "FILTER(?siedlung IN (wd:Q486972, wd:Q15284, wd:Q2261863))" in q
 
 # --- Export und Darstellung -----------------------------------------------------------
 

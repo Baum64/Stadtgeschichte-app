@@ -21,9 +21,11 @@ LANGUAGE_ORDER: dict[str, tuple[str, ...]] = {
     "en": ("en", "de", "tr"),
     "tr": ("tr", "en", "de"),
 }
-# Weitere Landessprachen (Frankreich, Italien, Dänemark): nur als Rückfall für Labels,
+# Weitere Landessprachen der EU-Länder (wikidata.LOCAL_LANGS): nur als Rückfall für Labels,
 # Beschreibungen und Wikipedia-Artikel, nach den Oberflächensprachen (Folgeabfrage "lokal").
-FALLBACK_LANGS: tuple[str, ...] = ("fr", "it", "da")
+# Reihenfolge: grob nach Größe der Wikipedia.
+FALLBACK_LANGS: tuple[str, ...] = ("fr", "it", "es", "pl", "nl", "pt", "sv", "cs", "hu", "fi", "ro", "el",
+                                   "da", "bg", "sk", "hr", "lt", "sl", "et", "lv", "lb", "mt")
 
 MONTHS: dict[str, tuple[str, ...]] = {
     "de": ("Januar", "Februar", "März", "April", "Mai", "Juni",
@@ -99,6 +101,30 @@ TEXTS: dict[str, tuple[str, str]] = {
     "Dänemark": ("Denmark", "Danimarka"),
     "Frankreich": ("France", "Fransa"),
     "Italien": ("Italy", "İtalya"),
+    "Belgien": ("Belgium", "Belçika"),
+    "Bulgarien": ("Bulgaria", "Bulgaristan"),
+    "Estland": ("Estonia", "Estonya"),
+    "Finnland": ("Finland", "Finlandiya"),
+    "Griechenland": ("Greece", "Yunanistan"),
+    "Irland": ("Ireland", "İrlanda"),
+    "Kroatien": ("Croatia", "Hırvatistan"),
+    "Lettland": ("Latvia", "Letonya"),
+    "Litauen": ("Lithuania", "Litvanya"),
+    "Luxemburg": ("Luxembourg", "Lüksemburg"),
+    "Malta": ("Malta", "Malta"),
+    "den Niederlanden": ("the Netherlands", "Hollanda"),
+    "Polen": ("Poland", "Polonya"),
+    "Portugal": ("Portugal", "Portekiz"),
+    "Rumänien": ("Romania", "Romanya"),
+    "Schweden": ("Sweden", "İsveç"),
+    "der Slowakei": ("Slovakia", "Slovakya"),
+    "Slowenien": ("Slovenia", "Slovenya"),
+    "Spanien": ("Spain", "İspanya"),
+    "Tschechien": ("Czechia", "Çekya"),
+    "Ungarn": ("Hungary", "Macaristan"),
+    "Zypern": ("Cyprus", "Kıbrıs"),
+    "der EU oder der Türkei": ("the EU or Turkey", "AB veya Türkiye"),
+    "der EU und der Türkei": ("the EU and Turkey", "AB ve Türkiye"),
     "und": ("and", "ve"),
     "oder": ("or", "veya"),
     # --- Datumsangaben
@@ -224,11 +250,12 @@ TEXTS: dict[str, tuple[str, str]] = {
         "Could not check whether {qid} is in {countries}: {error}",
         "{qid} öğesinin {countries} içinde olup olmadığı denetlenemedi: {error}"),
     "{qid} ist laut Wikidata keine Stadt oder Siedlung in {countries} "
-    "(geprüft: Staat P17 mit bestem Rang und ohne Enddatum, Klasse P31/P279* = menschliche Siedlung).": (
+    "(geprüft: Staat P17 mit bestem Rang und ohne Enddatum, Klasse P31/P279* = menschliche Siedlung oder Gemeinde).": (
         "According to Wikidata, {qid} is not a city or settlement in {countries} "
-        "(checked: country P17 with best rank and no end date, class P31/P279* = human settlement).",
+        "(checked: country P17 with best rank and no end date, class P31/P279* = human settlement or municipality).",
         "Wikidata'ya göre {qid}, şu ülkelerde bir şehir veya yerleşim değil: {countries} "
-        "(denetlenen: en yüksek dereceli ve bitiş tarihi olmayan ülke P17, sınıf P31/P279* = insan yerleşimi)."),
+        "(denetlenen: en yüksek dereceli ve bitiş tarihi olmayan ülke P17, sınıf P31/P279* = insan yerleşimi "
+        "veya belediye)."),
     # --- App: Laden
     "Lade Daten aus Wikidata …": ("Loading data from Wikidata …", "Wikidata'dan veriler yükleniyor …"),
     "Sportler-Erkennung": ("Athlete detection", "Sporcu tespiti"),

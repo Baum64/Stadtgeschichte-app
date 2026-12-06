@@ -573,7 +573,7 @@ except WikidataError as e:
 if check == []:
     st.error(tr(
         "{qid} ist laut Wikidata keine Stadt oder Siedlung in {countries} "
-        "(geprüft: Staat P17 mit bestem Rang und ohne Enddatum, Klasse P31/P279* = menschliche Siedlung).",
+        "(geprüft: Staat P17 mit bestem Rang und ohne Enddatum, Klasse P31/P279* = menschliche Siedlung oder Gemeinde).",
         qid=qid, countries=COUNTRY_TEXT,
     ))
     st.stop()

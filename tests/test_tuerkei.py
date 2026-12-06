@@ -8,6 +8,7 @@ import pytest
 from stadtgeschichte.timeline import vis_items
 from stadtgeschichte.wikidata import (
     COUNTRIES,
+    EU_COUNTRIES,
     Config,
     SparqlResult,
     build_timeline,
@@ -56,15 +57,19 @@ def test_search_finds_izmir_in_turkey():
     # Die Provinz Izmir (Q344490) ist keine Siedlung
     assert "Q344490" not in {c.qid for c in cities}
     # Länderfilter kommt aus der Konfiguration
-    assert "VALUES ?country { wd:Q183 wd:Q40 wd:Q35 wd:Q142 wd:Q38 wd:Q43 }" in client.queries[0]
+    assert "VALUES ?country { " + " ".join(f"wd:{q}" for q in COUNTRIES) + " }" in client.queries[0]
 
 
 def test_country_config():
-    assert tuple(COUNTRIES) == ("Q183", "Q40", "Q35", "Q142", "Q38", "Q43")
+    assert len(COUNTRIES) == 28 and len(EU_COUNTRIES) == 27 and "Q43" not in EU_COUNTRIES
+    assert tuple(COUNTRIES)[:2] == ("Q183", "Q40") and tuple(COUNTRIES)[-1] == "Q43"
     assert Config().countries == tuple(COUNTRIES)
     assert Config.from_mapping({"countries": ["Q183", "q40", "kaputt"]}).countries == ("Q183", "Q40")
-    assert countries_phrase() == "Deutschland, Österreich, Dänemark, Frankreich, Italien oder der Türkei"
+    # alle 28: Sammelbegriff statt Liste
+    assert countries_phrase() == "der EU oder der Türkei"
+    assert countries_phrase(list(reversed(COUNTRIES)), conj="und") == "der EU und der Türkei"
     assert countries_phrase(["Q183", "Q40", "Q43"], conj="und") == "Deutschland, Österreich und der Türkei"
+    assert countries_phrase(["Q55", "Q214"]) == "den Niederlanden oder der Slowakei"
     assert countries_phrase(["Q183"]) == "Deutschland"
 
 

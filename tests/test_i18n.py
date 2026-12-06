@@ -93,7 +93,8 @@ def test_helpers_and_default_language():
     assert format_int(52000) == "52.000"
     with use_lang("en"):
         assert format_int(52000) == "52,000"
-        assert countries_phrase() == "Germany, Austria, Denmark, France, Italy or Turkey"
+        assert countries_phrase() == "the EU or Turkey"
+        assert countries_phrase(["Q55", "Q213"], conj="und") == "the Netherlands and Czechia"
         assert wiki_url("de", "en", "Q1", "tr") == "en"
     with use_lang("tr"):
         assert countries_phrase(["Q183", "Q40", "Q43"], conj="und") == "Almanya, Avusturya ve Türkiye"
