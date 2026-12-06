@@ -425,9 +425,18 @@ def error_title(key: str) -> str:
                "bauwerke_bezirke": "Bauwerke der Stadtbezirke", "felder": "Fachgebiete"}.get(key, CATEGORIES.get(key, key)))
 
 
+# Fehlt eine Kategorie, fehlt ein Teil des Zeitstrahls: Warnung. Folgeabfragen (Fachgebiete,
+# Sportler-Erkennung, Bezirke, Vorgänger) ergänzen nur: ein unauffälliger Hinweis, die
+# Fehlertexte stehen in der Diagnose (?debug=1).
+minor = [name for name in tl.errors if name not in CATEGORIES]
 for name, msg in tl.errors.items():
-    st.warning(tr("**{title}** konnte nicht geladen werden. {error}", title=error_title(name), error=msg),
-               icon=":material/warning:")
+    if name not in minor:
+        st.warning(tr("**{title}** konnte nicht geladen werden. {error}", title=error_title(name), error=msg),
+                   icon=":material/warning:")
+if minor:
+    st.caption(":material/info: " + tr(
+        "Gerade nicht verfügbar: {names}. Beim nächsten Aufruf wird es erneut versucht.",
+        names=", ".join(dict.fromkeys(error_title(n) for n in minor))))
 
 # --- Kopf -----------------------------------------------------------------------------
 

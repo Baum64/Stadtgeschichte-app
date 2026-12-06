@@ -417,4 +417,7 @@ TEXTS: dict[str, tuple[str, str]] = {
     "Datei-Cache: {count} Einträge, {mib} MiB": (
         "File cache: {count} entries, {mib} MiB", "Dosya önbelleği: {count} kayıt, {mib} MiB"),
     "Datei-Cache aus": ("File cache off", "Dosya önbelleği kapalı"),
+    "Gerade nicht verfügbar: {names}. Beim nächsten Aufruf wird es erneut versucht.": (
+        "Currently unavailable: {names}. It will be tried again on the next visit.",
+        "Şu anda kullanılamıyor: {names}. Bir sonraki ziyarette yeniden denenecek."),
 }

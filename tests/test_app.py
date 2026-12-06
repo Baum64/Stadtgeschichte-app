@@ -6,6 +6,7 @@ neu aus den Modulen, deshalb greift ``monkeypatch`` auf Modulebene.
 """
 
 import json
+import time
 from pathlib import Path
 
 import pytest
@@ -47,6 +48,14 @@ def run_app(monkeypatch):
         for key, value in params.items():
             at.query_params[key] = value
         at.run()
+        # Der Ladevorgang läuft im Hintergrund weiter (auch mit Fakes ein paar ms): neu
+        # ausführen, bis kein Fortschrittsbalken mehr da ist, also alles geladen ist.
+        for _ in range(100):
+            if not at.get("progress"):
+                break
+            time.sleep(0.02)
+            at.run()
+        assert not at.get("progress"), "Laden wurde nicht fertig"
         assert not at.exception, [e.value for e in at.exception]
         return at
 
@@ -79,3 +88,17 @@ def test_debug_tools_only_with_debug(run_app):
     steps = panel.dataframe[0].value
     assert "stammdaten" in " ".join(steps["Abfrage"])
     assert "Fehler" not in set(steps["Herkunft"])  # Fakes liefern ohne Herkunftsangabe
+
+
+def test_failed_follow_up_is_a_hint_not_a_warning(run_app, monkeypatch):
+    def fail(*a):
+        raise wikidata.WikidataError("QLever: HTTP 429")
+
+    monkeypatch.setattr(loader_module, "fetch_fields", fail)
+    monkeypatch.setattr(loader_module, "fetch_category",
+                        lambda q, name, c: fail() if name == "personen" else fixture(f"wolfenbuettel_{name}"))
+    at = run_app(qid="Q4122")
+    warnings = [w.value for w in at.warning]
+    assert len(warnings) == 1 and "Personen" in warnings[0]  # Kategorie fehlt: Warnung
+    hints = [c.value for c in at.caption if "Gerade nicht verfügbar" in c.value]
+    assert hints and "Fachgebiete" in hints[0] and "429" not in hints[0]

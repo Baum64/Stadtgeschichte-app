@@ -173,7 +173,7 @@ def serial(qid: str, counter: Counter, client: WikidataClient, with_optional: bo
         row, res = measure(qid, "serien", counter,
                            lambda: fetch_series(series_candidates(results["sport"].rows), client))
         out.append(row)
-    if needs_district_search(results.get("bauwerke")):
+    if needs_district_search(results.get("bauwerke"), results.get("einwohner")):
         row, res = measure(qid, "bezirke", counter, lambda: fetch_districts(qid, client))
         out.append(row)
         if res is not None:

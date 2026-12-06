@@ -1026,14 +1026,29 @@ def search_cities(text: str, client: WikidataClient | None = None) -> list[City]
 # (Izmir 79, Göttingen 151, Ankara 181 -> jeweils 100–250 aus den Bezirken). Städte mit vielen
 # eigenen Bauwerken gewinnen kaum etwas (Braunschweig 270 -> 5) oder haben den Zeitstrahl
 # ohnehin voll (Berlin, München, Istanbul: Limit von 300 erreicht).
+# Kleinstädte haben meist nur Ortsteile ohne eigene Bauwerke (Wolfenbüttel: 11 s für 0 Treffer,
+# Steyr: Zeitüberschreitung, 06.12.2026), deshalb erst ab DISTRICT_SEARCH_MIN_POPULATION.
 DISTRICT_SEARCH_BELOW = 200
+DISTRICT_SEARCH_MIN_POPULATION = 100_000
 
 
-def needs_district_search(bauwerke: SparqlResult | None) -> bool:
-    """Bezirkssuche nur, wenn die Bauwerke der Stadt geladen sind und es wenige sind."""
+def latest_population(einwohner: SparqlResult | None) -> int | None:
+    """Jüngste Einwohnerzahl mit Stichtag oder None."""
+    if einwohner is None:
+        return None
+    values, _stats = parse_einwohner(einwohner.rows)
+    return values[-1][1] if values else None
+
+
+def needs_district_search(bauwerke: SparqlResult | None, einwohner: SparqlResult | None = None) -> bool:
+    """Bezirkssuche nur für Großstädte (ab ``DISTRICT_SEARCH_MIN_POPULATION``), deren Bauwerke
+    geladen sind und wenige sind. Ohne Einwohnerzahl keine Suche."""
     if bauwerke is None:
         return False
-    return len({_v(r, "item") for r in bauwerke.rows}) < DISTRICT_SEARCH_BELOW
+    if len({_v(r, "item") for r in bauwerke.rows}) >= DISTRICT_SEARCH_BELOW:
+        return False
+    population = latest_population(einwohner)
+    return population is not None and population >= DISTRICT_SEARCH_MIN_POPULATION
 
 
 def fetch_districts(qid: str, client: WikidataClient | None = None) -> SparqlResult:
@@ -1265,7 +1280,7 @@ def get_timeline(
             results["serien"] = fetch_series(series_candidates(results["sport"].rows), client)
         except WikidataError:
             pass  # ohne Serien-Infos werden Serien trotzdem zusammengefasst, nur ohne Serienartikel
-    if needs_district_search(results.get("bauwerke")):
+    if needs_district_search(results.get("bauwerke"), results.get("einwohner")):
         try:
             results["bezirke"] = fetch_districts(qid, client)
             results["bauwerke_bezirke"] = fetch_district_buildings(district_qids(results["bezirke"].rows), client)

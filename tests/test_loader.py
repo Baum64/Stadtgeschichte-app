@@ -5,15 +5,20 @@ import threading
 import pytest
 
 from stadtgeschichte import loader as loader_module
-from stadtgeschichte.loader import BASE_ORDER, COMPLETE, EARLY, FIRST, FIRST_STAGE, WAITING, Loader
+from stadtgeschichte.loader import BASE_ORDER, COMPLETE, EARLY, FIRST, FIRST_STAGE, MAIN, WAITING, Loader
 from stadtgeschichte.wikidata import SparqlResult, WikidataError
+
+
+# Großstadt: mit wenigen Bauwerken an der Stadt lohnt die Bezirkssuche
+BIG_CITY = [{"stmt": {"value": "s1"}, "value": {"value": "500000"},
+             "time": {"value": "+2020-01-01T00:00:00Z"}, "prec": {"value": "9"}}]
 
 
 class Fake:
     """Ersetzt die Abfragefunktionen; Kategorien in ``hold`` warten auf ``release``."""
 
-    def __init__(self, monkeypatch, hold=(), fail=()):
-        self.hold, self.fail = set(hold), set(fail)
+    def __init__(self, monkeypatch, hold=(), fail=(), population=BIG_CITY):
+        self.hold, self.fail, self.population = set(hold), set(fail), population
         self.calls, self.release = [], threading.Event()
         monkeypatch.setattr(loader_module, "fetch_category", lambda q, name, c: self.run(name))
         for name, attr in (("vorgaenger", "fetch_predecessors"), ("bezirke", "fetch_districts"),
@@ -27,7 +32,7 @@ class Fake:
             assert self.release.wait(5)
         if name in self.fail:
             raise WikidataError("kaputt")
-        return SparqlResult([], "fake")
+        return SparqlResult(self.population if name == "einwohner" else [], "fake")
 
 
 def wait_until(condition):
@@ -134,3 +139,18 @@ def test_diagnostics_per_query(monkeypatch):
     steps = {s.name: s for s in again.diagnostics()}
     assert steps["stammdaten"].cache == loader_module.MEMORY and steps["stammdaten"].seconds == 0
     assert steps["sport"].cache != loader_module.MEMORY
+
+
+def test_main_stage_before_follow_ups(monkeypatch):
+    fake = Fake(monkeypatch, hold={"felder"})
+    job = Loader(client=None).job("Q1", (), "de")
+    wait_until(lambda: job.stage() == MAIN)
+    assert set(BASE_ORDER) <= set(job.view()[0]) and "felder" not in job.view()[0]
+    fake.release.set()
+    assert job.wait(5) and job.view()[2] == COMPLETE
+
+
+def test_small_town_skips_district_search(monkeypatch):
+    fake = Fake(monkeypatch, population=[])  # keine Einwohnerzahl
+    assert Loader(client=None).job("Q1", (), "de").wait(5)
+    assert "bezirke" not in fake.calls

@@ -1,10 +1,16 @@
-"""Paralleles Laden im Hintergrund, damit die App in zwei Stufen anzeigen kann.
+"""Paralleles Laden im Hintergrund, damit die App in Stufen anzeigen kann.
 
 Ein ``LoadJob`` lädt alles für eine Stadt: die Kategorien gleichzeitig, Folgeabfragen
-(Bezirke, Vorgänger, Sportler, Fachgebiete), sobald ihre Voraussetzungen da sind. Die App
-zeigt eine erste Stufe, sobald die Kategorien in ``FIRST_STAGE`` geladen sind, und die
-zweite, wenn der Job fertig ist. Dauert die erste Stufe zu lange, wird vorab gezeigt, was
-schon da ist. Die Threads rufen kein Streamlit auf.
+(Bezirke, Vorgänger, Sportler, Fachgebiete), sobald ihre Voraussetzungen da sind. Stufen:
+
+- ``EARLY``: Stammdaten sind da und ``FIRST_STAGE_PATIENCE`` ist vorbei (Kopf der Seite).
+- ``FIRST``: die schnellen Kategorien in ``FIRST_STAGE`` (Zugehörigkeit, Ereignisse an der
+  Stadt, Einwohner): Zeitstrahl mit ersten Einträgen.
+- ``MAIN``: alle Kategorien (auch die langsamen: Personen, Ereignisse, Bauwerke).
+- ``COMPLETE``: auch die Folgeabfragen (Bezirke, Vorgänger-Einträge, Sportler, Fachgebiete).
+
+Die App baut die Seite bei jedem Stufenwechsel einmal neu auf. Die Threads rufen kein
+Streamlit auf.
 """
 
 from __future__ import annotations
@@ -39,20 +45,23 @@ from .wikidata import (
 )
 
 # Der Wikidata Query Service erlaubt 5 gleichzeitige Abfragen je IP-Adresse, und alle
-# Sitzungen der App teilen sich eine. Je Stadt nur 3, damit eine zweite Stadt nicht wartet.
+# Sitzungen der App teilen sich eine (http.HOST_LIMITS sichert das zusätzlich ab). Je Stadt
+# 4: die langsame Personen-Abfrage belegt einen Platz, drei bleiben für die schnellen.
 MAX_PARALLEL = 5
-PARALLEL_PER_JOB = 3
+PARALLEL_PER_JOB = 4
 
-# Reihenfolge, in der die Kategorien starten: Was die erste Stufe braucht, zuerst.
-BASE_ORDER = ("stammdaten", "personen", "ereignisse_in", "ereignisse_an", "einwohner",
-              "zugehoerigkeit", "bauwerke", "vorgaenger")
-FIRST_STAGE = ("stammdaten", "personen", "ereignisse_in", "ereignisse_an", "einwohner", "zugehoerigkeit")
+# Reihenfolge, in der die Kategorien starten: die langsamste (Personen, 10–45 s) sofort,
+# daneben die schnellen der ersten Stufe, dann die übrigen.
+BASE_ORDER = ("stammdaten", "personen", "zugehoerigkeit", "ereignisse_an", "einwohner",
+              "ereignisse_in", "bauwerke", "vorgaenger")
+# Erste Stufe: nur Abfragen, die meist in wenigen Sekunden antworten (Messung 06.12.2026)
+FIRST_STAGE = ("stammdaten", "zugehoerigkeit", "ereignisse_an", "einwohner")
 # Hängt eine Abfrage der ersten Stufe, wird nach dieser Zeit gezeigt, was da ist
 # (Stammdaten müssen immer da sein, sonst fehlt der Kopf der Seite).
-FIRST_STAGE_PATIENCE = 10.0
+FIRST_STAGE_PATIENCE = 3.0
 
 # Ladestufen eines Jobs, aufsteigend
-WAITING, EARLY, FIRST, COMPLETE = range(4)
+WAITING, EARLY, FIRST, MAIN, COMPLETE = range(5)
 
 QUERY_TTL = 24 * 3600
 ERROR_TTL = 60  # Ladevorgänge mit Fehlern früher wiederholen
@@ -138,7 +147,8 @@ class LoadJob:
         self._steps: dict[str, Step] = {}
         self.started = time.monotonic()
         self.ended = 0.0
-        for name in (*BASE_ORDER, *(n for n in OPTIONAL_CATEGORIES if n in optional)):
+        self._main = (*BASE_ORDER, *(n for n in OPTIONAL_CATEGORIES if n in optional))
+        for name in self._main:
             if name == "vorgaenger":
                 self._add(name, (name, qid), lambda: fetch_predecessors(qid, client))
             else:
@@ -163,6 +173,8 @@ class LoadJob:
             return COMPLETE
         if "stammdaten" not in self._finished:
             return WAITING
+        if self._finished.issuperset(self._main):
+            return MAIN
         if self._finished.issuperset(FIRST_STAGE):
             return FIRST
         return EARLY if time.monotonic() - self.started >= FIRST_STAGE_PATIENCE else WAITING
@@ -272,7 +284,9 @@ class LoadJob:
         qid, client = self.qid, self._client
         if name == "sport":
             self._add_list("serien", series_candidates(result.rows), fetch_series)
-        elif name == "bauwerke" and needs_district_search(result):
+        elif name in ("bauwerke", "einwohner") and needs_district_search(
+                self._results.get("bauwerke"), self._results.get("einwohner")):
+            # braucht beide; wird genau einmal ausgelöst, von der zweiten, die fertig wird
             self._add("bezirke", ("bezirke", qid), lambda: fetch_districts(qid, client))
         elif name == "bezirke":
             self._add_list("bauwerke_bezirke", district_qids(result.rows), fetch_district_buildings)
