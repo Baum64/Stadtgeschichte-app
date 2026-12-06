@@ -410,3 +410,28 @@ def test_vis_items_escape_html():
     item = vis_items(build_timeline("Q9", res).entries)[0]
     assert "<script>" not in item["content"] and "<script>" not in item["title"]
     assert "&lt;script&gt;" in item["content"]
+
+
+def test_persons_in_two_steps():
+    """Auswahl der bekanntesten Personen, dann Details nur für diese (personen.rq mit VALUES)."""
+    from stadtgeschichte.wikidata import ENTITY, fetch_category
+
+    class Client:
+        def __init__(self, chosen):
+            self.chosen, self.queries = chosen, []
+
+        def sparql(self, query, prefer=""):
+            self.queries.append(query)
+            if "LIMIT 100" in query:
+                return SparqlResult([{"item": {"value": ENTITY + q}} for q in self.chosen], "fake")
+            return SparqlResult([{"item": {"value": ENTITY + "Q7"}}], "fake")
+
+    client = Client(["Q7", "Q8"])
+    res = fetch_category("Q4122", "personen", client)
+    assert len(client.queries) == 2 and len(res.rows) == 1
+    assert "wdt:P19 wd:Q4122" in client.queries[0] and "GROUP BY ?item" in client.queries[0]
+    details = client.queries[1]
+    assert "VALUES ?item { wd:Q7 wd:Q8 }" in details and "wdt:P19 wd:Q4122" in details
+    assert "{values}" not in details and "LIMIT" not in details
+    nobody = Client([])
+    assert fetch_category("Q4122", "personen", nobody).rows == [] and len(nobody.queries) == 1

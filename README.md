@@ -1,9 +1,9 @@
 # Stadtgeschichte
 
-Streamlit-App, die die Geschichte einer Stadt in **Deutschland, Österreich oder der Türkei** als
-Zeitstrahl zeigt – mit Fakten aus [Wikidata](https://www.wikidata.org/). Jeder Eintrag
-verlinkt auf den passenden Wikipedia-Artikel (deutsch, sonst englisch, sonst türkisch, sonst
-Wikidata).
+Streamlit-App, die die Geschichte einer Stadt in **Deutschland, Österreich, Dänemark,
+Frankreich, Italien oder der Türkei** als Zeitstrahl zeigt – mit Fakten aus
+[Wikidata](https://www.wikidata.org/). Jeder Eintrag verlinkt auf den passenden
+Wikipedia-Artikel (deutsch, sonst englisch, türkisch, in der Landessprache, sonst Wikidata).
 Ist ein Datum nur auf Jahrzehnt oder Jahrhundert genau bekannt, erscheint der Eintrag als
 Zeitintervall statt als Punkt.
 
@@ -15,13 +15,31 @@ Python 3.11 oder neuer (entwickelt mit 3.14).
 
 ```bash
 python3 -m venv .venv
-.venv/bin/pip install -r requirements.txt
+.venv/bin/pip install -r requirements-dev.txt   # Laufzeit + pytest
 .venv/bin/streamlit run app.py
 ```
 
-Direktlink auf eine Stadt: `http://localhost:8501/?qid=Q4122`
+Direktlink auf eine Stadt: `http://localhost:8501/?qid=Q4122`. Mit `&debug=1` erscheinen
+technische Bedienelemente: „Daten neu laden“ (leert Speicher- und Datei-Cache für **alle**
+Sitzungen) und der Bereich **Diagnose**: je Abfrage Herkunft (netz, datei, speicher, veraltet),
+Dauer, Zeitpunkt, Zeilen, Endpunkt und Fehler, dazu die letzten HTTP-Anfragen (nur Host und
+Pfad, nie Query-Parameter) und die Größe des Datei-Caches.
 
-Tests (offline, gegen gespeicherte Wikidata-Antworten):
+`requirements.txt` enthält nur die Laufzeit-Pakete (für Streamlit Community Cloud), mit
+Obergrenze bei der nächsten Hauptversion; `requirements-dev.txt` ergänzt `pytest`.
+Auf Streamlit Cloud in den *Advanced settings* eine Python-Version ab 3.11 wählen und unter
+*Secrets* den Inhalt der `secrets.toml` eintragen (API-Keys; `[wikidata] contact` nur, wenn
+der Kontakt vom Standard abweichen soll).
+
+Ladezeiten messen (ohne Streamlit, fragt Wikidata wirklich ab):
+
+```bash
+.venv/bin/python scripts/benchmark.py Q4122 Q2773            # je Quelle + Ladeablauf
+.venv/bin/python scripts/benchmark.py Q4122 --no-serial       # nur Ladeablauf kalt/warm
+```
+
+Tests (offline, gegen gespeicherte Wikidata-Antworten; `tests/test_app.py` lässt die ganze
+App mit Streamlits `AppTest` gegen diese Antworten laufen):
 
 ```bash
 .venv/bin/python -m pytest
@@ -30,20 +48,41 @@ Tests (offline, gegen gespeicherte Wikidata-Antworten):
 ### Konfiguration
 
 Wikimedia verlangt einen [User-Agent mit Kontaktangabe](https://meta.wikimedia.org/wiki/User-Agent_policy).
-Vorlage kopieren und `contact` eintragen:
+Standard ist das GitHub-Repo der App (`DEFAULT_CONTACT` in `stadtgeschichte/wikidata.py`).
+Für API-Keys oder einen anderen Kontakt die Vorlage kopieren und anpassen:
 
 ```bash
 cp .streamlit/secrets.toml.example .streamlit/secrets.toml
 ```
-
-Ohne diese Datei läuft die App mit einem Platzhalter (`https://example.org/…`). Für
-dauerhaften Betrieb bitte eine echte Kontakt-URL oder E-Mail eintragen.
 
 ## Bedienung
 
 - **Suche**: Name eingeben (Vorschläge über `wbsearchentities`, gefiltert auf Siedlungen in
   den erlaubten Ländern) oder direkt eine QID wie `Q4122`. Die Auswahl landet in der URL (`?qid=…`) und ist
   damit teilbar.
+- **Kopf**: Name, Beschreibung, Kennzahlen (Ersterwähnung, Gründung, Einwohner mit Stichtag,
+  Zahl der Einträge), Links, Stadtbild.
+- **Ansichten** *Zeitstrahl · Karte · Tabelle · Bilder · In der Nähe* (Umschalter über dem
+  Inhalt, in der URL als `?ansicht=karte`, `tabelle`, `bilder` bzw. `naehe`, siehe
+  [Bilder](#bilder) und [In der Nähe](#in-der-nähe)). Die Auswahl eines Eintrags bleibt beim Wechsel
+  erhalten; Details stehen darunter (Handy: als Overlay).
+- **Karte**: Bauwerke, Ereignisse, Sport und Vorgängersiedlungen mit Koordinaten (P625), Farbe
+  nach Kategorie, Klick zeigt Details. Die Koordinaten werden erst beim Öffnen der Karte
+  abgefragt (`koordinaten.rq`, Wolfenbüttel: 39 von 53 Orten in 0,8 s); Punkte weiter als
+  50 km von der Stadt entfernt gelten als falsch zugeordnet und fehlen. Kartenkacheln:
+  CARTO (Daten © OpenStreetMap-Mitwirkende), die lädt der Browser beim Öffnen der Karte von
+  dort.
+- **Details** zu einem Eintrag: Datum mit Genauigkeit, Kategorie, Typ, Wikidata-Beschreibung,
+  dazu die **Wikipedia-Zusammenfassung** (REST `page/summary` des verlinkten Artikels, also
+  in der Oberflächensprache, sonst Englisch usw.) mit Quellenangabe (CC BY-SA 4.0) und das
+  Artikelbild. Links zu Wikipedia, Wikidata und Archiven.
+- **Bilder nur mit Lizenz**: Stadtbild und Artikelbilder kommen mit Urheber, Lizenz (verlinkt)
+  und Link zur Dateiseite (`imageinfo` + `extmetadata`). Fehlt die Lizenzangabe, erscheint
+  statt des Bildes nur der Link zur Dateiseite. Zusammenfassungen und Bildangaben bleiben
+  7 Tage im Datei-Cache (`stadtgeschichte/wikipedia.py`).
+- **Fehler**: Fehlt eine Kategorie, steht der Grund in Alltagssprache da (ausgelastet, zu
+  langsam, keine Verbindung) mit „Erneut versuchen“; das fragt nur die fehlenden Teile neu ab.
+  Technische Meldungen nur in der Diagnose (`?debug=1`).
 - **Zeitstrahl**: Spuren *Zugehörigkeit*, *Bürgermeister*, *Personen*, *Ereignisse*, *Bauwerke &
   Institutionen*. Punkte = Tag/Monat/Jahr; Balken = Zeitraum; hell und gestrichelt = nur
   Jahrzehnt/Jahrhundert bekannt; nach rechts ausgeblendet = bis heute. **Mausrad zoomt** –
@@ -52,13 +91,13 @@ dauerhaften Betrieb bitte eine echte Kontakt-URL oder E-Mail eintragen.
   **Sportereignisse** und **Sportler** stehen in einer eigenen Spur „↳ Sport“ unter den Ereignissen;
   wiederkehrende (z. B. Braunschweig Women's Open 2009, 2010, …) erscheinen als ein Balken
   von der ersten bis zur letzten Ausgabe, die Jahre stehen in der Beschreibung.
-- **Laden in Stufen**: Die Abfragen laufen gleichzeitig (höchstens 3 je Stadt, 5 insgesamt,
-  mehr erlaubt der Wikidata Query Service nicht) im Hintergrund. Sobald Stammdaten,
-  Zugehörigkeit, Personen, Ereignisse und Einwohner da sind, erscheint die Seite; Bauwerke
-  und Folgeabfragen (Bezirke, Vorgänger, Sportler-Erkennung, Fachgebiete) kommen nach, die
-  Seite baut sich dann einmal neu auf. Dauert die erste Gruppe länger als 10 s, wird vorab
-  gezeigt, was schon da ist. Sportler stehen bis dahin noch bei den Personen, und die
-  Farben nach Fachgebiet erscheinen erst am Ende.
+- **Laden in Stufen**: Die Abfragen laufen gleichzeitig (höchstens 4 je Stadt, 5 insgesamt,
+  mehr erlaubt der Wikidata Query Service nicht) im Hintergrund. Sobald die schnellen
+  Abfragen da sind (Stammdaten, Zugehörigkeit, Ereignisse an der Stadt, Einwohner), erscheint
+  der Zeitstrahl; Personen, Ereignisse in der Stadt, Bauwerke und Vorgänger kommen in einem
+  zweiten Schritt, Folgeabfragen (Bezirke, Sportler-Erkennung, Fachgebiete) am Ende. Dauert
+  die erste Gruppe länger als 3 s, wird vorab gezeigt, was schon da ist. Scheitert eine
+  Folgeabfrage, erscheint nur ein Hinweis; fehlt eine ganze Kategorie, eine Warnung.
 - **Nur auf Anfrage geladen**: *Bürgermeister* und *Sport* sind zunächst aus und
   werden erst beim Einschalten in der Sidebar aus Wikidata geladen (danach gecacht). Das
   verkürzt den ersten Aufruf; bei Izmir sind z. B. 48 von 71 Ereignissen Sport.
@@ -71,7 +110,7 @@ dauerhaften Betrieb bitte eine echte Kontakt-URL oder E-Mail eintragen.
   **Sportler** erscheinen nicht bei den Personen, sondern nur mit eingeschalteter Kategorie
   *Sport*. Als Sportler gilt, wer laut Wikidata einen Sportler-Beruf hat und bei wem
   mindestens die Hälfte der Berufe zum Sport gehört (auch Trainer und Funktionäre).
-- **Höhe sparen** (Sidebar): Regler „Personen: die bekanntesten“ (Standard 30 von bis zu 100,
+- **Höhe sparen** (Popover „Darstellung“ neben dem Ansicht-Umschalter): Regler „Personen: die bekanntesten“ (Standard 30 von bis zu 100,
   sortiert nach Zahl der Wikipedia-Sprachversionen) und „Bauwerke kompakt“ (Standard an):
   Bauwerke ohne bekanntes Ende als Punkt beim Gründungsjahr statt als Balken bis heute, weil
   vis-timeline jedem Balken über seine ganze Dauer eine eigene Zeile gibt. Tooltip, Details
@@ -80,11 +119,20 @@ dauerhaften Betrieb bitte eine echte Kontakt-URL oder E-Mail eintragen.
 - **Farben nach Fachgebiet** (Personen, Ereignisse, Sport, Bauwerke): Wissenschaft &
   Ingenieurwesen grün, Politik rosa, Religion violett, Kunst & Sport gelb, ohne Zuordnung
   grau; Legende über dem Zeitstrahl. Grundlage sind Berufe (P106) bzw. Typen (P31) samt
-  Oberklassen (`felder.rq`, Regeln in `felder.py`). Bei mehreren Gebieten gilt: Religion vor
+  Oberklassen (`item_klassen.rq` + `klassen_wurzeln.rq`, Regeln in `felder.py`). Bei mehreren Gebieten gilt: Religion vor
   Politik vor der Mehrheit aus Kunst & Sport und Wissenschaft; „Hochschullehrer“ sowie Adel
   und Militär (→ Politik) zählen nur, wenn sonst nichts passt. Schulen gelten als
   Wissenschaft, Museen als Kunst, Natur- und Technikmuseen als Wissenschaft. Tooltip, Details
   und Tabelle nennen alle Gebiete. Gelingt die Abfrage nicht, gelten die Farben je Spur.
+- **Themen** (Filter oben in der Sidebar, Mehrfachauswahl mit Trefferzahl): Architektur &
+  Denkmäler, Archive & Urkunden, Bibliotheken & Drucke, Museen & Kunst, Medien (Foto, Film,
+  Ton), Politik/Verwaltung/Militär, Religion, Wirtschaft & Industrie, Bildung & Wissenschaft,
+  Sport, Sonstiges. Ein Eintrag kann mehrere Themen haben (eine Kirche ist Architektur und
+  Religion), nichts gewählt = alles. Grundlage wie bei den Fachgebieten: Berufe und Typen samt
+  Oberklassen, dazu Denkmalstatus (P1435, jeder Wert zählt als Architektur & Denkmäler);
+  Bürgermeister und Zugehörigkeit zählen immer zu Politik, die Sport-Spur zu Sport. Regeln und
+  geprüfte QIDs in `stadtgeschichte/segments.py`. Die Farben bleiben bei den 4 Fachgebieten,
+  damit der Zeitstrahl lesbar bleibt. Auswahl in der URL (`?themen=religion,museen`).
 - **Einwohner**: eigene Spur ganz oben im Zeitstrahl. Die Kurve (Messwerte als Punkte,
   dazwischen monoton kubisch interpoliert: glatt, ohne Über- oder Unterschwingen) ist ein
   SVG über einen Eintrag vom ersten bis zum letzten Stichtag und folgt so jedem Zoom und
@@ -103,8 +151,15 @@ dauerhaften Betrieb bitte eine echte Kontakt-URL oder E-Mail eintragen.
   Bibliothek (siehe unten).
 - **Tabelle**: alle Einträge chronologisch, Zeile anklicken für Details. Spalten Europeana
   und DDB enthalten nur direkte Einträge.
-- **Sidebar**: Kategorien, „nur Einträge mit Wikipedia-Artikel“, Zeitraum. Die Filter gelten
-  für Zeitstrahl, Einwohnerkurve, Tabelle und Export.
+- **Sidebar = Filter**: Themen, Kategorien, „nur Einträge mit Wikipedia-Artikel“, Einträge der
+  Vorgängersiedlungen, Zeitraum. Die Filter gelten für Zeitstrahl, Karte, Einwohnerkurve,
+  Tabelle und Export. Ein eigener Zeitraum steht in der URL (`?von=1700&bis=1800`) und gilt
+  beim Öffnen des Links; beim Wechsel der Stadt fällt er weg.
+- **Darstellung** (Popover): Handy-Ansicht, Bauwerke kompakt, Zahl der Personen.
+  **Bedienung** (Popover beim Zeitstrahl): Maus- bzw. Fingergesten und Zeichenerklärung; unter
+  dem Zeitstrahl steht nur eine Kurzlegende.
+- **Theme** (`.streamlit/config.toml`): Akzentfarbe aus den Spurfarben, Überschriften mit
+  Serifen, Diagrammfarben wie die Spuren.
 - **Handy-Ansicht** (automatisch bei Handy-Browsern, per Schalter umstellbar): Filter
   aufklappbar über dem Zeitstrahl statt in der Sidebar, Bild zugeklappt, niedrigerer
   Zeitstrahl ohne Tooltips mit hochkant gestellten Spurnamen, Tabelle mit Datum, Eintrag und
@@ -125,17 +180,53 @@ dauerhaften Betrieb bitte eine echte Kontakt-URL oder E-Mail eintragen.
 ## Aufbau
 
 ```
-app.py                          Streamlit-Oberfläche, Caching (st.cache_data, 24 h)
-stadtgeschichte/wikidata.py     HTTP, SPARQL, Suche, Parser je Kategorie (ohne Streamlit)
+app.py                          Streamlit-Oberfläche
+stadtgeschichte/http.py         gemeinsame HTTP-Schicht: Datei-Cache (SQLite), Drosselung je Host,
+                                Retry-After, Protokoll für die Diagnose (ohne Streamlit)
+stadtgeschichte/wikidata.py     SPARQL mit Ausweich-Endpunkten, Suche, Parser je Kategorie
 stadtgeschichte/loader.py       paralleles Laden im Hintergrund in Stufen, Abfrage-Cache
+stadtgeschichte/snapshot.py     mitgelieferte Daten der Beispielstädte (snapshots/*.json.gz)
+stadtgeschichte/wikipedia.py    Wikipedia-Zusammenfassungen, Bildangaben (Lizenz, Urheber)
+stadtgeschichte/segments.py     Themen: Zuordnung aus Wikidata-Klassen, Europeana-Datengebern, DDB-Sparten
+stadtgeschichte/sources/        Bildquellen fürs Raster: europeana.py, ddb.py, commons.py
+stadtgeschichte/naehe.py        „In der Nähe“: Wikipedia-Geosuche, Jahre, Umkreis-Regel
 stadtgeschichte/timeline.py     to_interval, Entry/Timeline, vis.js-Items, TimelineJS-Export
 stadtgeschichte/queries/*.rq    SPARQL-Abfragen, Platzhalter {qid}
 tests/                          pytest, Fixtures = echte Antworten für Wolfenbüttel und Mainz
+scripts/benchmark.py            Ladezeiten messen (kalt, warm aus Speicher bzw. Datei)
+scripts/build_snapshots.py      Snapshots der Beispielstädte neu bauen
 ```
 
-Jede Kategorie ist eine eigene Abfrage und wird einzeln gecacht. Schlägt eine fehl,
+Jede Kategorie ist eine eigene Abfrage und wird einzeln gecacht, zweistufig: im Speicher
+des Prozesses (`loader.QueryCache`, 24 h) und in einer SQLite-Datei (`http.FileCache`,
+Schlüssel = Abfragetext, gleich welcher Endpunkt geantwortet hat; 24 h gültig, danach 30 Tage
+Notreserve, falls kein Endpunkt antwortet). Der Datei-Cache überlebt Neustarts der App;
+Einstellungen unter `[cache]` in `secrets.toml` (siehe Vorlage). Gleichzeitige Anfragen sind
+je Host begrenzt (`http.HOST_LIMITS`: WDQS 5, QLever 2, MediaWiki-APIs 2). Schlägt eine fehl,
 erscheint eine Warnung für diese Kategorie, der Rest wird angezeigt. Dasselbe Item aus
 „Ereignisse“ und „Bauwerke“ erscheint nur einmal.
+
+**Veraltete Daten sofort, Erneuerung im Hintergrund:** Ist ein Eintrag im Datei-Cache älter
+als 24 h (aber jünger als 30 Tage), zeigt die App ihn sofort an und fragt im Hintergrund neu
+(je Abfrage nur einmal gleichzeitig). Gelingt das nicht, bleibt der alte Stand. Die
+Oberklassen-Zuordnung für Fachgebiete und Themen gilt 30 Tage und wird in Häppchen zu 25 Klassen gefragt;
+was ein Häppchen ergab, bleibt auch dann gespeichert, wenn ein späteres scheitert.
+
+**Snapshots der Beispielstädte:** Für Wolfenbüttel, Steyr, Mainz und Izmir liegen unter
+`stadtgeschichte/snapshots/` vorab geladene Antworten (nur Wikidata, CC0, keine Keys; zusammen
+rund 300 KiB). Die App spielt sie beim Start in den Datei-Cache ein (rund 0,1 s), neuere
+Einträge bleiben. So erscheinen die Beispiele auch direkt nach einem Neuaufbau auf Streamlit
+Cloud sofort und werden dann wie oben im Hintergrund aufgefrischt. Neu bauen, etwa nach einer
+Änderung an den Abfragen (die Schlüssel hängen am Abfragetext):
+
+```bash
+.venv/bin/python scripts/build_snapshots.py            # alle Beispielstädte, Deutsch
+.venv/bin/python scripts/build_snapshots.py Q35997 --merge   # Lücken einer Stadt ergänzen
+```
+
+Das Skript fragt Wikidata wirklich ab und macht Pausen zwischen den Städten. Bei Überlast
+fehlen einzelne Abfragen; `--merge` behält dann den vorhandenen Stand und ergänzt nur.
+Snapshots gibt es bisher nur für Deutsch (`--lang de en tr` baut weitere Sprachen).
 
 ## Wikidata-Properties
 
@@ -151,30 +242,48 @@ erscheint eine Warnung für diese Kategorie, der Rest wird angezeigt. Dasselbe I
 | Zugehörigkeit | `zugehoerigkeit.rq` | P131 und P17 der Stadt, P1376 „Hauptstadt von“ und umgekehrt P36, jeweils mit P580/P582 |
 | Bürgermeister (auf Anfrage) | `buergermeister.rq` | P6 der Stadt, oder P39 bei Personen, deren Position P1001 = Stadt hat und Unterklasse von Bürgermeister (Q30185) ist; mit P580/P582. Viele Städte pflegen beides (Izmir: 43 Statements für 21 Personen): überlappende oder bis zu einem Jahr auseinanderliegende Amtszeiten derselben Person werden zusammengeführt, je Rand mit dem genauesten Datum |
 | Einwohner | `einwohner.rq` | P1082 mit Stichtag P585 |
-| Personen | `personen.rq` | Menschen (Q5) mit P19 Geburtsort, P20 Sterbeort, P551 Wohnsitz oder P937 Wirkungsort = Stadt; die 100 mit den meisten Wikipedia-Sprachversionen (`wikibase:sitelinks`); Lebensdaten P569/P570, Zeitraum P580/P582 an P551/P937 |
-| Sportler | `sportler.rq` | Folgeabfrage per `VALUES` für alle geladenen Personen (nur diejenigen mit Beruf P106 unter Sportler Q2066131): alle Berufe, markiert nach Q2066131 und Sportperson Q50995749 |
+| Personen | `personen_auswahl.rq`, `personen.rq` | Menschen (Q5) mit P19 Geburtsort, P20 Sterbeort, P551 Wohnsitz oder P937 Wirkungsort = Stadt; die 100 mit den meisten Wikipedia-Sprachversionen (`wikibase:sitelinks`); Lebensdaten P569/P570, Zeitraum P580/P582 an P551/P937. Zwei Abfragen: erst die Auswahl, dann die Details per `VALUES` (in einer Abfrage plant Blazegraph die Details schlecht: Wolfenbüttel 60 s Abbruch statt 1,7 s + 6,4 s) |
+| Sportler | `item_klassen.rq`, `klassen_wurzeln.rq` | Folgeabfrage per `VALUES` für alle geladenen Personen: Berufe (P106); Sportler ist, wer einen Beruf unter Sportler Q2066131 hat, „Sport“ sind Berufe unter Sportperson Q50995749 |
+| Fachgebiete und Themen | `item_klassen.rq`, `klassen_wurzeln.rq` | Zwei Schritte statt `P279*` je Item: direkte Klassen (P106, P31) und Denkmalstatus (P1435) aller Items, dann je Klasse die Wurzelklassen aus `felder.py` und `segments.py` über `P279*` (aufwärts, `FILTER IN` statt `VALUES`: auf WDQS 2 s statt Abbruch nach 48 s). Das Ergebnis je Klasse bleibt 30 Tage im Datei-Cache, weitere Städte fragen nur unbekannte Klassen ab |
+| Landessprache | `lokal.rq` | Nur Städte in Frankreich, Italien, Dänemark: Label, Beschreibung, Wikipedia-Artikel (`schema:about` + `schema:isPartOf`) in der Landessprache für Items ohne Label oder Artikel (`VALUES`, Häppchen zu 400) |
 | Vorgängersiedlungen | `vorgaenger.rq` | P1365 ersetzt / P155 Vorgänger an der Stadt, umgekehrt P1366 / P156; nur menschliche Siedlungen (P31/P279* Q486972), damit Verwaltungseinheiten wie „Reichsgau Wien“ herausfallen; P571/P576 für den Balken. Der Kette wird bis zu 3 Stufen gefolgt, höchstens 4 Vorgänger; für jeden werden `ereignisse_an`, `ereignisse_in`, `bauwerke`, `personen` geladen |
 | Archive (Stadt, Bauwerke, Personen, Bürgermeister) | `stammdaten.rq`, `bauwerke.rq`, `personen.rq`, `buergermeister.rq` | P7704 Europeana-Entität, P13049 DDB-Person (GND), P13081 DDB-Institution |
-| Suche | `suche.rq` | P17 ∈ erlaubte Länder, Standard {Q183 Deutschland, Q40 Österreich, Q43 Türkei} (bester Rang, ohne P582), P31/P279* Q486972 menschliche Siedlung |
+| Suche | `suche.rq` | P17 ∈ erlaubte Länder, Standard {Q183 Deutschland, Q40 Österreich, Q35 Dänemark, Q142 Frankreich, Q38 Italien, Q43 Türkei} (bester Rang, ohne P582), P31/P279* ∈ {Q486972 menschliche Siedlung, Q747074 Gemeinde in Italien, Q484170 Gemeinde in Frankreich} – die beiden Gemeindeklassen hängen in Wikidata nicht unter Siedlung (Bologna, viele französische Orte) |
 
 Datumswerte kommen immer über den vollen Wertknoten (`psv:`/`pqv:` → `wikibase:timeValue`
 und `wikibase:timePrecision`), nie über `wdt:`. Deprecated Statements werden ignoriert, an
 Ereignis- und Bauwerk-Items zählt nur der beste Rang. Labels und Beschreibungen: deutsch, sonst `mul`, sonst
-englisch, sonst türkisch, sonst die QID. Wikipedia-Artikel: deutsch, englisch, türkisch.
+englisch, sonst türkisch, sonst (Frankreich, Italien, Dänemark) Landessprache, sonst die QID.
+Wikipedia-Artikel: deutsch, englisch, türkisch, Landessprache.
 
 ## Länder
 
-Erlaubt sind standardmäßig Deutschland (Q183), Österreich (Q40) und die Türkei (Q43)
-(`COUNTRIES` in `stadtgeschichte/wikidata.py`). Abweichend in `.streamlit/secrets.toml`:
+Erlaubt sind standardmäßig Deutschland (Q183), Österreich (Q40), Dänemark (Q35),
+Frankreich (Q142), Italien (Q38) und die Türkei (Q43) (`COUNTRIES` in
+`stadtgeschichte/wikidata.py`). Abweichend in `.streamlit/secrets.toml`:
 
 ```toml
 [wikidata]
 countries = ["Q183", "Q40"]   # z. B. nur Deutschland und Österreich
 ```
 
-Ein weiteres Land braucht nur einen Eintrag in `COUNTRIES` (Name für die Texte, mit Artikel
-wo nötig). Für die Türkei kommen türkische Wikipedia-Artikel und Labels als Rückfall hinzu:
-Bei Izmir verlinken so 51 von 280 Einträgen auf tr.wikipedia statt auf Wikidata.
+Ein weiteres Land braucht einen Eintrag in `COUNTRIES` (Name für die Texte, mit Artikel
+wo nötig) und dessen Namen in `i18n.TEXTS`. Die Landessprache dient als Rückfall für Labels,
+Beschreibungen und Wikipedia-Artikel:
+
+- **Türkisch** steht in allen Grundabfragen (auch Oberflächensprache). Bei Izmir verlinken
+  so 51 von 280 Einträgen auf tr.wikipedia statt auf Wikidata.
+- **Französisch, Italienisch, Dänisch** (`LOCAL_LANGS`): eine Folgeabfrage `lokal.rq` am
+  Ende, nur für Städte in diesen Ländern und nur für Items, denen Label oder
+  Wikipedia-Artikel (de/en/tr) fehlen. Colmar: 118 Einträge hätten sonst nur die QID als
+  Namen, 55 verlinken nun auf fr.wikipedia (Abfrage 5 s). Bis sie da ist, stehen dort
+  QIDs. Weitere `OPTIONAL` in allen Grundabfragen hätten jede Stadt gebremst (WDQS,
+  `bauwerke`: Colmar 2,6 s → 11 s, Braunschweig 20 s → Zeitüberschreitung).
+
+Die Stadtsuche nutzt
+`wbsearchentities` in der Oberflächensprache; Orte, die nur ein Label in der Landessprache
+haben, findet man über die QID. Europeana-Suchen gelten für alle Länder, die DDB-Suche nur
+für Deutschland und Österreich.
 
 ## Europeana und Deutsche Digitale Bibliothek
 
@@ -194,6 +303,13 @@ Namen in Anführungszeichen, bei Bauwerken ergänzt um den Ortsnamen
 Österreich (`DDB_COUNTRIES`); direkte DDB-Einträge immer. Die GND (P227) wäre häufiger vorhanden, aber dass die DDB
 für eine GND eine Seite hat, garantiert nur P13049; daher keine selbst gebauten
 GND-Links. Ereignisse bekommen nur Wikipedia-Links.
+
+**API-Key** (nur Europeana, für das Bildraster): in `.streamlit/secrets.toml` unter
+`[europeana] wskey` (Vorlage: `secrets.toml.example`; auf Streamlit Cloud unter „Settings →
+Secrets“). Er geht nur als Header `X-Api-Key` an Europeana. Die DDB braucht keinen Key: Laut
+OpenAPI-Beschreibung der API 2.0 ist der Suchindex ohne Anmeldung nutzbar. Der Key erscheint nie in Oberfläche, Log oder Fehlermeldungen
+(`CachedClient.register_secret`); mit `?debug=1` zeigt die Diagnose nur „hinterlegt“ oder
+„fehlt“.
 
 ## Datumsgenauigkeit
 
@@ -236,7 +352,8 @@ GND-Links. Ereignisse bekommen nur Wikipedia-Links.
 - **Ausweich-Endpunkt QLever** (`https://qlever.dev/api/wikidata`): Bei 429/503 wird ein
   `Retry-After` bis 15 s abgewartet und genau einmal wiederholt. Ist die Sperre länger, wird
   WDQS bis zu ihrem Ablauf nicht mehr gefragt und QLever übernimmt. Dasselbe gilt bei
-  Timeout (60 s) und Serverfehlern. Abschaltbar mit `fallback_endpoints = []`. Hintergrund:
+  Timeout (60 s) und Serverfehlern. Antwortet kein Endpunkt, gilt ein abgelaufener Eintrag
+  aus dem Datei-Cache (bis 30 Tage). Abschaltbar mit `fallback_endpoints = []`. Hintergrund:
   Während der Entwicklung (29.11.2026) war WDQS im Ausfall-Modus („Aggressively
   rate-limiting to 1 req / min“, `Retry-After: 1000`).
 - **Abfrageform für Blazegraph (WDQS)**: Konstanten direkt in jedem `UNION`-Zweig statt
@@ -278,6 +395,10 @@ Abfragen und Darstellung:
   Firmen, Unfälle …) bleibt grau, und die Rangfolge trifft nicht immer den Schwerpunkt: Wer
   auch ein politisches Amt hatte, erscheint unter Politik, Lessing wegen seiner theologischen
   Arbeit unter Religion.
+- **Themen** sind ebenso eine Näherung: Was keine passende Oberklasse hat, landet unter
+  „Sonstiges“ (Wolfenbüttel: 13 von 143 Einträgen, Stand 12/2026). Europeana-Datengeber
+  werden über Stichwörter im (englischen) Namen zugeordnet; allgemeine Aggregatoren wie die
+  Deutsche Digitale Bibliothek zählen dabei nicht als Bibliothek.
 - „Bauwerke & Institutionen“ enthält alles mit P131 und P571, also auch Vereine,
   Kunstwerke oder Kirchenausstattung.
 - Große Städte brauchen beim ersten Aufruf auf WDQS bis zu ~30 s pro Abfrage, danach
@@ -295,14 +416,56 @@ Abfragen und Darstellung:
 - **Einwohner-Spur**: Liegen alle Werte in den letzten Jahrzehnten, ist die Kurve in der
   Gesamtansicht sehr schmal; hineinzoomen.
 
-## Spätere Erweiterung: Bilder
+## Bilder
 
-Historische Bilder aus Europeana, der Deutschen Digitalen Bibliothek und Wikimedia Commons
-lassen sich als weitere Spur ergänzen: in `timeline.GROUPS` eine Gruppe `"bilder"` anlegen,
-eine Quelle schreiben, die `Entry`-Objekte (mit `make_entry`, Jahrzehnt/Jahrhundert als
-`DateValue`) liefert, und sie in `wikidata.build_timeline` bzw. der App neben die
-SPARQL-Kategorien hängen. Lizenz und Quelle gehören dann in `description` bzw. ein eigenes
-Feld. Der TimelineJS-Export kann die Grundlage für eine statische Seite sein.
+Die Ansicht **Bilder** (`?ansicht=bilder`) zeigt ein Raster aus drei Quellen, 24 Bilder je
+Seite, gemischt (je Quelle ein farbiges Badge), „Mehr laden“ holt die nächste Seite (nur das
+Raster läuft neu, `st.fragment`). Gesucht wird erst, wenn die Ansicht offen ist.
+
+| Quelle | Was | Key | Zeitraum | Themen |
+|---|---|---|---|---|
+| Europeana (`sources/europeana.py`) | Search API, `reusability=open`, nur mit Vorschaubild | ja (`[europeana] wskey`) | `qf=YEAR:[…]` | Datengeber (Facette `DATA_PROVIDER`) und `TYPE` |
+| Deutsche Digitale Bibliothek (`sources/ddb.py`) | Suchindex der API 2.0, nur Digitalisate mit offener Lizenz | nein | `begin_time`/`end_time` | Sparten `sec_01`…`sec_07` |
+| Wikimedia Commons (`sources/commons.py`) | Bilder (P18) der Einträge im Zeitstrahl (`bilder.rq`), Lizenz per `imageinfo` | nein | Datum des Eintrags | Themen des Eintrags |
+
+- **Was gesucht wird:** ohne Auswahl die Stadt (mit dem Zeitraum aus der Sidebar, wenn er
+  eingeschränkt ist); mit gewähltem Eintrag gezielt dieser: Epochen (Zugehörigkeit) und die
+  Stadt selbst mit ihrem Zeitraum, Personen nach Namen, Bauwerke und Ereignisse nach Name +
+  Stadt. Die Detailkarte hat dafür den Knopf „Bilder dazu“; im Raster lässt sich zwischen
+  Eintrag und Stadt umschalten.
+- **Nur frei nachnutzbare Bilder:** Public Domain, CC0, CC BY, CC BY-SA. Jedes Bild zeigt
+  Lizenz (mit Link), Datengeber, Jahr bzw. Zeitraum und „Zum Objekt ↗“ (Original beim
+  Datengeber; bei Europeana zusätzlich die Europeana-Seite). Ohne erkennbare Lizenz kein Bild.
+- **Themenfilter** wirkt auch hier (serverseitig über Datengeber bzw. Sparten); unter dem
+  Raster stehen die Trefferzahlen je Thema aus den Facetten von Europeana und DDB.
+- **Nur Bilder** (Schalter, Standard an): ohne Texte wie Drucke und Akten.
+- **Nur Vorschaubilder** (Europeana-Thumbnail-API, DDB-IIIF mit 320 px, Commons `thumburl`);
+  die lädt der Browser direkt von dort. Suchergebnisse bleiben 7 Tage im Datei-Cache, bereinigt
+  auf die angezeigten Felder (Europeana schreibt den Key sonst in Tracking-Parameter).
+
+## In der Nähe
+
+Die Ansicht **In der Nähe** (`?ansicht=naehe`) übernimmt die Idee von
+[Localpedia](https://edjefferson.com/localwiki/): Wikipedia-Artikel im Fußweg-Umkreis, hier
+mit Zeit.
+
+- **Mittelpunkt**: die Stadt (P625) oder ein anderer Ort, gesucht in Wikipedia. Der Ort
+  bleibt in der Sitzung und steht **nicht in der URL**; der Browser-Standort wird nie
+  abgefragt.
+- **Fußweg** 10 / 30 / 60 min ≈ 800 m / 2,5 km / 5 km; mindestens die 25 nächsten Artikel
+  (bis 10 km), höchstens 500 (Regeln von Localpedia).
+- **Daten**: ein Aufruf `generator=geosearch` im Wiki der Oberflächensprache liefert
+  Artikel, Koordinaten, Entfernung, QID und Kurzbeschreibung (Wolfenbüttel: 264 Artikel in
+  1,7 s); die Jahre (P571, P576, P585, P580, P582) holt `naehe_daten.rq` per `VALUES`.
+  Beides 7 Tage gecacht; gefragt wird immer der volle Radius, der Regler filtert danach.
+- **Karte** mit Kreis um den Mittelpunkt, Punkte gefärbt nach Epoche des Beginns; **Liste**
+  nach Entfernung. Klick auf Punkt oder Zeile zeigt die Wikipedia-Zusammenfassung.
+- **„Was stand hier um …?“** (Schalter + Jahresregler): nur Orte, deren Beginn bekannt ist
+  und die im gewählten Jahr nicht schon aufgelöst bzw. abgerissen waren.
+- Grenzen: Viele Artikel haben in Wikidata kein Gründungs- oder Baujahr (Wolfenbüttel: 56
+  von 264), sie fehlen beim Zeitpunkt. In großen Städten erreicht die Geosuche die 500 schon
+  vor 10 km (Mainz: 6 km). Themenfilter wirken hier nicht (keine Klassenabfrage für die
+  Artikel).
 
 ## Lizenz
 

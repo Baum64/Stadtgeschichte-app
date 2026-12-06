@@ -68,14 +68,22 @@ def test_district_buildings_are_merged_without_duplicates_and_districts():
 def test_preferred_endpoint_comes_first_only_if_configured():
     asked = []
 
-    class Client(WikidataClient):
-        def _request_json(self, method, url, **kwargs):
+    class Session:
+        headers: dict = {}
+
+        def request(self, method, url, **kwargs):
             asked.append(url)
+            return Response()
+
+    class Response:
+        status_code, headers, text, content = 200, {}, "", b""
+
+        def json(self):
             return {"results": {"bindings": []}}
 
-    Client().sparql("q", prefer=QLEVER)
-    Client().sparql("q")
-    Client(Config(sparql_endpoints=(WDQS,))).sparql("q", prefer=QLEVER)
+    WikidataClient(session=Session()).sparql("q", prefer=QLEVER)
+    WikidataClient(session=Session()).sparql("q")
+    WikidataClient(Config(sparql_endpoints=(WDQS,)), session=Session()).sparql("q", prefer=QLEVER)
     assert asked == [QLEVER, WDQS, WDQS]
 
 
@@ -83,6 +91,17 @@ def test_district_search_only_for_few_city_buildings():
     # Mehrere Zeilen je Item (verschiedene Typen) zählen einmal.
     few = SparqlResult([building(f"Q{i}", "x") for i in range(1, 100)] * 3, "x")
     many = SparqlResult([building(f"Q{i}", "x") for i in range(1, 300)], "x")
-    assert needs_district_search(few)
-    assert not needs_district_search(many)
-    assert not needs_district_search(None)  # Bauwerke nicht geladen (Fehler)
+    big, small = population(500_000), population(52_000)
+    assert needs_district_search(few, big)
+    assert not needs_district_search(many, big)
+    assert not needs_district_search(None, big)  # Bauwerke nicht geladen (Fehler)
+    # Kleinstädte haben nur Ortsteile ohne eigene Bauwerke (Wolfenbüttel: 0 Treffer in 11 s)
+    assert not needs_district_search(few, small)
+    assert not needs_district_search(few, None) and not needs_district_search(few, SparqlResult([], "x"))
+
+
+def population(value, year=2023):
+    return SparqlResult([{"stmt": {"value": f"s{year}"}, "value": {"value": str(value)},
+                          "time": {"value": f"+{year}-12-31T00:00:00Z"}, "prec": {"value": "11"}},
+                         {"stmt": {"value": "s1900"}, "value": {"value": "1000"},
+                          "time": {"value": "+1900-01-01T00:00:00Z"}, "prec": {"value": "9"}}], "x")

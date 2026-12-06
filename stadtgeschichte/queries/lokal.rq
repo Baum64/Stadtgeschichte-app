@@ -1,0 +1,11 @@
+# Folgeabfrage für Städte in Frankreich, Italien, Dänemark: Label, Beschreibung und
+# Wikipedia-Artikel in der Landessprache {lang}, nur für Items ({values}), denen in den
+# Grundabfragen (de, mul, en, tr) ein Label oder ein Wikipedia-Artikel fehlt.
+# Eigene Abfrage statt weiterer OPTIONALs in jeder Grundabfrage: die machten alle Städte
+# langsamer (WDQS, bauwerke: Colmar 2,6 s -> 11 s, Braunschweig 20 s -> Zeitüberschreitung).
+SELECT ?item ?label ?description ?wiki WHERE {
+  VALUES ?item { {values} }
+  OPTIONAL { ?item rdfs:label ?label . FILTER(LANG(?label) = "{lang}") }
+  OPTIONAL { ?item schema:description ?description . FILTER(LANG(?description) = "{lang}") }
+  OPTIONAL { ?wiki schema:about ?item ; schema:isPartOf <https://{lang}.wikipedia.org/> . }
+}

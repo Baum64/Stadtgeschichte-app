@@ -1,3 +1,10 @@
 [theme]
 # Die App startet immer hell, auch wenn Browser oder System auf dunkel stehen.
 base = "light"
+# Akzent = Blau der Spuren Ereignisse/Einwohner (stadtgeschichte/timeline.py, GROUP_COLORS)
+primaryColor = "#2f7ab9"
+# Überschriften mit Serifen: passt zu einer Geschichtsseite, Text bleibt serifenlos
+headingFont = "serif"
+baseRadius = "0.5rem"
+# Diagramme in den Spurfarben
+chartCategoricalColors = ["#2f7ab9", "#3f9b57", "#c58a1f", "#7b5ea7", "#c0504d", "#8c6d46", "#5b9bd5"]

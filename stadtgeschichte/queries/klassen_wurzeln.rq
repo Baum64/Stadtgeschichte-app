@@ -1,0 +1,11 @@
+# Für die Klassen in {values}: welche der Wurzelklassen in {roots} sind Oberklassen (P279*)?
+# Die Wurzel bleibt im Pfad ungebunden und wird erst danach gefiltert. So läuft der Pfad von
+# der gebundenen Klasse aufwärts (wenige Knoten). Mit "VALUES ?root" läuft Blazegraph (WDQS)
+# von den Wurzeln abwärts durch riesige Teilbäume: 226 Klassen für Wolfenbüttel brachen nach
+# 48 s ab, so 2,1 s (06.12.2026). QLever ist mit FILTER langsamer (8,7 s statt 0,5 s), aber
+# nur Ausweich-Endpunkt.
+SELECT DISTINCT ?x ?root WHERE {
+  VALUES ?x { {values} }
+  ?x wdt:P279* ?root .
+  FILTER(?root IN ({roots}))
+}

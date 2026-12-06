@@ -21,6 +21,9 @@ LANGUAGE_ORDER: dict[str, tuple[str, ...]] = {
     "en": ("en", "de", "tr"),
     "tr": ("tr", "en", "de"),
 }
+# Weitere Landessprachen (Frankreich, Italien, Dänemark): nur als Rückfall für Labels,
+# Beschreibungen und Wikipedia-Artikel, nach den Oberflächensprachen (Folgeabfrage "lokal").
+FALLBACK_LANGS: tuple[str, ...] = ("fr", "it", "da")
 
 MONTHS: dict[str, tuple[str, ...]] = {
     "de": ("Januar", "Februar", "März", "April", "Mai", "Juni",
@@ -93,6 +96,9 @@ TEXTS: dict[str, tuple[str, str]] = {
     "Deutschland": ("Germany", "Almanya"),
     "Österreich": ("Austria", "Avusturya"),
     "der Türkei": ("Turkey", "Türkiye"),
+    "Dänemark": ("Denmark", "Danimarka"),
+    "Frankreich": ("France", "Fransa"),
+    "Italien": ("Italy", "İtalya"),
     "und": ("and", "ve"),
     "oder": ("or", "veya"),
     # --- Datumsangaben
@@ -237,12 +243,161 @@ TEXTS: dict[str, tuple[str, str]] = {
     "Ohne Zuordnung": ("Unassigned", "Sınıflandırılmamış"),
     "Fachgebiet": ("Field", "Alan"),
     "Fachgebiete": ("Fields", "Alanlar"),
+    "Namen in der Landessprache": ("Names in the local language", "Yerel dildeki adlar"),
     "Fachgebiet: {fields}": ("Field: {fields}", "Alan: {fields}"),
+    # --- Themen (segments.py)
+    "Themen": ("Topics", "Konular"),
+    "Themen: {themes}": ("Topics: {themes}", "Konular: {themes}"),
+    "Themen werden noch zugeordnet …": ("Topics are still being assigned …", "Konular henüz atanıyor …"),
+    "Nichts gewählt = alle. Ein Eintrag kann zu mehreren Themen gehören. "
+    "Grundlage: Berufe, Typen und Denkmalstatus in Wikidata.": (
+        "Nothing selected = all. An entry can belong to several topics. "
+        "Based on occupations, types and heritage status in Wikidata.",
+        "Seçim yok = tümü. Bir kayıt birden fazla konuya ait olabilir. "
+        "Dayanak: Wikidata'daki meslekler, türler ve koruma statüsü."),
+    "Architektur & Denkmäler": ("Architecture & monuments", "Mimari ve anıtlar"),
+    "Archive & Urkunden": ("Archives & records", "Arşivler ve belgeler"),
+    "Bibliotheken & Drucke": ("Libraries & printing", "Kütüphaneler ve basılı eserler"),
+    "Museen & Kunst": ("Museums & art", "Müzeler ve sanat"),
+    "Medien (Foto, Film, Ton)": ("Media (photo, film, sound)", "Medya (fotoğraf, film, ses)"),
+    "Politik, Verwaltung, Militär": ("Politics, administration, military", "Siyaset, yönetim, askeriye"),
+    "Wirtschaft & Industrie": ("Economy & industry", "Ekonomi ve sanayi"),
+    "Bildung & Wissenschaft": ("Education & science", "Eğitim ve bilim"),
+    "Sonstiges": ("Other", "Diğer"),
+    # --- Bilder (S6)
+    "Bilder": ("Images", "Görseller"),
+    "Bilder zu": ("Images for", "Görseller"),
+    "{city} im Zeitraum": ("{city} in the period", "Dönemde {city}"),
+    "Quellen": ("Sources", "Kaynaklar"),
+    "Nur Bilder": ("Images only", "Yalnızca görseller"),
+    "Ohne Texte wie Drucke, Akten und Bücher (Europeana, DDB).": (
+        "Without texts such as prints, files and books (Europeana, DDB).",
+        "Baskılar, dosyalar ve kitaplar gibi metinler olmadan (Europeana, DDB)."),
+    "Mindestens eine Quelle wählen.": ("Choose at least one source.", "En az bir kaynak seçin."),
+    "Lade Bilder …": ("Loading images …", "Görseller yükleniyor …"),
+    "Bilder zu {what}. Treffer: {totals}": ("Images for {what}. Results: {totals}",
+                                           "{what} için görseller. Sonuçlar: {totals}"),
+    "{source} ist gerade nicht erreichbar. {error}": ("{source} is not reachable right now. {error}",
+                                                      "{source} şu anda erişilemiyor. {error}"),
+    "Keine frei nutzbaren Bilder für diese Auswahl gefunden.": (
+        "No freely reusable images found for this selection.",
+        "Bu seçim için serbestçe kullanılabilir görsel bulunamadı."),
+    "Mehr laden": ("Load more", "Daha fazla yükle"),
+    "{source} nach Themen: {counts}": ("{source} by topic: {counts}", "Konulara göre {source}: {counts}"),
+    "Zum Objekt ↗": ("To the object ↗", "Nesneye git ↗"),
+    "Lizenz: {license}": ("Licence: {license}", "Lisans: {license}"),
+    "Nur frei nachnutzbare Bilder (Public Domain, CC0, CC BY, CC BY-SA). Lizenz und Datengeber "
+    "stehen bei jedem Bild; „Zum Objekt“ führt zum Original beim Datengeber.": (
+        "Only freely reusable images (public domain, CC0, CC BY, CC BY-SA). Licence and data provider "
+        "are shown with every image; “To the object” leads to the original at the data provider.",
+        "Yalnızca serbestçe yeniden kullanılabilir görseller (kamu malı, CC0, CC BY, CC BY-SA). Lisans ve "
+        "veri sağlayıcı her görselde belirtilir; “Nesneye git” veri sağlayıcıdaki orijinale götürür."),
+    "Bilder dazu": ("Related images", "İlgili görseller"),
+    # --- In der Nähe (S7)
+    "In der Nähe": ("Nearby", "Yakında"),
+    "Mittelpunkt": ("Centre", "Merkez"),
+    "Anderer Ort": ("Another place", "Başka bir yer"),
+    "Ort suchen": ("Search place", "Yer ara"),
+    "z. B. ein Gebäude, Platz oder Stadtteil": ("e.g. a building, square or district",
+                                               "ör. bir bina, meydan veya semt"),
+    "Gesucht wird in Wikipedia. Der Ort bleibt in dieser Sitzung und steht nicht in der URL.": (
+        "Searched in Wikipedia. The place stays in this session and is not written to the URL.",
+        "Wikipedia'da aranır. Yer bu oturumda kalır ve URL'ye yazılmaz."),
+    "Die Ortssuche ist gerade nicht verfügbar. {error}": ("Place search is not available right now. {error}",
+                                                          "Yer arama şu anda kullanılamıyor. {error}"),
+    "Kein Ort mit Koordinaten gefunden.": ("No place with coordinates found.", "Koordinatlı yer bulunamadı."),
+    "Fußweg": ("Walking time", "Yürüme süresi"),
+    "{minutes} min (≈ {distance})": ("{minutes} min (≈ {distance})", "{minutes} dk (≈ {distance})"),
+    "Für {city} kennt Wikidata keine Koordinaten.": ("Wikidata has no coordinates for {city}.",
+                                                    "Wikidata'da {city} için koordinat yok."),
+    "Lade Orte aus Wikipedia …": ("Loading places from Wikipedia …", "Wikipedia'dan yerler yükleniyor …"),
+    "„In der Nähe“ ist gerade nicht verfügbar. {error}": ("“Nearby” is not available right now. {error}",
+                                                          "“Yakında” şu anda kullanılamıyor. {error}"),
+    "Was stand hier um …?": ("What stood here around …?", "Burada … civarında ne vardı?"),
+    "Nur Orte mit bekanntem Beginn (Gründung, Bau) und ohne Ende davor.": (
+        "Only places with a known beginning (founding, construction) and no end before.",
+        "Yalnızca başlangıcı (kuruluş, inşa) bilinen ve öncesinde sona ermemiş yerler."),
+    "Zeitpunkt (Jahr)": ("Point in time (year)", "Zaman noktası (yıl)"),
+    "Keine Orte für diese Auswahl.": ("No places for this selection.", "Bu seçim için yer yok."),
+    " um {year}": (" around {year}", " ({year} civarı)"),
+    "{count} Orte{when} im Umkreis von {distance} um {name} (mindestens die 25 nächsten bis 10 km), "
+    "{dated} mit Jahr aus Wikidata. Quelle: Wikipedia-Geosuche. Kartendaten: © OpenStreetMap-Mitwirkende, "
+    "© CARTO. Dein Standort wird nicht abgefragt.": (
+        "{count} places{when} within {distance} of {name} (at least the 25 nearest up to 10 km), "
+        "{dated} with a year from Wikidata. Source: Wikipedia geosearch. Map data: © OpenStreetMap contributors, "
+        "© CARTO. Your location is not requested.",
+        "{name} çevresinde {distance} içinde {count} yer{when} (10 km'ye kadar en yakın en az 25), "
+        "{dated} tanesi Wikidata'dan yıllı. Kaynak: Wikipedia coğrafi arama. Harita verileri: © OpenStreetMap "
+        "katkıcıları, © CARTO. Konumunuz sorulmaz."),
+    "Ort": ("Place", "Yer"),
+    "Entfernung": ("Distance", "Uzaklık"),
+    "seit {start}": ("since {start}", "{start} yılından beri"),
+    "bis {end}": ("until {end}", "{end} yılına kadar"),
+    "Mittelalter (bis 1499)": ("Middle Ages (to 1499)", "Orta Çağ (1499'a kadar)"),
+    "Frühe Neuzeit (1500–1799)": ("Early modern (1500–1799)", "Erken modern (1500–1799)"),
+    "19. Jahrhundert": ("19th century", "19. yüzyıl"),
+    "1900–1945": ("1900–1945", "1900–1945"),
+    "seit 1946": ("since 1946", "1946'dan beri"),
+    "ohne Jahr": ("no year", "yılsız"),
+    "Bilder aus Europeana, DDB und Commons zu diesem Eintrag": (
+        "Images from Europeana, DDB and Commons for this entry",
+        "Bu kayıt için Europeana, DDB ve Commons'tan görseller"),
     "Bauwerke der Stadtbezirke": ("Buildings in the city districts", "Şehrin ilçelerindeki yapılar"),
     "{title} der Vorgängersiedlung {name}": (
         "{title} of predecessor settlement {name}", "Önceki yerleşim {name}: {title}"),
     "**{title}** konnte nicht geladen werden. {error}": (
         "**{title}** could not be loaded. {error}", "**{title}** yüklenemedi. {error}"),
+    "Erneut versuchen": ("Try again", "Yeniden dene"),
+    # --- App: Bilder und Zusammenfassungen
+    "Dateiseite": ("file page", "dosya sayfası"),
+    "Bild: {artist} · {license} · {source}": ("Image: {artist} · {license} · {source}",
+                                             "Görsel: {artist} · {license} · {source}"),
+    "Bild: {license} · {source}": ("Image: {license} · {source}", "Görsel: {license} · {source}"),
+    "Bild bei Wikimedia Commons": ("Image on Wikimedia Commons", "Wikimedia Commons'taki görsel"),
+    "Lade Zusammenfassung aus Wikipedia …": ("Loading summary from Wikipedia …", "Wikipedia'dan özet yükleniyor …"),
+    "Text: {article} · {license}": ("Text: {article} · {license}", "Metin: {article} · {license}"),
+    # --- App: Ansichten
+    "Filter": ("Filters", "Filtreler"),
+    "Darstellung": ("Display", "Görünüm ayarları"),
+    "Bedienung": ("How to use", "Kullanım"),
+    "▶ Beginn · ◀ Ende · Balken = Zeitraum · hell und gestrichelt = unscharf · W↗ = Wikipedia": (
+        "▶ start · ◀ end · bar = period · light and dashed = imprecise · W↗ = Wikipedia",
+        "▶ başlangıç · ◀ bitiş · çubuk = dönem · açık ve kesikli = belirsiz · W↗ = Wikipedia"),
+    "Ansicht": ("View", "Görünüm"),
+    "Tabelle": ("Table", "Tablo"),
+    "Lade Koordinaten aus Wikidata …": ("Loading coordinates from Wikidata …", "Koordinatlar Wikidata'dan yükleniyor …"),
+    "Die Karte ist gerade nicht verfügbar. {error}": (
+        "The map is currently unavailable. {error}", "Harita şu anda kullanılamıyor. {error}"),
+    "Keine Einträge mit Ort für die gewählten Filter.": (
+        "No entries with a location for the selected filters.", "Seçilen filtreler için konumu olan kayıt yok."),
+    "Für die gewählten Einträge kennt Wikidata keine Koordinaten.": (
+        "Wikidata has no coordinates for the selected entries.", "Wikidata'da seçilen kayıtlar için koordinat yok."),
+    "{shown} von {total} Einträgen mit Ort haben Koordinaten in Wikidata (P625). "
+    "Punkt anklicken für Details. Kartendaten: © OpenStreetMap-Mitwirkende, © CARTO.": (
+        "{shown} of {total} entries with a location have coordinates in Wikidata (P625). "
+        "Click a point for details. Map data: © OpenStreetMap contributors, © CARTO.",
+        "Konumu olan {total} kaydın {shown} tanesinin Wikidata'da koordinatı var (P625). "
+        "Ayrıntılar için bir noktaya tıklayın. Harita verileri: © OpenStreetMap katkıcıları, © CARTO."),
+    "Tippe auf einen Eintrag, um Details zu sehen.": (
+        "Tap an entry to see details.", "Ayrıntıları görmek için bir kayda dokunun."),
+    "Klicke auf einen Eintrag, um Details zu sehen.": (
+        "Click an entry to see details.", "Ayrıntıları görmek için bir kayda tıklayın."),
+    "laut Wikidata ({prop})": ("according to Wikidata ({prop})", "Wikidata'ya göre ({prop})"),
+    "Stand: {date}": ("As of {date}", "Tarih: {date}"),
+    "Einträge": ("Entries", "Kayıtlar"),
+    "Datierte Einträge im Zeitstrahl (alle Kategorien)": (
+        "Dated entries in the timeline (all categories)", "Zaman çizelgesindeki tarihli kayıtlar (tüm kategoriler)"),
+    "Fragt nur die fehlenden Teile neu ab.": (
+        "Only the missing parts are requested again.", "Yalnızca eksik kısımlar yeniden istenir."),
+    "Wikidata ist gerade ausgelastet und bittet, etwas zu warten.": (
+        "Wikidata is busy right now and asks us to wait a little.",
+        "Wikidata şu anda yoğun ve biraz beklemeyi istiyor."),
+    "Wikidata hat nicht rechtzeitig geantwortet, meist wegen hoher Last.": (
+        "Wikidata did not answer in time, usually because of high load.",
+        "Wikidata zamanında yanıt vermedi, genellikle yoğunluk nedeniyle."),
+    "Keine Verbindung zu Wikidata.": ("No connection to Wikidata.", "Wikidata'ya bağlantı yok."),
+    "Die Antwort von Wikidata ließ sich nicht verarbeiten.": (
+        "The response from Wikidata could not be processed.", "Wikidata'nın yanıtı işlenemedi."),
     # --- App: Stadtkopf
     "Commons-Kategorie": ("Commons category", "Commons kategorisi"),
     "Karte": ("Map", "Harita"),
@@ -250,9 +405,6 @@ TEXTS: dict[str, tuple[str, str]] = {
     "**Mehr zur Geschichte:** {link}": ("**More on the history:** {link}", "**Tarihçe için:** {link}"),
     "**Vorgängersiedlungen:** {links}": ("**Predecessor settlements:** {links}", "**Önceki yerleşimler:** {links}"),
     "Bild": ("Picture", "Görsel"),
-    "Bild: {file} – Quelle: {source} (Lizenz siehe Dateiseite)": (
-        "Picture: {file} – source: {source} (see file page for the licence)",
-        "Görsel: {file} – kaynak: {source} (lisans için dosya sayfasına bakın)"),
     "Suche in Europeana": ("Search Europeana", "Europeana'da ara"),
     "Suche in der DDB": ("Search the DDB", "DDB'de ara"),
     # --- App: Anzeige und Filter
@@ -356,13 +508,6 @@ TEXTS: dict[str, tuple[str, str]] = {
         "**{date}** · Precision: {precision}", "**{date}** · Hassasiyet: {precision}"),
     " (unscharf)": (" (approximate)", " (yaklaşık)"),
     "Auswahl aufheben": ("Clear selection", "Seçimi kaldır"),
-    "Tippe auf einen Eintrag im Zeitstrahl oder in der Tabelle, um Details zu sehen.": (
-        "Tap an entry in the timeline or in the table to see details.",
-        "Ayrıntılar için zaman çizelgesinde veya tabloda bir kayda dokunun."),
-    "Klicke auf einen Eintrag im Zeitstrahl oder in der Tabelle, um Details zu sehen.": (
-        "Click an entry in the timeline or in the table to see details.",
-        "Ayrıntılar için zaman çizelgesinde veya tabloda bir kayda tıklayın."),
-    "Alle Einträge (chronologisch)": ("All entries (chronological)", "Tüm kayıtlar (kronolojik)"),
     "Datum": ("Date", "Tarih"),
     "Eintrag": ("Entry", "Kayıt"),
     "Kategorie": ("Category", "Kategori"),
@@ -402,4 +547,25 @@ TEXTS: dict[str, tuple[str, str]] = {
     "Daten: {data} ({cc0}), Texte: {texts} ({ccbysa})": (
         "Data: {data} ({cc0}), texts: {texts} ({ccbysa})",
         "Veriler: {data} ({cc0}), metinler: {texts} ({ccbysa})"),
+    "Diagnose": ("Diagnostics", "Tanılama"),
+    "Abfrage": ("Query", "Sorgu"),
+    "Herkunft": ("Origin", "Köken"),
+    "Dauer (s)": ("Duration (s)", "Süre (sn)"),
+    "fertig nach (s)": ("done after (s)", "bitiş (sn)"),
+    "Zeilen": ("Rows", "Satırlar"),
+    "Endpunkt": ("Endpoint", "Uç nokta"),
+    "Letzte Anfragen (ohne Query-Parameter)": (
+        "Recent requests (without query parameters)", "Son istekler (sorgu parametreleri olmadan)"),
+    "Zeit": ("Time", "Zaman"),
+    "Ziel": ("Target", "Hedef"),
+    "Status": ("Status", "Durum"),
+    "Datei-Cache: {count} Einträge, {mib} MiB": (
+        "File cache: {count} entries, {mib} MiB", "Dosya önbelleği: {count} kayıt, {mib} MiB"),
+    "Datei-Cache aus": ("File cache off", "Dosya önbelleği kapalı"),
+    "API-Keys: {keys}": ("API keys: {keys}", "API anahtarları: {keys}"),
+    "hinterlegt": ("set", "kayıtlı"),
+    "fehlt": ("missing", "eksik"),
+    "Gerade nicht verfügbar: {names}. Beim nächsten Aufruf wird es erneut versucht.": (
+        "Currently unavailable: {names}. It will be tried again on the next visit.",
+        "Şu anda kullanılamıyor: {names}. Bir sonraki ziyarette yeniden denenecek."),
 }

@@ -7,7 +7,10 @@ SELECT DISTINCT ?item ?itemLabel ?itemDescription ?country ?countryLabel ?admin 
   ?item p:P17 ?cs . ?cs ps:P17 ?country ; a wikibase:BestRank .
   VALUES ?country { {countries} }
   MINUS { ?cs pq:P582 ?countryEnd . }
-  ?item wdt:P31/wdt:P279* wd:Q486972 .
+  # Siedlung (Q486972); Gemeinden in Italien (Q747074) und Frankreich (Q484170) hängen in
+  # Wikidata nicht darunter (Bologna, viele französische Orte haben nur diese Klasse).
+  ?item wdt:P31/wdt:P279* ?siedlung .
+  FILTER(?siedlung IN (wd:Q486972, wd:Q747074, wd:Q484170))
   OPTIONAL {
     ?item p:P131 ?as . ?as ps:P131 ?admin ; a wikibase:BestRank .
     OPTIONAL { ?admin rdfs:label ?al_de . FILTER(LANG(?al_de) = "de") }

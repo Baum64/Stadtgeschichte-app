@@ -1,10 +1,16 @@
-"""Paralleles Laden im Hintergrund, damit die App in zwei Stufen anzeigen kann.
+"""Paralleles Laden im Hintergrund, damit die App in Stufen anzeigen kann.
 
 Ein ``LoadJob`` lädt alles für eine Stadt: die Kategorien gleichzeitig, Folgeabfragen
-(Bezirke, Vorgänger, Sportler, Fachgebiete), sobald ihre Voraussetzungen da sind. Die App
-zeigt eine erste Stufe, sobald die Kategorien in ``FIRST_STAGE`` geladen sind, und die
-zweite, wenn der Job fertig ist. Dauert die erste Stufe zu lange, wird vorab gezeigt, was
-schon da ist. Die Threads rufen kein Streamlit auf.
+(Bezirke, Vorgänger, Sportler, Fachgebiete), sobald ihre Voraussetzungen da sind. Stufen:
+
+- ``EARLY``: Stammdaten sind da und ``FIRST_STAGE_PATIENCE`` ist vorbei (Kopf der Seite).
+- ``FIRST``: die schnellen Kategorien in ``FIRST_STAGE`` (Zugehörigkeit, Ereignisse an der
+  Stadt, Einwohner): Zeitstrahl mit ersten Einträgen.
+- ``MAIN``: alle Kategorien (auch die langsamen: Personen, Ereignisse, Bauwerke).
+- ``COMPLETE``: auch die Folgeabfragen (Bezirke, Vorgänger-Einträge, Sportler, Fachgebiete).
+
+Die App baut die Seite bei jedem Stufenwechsel einmal neu auf. Die Threads rufen kein
+Streamlit auf.
 """
 
 from __future__ import annotations
@@ -13,6 +19,7 @@ import threading
 import time
 from collections import deque
 from concurrent.futures import FIRST_COMPLETED, Future, ThreadPoolExecutor, wait
+from dataclasses import dataclass
 from typing import Callable
 
 from .i18n import use_lang
@@ -28,9 +35,12 @@ from .wikidata import (
     fetch_district_buildings,
     fetch_districts,
     fetch_fields,
+    fetch_local,
     fetch_predecessors,
     fetch_series,
     field_candidates,
+    local_candidates,
+    local_language,
     needs_district_search,
     person_candidates,
     predecessor_qids,
@@ -38,23 +48,47 @@ from .wikidata import (
 )
 
 # Der Wikidata Query Service erlaubt 5 gleichzeitige Abfragen je IP-Adresse, und alle
-# Sitzungen der App teilen sich eine. Je Stadt nur 3, damit eine zweite Stadt nicht wartet.
+# Sitzungen der App teilen sich eine (http.HOST_LIMITS sichert das zusätzlich ab). Je Stadt
+# 4: die langsame Personen-Abfrage belegt einen Platz, drei bleiben für die schnellen.
 MAX_PARALLEL = 5
-PARALLEL_PER_JOB = 3
+PARALLEL_PER_JOB = 4
 
-# Reihenfolge, in der die Kategorien starten: Was die erste Stufe braucht, zuerst.
-BASE_ORDER = ("stammdaten", "personen", "ereignisse_in", "ereignisse_an", "einwohner",
-              "zugehoerigkeit", "bauwerke", "vorgaenger")
-FIRST_STAGE = ("stammdaten", "personen", "ereignisse_in", "ereignisse_an", "einwohner", "zugehoerigkeit")
+# Reihenfolge, in der die Kategorien starten: die langsamste (Personen, 10–45 s) sofort,
+# daneben die schnellen der ersten Stufe, dann die übrigen.
+BASE_ORDER = ("stammdaten", "personen", "zugehoerigkeit", "ereignisse_an", "einwohner",
+              "ereignisse_in", "bauwerke", "vorgaenger")
+# Erste Stufe: nur Abfragen, die meist in wenigen Sekunden antworten (Messung 06.12.2026)
+FIRST_STAGE = ("stammdaten", "zugehoerigkeit", "ereignisse_an", "einwohner")
 # Hängt eine Abfrage der ersten Stufe, wird nach dieser Zeit gezeigt, was da ist
 # (Stammdaten müssen immer da sein, sonst fehlt der Kopf der Seite).
-FIRST_STAGE_PATIENCE = 10.0
+FIRST_STAGE_PATIENCE = 3.0
 
 # Ladestufen eines Jobs, aufsteigend
-WAITING, EARLY, FIRST, COMPLETE = range(4)
+WAITING, EARLY, FIRST, MAIN, COMPLETE = range(5)
 
 QUERY_TTL = 24 * 3600
 ERROR_TTL = 60  # Ladevorgänge mit Fehlern früher wiederholen
+
+# Herkunft eines Ergebnisses im Speicher des Prozesses (die übrigen kommen aus http.py)
+MEMORY = "speicher"
+
+
+@dataclass(frozen=True)
+class Step:
+    """Diagnose einer Abfrage im Ladevorgang.
+
+    ``finished_after``: Sekunden ab Start des Jobs bis zum Ergebnis (mit Wartezeit in der
+    Warteschlange); ``seconds``: Dauer der Anfrage selbst (0 aus einem Cache).
+    """
+
+    name: str
+    ok: bool
+    cache: str  # "netz", "datei", "veraltet", "speicher" oder "" (Fehler)
+    seconds: float
+    finished_after: float
+    rows: int
+    endpoint: str
+    error: str = ""
 
 
 class QueryCache:
@@ -70,6 +104,11 @@ class QueryCache:
         self._lock = threading.Lock()
 
     def submit(self, key: tuple, lang: str, fn: Callable[[], SparqlResult]) -> Future:
+        return self.lookup_or_submit(key, lang, fn)[0]
+
+    def lookup_or_submit(self, key: tuple, lang: str, fn: Callable[[], SparqlResult]) -> tuple[Future, bool]:
+        """(Future, ob es schon im Speicher lag bzw. lief)."""
+
         def run() -> SparqlResult:
             with use_lang(lang):  # Namen und Fehlertexte hängen von der Sprache ab
                 return fn()
@@ -82,10 +121,10 @@ class QueryCache:
                 created, future = entry
                 failed = future.done() and future.exception() is not None
                 if not failed and now - created < self.ttl:
-                    return future
+                    return future, True
             future = self._pool.submit(run)
             self._entries[key] = (now, future)
-            return future
+            return future, False
 
     def clear(self) -> None:
         with self._lock:
@@ -107,9 +146,12 @@ class LoadJob:
         self._shown: tuple[dict, dict, int] | None = None
         self._queue: deque[tuple[str, tuple, Callable[[], SparqlResult]]] = deque()
         self._running: dict[Future, str] = {}
+        self._reused: set[str] = set()
+        self._steps: dict[str, Step] = {}
         self.started = time.monotonic()
         self.ended = 0.0
-        for name in (*BASE_ORDER, *(n for n in OPTIONAL_CATEGORIES if n in optional)):
+        self._main = (*BASE_ORDER, *(n for n in OPTIONAL_CATEGORIES if n in optional))
+        for name in self._main:
             if name == "vorgaenger":
                 self._add(name, (name, qid), lambda: fetch_predecessors(qid, client))
             else:
@@ -134,6 +176,8 @@ class LoadJob:
             return COMPLETE
         if "stammdaten" not in self._finished:
             return WAITING
+        if self._finished.issuperset(self._main):
+            return MAIN
         if self._finished.issuperset(FIRST_STAGE):
             return FIRST
         return EARLY if time.monotonic() - self.started >= FIRST_STAGE_PATIENCE else WAITING
@@ -148,6 +192,11 @@ class LoadJob:
                 self._shown = (dict(self._results), dict(self._errors), stage)
             results, errors, stage = self._shown
             return dict(results), dict(errors), stage
+
+    def diagnostics(self) -> list[Step]:
+        """Je Abfrage: Herkunft, Dauer, Treffer, Endpunkt, Fehler (Reihenfolge des Eintreffens)."""
+        with self._lock:
+            return list(self._steps.values())
 
     def progress(self) -> tuple[float, list[str]]:
         """Anteil der bisher bekannten Abfragen, die fertig sind, und die laufenden."""
@@ -172,10 +221,14 @@ class LoadJob:
     def _run(self) -> None:
         try:
             self._drain()
-            # Zum Schluss, denn beide brauchen alle geladenen Personen, Ereignisse, Bauwerke
+            # Zum Schluss, denn alle drei brauchen alle geladenen Personen, Ereignisse, Bauwerke
             with self._lock:
                 self._add_list("sportler", person_candidates(self._results), fetch_athletes)
                 self._add_list("felder", field_candidates(self._results), fetch_fields)
+                lang = local_language(self._results.get("stammdaten"))
+                if lang:  # Frankreich, Italien, Dänemark: Labels und Artikel in der Landessprache
+                    qids, client = local_candidates(self._results), self._client
+                    self._add("lokal", ("lokal", lang, tuple(qids)), lambda: fetch_local(qids, lang, client))
             self._drain()
         finally:
             with self._lock:
@@ -187,7 +240,18 @@ class LoadJob:
             with self._lock:
                 while self._queue and len(self._running) < PARALLEL_PER_JOB:
                     name, key, fn = self._queue.popleft()
-                    self._running[self._queries.submit(key, self.lang, fn)] = name
+                    try:
+                        future, reused = self._queries.lookup_or_submit(key, self.lang, fn)
+                    except Exception as e:  # z. B. Thread-Pool beim Herunterfahren des Prozesses
+                        # Als Fehler vermerken: sonst gälte der Job als fertig ohne Fehler und
+                        # bliebe mit fehlenden Daten 24 h im Cache (mit Fehler: 60 s).
+                        self._finished.add(name)
+                        self._errors[name] = f"{e.__class__.__name__}: {e}"
+                        self._note(name, None, self._errors[name])
+                        continue
+                    if reused:
+                        self._reused.add(name)
+                    self._running[future] = name
                 running = list(self._running)
             if not running:
                 return
@@ -202,19 +266,34 @@ class LoadJob:
             result = future.result()
         except Exception as e:  # ein Fehler darf die übrigen Abfragen nicht stoppen
             message = str(e) if isinstance(e, WikidataError) else f"{e.__class__.__name__}: {e}"
+            self._note(name, None, message)
             if name == "bezirke":
                 self._errors["bauwerke_bezirke"] = message
             elif name != "serien":  # Serien werden auch ohne Serienartikel zusammengefasst
                 self._errors[name] = message
             return
+        self._note(name, result)
         self._results[name] = result
         self._follow_up(name, result)
+
+    def _note(self, name: str, result: SparqlResult | None, error: str = "") -> None:
+        after = time.monotonic() - self.started
+        if result is None:
+            self._steps[name] = Step(name, False, "", 0.0, after, 0, "", error)
+            return
+        reused = name in self._reused
+        self._steps[name] = Step(
+            name, True, MEMORY if reused else (result.cache or ""), 0.0 if reused else result.seconds,
+            after, len(result.rows), result.endpoint,
+        )
 
     def _follow_up(self, name: str, result: SparqlResult) -> None:
         qid, client = self.qid, self._client
         if name == "sport":
             self._add_list("serien", series_candidates(result.rows), fetch_series)
-        elif name == "bauwerke" and needs_district_search(result):
+        elif name in ("bauwerke", "einwohner") and needs_district_search(
+                self._results.get("bauwerke"), self._results.get("einwohner")):
+            # braucht beide; wird genau einmal ausgelöst, von der zweiten, die fertig wird
             self._add("bezirke", ("bezirke", qid), lambda: fetch_districts(qid, client))
         elif name == "bezirke":
             self._add_list("bauwerke_bezirke", district_qids(result.rows), fetch_district_buildings)
@@ -244,6 +323,20 @@ class Loader:
             if job is None:
                 job = self._jobs[key] = LoadJob(qid, optional, lang, self.client, self.queries)
             return job
+
+    def retry(self, qid: str, optional: tuple[str, ...], lang: str) -> bool:
+        """Einen fertigen Ladevorgang mit Fehlern verwerfen, damit der nächste neu fragt.
+
+        Erfolgreiche Abfragen kommen dann aus dem Speicher, nur die fehlgeschlagenen gehen
+        neu hinaus (``QueryCache`` behält keine Fehler). Rückgabe: ob verworfen wurde.
+        """
+        key = (qid, tuple(sorted(optional)), lang)
+        with self._lock:
+            job = self._jobs.get(key)
+            if job and job.done and job.view()[1]:
+                del self._jobs[key]
+                return True
+            return False
 
     def clear(self) -> None:
         with self._lock:

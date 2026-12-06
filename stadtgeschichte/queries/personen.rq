@@ -1,18 +1,12 @@
-# Kategorie 8: Personen mit Bezug zur Stadt {qid}: geboren (P19), gestorben (P20),
-# Wohnsitz (P551) oder Wirkungsort (P937) = Stadt. Nur Menschen (Q5).
-# Auswahl: die 100 bekanntesten nach Zahl der Wikipedia-Sprachversionen (wikibase:sitelinks),
-# sonst würden Großstädte (Berlin: zehntausende Geburten) den Zeitstrahl sprengen.
+# Kategorie 8, Schritt 2: Details der Personen {values} (aus personen_auswahl.rq) mit Bezug
+# zur Stadt {qid}: geboren (P19), gestorben (P20), Wohnsitz (P551), Wirkungsort (P937).
+# Die Auswahl (100 bekannteste nach wikibase:sitelinks) begrenzt Großstädte wie Berlin.
 # Lebensdaten P569/P570 mit Genauigkeit (bester Rang); Wohnsitz/Wirkungsort mit P580/P582.
 SELECT ?item ?itemLabel ?itemDescription ?sitelinks ?born ?died ?lived ?worked
        ?birth ?birthp ?death ?deathp ?rstart ?rstartp ?rend ?rendp ?wstart ?wstartp ?wend ?wendp
        ?dewiki ?enwiki ?trwiki ?europeana ?ddbPerson ?ddbOrg WHERE {
-  {
-    SELECT ?item (MAX(?sl) AS ?sitelinks) WHERE {
-      { ?item wdt:P19 wd:{qid} . } UNION { ?item wdt:P20 wd:{qid} . }
-      UNION { ?item wdt:P551 wd:{qid} . } UNION { ?item wdt:P937 wd:{qid} . }
-      ?item wdt:P31 wd:Q5 ; wikibase:sitelinks ?sl .
-    } GROUP BY ?item ORDER BY DESC(?sitelinks) LIMIT 100
-  }
+  VALUES ?item { {values} }
+  ?item wikibase:sitelinks ?sitelinks .
   OPTIONAL { ?item wdt:P19 wd:{qid} . BIND("1" AS ?born) }
   OPTIONAL { ?item wdt:P20 wd:{qid} . BIND("1" AS ?died) }
   OPTIONAL { ?item p:P551 ?rs . ?rs ps:P551 wd:{qid} . BIND("1" AS ?lived)

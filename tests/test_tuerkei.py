@@ -56,15 +56,15 @@ def test_search_finds_izmir_in_turkey():
     # Die Provinz Izmir (Q344490) ist keine Siedlung
     assert "Q344490" not in {c.qid for c in cities}
     # Länderfilter kommt aus der Konfiguration
-    assert "VALUES ?country { wd:Q183 wd:Q40 wd:Q43 }" in client.queries[0]
+    assert "VALUES ?country { wd:Q183 wd:Q40 wd:Q35 wd:Q142 wd:Q38 wd:Q43 }" in client.queries[0]
 
 
 def test_country_config():
-    assert tuple(COUNTRIES) == ("Q183", "Q40", "Q43")
-    assert Config().countries == ("Q183", "Q40", "Q43")
+    assert tuple(COUNTRIES) == ("Q183", "Q40", "Q35", "Q142", "Q38", "Q43")
+    assert Config().countries == tuple(COUNTRIES)
     assert Config.from_mapping({"countries": ["Q183", "q40", "kaputt"]}).countries == ("Q183", "Q40")
-    assert countries_phrase() == "Deutschland, Österreich oder der Türkei"
-    assert countries_phrase(conj="und") == "Deutschland, Österreich und der Türkei"
+    assert countries_phrase() == "Deutschland, Österreich, Dänemark, Frankreich, Italien oder der Türkei"
+    assert countries_phrase(["Q183", "Q40", "Q43"], conj="und") == "Deutschland, Österreich und der Türkei"
     assert countries_phrase(["Q183"]) == "Deutschland"
 
 
@@ -112,3 +112,21 @@ def test_ancient_dates(izmir):
 def test_all_categories_have_data(izmir):
     for name in ("ereignisse_an", "ereignisse_in", "bauwerke", "zugehoerigkeit", "buergermeister", "personen", "einwohner"):
         assert izmir.stats[name].dated > 0, name
+
+
+def test_further_wikipedias_only_as_fallback():
+    fr = "https://fr.wikipedia.org/wiki/Lyon"
+    it = "https://it.wikipedia.org/wiki/Lione"
+    assert wiki_url("", "", "Q456", "", frwiki=fr, itwiki=it) == fr
+    assert wiki_url("", "en", "Q456", "", frwiki=fr) == "en"  # Oberflächensprachen zuerst
+    assert wiki_url("", "", "Q1", "", dawiki="") == "https://www.wikidata.org/wiki/Q1"
+
+
+def test_items_use_local_wikipedia_and_label():
+    from stadtgeschichte.wikidata import parse_bauwerke
+
+    row = {"item": {"value": "http://www.wikidata.org/entity/Q1"}, "itemLabel": {"value": "Halles de Lyon"},
+           "p571": {"value": "1859-01-01T00:00:00Z"}, "p571p": {"value": "9"},
+           "dawiki": {"value": "https://da.wikipedia.org/wiki/X"}}
+    entries, _ = parse_bauwerke([row])
+    assert entries[0].wiki_url == "https://da.wikipedia.org/wiki/X" and entries[0].has_wikipedia

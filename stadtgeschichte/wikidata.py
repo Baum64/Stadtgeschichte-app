@@ -8,9 +8,9 @@ offline gegen gespeicherte JSON-Antworten getestet.
 from __future__ import annotations
 
 import dataclasses
-import email.utils
 import logging
 import re
+import threading
 import time
 from collections import defaultdict
 from dataclasses import dataclass, field
@@ -21,8 +21,18 @@ from urllib.parse import quote, unquote, urlparse
 import requests
 
 from . import __version__
+from .http import TTL_WIKIDATA, Blocked, CachedClient, FileCache, SourceError, cache_key
 from .felder import FIELD_GROUPS, OCCUPATION_ROOTS, TYPE_ROOTS, parse_fields
-from .i18n import LANGUAGE_ORDER, capitalize, get_lang, tr
+from .segments import (
+    HERITAGE_SEGMENT,
+    OCCUPATION_SEGMENTS,
+    SEGMENT_ROOTS,
+    TYPE_SEGMENTS,
+    entry_segments,
+    parse_segments,
+)
+from .segments import tag as segment_tag
+from .i18n import FALLBACK_LANGS, LANGUAGE_ORDER, capitalize, get_lang, tr
 from .timeline import (
     CategoryStats,
     CityInfo,
@@ -43,17 +53,28 @@ WDQS = "https://query.wikidata.org/sparql"
 QLEVER = "https://qlever.dev/api/wikidata"
 API = "https://www.wikidata.org/w/api.php"
 ENTITY = "http://www.wikidata.org/entity/"
+# Kontakt im User-Agent (Wikimedia-Richtlinie): das GitHub-Repo der App (Issues).
+# Abweichend in .streamlit/secrets.toml unter [wikidata] contact.
+DEFAULT_CONTACT = "https://github.com/Baum64/Stadtgeschichte-app"
+# Platzhalter aus älteren Vorlagen: gilt nicht als Kontakt (Warnung im Log)
+PLACEHOLDER_CONTACT = "https://example.org/stadtgeschichte-kontakt"
 
 # Erlaubte Länder (P17, bester Rang, ohne Enddatum) mit Namen für die Oberfläche.
-# Mit Artikel, wo das Deutsche ihn verlangt ("in der Türkei").
-COUNTRIES: dict[str, str] = {"Q183": "Deutschland", "Q40": "Österreich", "Q43": "der Türkei"}
+# Mit Artikel, wo das Deutsche ihn verlangt ("in der Türkei"). Reihenfolge = Anzeige.
+COUNTRIES: dict[str, str] = {"Q183": "Deutschland", "Q40": "Österreich", "Q35": "Dänemark",
+                             "Q142": "Frankreich", "Q38": "Italien", "Q43": "der Türkei"}
+# Landessprache je Land für die Folgeabfrage "lokal" (Türkisch steht in allen Grundabfragen)
+LOCAL_LANGS: dict[str, str] = {"Q35": "da", "Q142": "fr", "Q38": "it"}
+# Wikipedia-Spalten der Zeilen: ?dewiki, ?enwiki, ?trwiki aus den Grundabfragen,
+# ?frwiki, ?itwiki, ?dawiki ergänzt "lokal" (siehe apply_local)
+WIKI_LANGS: tuple[str, ...] = ("de", "en", "tr", *FALLBACK_LANGS)
 # Die Deutsche Digitale Bibliothek lohnt als Suche nur für diese Länder; direkte DDB-Einträge
 # (P13049/P13081) werden immer gezeigt.
 DDB_COUNTRIES = {"Q183", "Q40"}
 
 
 def countries_phrase(countries=None, conj: str = "oder") -> str:
-    """"Deutschland, Österreich oder der Türkei" für Texte wie "… in {phrase}"."""
+    """"Deutschland, Österreich, … oder der Türkei" für Texte wie "… in {phrase}"."""
     names = [tr(COUNTRIES.get(q, q)) for q in (countries or COUNTRIES)]
     return names[0] if len(names) == 1 else ", ".join(names[:-1]) + f" {tr(conj)} " + names[-1]
 QID_RE = re.compile(r"^[Qq][1-9]\d*$")
@@ -79,15 +100,41 @@ _QUERY_FILES = {
 }
 
 
-class WikidataError(Exception):
-    """Verständliche Fehlermeldung für die Oberfläche."""
+# Gemeinsame Fehlerklasse aller Quellen (``http.SourceError``); der Name bleibt für den
+# bestehenden Code und die Tests.
+WikidataError = SourceError
+
+# Gründe für Fehler, wie sie Besucher sehen (die Rohtexte stehen in der Diagnose, ?debug=1)
+BUSY, SLOW, OFFLINE, OTHER = "ausgelastet", "langsam", "offline", "sonstiges"
+_REASONS = {
+    BUSY: "Wikidata ist gerade ausgelastet und bittet, etwas zu warten.",
+    SLOW: "Wikidata hat nicht rechtzeitig geantwortet, meist wegen hoher Last.",
+    OFFLINE: "Keine Verbindung zu Wikidata.",
+    OTHER: "Die Antwort von Wikidata ließ sich nicht verarbeiten.",
+}
 
 
-class _Blocked(Exception):
-    def __init__(self, status: int, retry_after: float):
-        super().__init__(f"HTTP {status}, Retry-After {retry_after:.0f} s")
-        self.status = status
-        self.retry_after = retry_after
+def _marker(template: str) -> str:
+    """Längstes festes Stück einer Meldung in der aktuellen Sprache ("drosselt, nächster …")."""
+    return max(re.split(r"\{\w+\}", tr(template)), key=len).strip()
+
+
+def error_reason(message: str) -> str:
+    """Ordnet eine Fehlermeldung ein: BUSY, SLOW, OFFLINE oder OTHER (unabhängig von der Sprache)."""
+    if "429" in message or "Retry-After" in message or "HTTP 503" in message \
+            or _marker("{name}: drosselt, nächster Versuch in {seconds} s") in message \
+            or _marker("Zu viele Anfragen") in message:
+        return BUSY
+    if re.search(r"HTTP 50[024]", message) or _marker("Zeitüberschreitung nach {seconds} s") in message:
+        return SLOW
+    if _marker("Netzwerkfehler: {error}") in message:
+        return OFFLINE
+    return OTHER
+
+
+def friendly_error(message: str) -> str:
+    """Satz für Besucher statt technischer Meldung."""
+    return tr(_REASONS[error_reason(message)])
 
 
 # --------------------------------------------------------------------------------------
@@ -106,7 +153,7 @@ class Config:
 
     app_name: str = "StadtgeschichteApp"
     version: str = __version__
-    contact: str = "https://example.org/stadtgeschichte-kontakt"
+    contact: str = DEFAULT_CONTACT
     sparql_endpoints: tuple[str, ...] = (WDQS, QLEVER)
     countries: tuple[str, ...] = tuple(COUNTRIES)
     api_url: str = API
@@ -143,19 +190,6 @@ class Config:
         return cfg
 
 
-def _parse_retry_after(value: str | None) -> float | None:
-    if not value:
-        return None
-    value = value.strip()
-    if value.isdigit():
-        return float(value)
-    try:
-        when = email.utils.parsedate_to_datetime(value)
-    except (TypeError, ValueError):
-        return None
-    return max(0.0, when.timestamp() - time.time())
-
-
 def endpoint_name(url: str) -> str:
     host = urlparse(url).netloc
     if host == "query.wikidata.org":
@@ -167,74 +201,102 @@ def endpoint_name(url: str) -> str:
 
 @dataclass
 class SparqlResult:
+    """Zeilen einer SPARQL-Antwort. ``cache``: Herkunft ("netz", "datei", "veraltet", "" = unbekannt),
+    ``seconds``: Dauer der Anfrage (0 aus dem Cache)."""
+
     rows: list[dict]
     endpoint: str
+    cache: str = ""
+    seconds: float = 0.0
 
 
 class WikidataClient:
+    """SPARQL (mit Ausweich-Endpunkten) und Wikidata-Suche über die gemeinsame HTTP-Schicht.
+
+    ``cache``: Datei-Cache für die Antworten (``http.FileCache``); ohne ihn wird immer
+    gefragt (so in den Tests). ``self.http`` steht auch anderen Quellen zur Verfügung.
+    """
+
     def __init__(self, config: Config | None = None, session: requests.Session | None = None,
-                 sleep: Callable[[float], None] = time.sleep):
+                 sleep: Callable[[float], None] = time.sleep, cache: FileCache | None = None):
         self.config = config or Config()
-        self.session = session or requests.Session()
-        self.session.headers["User-Agent"] = self.config.user_agent
-        self._sleep = sleep
-        self._blocked_until: dict[str, float] = {}
+        self.http = CachedClient(
+            self.config.user_agent, cache=cache, session=session, timeout=self.config.timeout,
+            max_retry_wait=self.config.max_retry_wait, default_retry_wait=self.config.default_retry_wait,
+            sleep=sleep,
+        )
+        # Erneuerung veralteter Einträge im Hintergrund (Tests ersetzen _spawn, um sie direkt
+        # auszuführen); je Abfrage höchstens eine gleichzeitig.
+        self._spawn: Callable[[Callable[[], None]], None] = (
+            lambda fn: threading.Thread(target=fn, name="erneuern", daemon=True).start())
+        self._refreshing: set[str] = set()
+        self._refresh_lock = threading.Lock()
+        if self.config.contact == PLACEHOLDER_CONTACT:
+            # Wikimedia verlangt eine echte Kontaktangabe im User-Agent
+            # (https://meta.wikimedia.org/wiki/User-Agent_policy); sonst drohen Sperren.
+            log.warning("User-Agent ohne Kontakt: in .streamlit/secrets.toml unter [wikidata] "
+                        "'contact' eine URL oder E-Mail eintragen (auf Streamlit Cloud: Secrets).")
 
-    # -- HTTP --------------------------------------------------------------------------
+    @property
+    def session(self):
+        return self.http.session
 
-    def _request_json(self, method: str, url: str, **kwargs) -> dict:
-        """Ein Request mit höchstens einem Retry bei 429/503 (Retry-After wird respektiert)."""
-        for attempt in (1, 2):
-            started = time.monotonic()
-            try:
-                r = self.session.request(method, url, timeout=self.config.timeout, **kwargs)
-            except requests.Timeout:
-                log.warning("%s %s: Zeitüberschreitung", method, url)
-                raise WikidataError(
-                    tr("Zeitüberschreitung nach {seconds} s", seconds=f"{self.config.timeout:.0f}")) from None
-            except requests.RequestException as e:
-                log.warning("%s %s: %s", method, url, e.__class__.__name__)
-                raise WikidataError(tr("Netzwerkfehler: {error}", error=e.__class__.__name__)) from None
-            log.info("%s %s -> HTTP %s in %.1f s", method, url, r.status_code, time.monotonic() - started)
-            if r.status_code in (429, 503):
-                wait = _parse_retry_after(r.headers.get("Retry-After"))
-                if attempt == 1 and (wait if wait is not None else self.config.default_retry_wait) <= self.config.max_retry_wait:
-                    self._sleep(wait if wait is not None else self.config.default_retry_wait)
-                    continue
-                raise _Blocked(r.status_code, wait if wait is not None else 60.0)
-            if r.status_code >= 400:
-                snippet = re.sub(r"\s+", " ", r.text[:300])
-                raise WikidataError(f"HTTP {r.status_code}: {snippet}")
-            try:
-                return r.json()
-            except ValueError:
-                raise WikidataError(tr("Antwort ist kein gültiges JSON")) from None
-        raise WikidataError(tr("Zu viele Anfragen"))  # pragma: no cover
-
-    def sparql(self, query: str, prefer: str = "") -> SparqlResult:
+    def sparql(self, query: str, prefer: str = "", ttl: float = TTL_WIKIDATA) -> SparqlResult:
         """Führt eine Abfrage aus; probiert die konfigurierten Endpunkte der Reihe nach.
 
         ``prefer``: dieser Endpunkt kommt zuerst, sofern er konfiguriert ist.
+        Der Datei-Cache gilt je Abfragetext, gleich welcher Endpunkt geantwortet hat. Ein
+        abgelaufener Eintrag (bis 30 Tage, auch aus einem Snapshot) wird sofort zurückgegeben
+        (``cache="veraltet"``) und im Hintergrund erneuert: Geschichte ändert sich selten, eine
+        Live-Abfrage kostet 1–60 s.
         """
+        key = cache_key("sparql", query)
+        hit = self.http.cached(key)
+        if hit:
+            return SparqlResult(rows=hit.data["rows"], endpoint=hit.data["endpoint"], cache=hit.cache)
+        old = self.http.stale(key)
+        if old:
+            self._refresh_later(key, query, prefer, ttl)
+            return SparqlResult(rows=old.data["rows"], endpoint=old.data["endpoint"], cache=old.cache)
+        return self._sparql_network(key, query, prefer, ttl)
+
+    def _refresh_later(self, key: str, query: str, prefer: str, ttl: float) -> None:
+        with self._refresh_lock:
+            if key in self._refreshing:
+                return
+            self._refreshing.add(key)
+
+        def run() -> None:
+            try:
+                self._sparql_network(key, query, prefer, ttl)
+            except Exception as e:  # im Hintergrund nie abstürzen; der veraltete Eintrag bleibt
+                log.info("Erneuern im Hintergrund fehlgeschlagen (bleibt veraltet): %s", e)
+            finally:
+                with self._refresh_lock:
+                    self._refreshing.discard(key)
+
+        self._spawn(run)
+
+    def _sparql_network(self, key: str, query: str, prefer: str, ttl: float) -> SparqlResult:
         problems = []
         for endpoint in sorted(self.config.sparql_endpoints, key=lambda e: e != prefer):
             name = endpoint_name(endpoint)
-            remaining = self._blocked_until.get(endpoint, 0.0) - time.time()
+            remaining = self.http.blocked_for(endpoint)
             if remaining > 0:
                 problems.append(tr("{name}: drosselt, nächster Versuch in {seconds} s",
                                    name=name, seconds=f"{remaining:.0f}"))
                 continue
             try:
-                data = self._request_json(
+                fetched = self.http.request_json(
                     "POST", endpoint, data={"query": query},
-                    headers={"Accept": "application/sparql-results+json"},
+                    headers={"Accept": "application/sparql-results+json"}, source="sparql",
                 )
-                return SparqlResult(rows=data["results"]["bindings"], endpoint=endpoint)
-            except _Blocked as b:
-                self._blocked_until[endpoint] = time.time() + b.retry_after
-                problems.append(f"{name}: {b}")
-            except (WikidataError, KeyError, TypeError) as e:
+                rows = fetched.data["results"]["bindings"]
+            except (SourceError, KeyError, TypeError) as e:
                 problems.append(f"{name}: {e}")
+                continue
+            self.http.store(key, {"rows": rows, "endpoint": endpoint}, ttl)
+            return SparqlResult(rows=rows, endpoint=endpoint, cache=fetched.cache, seconds=fetched.seconds)
         raise WikidataError("; ".join(problems) or tr("Kein SPARQL-Endpunkt konfiguriert"))
 
     def search_entities(self, text: str, limit: int = 20) -> list[dict]:
@@ -243,8 +305,8 @@ class WikidataClient:
             "type": "item", "limit": limit, "format": "json",
         }
         try:
-            data = self._request_json("GET", self.config.api_url, params=params)
-        except _Blocked as b:
+            data = self.http.get_json(self.config.api_url, params=params, ttl=TTL_WIKIDATA, source="suche").data
+        except Blocked as b:
             raise WikidataError(tr("Wikidata-Suche: {error}", error=b)) from None
         if "error" in data:
             raise WikidataError(tr("Wikidata-Suche: {error}", error=data["error"].get("info", tr("Fehler"))))
@@ -300,8 +362,22 @@ def fetch_category(qid: str, name: str, client: WikidataClient | None = None) ->
     if name not in CATEGORIES:
         raise ValueError(f"Unbekannte Kategorie: {name}")
     client = client or WikidataClient()
+    if name == "personen":
+        return fetch_persons(qid.upper(), client)
     file, params = _QUERY_FILES.get(name, (name, {}))
     return client.sparql(load_query(file, qid=qid.upper(), **params))
+
+
+def fetch_persons(qid: str, client: WikidataClient) -> SparqlResult:
+    """Personen in zwei Schritten: Auswahl der bekanntesten, dann deren Details."""
+    started = time.monotonic()
+    chosen = client.sparql(load_query("personen_auswahl", qid=qid))
+    qids = [q for q in (_qid(_v(r, "item")) for r in chosen.rows) if QID_RE.match(q)]
+    if not qids:
+        return SparqlResult(rows=[], endpoint=chosen.endpoint, cache=chosen.cache)
+    details = client.sparql(load_query("personen", qid=qid, values=" ".join(f"wd:{q}" for q in qids)))
+    return SparqlResult(rows=details.rows, endpoint=details.endpoint, cache=details.cache,
+                        seconds=time.monotonic() - started)
 
 
 # --------------------------------------------------------------------------------------
@@ -337,15 +413,27 @@ def _latest(values) -> DateValue | None:
     return max(values, key=lambda d: (d.year, d.precision)) if values else None
 
 
-def pick_article(dewiki: str, enwiki: str, trwiki: str = "") -> str:
-    """Wikipedia-Artikel in der aktuellen Sprache, sonst in der nächsten vorhandenen, sonst ""."""
-    urls = {"de": dewiki, "en": enwiki, "tr": trwiki}
-    return next((urls[lang] for lang in LANGUAGE_ORDER[get_lang()] if urls[lang]), "")
+def pick_article(dewiki: str, enwiki: str, trwiki: str = "", **others: str) -> str:
+    """Wikipedia-Artikel in der aktuellen Sprache, sonst in der nächsten vorhandenen, sonst "".
+
+    ``others``: weitere Sprachversionen als ``frwiki=…`` usw., nach den Oberflächensprachen.
+    """
+    urls = {"de": dewiki, "en": enwiki, "tr": trwiki, **{k.removesuffix("wiki"): v for k, v in others.items()}}
+    return next((urls[lang] for lang in (*LANGUAGE_ORDER[get_lang()], *FALLBACK_LANGS) if urls.get(lang)), "")
 
 
-def wiki_url(dewiki: str, enwiki: str, qid: str, trwiki: str = "") -> str:
-    """Wikipedia-Artikel (Deutsch: de, en, tr), sonst die Wikidata-Seite."""
-    return pick_article(dewiki, enwiki, trwiki) or f"https://www.wikidata.org/wiki/{qid}"
+def wiki_url(dewiki: str, enwiki: str, qid: str, trwiki: str = "", **others: str) -> str:
+    """Wikipedia-Artikel (Deutsch: de, en, tr, fr, it, da), sonst die Wikidata-Seite."""
+    return pick_article(dewiki, enwiki, trwiki, **others) or f"https://www.wikidata.org/wiki/{qid}"
+
+
+def _all_wikis(wikis: dict[str, str]) -> dict[str, str]:
+    return {f"{lang}wiki": wikis.get(f"{lang}wiki", "") for lang in WIKI_LANGS}
+
+
+def _wikis(row: dict) -> dict[str, str]:
+    """Alle Wikipedia-Spalten einer Zeile als ``{"dewiki": url, …}`` (fehlende leer)."""
+    return {f"{lang}wiki": _v(row, f"{lang}wiki") for lang in WIKI_LANGS}
 
 
 EUROPEANA_ENTITY = "https://data.europeana.eu/"  # Formatter-URL von P7704
@@ -395,9 +483,7 @@ class _Item:
     qid: str
     label: str = ""
     description: str = ""
-    dewiki: str = ""
-    enwiki: str = ""
-    trwiki: str = ""
+    wikis: dict[str, str] = field(default_factory=dict)  # {"dewiki": url, …}
     types: list[str] = field(default_factory=list)
     dates: dict[str, set] = field(default_factory=lambda: defaultdict(set))
     extra: dict[str, str] = field(default_factory=dict)
@@ -406,9 +492,9 @@ class _Item:
                 desc_key: str = "itemDescription") -> None:
         self.label = self.label or _v(row, label_key)
         self.description = self.description or _v(row, desc_key)
-        self.dewiki = self.dewiki or _v(row, "dewiki")
-        self.enwiki = self.enwiki or _v(row, "enwiki")
-        self.trwiki = self.trwiki or _v(row, "trwiki")
+        for col, url in _wikis(row).items():
+            if url and not self.wikis.get(col):
+                self.wikis[col] = url
         t = _v(row, "typeLabel")
         if t and t not in self.types:
             self.types.append(t)
@@ -431,10 +517,10 @@ class _Item:
             qid=self.qid,
             label=self.label or self.qid,
             description=self.description,
-            wiki_url=wiki_url(self.dewiki, self.enwiki, self.qid, self.trwiki),
+            wiki_url=wiki_url(qid=self.qid, **_all_wikis(self.wikis)),
             wikidata_url=f"https://www.wikidata.org/wiki/{self.qid}",
             type_label=", ".join(self.types[:3]),
-            has_wikipedia=bool(self.dewiki or self.enwiki or self.trwiki),
+            has_wikipedia=any(self.wikis.values()),
         )
 
 
@@ -487,7 +573,7 @@ def parse_stammdaten(rows: list[dict], qid: str) -> tuple[CityInfo, list[Entry],
         if f == "self":
             city.label = _v(row, "valueLabel") or qid
             city.description = _v(row, "valueDescription")
-            city.wiki_url = pick_article(_v(row, "dewiki"), _v(row, "enwiki"), _v(row, "trwiki"))
+            city.wiki_url = pick_article(**_wikis(row))
             for col in ("europeana", "ddbPerson", "ddbOrg"):
                 if _v(row, col):
                     self_ids.setdefault(col, _v(row, col))
@@ -629,13 +715,101 @@ def person_candidates(results: dict[str, SparqlResult]) -> list[str]:
     })
 
 
+# --------------------------------------------------------------------------------------
+# Klassen: Oberklassen (P279*) je Klasse statt je Item, gecacht
+# --------------------------------------------------------------------------------------
+# Früher prüften felder.rq und sportler.rq für jedes Item den Pfad P279* zu ~60 Wurzelklassen
+# in einer Abfrage. Das brauchte bis 43 s und scheiterte oft auf beiden Endpunkten
+# (06.12.2026). Jetzt zwei billige Schritte: Item -> direkte Klassen (item_klassen.rq), Klasse ->
+# Wurzelklassen (klassen_wurzeln.rq, aufwärts von der gebundenen Klasse). Das Ergebnis je
+# Klasse bleibt 30 Tage im Datei-Cache; eine weitere Stadt fragt nur unbekannte Klassen ab.
+
+ATHLETE_ROOT = "Q2066131"  # Sportler
+SPORT_ROOT = "Q50995749"  # Sportperson (auch Trainer, Funktionäre)
+CLASS_ROOTS: tuple[str, ...] = tuple(sorted(set(OCCUPATION_ROOTS) | set(TYPE_ROOTS) | set(SEGMENT_ROOTS)
+                                            | {ATHLETE_ROOT, SPORT_ROOT}, key=lambda q: int(q[1:])))
+CLASS_TTL = 30 * 24 * 3600
+# Klassen je Abfrage. Klein halten: Bei Überlast schafft WDQS 200 Klassen nicht in 60 s, 20 in
+# 1–7 s. Jedes Häppchen landet sofort im Cache, ein neuer Versuch macht beim Rest weiter.
+CLASS_BATCH = 25
+
+
+def _values(qids) -> str:
+    return " ".join(f"wd:{q}" for q in qids)
+
+
+def fetch_item_classes(qids: list[str], client: WikidataClient) -> tuple[SparqlResult, list[tuple[str, str, str]]]:
+    """Direkte Klassen der Items: (Rohergebnis, [(item, "P106"/"P31"/"P1435", Klasse bzw. Wert)])."""
+    res = client.sparql(load_query("item_klassen", values=_values(qids)))
+    triples = []
+    for row in res.rows:
+        item, x, prop = _qid(_v(row, "item")), _qid(_v(row, "x")), _v(row, "prop")
+        if QID_RE.match(item) and QID_RE.match(x) and prop in ("P106", "P31", "P1435"):
+            triples.append((item, prop, x))
+    return res, triples
+
+
+def class_roots(classes, client: WikidataClient) -> dict[str, frozenset[str]]:
+    """Je Klasse die Wurzelklassen aus ``CLASS_ROOTS``, die Oberklassen (oder sie selbst) sind.
+
+    Je Klasse 30 Tage im Datei-Cache (``client.http``, falls vorhanden). Der Schlüssel enthält
+    die Wurzelliste: Ändert sie sich in ``felder.py``, wird neu gefragt.
+    """
+    version = cache_key("klassen-wurzeln", CLASS_ROOTS)[:16]
+    http = getattr(client, "http", None)
+    out: dict[str, frozenset[str]] = {}
+    missing = []
+    for c in dict.fromkeys(classes):
+        key = cache_key("klasse", version, c)
+        hit = (http.cached(key) or http.stale(key)) if http else None  # Hierarchie ändert sich selten
+        if hit is not None:
+            out[c] = frozenset(hit.data)
+        else:
+            missing.append(c)
+    for i in range(0, len(missing), CLASS_BATCH):
+        batch = missing[i:i + CLASS_BATCH]
+        res = client.sparql(load_query("klassen_wurzeln", values=_values(batch),
+                                       roots=", ".join(f"wd:{r}" for r in CLASS_ROOTS)))
+        found: dict[str, set[str]] = defaultdict(set)
+        for row in res.rows:
+            found[_qid(_v(row, "x"))].add(_qid(_v(row, "root")))
+        for c in batch:
+            out[c] = frozenset(found.get(c, ()))
+            if http:
+                http.store(cache_key("klasse", version, c), sorted(out[c]), CLASS_TTL)
+    return out
+
+
+def _uri(qid: str) -> dict:
+    return {"type": "uri", "value": ENTITY + qid}
+
+
 def fetch_athletes(qids: list[str], client: WikidataClient | None = None) -> SparqlResult:
-    """Berufe der Personen unter ``qids``, die (auch) Sportler sind."""
+    """Berufe der Personen unter ``qids``, die (auch) Sportler sind.
+
+    Zeilen wie früher aus sportler.rq: item, occ, athlet ("true"/"false": Unterklasse von
+    Sportler Q2066131), sport (Unterklasse von Sportperson Q50995749).
+    """
     qids = [q for q in qids if QID_RE.match(q)]
     if not qids:
         return SparqlResult(rows=[], endpoint="")
     client = client or WikidataClient()
-    return client.sparql(load_query("sportler", values=" ".join(f"wd:{q}" for q in qids)))
+    started = time.monotonic()
+    res, triples = fetch_item_classes(qids, client)
+    jobs: dict[str, list[str]] = defaultdict(list)
+    for item, prop, x in triples:
+        if prop == "P106" and x not in jobs[item]:
+            jobs[item].append(x)
+    roots = class_roots([x for occ in jobs.values() for x in occ], client)
+    rows = []
+    for item, occupations in jobs.items():
+        if not any(ATHLETE_ROOT in roots.get(x, ()) for x in occupations):
+            continue
+        for x in occupations:
+            rows.append({"item": _uri(item), "occ": _uri(x),
+                         "athlet": {"value": str(ATHLETE_ROOT in roots.get(x, ())).lower()},
+                         "sport": {"value": str(SPORT_ROOT in roots.get(x, ())).lower()}})
+    return SparqlResult(rows=rows, endpoint=res.endpoint, cache=res.cache, seconds=time.monotonic() - started)
 
 
 def athlete_qids(rows: list[dict]) -> set[str]:
@@ -670,19 +844,182 @@ def field_candidates(results: dict[str, SparqlResult]) -> list[str]:
 
 
 def fetch_fields(qids: list[str], client: WikidataClient | None = None) -> SparqlResult:
-    """Berufe und Typen der Items, die zu einem Fachgebiet gehören (siehe ``felder.py``)."""
+    """Fachgebiete (``felder.py``) und Themen (``segments.py``) der Items.
+
+    Zeilen wie früher aus felder.rq: item, x (Beruf bzw. Typ), tag (Merkmal der Wurzelklasse;
+    Berufe zählen nur mit ``OCCUPATION_ROOTS``, Typen nur mit ``TYPE_ROOTS``). Themen als
+    ``tag = "thema:<Schlüssel>"`` (Berufe über ``OCCUPATION_SEGMENTS``, Typen über
+    ``TYPE_SEGMENTS``, Denkmalstatus P1435 immer „architektur“).
+    """
     qids = [q for q in qids if QID_RE.match(q)]
     if not qids:
         return SparqlResult(rows=[], endpoint="")
     client = client or WikidataClient()
+    started = time.monotonic()
+    res, triples = fetch_item_classes(qids, client)
+    roots = class_roots([x for _, prop, x in triples if prop != "P1435"], client)
+    rows = []
+    for item, prop, x in triples:
+        if prop == "P1435":  # Denkmalstatus: Wert egal
+            rows.append({"item": _uri(item), "x": _uri(x), "tag": {"value": segment_tag(HERITAGE_SEGMENT)}})
+            continue
+        table = OCCUPATION_ROOTS if prop == "P106" else TYPE_ROOTS
+        themes = OCCUPATION_SEGMENTS if prop == "P106" else TYPE_SEGMENTS
+        tags = set()
+        for root in roots.get(x, ()):
+            if root in table:
+                tags.add(table[root])
+            tags.update(segment_tag(s) for s in themes.get(root, ()))
+        rows.extend({"item": _uri(item), "x": _uri(x), "tag": {"value": t}} for t in sorted(tags))
+    return SparqlResult(rows=rows, endpoint=res.endpoint, cache=res.cache, seconds=time.monotonic() - started)
 
-    def pairs(roots: dict[str, str]) -> str:
-        return " ".join(f'(wd:{q} "{tag}")' for q, tag in roots.items())
 
-    query = load_query("felder", values=" ".join(f"wd:{q}" for q in qids),
-                       berufe=pairs(OCCUPATION_ROOTS), typen=pairs(TYPE_ROOTS))
-    # wie die Bezirke zuerst an QLever: viele Items mal P279* über viele Wurzelklassen
-    return client.sparql(query, prefer=QLEVER)
+# --------------------------------------------------------------------------------------
+# Landessprache als Rückfall (Frankreich, Italien, Dänemark)
+# --------------------------------------------------------------------------------------
+# Spalten der Grundabfragen: Item-Variable -> (Label, Beschreibung)
+_ENTITY_COLUMNS = {"item": ("itemLabel", "itemDescription"), "value": ("valueLabel", "valueDescription"),
+                   "pre": ("preLabel", "preDescription"), "series": ("seriesLabel", "")}
+LOCAL_BATCH = 400
+
+
+def local_language(stammdaten: SparqlResult | None) -> str:
+    """Landessprache für die Folgeabfrage "lokal", wenn die Stadt in einem solchen Land liegt."""
+    for row in stammdaten.rows if stammdaten else []:
+        if _v(row, "field") == "P17" and _qid(_v(row, "value")) in LOCAL_LANGS:
+            return LOCAL_LANGS[_qid(_v(row, "value"))]
+    return ""
+
+
+def local_candidates(results: dict[str, SparqlResult]) -> list[str]:
+    """Items, denen in allen Zeilen ein Label oder ein Wikipedia-Artikel (de/en/tr) fehlt."""
+    found: dict[str, list[bool]] = {}  # qid -> [hat Label, hat Wikipedia]
+    for res in results.values():
+        for row in res.rows:
+            for col, (label_col, _desc) in _ENTITY_COLUMNS.items():
+                qid = _qid(_v(row, col))
+                if not QID_RE.match(qid):
+                    continue
+                state = found.setdefault(qid, [False, False])
+                state[0] = state[0] or bool(_v(row, label_col)) and _v(row, label_col) != qid
+                state[1] = state[1] or any(_v(row, f"{lang}wiki") for lang in WIKI_LANGS)
+                break  # je Zeile zählt die erste Item-Spalte (die mit Label und Artikeln)
+    return sorted((q for q, (label, wiki) in found.items() if not (label and wiki)), key=lambda q: int(q[1:]))
+
+
+def fetch_local(qids: list[str], lang: str, client: WikidataClient | None = None) -> SparqlResult:
+    """Label, Beschreibung, Wikipedia-Artikel in ``lang`` für ``qids`` (in Häppchen)."""
+    if lang not in FALLBACK_LANGS:
+        raise ValueError(f"Keine Landessprache: {lang!r}")
+    qids = [q for q in qids if QID_RE.match(q)]
+    if not qids:
+        return SparqlResult(rows=[], endpoint="")
+    client = client or WikidataClient()
+    started, rows, res = time.monotonic(), [], None
+    for i in range(0, len(qids), LOCAL_BATCH):
+        res = client.sparql(load_query("lokal", values=_values(qids[i:i + LOCAL_BATCH]), lang=lang))
+        rows.extend(res.rows)
+    return SparqlResult(rows=rows, endpoint=res.endpoint, cache=res.cache, seconds=time.monotonic() - started)
+
+
+def apply_local(rows: dict[str, list[dict]], local_rows: list[dict]) -> dict[str, list[dict]]:
+    """Fehlende Labels und Beschreibungen aus "lokal" einsetzen, Artikel als ``?frwiki`` usw.
+
+    Liefert neue Zeilen; die Ergebnisse im Cache bleiben unverändert.
+    """
+    local: dict[str, dict] = {}
+    for row in local_rows:
+        info = local.setdefault(_qid(_v(row, "item")), {})
+        for col in ("label", "description", "wiki"):
+            if _v(row, col) and col not in info:
+                info[col] = _v(row, col)
+    if not local:
+        return rows
+    out: dict[str, list[dict]] = {}
+    for name, items in rows.items():
+        new_rows = []
+        for row in items:
+            for col, (label_col, desc_col) in _ENTITY_COLUMNS.items():
+                info = local.get(_qid(_v(row, col)))
+                if col not in row or info is None:
+                    continue
+                row = dict(row)
+                if info.get("label") and not _v(row, label_col):
+                    row[label_col] = {"value": info["label"]}
+                if desc_col and info.get("description") and not _v(row, desc_col):
+                    row[desc_col] = {"value": info["description"]}
+                wiki = info.get("wiki", "")
+                lang = urlparse(wiki).netloc.split(".")[0]
+                if lang in FALLBACK_LANGS:
+                    row[f"{lang}wiki"] = {"value": wiki}
+                break
+            new_rows.append(row)
+        out[name] = new_rows
+    return out
+
+
+# --------------------------------------------------------------------------------------
+# Koordinaten für die Karte
+# --------------------------------------------------------------------------------------
+# Kategorien mit Ort (Personen und Zugehörigkeiten haben keinen eigenen)
+MAP_GROUPS = ("bauwerke", "ereignisse", "sport", "vorgaenger")
+MAP_RADIUS_KM = 50  # weiter entfernt: vermutlich falsch zugeordnet (Ereignis "in" der Stadt)
+_POINT_RE = re.compile(r"Point\(\s*(-?[\d.]+(?:[eE]-?\d+)?)\s+(-?[\d.]+(?:[eE]-?\d+)?)\s*\)")
+
+
+def parse_point(wkt: str) -> tuple[float, float] | None:
+    """``Point(lon lat)`` -> (lat, lon); andere Himmelskörper (``<…> Point(…)``) -> None."""
+    if wkt.startswith("<"):
+        return None
+    m = _POINT_RE.search(wkt)
+    return (float(m.group(2)), float(m.group(1))) if m else None
+
+
+def distance_km(a: tuple[float, float], b: tuple[float, float]) -> float:
+    """Großkreisentfernung in km."""
+    from math import asin, cos, radians, sin, sqrt
+
+    (lat1, lon1), (lat2, lon2) = a, b
+    h = sin(radians(lat2 - lat1) / 2) ** 2 + cos(radians(lat1)) * cos(radians(lat2)) * sin(radians(lon2 - lon1) / 2) ** 2
+    return 2 * 6371 * asin(sqrt(h))
+
+
+def fetch_coordinates(qids: list[str], client: WikidataClient | None = None) -> dict[str, tuple[float, float]]:
+    """(lat, lon) je QID mit P625; mehrere Werte: der erste. In Häppchen, gecacht wie jede Abfrage."""
+    qids = list(dict.fromkeys(q for q in qids if QID_RE.match(q)))
+    client = client or WikidataClient()
+    out: dict[str, tuple[float, float]] = {}
+    for i in range(0, len(qids), LOCAL_BATCH):
+        res = client.sparql(load_query("koordinaten", values=_values(qids[i:i + LOCAL_BATCH])))
+        for row in res.rows:
+            point = parse_point(_v(row, "coord"))
+            if point:
+                out.setdefault(_qid(_v(row, "item")), point)
+    return out
+
+
+def fetch_images(qids: list[str], client: WikidataClient | None = None) -> dict[str, str]:
+    """Dateiname des ersten Bildes (P18) je QID, ohne "File:". In Häppchen, gecacht."""
+    qids = list(dict.fromkeys(q for q in qids if QID_RE.match(q)))
+    client = client or WikidataClient()
+    out: dict[str, str] = {}
+    for i in range(0, len(qids), LOCAL_BATCH):
+        res = client.sparql(load_query("bilder", values=_values(qids[i:i + LOCAL_BATCH])))
+        for row in res.rows:
+            file = unquote(_v(row, "image").rsplit("Special:FilePath/", 1)[-1])
+            if file:
+                out.setdefault(_qid(_v(row, "item")), file)
+    return out
+
+
+def fetch_place_dates(qids: list[str], client: WikidataClient | None = None) -> list[dict]:
+    """Zeilen aus naehe_daten.rq (Jahre der Orte in der Nähe), in Häppchen; Auswertung in naehe.py."""
+    qids = list(dict.fromkeys(q for q in qids if QID_RE.match(q)))
+    client = client or WikidataClient()
+    rows: list[dict] = []
+    for i in range(0, len(qids), LOCAL_BATCH):
+        rows.extend(client.sparql(load_query("naehe_daten", values=_values(qids[i:i + LOCAL_BATCH]))).rows)
+    return rows
 
 
 MIN_SERIES_EDITIONS = 2
@@ -732,11 +1069,10 @@ def _series_info(rows: list[dict]) -> dict[str, dict]:
         label = _v(row, "seriesLabel")
         if not label:
             continue
-        info = out.setdefault(_norm(label), {"qid": _qid(_v(row, "series")), "label": label,
-                                              "dewiki": "", "enwiki": "", "trwiki": ""})
-        info["dewiki"] = info["dewiki"] or _v(row, "dewiki")
-        info["enwiki"] = info["enwiki"] or _v(row, "enwiki")
-        info["trwiki"] = info["trwiki"] or _v(row, "trwiki")
+        info = out.setdefault(_norm(label), {"qid": _qid(_v(row, "series")), "label": label, "wikis": {}})
+        for col, url in _wikis(row).items():
+            if url and not info["wikis"].get(col):
+                info["wikis"][col] = url
     return out
 
 
@@ -747,8 +1083,8 @@ def _series_entry(members: list[tuple[_Item, Entry]], info: dict | None, group: 
     label = info["label"] if info else series_stem(members[0][0].label)
     if info:
         qid = info["qid"]
-        url = wiki_url(info["dewiki"], info["enwiki"], qid, info["trwiki"])
-        has_wp = bool(info["dewiki"] or info["enwiki"] or info["trwiki"])
+        url = wiki_url(qid=qid, **_all_wikis(info["wikis"]))
+        has_wp = any(info["wikis"].values())
     else:  # kein Serien-Item gefunden: Link zur jüngsten Ausgabe
         qid = last.qid
         url, has_wp = last.wiki_url, last.has_wikipedia
@@ -1003,8 +1339,8 @@ def search_cities(text: str, client: WikidataClient | None = None) -> list[City]
     """Sucht Städte/Siedlungen in den erlaubten Ländern (``Config.countries``).
 
     Freitext geht an ``wbsearchentities`` (de, 20 Treffer), die Treffer werden per SPARQL
-    auf P17 ∈ erlaubte Länder (Standard: Deutschland, Österreich, Türkei) und P31/P279*
-    menschliche Siedlung gefiltert.
+    auf P17 ∈ erlaubte Länder (Standard: ``COUNTRIES``) und P31/P279* menschliche Siedlung
+    bzw. Gemeinde in Italien/Frankreich gefiltert.
     Eine QID (z. B. ``Q4122``) wird direkt geprüft.
     """
     text = (text or "").strip()
@@ -1043,14 +1379,29 @@ def search_cities(text: str, client: WikidataClient | None = None) -> list[City]
 # (Izmir 79, Göttingen 151, Ankara 181 -> jeweils 100–250 aus den Bezirken). Städte mit vielen
 # eigenen Bauwerken gewinnen kaum etwas (Braunschweig 270 -> 5) oder haben den Zeitstrahl
 # ohnehin voll (Berlin, München, Istanbul: Limit von 300 erreicht).
+# Kleinstädte haben meist nur Ortsteile ohne eigene Bauwerke (Wolfenbüttel: 11 s für 0 Treffer,
+# Steyr: Zeitüberschreitung, 06.12.2026), deshalb erst ab DISTRICT_SEARCH_MIN_POPULATION.
 DISTRICT_SEARCH_BELOW = 200
+DISTRICT_SEARCH_MIN_POPULATION = 100_000
 
 
-def needs_district_search(bauwerke: SparqlResult | None) -> bool:
-    """Bezirkssuche nur, wenn die Bauwerke der Stadt geladen sind und es wenige sind."""
+def latest_population(einwohner: SparqlResult | None) -> int | None:
+    """Jüngste Einwohnerzahl mit Stichtag oder None."""
+    if einwohner is None:
+        return None
+    values, _stats = parse_einwohner(einwohner.rows)
+    return values[-1][1] if values else None
+
+
+def needs_district_search(bauwerke: SparqlResult | None, einwohner: SparqlResult | None = None) -> bool:
+    """Bezirkssuche nur für Großstädte (ab ``DISTRICT_SEARCH_MIN_POPULATION``), deren Bauwerke
+    geladen sind und wenige sind. Ohne Einwohnerzahl keine Suche."""
     if bauwerke is None:
         return False
-    return len({_v(r, "item") for r in bauwerke.rows}) < DISTRICT_SEARCH_BELOW
+    if len({_v(r, "item") for r in bauwerke.rows}) >= DISTRICT_SEARCH_BELOW:
+        return False
+    population = latest_population(einwohner)
+    return population is not None and population >= DISTRICT_SEARCH_MIN_POPULATION
 
 
 def fetch_districts(qid: str, client: WikidataClient | None = None) -> SparqlResult:
@@ -1146,6 +1497,8 @@ def build_timeline(qid: str, results: dict[str, SparqlResult], errors: dict[str,
     """Setzt den Zeitstrahl aus den Rohdaten der Kategorien zusammen (offline testbar)."""
     errors = dict(errors or {})
     rows = {name: res.rows for name, res in results.items()}
+    if "lokal" in rows:  # Landessprache als Rückfall (Frankreich, Italien, Dänemark)
+        rows = apply_local(rows, rows.pop("lokal"))
     city, city_entries, st_stats = parse_stammdaten(rows.get("stammdaten", []), qid)
     stats = {"stammdaten": st_stats} if "stammdaten" in rows else {}
     entries: list[Entry] = list(city_entries)
@@ -1227,6 +1580,12 @@ def build_timeline(qid: str, results: dict[str, SparqlResult], errors: dict[str,
             return dataclasses.replace(e, field=best, fields=everything)
 
         entries = [with_field(e) for e in entries]
+    # Themen (Filter): aus den Klassen, sobald "felder" geladen ist, und fest je Spur.
+    # Stadt-Einträge (Gründung, Ersterwähnung) bleiben ohne und werden immer gezeigt.
+    themes = parse_segments(rows["felder"]) if "felder" in rows else {}
+    entries = [e if e.kind == "stadt" else
+               dataclasses.replace(e, segments=entry_segments(e.group, themes.get(e.qid, ())))
+               for e in entries]
     population: list = []
     if "einwohner" in rows:
         population, stats["einwohner"] = parse_einwohner(rows["einwohner"])
@@ -1282,7 +1641,7 @@ def get_timeline(
             results["serien"] = fetch_series(series_candidates(results["sport"].rows), client)
         except WikidataError:
             pass  # ohne Serien-Infos werden Serien trotzdem zusammengefasst, nur ohne Serienartikel
-    if needs_district_search(results.get("bauwerke")):
+    if needs_district_search(results.get("bauwerke"), results.get("einwohner")):
         try:
             results["bezirke"] = fetch_districts(qid, client)
             results["bauwerke_bezirke"] = fetch_district_buildings(district_qids(results["bezirke"].rows), client)

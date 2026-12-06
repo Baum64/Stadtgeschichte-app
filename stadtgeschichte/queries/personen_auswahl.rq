@@ -1,0 +1,10 @@
+# Personen, Schritt 1: die 100 bekanntesten Menschen (Q5) mit Bezug zur Stadt {qid}
+# (P19 geboren, P20 gestorben, P551 Wohnsitz, P937 Wirkungsort), nach Zahl der
+# Wikipedia-Sprachversionen. Die Details holt personen.rq für genau diese Items.
+# Getrennt, weil Blazegraph die Detail-OPTIONALs hinter der Unterabfrage schlecht plant:
+# Wolfenbüttel brach so nach 60 s ab, getrennt 1,7 s + 6,4 s (06.12.2026).
+SELECT ?item (MAX(?sl) AS ?sitelinks) WHERE {
+  { ?item wdt:P19 wd:{qid} . } UNION { ?item wdt:P20 wd:{qid} . }
+  UNION { ?item wdt:P551 wd:{qid} . } UNION { ?item wdt:P937 wd:{qid} . }
+  ?item wdt:P31 wd:Q5 ; wikibase:sitelinks ?sl .
+} GROUP BY ?item ORDER BY DESC(?sitelinks) LIMIT 100
