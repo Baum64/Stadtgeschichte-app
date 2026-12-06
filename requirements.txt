@@ -1,7 +1,9 @@
-# Mindestversionen = mit diesen Versionen entwickelt und getestet (Python 3.11+, getestet mit 3.14)
-streamlit>=1.67.0
-requests>=2.34.2
-plotly>=7.2.0
-pandas>=3.1.1
-streamlit-vis-timeline>=0.3.0
-pytest>=9.2.0
+# Laufzeit (auch für Streamlit Community Cloud). Untergrenze = mit dieser Version entwickelt
+# und getestet (Python 3.11+, getestet mit 3.14); Obergrenze = nächste Hauptversion, damit ein
+# Neuaufbau in der Cloud nicht ungeprüft eine Version mit entfernten Funktionen installiert.
+streamlit>=1.67.0,<2
+requests>=2.34.2,<3
+plotly>=7.2.0,<8
+pandas>=3.1.1,<4
+# Zeitstrahl-Komponente; app.py nutzt nur die deklarierte Komponente, nicht den Wrapper
+streamlit-vis-timeline>=0.3.0,<0.4

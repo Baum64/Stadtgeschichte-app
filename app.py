@@ -15,7 +15,6 @@ import time
 import pandas as pd
 import plotly.graph_objects as go
 import streamlit as st
-import streamlit.components.v1 as components
 
 from stadtgeschichte import __version__
 from stadtgeschichte.felder import FIELD_GROUPS, FIELDS, NO_FIELD_COLOR, NO_FIELD_TITLE
@@ -107,8 +106,9 @@ def vis_timeline(items: list[dict], groups: list[dict], options: dict, key: str)
 
 
 # vis-timeline wertet das Mausrad nur im Eintragsbereich aus. Dieses Skript (in einem
-# unsichtbaren iframe derselben Herkunft) leitet Rad-Ereignisse über der Zeitachse dorthin
-# weiter, damit man auch direkt auf der Achse zoomen kann.
+# praktisch unsichtbaren iframe derselben Herkunft, ``st.iframe`` mit HTML-Text) leitet
+# Rad-Ereignisse über der Zeitachse dorthin weiter, damit man auch direkt auf der Achse
+# zoomen kann.
 _AXIS_WHEEL_JS = """
 <script>
 (function () {
@@ -145,7 +145,10 @@ _AXIS_WHEEL_JS = """
 
 
 def enable_axis_wheel_zoom() -> None:
-    components.html(_AXIS_WHEEL_JS, height=0)
+    # st.iframe statt des veralteten st.components.v1.html (laut Streamlit "removed after
+    # 2026-06-01"). Höhe 0 ist nicht erlaubt; 1 px fällt nicht auf. Nur fester Text, keine
+    # Eingaben von außen (st.iframe führt HTML-Text mit Zugriff auf die Seite aus).
+    st.iframe(_AXIS_WHEEL_JS, height=1, tab_index=-1)
 
 
 # --------------------------------------------------------------------------------------
