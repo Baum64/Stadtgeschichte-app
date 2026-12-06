@@ -343,3 +343,61 @@ def test_detail_card_opens_images_for_entry(run_app, image_sources):
     assert at.query_params["ansicht"] in ("bilder", ["bilder"])
     query = [c for c in image_sources if c[0] == "ddb"][-1][1]
     assert label in query.terms and query.years is None
+
+
+NEARBY = [
+    ("Marienkirche (Wolfenbüttel)", 49.0, "Q3", 1608, None),
+    ("Schloss Wolfenbüttel", 480.0, "Q2", 1283, None),
+    ("Abgerissenes Tor", 300.0, "Q5", 1600, 1800),
+    ("Wolfenbüttel", 4.0, "Q4122", None, None),  # die Stadt selbst
+    *[(f"Haus {i}", 1000.0 + i * 100, f"Q9{i}", None, None) for i in range(40)],
+]
+
+
+@pytest.fixture
+def nearby(monkeypatch):
+    from stadtgeschichte import naehe
+
+    calls = []
+
+    def fake(lat, lon, lang, http):
+        calls.append((lat, lon, lang))
+        return sorted((naehe.Place(t, f"https://de.wikipedia.org/wiki/{t.replace(' ', '_')}", 52.16, 10.53, d, q)
+                       for t, d, q, _s, _e in NEARBY), key=lambda p: p.dist)  # wie fetch_nearby
+
+    monkeypatch.setattr(naehe, "fetch_nearby", fake)
+    uri = "http://www.wikidata.org/"
+    rows = [{"item": {"value": uri + "entity/" + q}, "prop": {"value": uri + "prop/direct/" + p},
+             "jahr": {"value": str(y)}} for _t, _d, q, s, e in NEARBY for p, y in (("P571", s), ("P576", e)) if y]
+    monkeypatch.setattr(wikidata, "fetch_place_dates", lambda qids, client=None: rows)
+    return calls
+
+
+def test_nearby_view_around_city(run_app, nearby):
+    at = run_app(qid="Q4122", ansicht="naehe")
+    assert nearby and nearby[0][2] == "de"
+    table = at.dataframe[0].value
+    assert "Wolfenbüttel" not in list(table["Ort"])  # Mittelpunkt nicht als Treffer
+    assert list(table["Ort"][:2]) == ["Marienkirche (Wolfenbüttel)", "Abgerissenes Tor"]
+    assert len(table) == 25  # 30 min = 2,5 km: nur 19 im Radius, also die 25 nächsten
+    caption = next(c.value for c in at.caption if "im Umkreis von" in c.value)
+    assert "2,5 km" in caption and "Standort wird nicht abgefragt" in caption
+    # „Was stand hier um 1750?“
+    next(t for t in at.toggle if t.label == "Was stand hier um …?").set_value(True).run()
+    assert set(at.dataframe[0].value["Ort"]) == {"Marienkirche (Wolfenbüttel)", "Schloss Wolfenbüttel",
+                                                 "Abgerissenes Tor"}
+    next(s for s in at.slider if s.label == "Zeitpunkt (Jahr)").set_value(1900).run()
+    assert "Abgerissenes Tor" not in set(at.dataframe[0].value["Ort"])
+
+
+def test_nearby_other_place_stays_out_of_url(run_app, nearby, monkeypatch):
+    from stadtgeschichte import naehe
+
+    monkeypatch.setattr(naehe, "search_places", lambda text, lang, http, limit=8: [
+        naehe.Place("Lessinghaus (Wolfenbüttel)", "https://de.wikipedia.org/wiki/Lessinghaus", 52.16363, 10.53011, 0.0)])
+    at = run_app(qid="Q4122", ansicht="naehe")
+    next(b for b in at.get("button_group") if b.label == "Mittelpunkt").set_value("ort").run()
+    at.text_input(key="naehe_ort").input("Lessinghaus").run()
+    assert nearby[-1][:2] == (52.1636, 10.5301)
+    assert set(at.query_params) <= {"qid", "ansicht", "lang"}
+    assert "52.16" not in str(dict(at.query_params))

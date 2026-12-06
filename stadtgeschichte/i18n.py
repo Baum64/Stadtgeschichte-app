@@ -293,6 +293,52 @@ TEXTS: dict[str, tuple[str, str]] = {
         "Yalnızca serbestçe yeniden kullanılabilir görseller (kamu malı, CC0, CC BY, CC BY-SA). Lisans ve "
         "veri sağlayıcı her görselde belirtilir; “Nesneye git” veri sağlayıcıdaki orijinale götürür."),
     "Bilder dazu": ("Related images", "İlgili görseller"),
+    # --- In der Nähe (S7)
+    "In der Nähe": ("Nearby", "Yakında"),
+    "Mittelpunkt": ("Centre", "Merkez"),
+    "Anderer Ort": ("Another place", "Başka bir yer"),
+    "Ort suchen": ("Search place", "Yer ara"),
+    "z. B. ein Gebäude, Platz oder Stadtteil": ("e.g. a building, square or district",
+                                               "ör. bir bina, meydan veya semt"),
+    "Gesucht wird in Wikipedia. Der Ort bleibt in dieser Sitzung und steht nicht in der URL.": (
+        "Searched in Wikipedia. The place stays in this session and is not written to the URL.",
+        "Wikipedia'da aranır. Yer bu oturumda kalır ve URL'ye yazılmaz."),
+    "Die Ortssuche ist gerade nicht verfügbar. {error}": ("Place search is not available right now. {error}",
+                                                          "Yer arama şu anda kullanılamıyor. {error}"),
+    "Kein Ort mit Koordinaten gefunden.": ("No place with coordinates found.", "Koordinatlı yer bulunamadı."),
+    "Fußweg": ("Walking time", "Yürüme süresi"),
+    "{minutes} min (≈ {distance})": ("{minutes} min (≈ {distance})", "{minutes} dk (≈ {distance})"),
+    "Für {city} kennt Wikidata keine Koordinaten.": ("Wikidata has no coordinates for {city}.",
+                                                    "Wikidata'da {city} için koordinat yok."),
+    "Lade Orte aus Wikipedia …": ("Loading places from Wikipedia …", "Wikipedia'dan yerler yükleniyor …"),
+    "„In der Nähe“ ist gerade nicht verfügbar. {error}": ("“Nearby” is not available right now. {error}",
+                                                          "“Yakında” şu anda kullanılamıyor. {error}"),
+    "Was stand hier um …?": ("What stood here around …?", "Burada … civarında ne vardı?"),
+    "Nur Orte mit bekanntem Beginn (Gründung, Bau) und ohne Ende davor.": (
+        "Only places with a known beginning (founding, construction) and no end before.",
+        "Yalnızca başlangıcı (kuruluş, inşa) bilinen ve öncesinde sona ermemiş yerler."),
+    "Zeitpunkt (Jahr)": ("Point in time (year)", "Zaman noktası (yıl)"),
+    "Keine Orte für diese Auswahl.": ("No places for this selection.", "Bu seçim için yer yok."),
+    " um {year}": (" around {year}", " ({year} civarı)"),
+    "{count} Orte{when} im Umkreis von {distance} um {name} (mindestens die 25 nächsten bis 10 km), "
+    "{dated} mit Jahr aus Wikidata. Quelle: Wikipedia-Geosuche. Kartendaten: © OpenStreetMap-Mitwirkende, "
+    "© CARTO. Dein Standort wird nicht abgefragt.": (
+        "{count} places{when} within {distance} of {name} (at least the 25 nearest up to 10 km), "
+        "{dated} with a year from Wikidata. Source: Wikipedia geosearch. Map data: © OpenStreetMap contributors, "
+        "© CARTO. Your location is not requested.",
+        "{name} çevresinde {distance} içinde {count} yer{when} (10 km'ye kadar en yakın en az 25), "
+        "{dated} tanesi Wikidata'dan yıllı. Kaynak: Wikipedia coğrafi arama. Harita verileri: © OpenStreetMap "
+        "katkıcıları, © CARTO. Konumunuz sorulmaz."),
+    "Ort": ("Place", "Yer"),
+    "Entfernung": ("Distance", "Uzaklık"),
+    "seit {start}": ("since {start}", "{start} yılından beri"),
+    "bis {end}": ("until {end}", "{end} yılına kadar"),
+    "Mittelalter (bis 1499)": ("Middle Ages (to 1499)", "Orta Çağ (1499'a kadar)"),
+    "Frühe Neuzeit (1500–1799)": ("Early modern (1500–1799)", "Erken modern (1500–1799)"),
+    "19. Jahrhundert": ("19th century", "19. yüzyıl"),
+    "1900–1945": ("1900–1945", "1900–1945"),
+    "seit 1946": ("since 1946", "1946'dan beri"),
+    "ohne Jahr": ("no year", "yılsız"),
     "Bilder aus Europeana, DDB und Commons zu diesem Eintrag": (
         "Images from Europeana, DDB and Commons for this entry",
         "Bu kayıt için Europeana, DDB ve Commons'tan görseller"),

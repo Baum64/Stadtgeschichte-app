@@ -62,8 +62,9 @@ cp .streamlit/secrets.toml.example .streamlit/secrets.toml
   damit teilbar.
 - **Kopf**: Name, Beschreibung, Kennzahlen (Ersterwähnung, Gründung, Einwohner mit Stichtag,
   Zahl der Einträge), Links, Stadtbild.
-- **Ansichten** *Zeitstrahl · Karte · Tabelle · Bilder* (Umschalter über dem Inhalt, in der URL als
-  `?ansicht=karte`, `?ansicht=tabelle` bzw. `?ansicht=bilder`, siehe [Bilder](#bilder)). Die Auswahl eines Eintrags bleibt beim Wechsel
+- **Ansichten** *Zeitstrahl · Karte · Tabelle · Bilder · In der Nähe* (Umschalter über dem
+  Inhalt, in der URL als `?ansicht=karte`, `tabelle`, `bilder` bzw. `naehe`, siehe
+  [Bilder](#bilder) und [In der Nähe](#in-der-nähe)). Die Auswahl eines Eintrags bleibt beim Wechsel
   erhalten; Details stehen darunter (Handy: als Overlay).
 - **Karte**: Bauwerke, Ereignisse, Sport und Vorgängersiedlungen mit Koordinaten (P625), Farbe
   nach Kategorie, Klick zeigt Details. Die Koordinaten werden erst beim Öffnen der Karte
@@ -188,6 +189,7 @@ stadtgeschichte/snapshot.py     mitgelieferte Daten der Beispielstädte (snapsho
 stadtgeschichte/wikipedia.py    Wikipedia-Zusammenfassungen, Bildangaben (Lizenz, Urheber)
 stadtgeschichte/segments.py     Themen: Zuordnung aus Wikidata-Klassen, Europeana-Datengebern, DDB-Sparten
 stadtgeschichte/sources/        Bildquellen fürs Raster: europeana.py, ddb.py, commons.py
+stadtgeschichte/naehe.py        „In der Nähe“: Wikipedia-Geosuche, Jahre, Umkreis-Regel
 stadtgeschichte/timeline.py     to_interval, Entry/Timeline, vis.js-Items, TimelineJS-Export
 stadtgeschichte/queries/*.rq    SPARQL-Abfragen, Platzhalter {qid}
 tests/                          pytest, Fixtures = echte Antworten für Wolfenbüttel und Mainz
@@ -440,6 +442,30 @@ Raster läuft neu, `st.fragment`). Gesucht wird erst, wenn die Ansicht offen ist
 - **Nur Vorschaubilder** (Europeana-Thumbnail-API, DDB-IIIF mit 320 px, Commons `thumburl`);
   die lädt der Browser direkt von dort. Suchergebnisse bleiben 7 Tage im Datei-Cache, bereinigt
   auf die angezeigten Felder (Europeana schreibt den Key sonst in Tracking-Parameter).
+
+## In der Nähe
+
+Die Ansicht **In der Nähe** (`?ansicht=naehe`) übernimmt die Idee von
+[Localpedia](https://edjefferson.com/localwiki/): Wikipedia-Artikel im Fußweg-Umkreis, hier
+mit Zeit.
+
+- **Mittelpunkt**: die Stadt (P625) oder ein anderer Ort, gesucht in Wikipedia. Der Ort
+  bleibt in der Sitzung und steht **nicht in der URL**; der Browser-Standort wird nie
+  abgefragt.
+- **Fußweg** 10 / 30 / 60 min ≈ 800 m / 2,5 km / 5 km; mindestens die 25 nächsten Artikel
+  (bis 10 km), höchstens 500 (Regeln von Localpedia).
+- **Daten**: ein Aufruf `generator=geosearch` im Wiki der Oberflächensprache liefert
+  Artikel, Koordinaten, Entfernung, QID und Kurzbeschreibung (Wolfenbüttel: 264 Artikel in
+  1,7 s); die Jahre (P571, P576, P585, P580, P582) holt `naehe_daten.rq` per `VALUES`.
+  Beides 7 Tage gecacht; gefragt wird immer der volle Radius, der Regler filtert danach.
+- **Karte** mit Kreis um den Mittelpunkt, Punkte gefärbt nach Epoche des Beginns; **Liste**
+  nach Entfernung. Klick auf Punkt oder Zeile zeigt die Wikipedia-Zusammenfassung.
+- **„Was stand hier um …?“** (Schalter + Jahresregler): nur Orte, deren Beginn bekannt ist
+  und die im gewählten Jahr nicht schon aufgelöst bzw. abgerissen waren.
+- Grenzen: Viele Artikel haben in Wikidata kein Gründungs- oder Baujahr (Wolfenbüttel: 56
+  von 264), sie fehlen beim Zeitpunkt. In großen Städten erreicht die Geosuche die 500 schon
+  vor 10 km (Mainz: 6 km). Themenfilter wirken hier nicht (keine Klassenabfrage für die
+  Artikel).
 
 ## Lizenz
 

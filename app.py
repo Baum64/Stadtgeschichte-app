@@ -47,7 +47,7 @@ from stadtgeschichte.timeline import (
     vis_population_item,
     year_label,
 )
-from stadtgeschichte import snapshot
+from stadtgeschichte import naehe, snapshot
 from stadtgeschichte.http import FileCache, SourceError
 from stadtgeschichte.snapshot import EXAMPLES
 from stadtgeschichte.loader import COMPLETE, WAITING, LoadJob, Loader
@@ -84,6 +84,7 @@ from stadtgeschichte.wikidata import (
     endpoint_name,
     fetch_coordinates,
     fetch_images,
+    fetch_place_dates,
     friendly_error,
     search_cities,
 )
@@ -679,6 +680,7 @@ VIEWS = {
     "karte": ("Karte", ":material/map:"),
     "tabelle": ("Tabelle", ":material/table_rows:"),
     "bilder": ("Bilder", ":material/photo_library:"),
+    "naehe": ("In der Nähe", ":material/near_me:"),
 }
 # URL-Abgleich von Hand (?ansicht=karte): bind="query-params" schriebe mit format_func die
 # übersetzte Beschriftung samt Icon in die URL statt des Schlüssels.
@@ -1143,7 +1145,165 @@ def show_images() -> str | None:
     return None
 
 
-selected = {"zeitstrahl": show_timeline, "karte": show_map, "tabelle": show_table, "bilder": show_images}[view]()
+# --- In der Nähe ---------------------------------------------------------------------
+
+
+@st.cache_data(ttl=7 * CACHE_TTL, show_spinner=False)
+def cached_nearby(lat: float, lon: float, lang: str) -> list[naehe.Place]:
+    places = naehe.fetch_nearby(lat, lon, lang, get_client().http)
+    rows = fetch_place_dates([p.qid for p in places], get_client())
+    return naehe.with_dates(places, naehe.parse_dates(rows))
+
+
+@st.cache_data(ttl=7 * CACHE_TTL, show_spinner=False)
+def cached_place_search(text: str, lang: str) -> list[naehe.Place]:
+    return naehe.search_places(text, lang, get_client().http)
+
+
+def circle(center: tuple[float, float], meters: float, steps: int = 72) -> tuple[list[float], list[float]]:
+    """Kreis um ``center`` als Linienzug (für die Karte)."""
+    lat, lon = center
+    dlat = meters / 111_320
+    dlon = meters / (111_320 * max(math.cos(math.radians(lat)), 0.01))
+    angles = [2 * math.pi * i / steps for i in range(steps + 1)]
+    return [lat + dlat * math.sin(a) for a in angles], [lon + dlon * math.cos(a) for a in angles]
+
+
+def nearby_center() -> tuple[str, tuple[float, float]] | None:
+    """Mittelpunkt: Stadt oder ein eingegebener Ort. Bleibt in der Sitzung, nie in der URL."""
+    options = ["stadt", "ort"]
+    choice = st.segmented_control(
+        tr("Mittelpunkt"), options, required=True, default="stadt", key="naehe_mitte",
+        format_func=lambda k: city.label if k == "stadt" else tr("Anderer Ort"),
+    )
+    if choice == "stadt":
+        return (city.label, city.coord) if city.coord else None
+    text = st.text_input(tr("Ort suchen"), key="naehe_ort", placeholder=tr("z. B. ein Gebäude, Platz oder Stadtteil"),
+                         help=tr("Gesucht wird in Wikipedia. Der Ort bleibt in dieser Sitzung und steht nicht in der URL."))
+    if not text.strip():
+        return None
+    try:
+        found = cached_place_search(text.strip(), LANG)
+    except SourceError as e:
+        st.warning(tr("Die Ortssuche ist gerade nicht verfügbar. {error}", error=friendly_error(str(e))))
+        return None
+    if not found:
+        st.info(tr("Kein Ort mit Koordinaten gefunden."))
+        return None
+    pick = st.selectbox(tr("Treffer"), range(len(found)), key="naehe_treffer",
+                        format_func=lambda i: " – ".join(x for x in (found[i].title, found[i].description) if x))
+    return found[pick].title, (found[pick].lat, found[pick].lon)
+
+
+def show_nearby() -> str | None:
+    """Wikipedia-Artikel im Fußweg-Umkreis, mit Jahren aus Wikidata (Localpedia-Idee)."""
+    with st.container(horizontal=True, vertical_alignment="bottom", gap="medium"):
+        center = nearby_center()
+        minutes = st.segmented_control(
+            tr("Fußweg"), list(naehe.WALK_RADII), required=True, default=30, key="naehe_minuten",
+            format_func=lambda m: tr("{minutes} min (≈ {distance})", minutes=m,
+                                     distance=naehe.distance_label(naehe.WALK_RADII[m])),
+        )
+    if center is None:
+        if st.session_state.get("naehe_mitte", "stadt") == "stadt":
+            st.info(tr("Für {city} kennt Wikidata keine Koordinaten.", city=city.label))
+        return None
+    name, point = center
+    try:
+        with st.spinner(tr("Lade Orte aus Wikipedia …")):
+            places = cached_nearby(round(point[0], 4), round(point[1], 4), LANG)
+    except (SourceError, WikidataError) as e:
+        st.warning(tr("„In der Nähe“ ist gerade nicht verfügbar. {error}", error=friendly_error(str(e))))
+        return None
+    places = [p for p in places if p.qid != qid]  # die Stadt selbst ist der Mittelpunkt
+    radius = naehe.WALK_RADII[minutes or 30]
+    shown = naehe.within(places, radius)
+    dated = [p.start for p in shown if p.start is not None]
+    year = None
+    if dated and st.toggle(tr("Was stand hier um …?"), key="naehe_zeit",
+                           help=tr("Nur Orte mit bekanntem Beginn (Gründung, Bau) und ohne Ende davor.")):
+        lo_y, hi_y = min(dated), date.today().year
+        if lo_y < hi_y:
+            year = st.slider(tr("Zeitpunkt (Jahr)"), lo_y, hi_y, max(lo_y, min(1750, hi_y)), key=f"naehe_jahr:{qid}")
+            shown = [p for p in shown if p.standing(year)]
+    if not shown:
+        st.info(tr("Keine Orte für diese Auswahl."))
+        return None
+
+    fig = go.Figure()
+    lats, lons = circle(point, radius)
+    fig.add_trace(go.Scattermap(lat=lats, lon=lons, mode="lines", line={"color": "#2f7ab9", "width": 1},
+                                hoverinfo="skip", showlegend=False))
+    by_epoch: dict[tuple[str, str], list[naehe.Place]] = {}
+    for p in shown:
+        by_epoch.setdefault(p.epoch, []).append(p)
+    order = [(t, c) for t, _u, c in naehe.EPOCHS] + [naehe.NO_DATE]
+    for epoch in order:
+        members = by_epoch.get(epoch, [])
+        if not members:
+            continue
+        fig.add_trace(go.Scattermap(
+            lat=[p.lat for p in members], lon=[p.lon for p in members], mode="markers",
+            marker={"size": 10, "color": epoch[1], "opacity": 0.85}, name=tr(epoch[0]),
+            customdata=[p.title for p in members],
+            text=[f"{html.escape(p.title)}<br>{html.escape(p.years)} · {naehe.distance_label(p.dist)}" for p in members],
+            hovertemplate="%{text}<extra></extra>",
+        ))
+    fig.add_trace(go.Scattermap(lat=[point[0]], lon=[point[1]], mode="markers", name=name,
+                                marker={"size": 14, "color": "#222222", "symbol": "circle"}, hoverinfo="name"))
+    fig.update_layout(
+        map={"style": "carto-positron", "center": {"lat": point[0], "lon": point[1]},
+             "zoom": map_zoom([(p.lat, p.lon) for p in shown] + [point])},
+        height=360 if PHONE else 520, margin={"l": 0, "r": 0, "t": 0, "b": 0},
+        legend={"orientation": "h", "yanchor": "bottom", "y": 0.01, "xanchor": "left", "x": 0.01,
+                "bgcolor": "rgba(255,255,255,0.8)"},
+    )
+    event = st.plotly_chart(fig, on_select="rerun", selection_mode="points", key=f"naehe_karte:{qid}",
+                            config={"displaylogo": False, "scrollZoom": not PHONE, "displayModeBar": not PHONE})
+    when = tr(" um {year}", year=year) if year is not None else ""
+    st.caption(tr("{count} Orte{when} im Umkreis von {distance} um {name} (mindestens die 25 nächsten bis 10 km), "
+                  "{dated} mit Jahr aus Wikidata. Quelle: Wikipedia-Geosuche. Kartendaten: © OpenStreetMap-Mitwirkende, "
+                  "© CARTO. Dein Standort wird nicht abgefragt.",
+                  count=len(shown), when=when, distance=naehe.distance_label(radius), name=name,
+                  dated=sum(p.start is not None for p in shown)))
+    COL_PLACE, COL_DIST, COL_YEARS, COL_DESC, COL_ARTICLE = (tr("Ort"), tr("Entfernung"), tr("Zeit"),
+                                                             tr("Beschreibung"), tr("Artikel"))
+    df = pd.DataFrame([{COL_PLACE: p.title, COL_DIST: naehe.distance_label(p.dist), COL_YEARS: p.years,
+                        COL_DESC: p.description, COL_ARTICLE: p.url} for p in shown])
+    table = st.dataframe(
+        df, hide_index=True, on_select="rerun", selection_mode="single-row", key=f"naehe_liste:{qid}",
+        column_order=[COL_PLACE, COL_DIST, COL_YEARS] if PHONE else [COL_PLACE, COL_DIST, COL_YEARS, COL_DESC,
+                                                                     COL_ARTICLE],
+        column_config={COL_ARTICLE: st.column_config.LinkColumn(COL_ARTICLE, display_text="Wikipedia ↗")},
+    )
+    # Auswahl: Klick in Karte oder Liste; Details mit Wikipedia-Zusammenfassung
+    chosen = None
+    points = event.selection.points if event and event.selection else []
+    if points and points[0].get("customdata"):
+        data = points[0]["customdata"]
+        chosen = data[0] if isinstance(data, list) else data
+    rows = table.selection.rows if table and table.selection else []
+    if rows:
+        chosen = df.iloc[rows[0]][COL_PLACE]
+    place = next((p for p in shown if p.title == chosen), None)
+    if place:
+        with st.container(border=True):
+            st.markdown(f"### {md_text(place.title)}")
+            st.caption(" · ".join(x for x in (place.years, naehe.distance_label(place.dist), md_text(place.description)) if x))
+            summary = cached_summary(place.url)
+            if summary:
+                st.write(summary.extract)
+                st.caption(tr("Text: {article} · {license}", article=md_link(wiki_name(summary.url), summary.url),
+                              license=md_link(*TEXT_LICENSE)))
+            links = [md_link(wiki_name(place.url), place.url)]
+            if place.qid:
+                links.append(md_link(f"Wikidata ({place.qid})", f"https://www.wikidata.org/wiki/{place.qid}"))
+            st.markdown(" · ".join(links))
+    return None
+
+
+selected = {"zeitstrahl": show_timeline, "karte": show_map, "tabelle": show_table, "bilder": show_images,
+            "naehe": show_nearby}[view]()
 
 # Welche Auswahl gilt? Die der gezeigten Ansicht, wenn sie sich geändert hat. Beim Wechsel
 # der Ansicht startet deren Widget leer: das ist keine Änderung, die Auswahl bleibt.
