@@ -14,9 +14,12 @@ Drei Messungen je Stadt:
    einen eigenen Ergebnis-Cache, dort kann ein zweiter Lauf schneller sein.
 2. **Ladeablauf wie in der App (kalt)**: ``Loader``/``LoadJob`` mit frischem Cache, parallel
    wie in der App. Zeit bis Stufe "erste Ergebnisse" (Zeitstrahl sichtbar) und bis komplett.
-3. **Ladeablauf warm**: derselbe ``Loader`` noch einmal (In-Prozess-Cache, wie ein zweiter
-   Aufruf derselben Stadt in der laufenden App), dazu ``build_timeline`` + ``vis_items``
+3. **Ladeablauf warm (Speicher)**: derselbe ``Loader`` noch einmal (In-Prozess-Cache, wie ein
+   zweiter Aufruf derselben Stadt in der laufenden App), dazu ``build_timeline`` + ``vis_items``
    (Rechenzeit ohne Netz).
+4. **Ladeablauf warm (Datei)**: neuer Client und neuer ``Loader`` auf derselben Cache-Datei,
+   wie nach einem Neustart der App. Der Datei-Cache liegt in einem temporären Verzeichnis
+   (der Cache der App bleibt unberührt); die kalte Messung füllt ihn.
 
 Der User-Agent folgt der Wikimedia-Richtlinie über ``.streamlit/secrets.toml`` ([wikidata]
 contact), sonst mit dem Platzhalter der App. Es werden keine Antworten gespeichert.
@@ -27,6 +30,7 @@ from __future__ import annotations
 import argparse
 import logging
 import sys
+import tempfile
 import threading
 import time
 import tomllib
@@ -38,6 +42,7 @@ import requests
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
+from stadtgeschichte.http import FileCache  # noqa: E402
 from stadtgeschichte.loader import COMPLETE, FIRST, Loader  # noqa: E402
 from stadtgeschichte.timeline import vis_items  # noqa: E402
 from stadtgeschichte.wikidata import (  # noqa: E402
@@ -102,14 +107,14 @@ class CountingSession(requests.Session):
         return r
 
 
-def make_client(counter: Counter) -> WikidataClient:
+def make_client(counter: Counter, cache: FileCache | None = None) -> WikidataClient:
     secrets = ROOT / ".streamlit" / "secrets.toml"
     data = {}
     if secrets.exists():
         data = tomllib.loads(secrets.read_text(encoding="utf-8")).get("wikidata", {})
     cfg = Config.from_mapping(data)
     cfg.app_name = (cfg.app_name or "StadtgeschichteApp") + "-Benchmark"
-    return WikidataClient(cfg, session=CountingSession(counter))
+    return WikidataClient(cfg, session=CountingSession(counter), cache=cache)
 
 
 # --------------------------------------------------------------------------------------
@@ -283,12 +288,16 @@ def main() -> None:
     client = make_client(counter)
     serial_rows: list[Row] = []
     flows: list[Flow] = []
+    tmp = Path(tempfile.mkdtemp(prefix="stadtgeschichte-benchmark-"))
     for qid in (q.upper() for q in args.qids):
         if not args.no_serial:
             serial_rows += serial(qid, counter, client, args.optional)
-        loader = Loader(client)  # frischer Cache = kalt
+        cache_path = tmp / f"{qid}.sqlite"
+        loader = Loader(make_client(counter, FileCache(cache_path)))  # leerer Cache = kalt
         flows.append(flow(qid, loader, counter, "kalt", args.timeout))
-        flows.append(flow(qid, loader, counter, "warm", args.timeout))
+        flows.append(flow(qid, loader, counter, "warm (Speicher)", args.timeout))
+        restarted = Loader(make_client(counter, FileCache(cache_path)))  # wie nach einem Neustart
+        flows.append(flow(qid, restarted, counter, "warm (Datei)", args.timeout))
     text = markdown(serial_rows, flows)
     print(text)
     if args.markdown:

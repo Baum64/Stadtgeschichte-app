@@ -20,7 +20,10 @@ python3 -m venv .venv
 ```
 
 Direktlink auf eine Stadt: `http://localhost:8501/?qid=Q4122`. Mit `&debug=1` erscheinen
-technische Bedienelemente, derzeit „Daten neu laden“ (leert den Cache für **alle** Sitzungen).
+technische Bedienelemente: „Daten neu laden“ (leert Speicher- und Datei-Cache für **alle**
+Sitzungen) und der Bereich **Diagnose**: je Abfrage Herkunft (netz, datei, speicher, veraltet),
+Dauer, Zeitpunkt, Zeilen, Endpunkt und Fehler, dazu die letzten HTTP-Anfragen (nur Host und
+Pfad, nie Query-Parameter) und die Größe des Datei-Caches.
 
 `requirements.txt` enthält nur die Laufzeit-Pakete (für Streamlit Community Cloud), mit
 Obergrenze bei der nächsten Hauptversion; `requirements-dev.txt` ergänzt `pytest`.
@@ -139,15 +142,22 @@ eine Warnung ins Log. Für dauerhaften Betrieb bitte eine echte Kontakt-URL oder
 ## Aufbau
 
 ```
-app.py                          Streamlit-Oberfläche, Caching (st.cache_data, 24 h)
-stadtgeschichte/wikidata.py     HTTP, SPARQL, Suche, Parser je Kategorie (ohne Streamlit)
+app.py                          Streamlit-Oberfläche
+stadtgeschichte/http.py         gemeinsame HTTP-Schicht: Datei-Cache (SQLite), Drosselung je Host,
+                                Retry-After, Protokoll für die Diagnose (ohne Streamlit)
+stadtgeschichte/wikidata.py     SPARQL mit Ausweich-Endpunkten, Suche, Parser je Kategorie
 stadtgeschichte/loader.py       paralleles Laden im Hintergrund in Stufen, Abfrage-Cache
 stadtgeschichte/timeline.py     to_interval, Entry/Timeline, vis.js-Items, TimelineJS-Export
 stadtgeschichte/queries/*.rq    SPARQL-Abfragen, Platzhalter {qid}
 tests/                          pytest, Fixtures = echte Antworten für Wolfenbüttel und Mainz
 ```
 
-Jede Kategorie ist eine eigene Abfrage und wird einzeln gecacht. Schlägt eine fehl,
+Jede Kategorie ist eine eigene Abfrage und wird einzeln gecacht, zweistufig: im Speicher
+des Prozesses (`loader.QueryCache`, 24 h) und in einer SQLite-Datei (`http.FileCache`,
+Schlüssel = Abfragetext, gleich welcher Endpunkt geantwortet hat; 24 h gültig, danach 30 Tage
+Notreserve, falls kein Endpunkt antwortet). Der Datei-Cache überlebt Neustarts der App;
+Einstellungen unter `[cache]` in `secrets.toml` (siehe Vorlage). Gleichzeitige Anfragen sind
+je Host begrenzt (`http.HOST_LIMITS`: WDQS 5, QLever 2, MediaWiki-APIs 2). Schlägt eine fehl,
 erscheint eine Warnung für diese Kategorie, der Rest wird angezeigt. Dasselbe Item aus
 „Ereignisse“ und „Bauwerke“ erscheint nur einmal.
 
@@ -250,7 +260,8 @@ GND-Links. Ereignisse bekommen nur Wikipedia-Links.
 - **Ausweich-Endpunkt QLever** (`https://qlever.dev/api/wikidata`): Bei 429/503 wird ein
   `Retry-After` bis 15 s abgewartet und genau einmal wiederholt. Ist die Sperre länger, wird
   WDQS bis zu ihrem Ablauf nicht mehr gefragt und QLever übernimmt. Dasselbe gilt bei
-  Timeout (60 s) und Serverfehlern. Abschaltbar mit `fallback_endpoints = []`. Hintergrund:
+  Timeout (60 s) und Serverfehlern. Antwortet kein Endpunkt, gilt ein abgelaufener Eintrag
+  aus dem Datei-Cache (bis 30 Tage). Abschaltbar mit `fallback_endpoints = []`. Hintergrund:
   Während der Entwicklung (29.11.2026) war WDQS im Ausfall-Modus („Aggressively
   rate-limiting to 1 req / min“, `Retry-After: 1000`).
 - **Abfrageform für Blazegraph (WDQS)**: Konstanten direkt in jedem `UNION`-Zweig statt

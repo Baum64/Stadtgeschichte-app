@@ -225,6 +225,23 @@ Europeana/DDB: noch offen, Bildraster startet mit Commons.
 | Schritt | Stand | Commits |
 |---|---|---|
 | S1 Absichern | ✔ H4 (`st.iframe`, Versionsgrenzen), M6 (Neu laden nur `?debug=1`), N1 (Loader), M13 (UA-Warnung), N4 (`requirements-dev.txt`, README). Neu: `tests/test_app.py` (App offline per `AppTest`). 378 Tests grün. | `b9f15f0` … |
+| S2 HTTP-Schicht | ✔ `stadtgeschichte/http.py`: `FileCache` (SQLite, TTL, 30 Tage Notreserve, Größenlimit), `CachedClient` (Drosselung je Host, Retry-After mit Host-Sperre, Protokoll, Keys geschwärzt, nie Query-Parameter im Log). `WikidataClient` baut darauf auf; SPARQL-Cache je Abfragetext, endpunktunabhängig. Diagnose je Abfrage im Loader, Bereich „Diagnose“ mit `?debug=1`. Tests laufen nachweislich ohne Netz (`tests/conftest.py`). 407 Tests grün. | siehe `git log` |
+
+**Messung nach S2** (`scripts/benchmark.py Q4122 Q2773 --no-serial`, 06.12.2026, WDQS und QLever
+stark ausgelastet):
+
+| Stadt | Lauf | bis Zeitstrahl | bis komplett | Requests | Fehler |
+|---|---|---:|---:|---:|---|
+| Wolfenbüttel | kalt | 9,7–13,2 s | 131–133 s | 11–12 | bauwerke_bezirke, felder |
+| Wolfenbüttel | warm (Speicher) | 0,00 s | 0,00 s | 0 | wie kalt |
+| Wolfenbüttel | **warm (Datei, nach Neustart)** | **0,02 s** | 96–102 s | 1–3 | nur die zwei, die kalt fehlten, werden neu versucht |
+| Braunschweig | kalt | 33,0 s | 84,0 s | 10 | 3 |
+| Braunschweig | warm (Datei) | 14,9 s | 75,6 s | 4 | 1 (eine Abfrage der ersten Stufe war kalt fehlgeschlagen) |
+
+Folgerung für S3: Was einmal geklappt hat, kommt nach einem Neustart sofort. Lange dauern
+nur noch Abfragen, die kalt fehlschlugen (Fehler werden absichtlich nicht gecacht). `felder`
+scheitert auf beiden Endpunkten wiederholt (QLever 429/Speicherfehler, WDQS bricht den Stream
+ab), `bauwerke_bezirke` ebenso → M9/M10 sind dringlicher als gedacht.
 
 ### Ursprünglich offene Entscheidungen
 
