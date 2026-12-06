@@ -49,6 +49,16 @@ def test_user_agent_follows_wikimedia_policy():
     assert ua.startswith("StadtgeschichteApp/0.1.0 (https://example.org/kontakt) python-requests/")
 
 
+def test_placeholder_contact_is_logged(caplog):
+    with caplog.at_level("WARNING", logger="stadtgeschichte.wikidata"):
+        WikidataClient(Config(), FakeSession({}))
+    assert "contact" in caplog.text
+    caplog.clear()
+    with caplog.at_level("WARNING", logger="stadtgeschichte.wikidata"):
+        client({})  # echte Kontaktangabe: keine Warnung
+    assert not caplog.text
+
+
 def test_timeout_is_60_seconds():
     c, _ = client({WDQS: [FakeResponse(json_data=OK)]})
     c.sparql("ASK {}")

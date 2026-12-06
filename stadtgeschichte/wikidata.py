@@ -43,6 +43,8 @@ WDQS = "https://query.wikidata.org/sparql"
 QLEVER = "https://qlever.dev/api/wikidata"
 API = "https://www.wikidata.org/w/api.php"
 ENTITY = "http://www.wikidata.org/entity/"
+# Platzhalter, solange in .streamlit/secrets.toml kein [wikidata] contact steht
+PLACEHOLDER_CONTACT = "https://example.org/stadtgeschichte-kontakt"
 
 # Erlaubte Länder (P17, bester Rang, ohne Enddatum) mit Namen für die Oberfläche.
 # Mit Artikel, wo das Deutsche ihn verlangt ("in der Türkei").
@@ -106,7 +108,7 @@ class Config:
 
     app_name: str = "StadtgeschichteApp"
     version: str = __version__
-    contact: str = "https://example.org/stadtgeschichte-kontakt"
+    contact: str = PLACEHOLDER_CONTACT
     sparql_endpoints: tuple[str, ...] = (WDQS, QLEVER)
     countries: tuple[str, ...] = tuple(COUNTRIES)
     api_url: str = API
@@ -177,6 +179,11 @@ class WikidataClient:
         self.config = config or Config()
         self.session = session or requests.Session()
         self.session.headers["User-Agent"] = self.config.user_agent
+        if self.config.contact == PLACEHOLDER_CONTACT:
+            # Wikimedia verlangt eine echte Kontaktangabe im User-Agent
+            # (https://meta.wikimedia.org/wiki/User-Agent_policy); sonst drohen Sperren.
+            log.warning("User-Agent ohne Kontakt: in .streamlit/secrets.toml unter [wikidata] "
+                        "'contact' eine URL oder E-Mail eintragen (auf Streamlit Cloud: Secrets).")
         self._sleep = sleep
         self._blocked_until: dict[str, float] = {}
 
