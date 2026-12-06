@@ -212,3 +212,22 @@ def test_detail_card_with_wikipedia_summary(run_app):
     assert "zweitgrößte erhaltene Schloss" in texts
     captions = " ".join(c.value for c in at.caption)
     assert "CC BY-SA 4.0" in captions and "Bild: User:Brunswyk" in captions
+
+
+def test_period_from_url_and_back(run_app):
+    full = run_app(qid="Q4122", ansicht="tabelle")
+    total = len(full.dataframe[0].value)
+    at = run_app(qid="Q4122", ansicht="tabelle", von="1700", bis="1800")
+    slider = next(s for s in at.slider if s.label == "Zeitraum (Jahre)")
+    assert tuple(slider.value) == (1700, 1800)
+    assert 0 < len(at.dataframe[0].value) < total
+    # Regler selbst bewegen: URL folgt
+    slider.set_value((1750, 1800)).run()
+    assert at.query_params["von"] in ("1750", ["1750"])
+
+
+def test_display_options_in_popover_not_sidebar(run_app):
+    at = run_app(qid="Q4122")
+    assert "Handy-Ansicht" not in [t.label for t in at.sidebar.toggle]
+    assert "Handy-Ansicht" in [t.label for t in at.toggle]
+    assert any(s.label == "Personen: die bekanntesten" for s in at.slider)

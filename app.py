@@ -329,6 +329,27 @@ def image_with_credit(info: ImageInfo) -> None:
 
 def set_qid(qid: str) -> None:
     st.query_params["qid"] = qid
+    for key in ("von", "bis"):  # Zeitraum gehört zur vorigen Stadt
+        st.query_params.pop(key, None)
+
+
+def url_period() -> tuple[int, int] | None:
+    """Zeitraum aus ?von=…&bis=… oder None."""
+    try:
+        start, end = int(st.query_params["von"]), int(st.query_params["bis"])
+    except (KeyError, ValueError):
+        return None
+    return (start, end) if start <= end else None
+
+
+def period_changed(key: str, low: int, high: int) -> None:
+    """Nur eigene Änderungen am Regler kommen in die URL (nicht das Zuschneiden beim Laden)."""
+    start, end = st.session_state[key]
+    if (start, end) == (low, high):
+        st.query_params.pop("von", None)
+        st.query_params.pop("bis", None)
+    else:
+        st.query_params.update(von=str(start), bis=str(end))
 
 
 def language_changed() -> None:
@@ -339,20 +360,24 @@ def language_changed() -> None:
         st.session_state["suchtext"] = ""
 
 
-def stable_slider(label: str, name: str, low: int, high: int, initial, **kwargs):
+def stable_slider(label: str, name: str, low: int, high: int, initial, requested=None, **kwargs):
     """Schieberegler, dessen Grenzen sich zwischen den Ladestufen ändern dürfen.
 
     Neue Grenzen ergeben ein neues Widget. Hatte man selbst etwas eingestellt, bleibt es
-    (in den neuen Grenzen) erhalten, sonst gilt wieder ``initial``.
+    (in den neuen Grenzen) erhalten, sonst gilt wieder ``initial``. ``requested`` (z. B. aus
+    der URL) gilt wie eine eigene Einstellung, bis man den Regler selbst bewegt; bei
+    weiteren Grenzen wird wieder davon ausgegangen, nicht vom zugeschnittenen Wert.
     """
     def clamp(v):
         return tuple(map(clamp, v)) if isinstance(v, tuple) else max(low, min(high, v))
 
     memo = st.session_state.get(f"regler:{name}")
     if memo is None or memo["bounds"] != (low, high):
+        untouched = memo is None or memo["value"] == memo["start"]
+        wanted = (memo or {}).get("requested", requested) if untouched else None
         changed = memo is not None and memo["value"] != memo["initial"]
-        start = clamp(memo["value"]) if changed else initial
-        memo = {"bounds": (low, high), "initial": initial, "start": start, "value": start}
+        start = clamp(wanted) if wanted is not None else clamp(memo["value"]) if changed else initial
+        memo = {"bounds": (low, high), "initial": initial, "start": start, "value": start, "requested": wanted}
         st.session_state[f"regler:{name}"] = memo
     memo["value"] = st.slider(label, min_value=low, max_value=high, value=memo["start"],
                               key=f"{name}:{low}:{high}", **kwargs)
@@ -569,9 +594,7 @@ present = [g for g in GROUPS if any(e.group == g for e in tl.entries)]
 filter_box = st.expander(tr("Anzeige und Filter"), icon=":material/tune:") if PHONE else st.sidebar
 with filter_box:
     if not PHONE:
-        st.header(tr("Anzeige"))
-    st.toggle(tr("Handy-Ansicht"), key="handy",
-              help=tr("Filter über dem Zeitstrahl statt in der Sidebar, niedrigerer Zeitstrahl, schmalere Tabelle."))
+        st.header(tr("Filter"))
     st.caption(tr("Kategorien"))
     shown = set()
     for g, title in GROUPS.items():
@@ -594,28 +617,11 @@ with filter_box:
         help=tr("Ereignisse, Bauwerke und Personen von {names}. In Tooltip und Tabelle mit „Vorgänger: …“ markiert.",
                 names=", ".join(lbl for _q, lbl, *_ in city.predecessors)),
     )
-    persons = sorted((e for e in tl.entries if e.group == "personen"), key=lambda e: -e.weight)
-    top_persons: set[str] = set()
-    if "personen" in shown and len(persons) > 5:
-        n_persons = stable_slider(
-            tr("Personen: die bekanntesten"), f"personen:{qid}", 5, len(persons), min(30, len(persons)),
-            step=5,
-            help=tr("Nach Zahl der Wikipedia-Sprachversionen. Weniger Personen = niedrigere Spur."),
-        )
-        top_persons = {e.id for e in persons[:n_persons]}
-    else:
-        top_persons = {e.id for e in persons}
-    compact_buildings = "bauwerke" in shown and st.checkbox(
-        tr("Bauwerke kompakt (Punkt beim Gründungsjahr)"), value=True, key="bauwerke_kompakt",
-        help=tr("Balken bis heute brauchen je eine eigene Zeile; Punkte teilen sich Zeilen. "
-             "Mit bekanntem Ende bleibt es ein Balken von ▶ bis ◀. "
-             "Tooltip, Details und Tabelle zeigen weiter den ganzen Zeitraum. "
-             "Nur Jahrzehnt/Jahrhundert bleibt ein Balken."),
-    )
     lo, hi = tl.year_range()
     if lo >= hi:
         lo = hi - 1
-    period = stable_slider(tr("Zeitraum (Jahre)"), f"zeitraum:{qid}", lo, hi, (lo, hi))
+    period = stable_slider(tr("Zeitraum (Jahre)"), f"zeitraum:{qid}", lo, hi, (lo, hi), requested=url_period(),
+                           on_change=period_changed, args=(f"zeitraum:{qid}:{lo}:{hi}", lo, hi))
     st.caption(tr("{start} bis {end}", start=year_label(period[0]), end=year_label(period[1])))
     st.divider()
     used = sorted({endpoint_name(u) for u in tl.sources.values() if u})
@@ -628,6 +634,71 @@ with filter_box:
             get_client().http.cache.clear()
         st.rerun()
     st.caption(f"{tr('Stadtgeschichte')} {__version__}")
+
+
+# --- Ansicht und Darstellung (Zeile über dem Inhalt) ------------------------------------
+
+VIEWS = {
+    "zeitstrahl": ("Zeitstrahl", ":material/view_timeline:"),
+    "karte": ("Karte", ":material/map:"),
+    "tabelle": ("Tabelle", ":material/table_rows:"),
+}
+# URL-Abgleich von Hand (?ansicht=karte): bind="query-params" schriebe mit format_func die
+# übersetzte Beschriftung samt Icon in die URL statt des Schlüssels.
+if "ansicht" not in st.session_state:
+    st.session_state["ansicht"] = st.query_params.get("ansicht") if st.query_params.get("ansicht") in VIEWS \
+        else "zeitstrahl"
+
+
+def view_changed() -> None:
+    if st.session_state.get("ansicht", "zeitstrahl") == "zeitstrahl":
+        st.query_params.pop("ansicht", None)
+    else:
+        st.query_params["ansicht"] = st.session_state["ansicht"]
+
+
+HELP_PHONE = (
+    "Zwei Finger: zoomen · Wischen: verschieben · Antippen: Details. Bauwerke: ▶ Beginn, ◀ Ende. "
+    "Punkte = genaues Datum; Balken = Zeitraum; hell und gestrichelt = nur Jahrzehnt oder "
+    "Jahrhundert bekannt. W↗ = Wikipedia. Einwohner antippen für Diagramm und Tabelle."
+)
+HELP_DESKTOP = (
+    "Mausrad: zoomen · Ziehen: verschieben (seitlich) bzw. blättern (hoch/runter) · Klick: Details. "
+    "Punkte = genaues Datum (Tag, Monat, Jahr); Balken = Zeitraum; "
+    "hell und gestrichelt = nur Jahrzehnt oder Jahrhundert bekannt; ausgeblendetes Ende = bis heute. "
+    "Bauwerke: ▶ = Beginn (Gründung/Bau), ◀ = Ende (Abriss/Auflösung). "
+    "Personen: Balken = Zeit am Wohn-/Wirkungsort, wenn bekannt, sonst Lebensdaten. W↗ = Wikipedia. "
+    "Einwohner: Kurve folgt dem Zoom; Werte im Tooltip, Klick für Diagramm und Tabelle."
+)
+
+persons = sorted((e for e in tl.entries if e.group == "personen"), key=lambda e: -e.weight)
+top_persons = {e.id for e in persons}
+compact_buildings = True
+with st.container(horizontal=True, vertical_alignment="center", gap="small"):
+    view = st.segmented_control(
+        tr("Ansicht"), list(VIEWS), required=True, key="ansicht", on_change=view_changed,
+        format_func=lambda v: f"{VIEWS[v][1]} {tr(VIEWS[v][0])}", label_visibility="collapsed",
+    ) or "zeitstrahl"
+    with st.popover(tr("Darstellung"), icon=":material/tune:"):
+        st.toggle(tr("Handy-Ansicht"), key="handy",
+                  help=tr("Filter über dem Zeitstrahl statt in der Sidebar, niedrigerer Zeitstrahl, schmalere Tabelle."))
+        if "bauwerke" in shown:
+            compact_buildings = st.checkbox(
+                tr("Bauwerke kompakt (Punkt beim Gründungsjahr)"), value=True, key="bauwerke_kompakt",
+                help=tr("Balken bis heute brauchen je eine eigene Zeile; Punkte teilen sich Zeilen. "
+                        "Mit bekanntem Ende bleibt es ein Balken von ▶ bis ◀. "
+                        "Tooltip, Details und Tabelle zeigen weiter den ganzen Zeitraum. "
+                        "Nur Jahrzehnt/Jahrhundert bleibt ein Balken."),
+            )
+        if "personen" in shown and len(persons) > 5:
+            n_persons = stable_slider(
+                tr("Personen: die bekanntesten"), f"personen:{qid}", 5, len(persons), min(30, len(persons)),
+                step=5, help=tr("Nach Zahl der Wikipedia-Sprachversionen. Weniger Personen = niedrigere Spur."),
+            )
+            top_persons = {e.id for e in persons[:n_persons]}
+    if view == "zeitstrahl":
+        with st.popover(tr("Bedienung"), icon=":material/help:"):
+            st.markdown(tr(HELP_PHONE if PHONE else HELP_DESKTOP).replace(" · ", "  \n").replace("; ", "  \n"))
 
 
 def visible(e: Entry) -> bool:
@@ -649,33 +720,6 @@ state = st.session_state.setdefault(f"auswahl:{qid}", {"nonce": 0, "current": No
 if state.get("stage", stage) != stage:
     state["seen"] = {}
 state["stage"] = stage
-
-# --- Ansicht: Zeitstrahl, Karte, Tabelle (in der URL: ?ansicht=karte) -------------------
-
-VIEWS = {
-    "zeitstrahl": ("Zeitstrahl", ":material/view_timeline:"),
-    "karte": ("Karte", ":material/map:"),
-    "tabelle": ("Tabelle", ":material/table_rows:"),
-}
-# URL-Abgleich von Hand: bind="query-params" schriebe mit format_func die übersetzte
-# Beschriftung samt Icon in die URL statt des Schlüssels.
-if "ansicht" not in st.session_state:
-    st.session_state["ansicht"] = st.query_params.get("ansicht") if st.query_params.get("ansicht") in VIEWS \
-        else "zeitstrahl"
-
-
-def view_changed() -> None:
-    if st.session_state.get("ansicht", "zeitstrahl") == "zeitstrahl":
-        st.query_params.pop("ansicht", None)
-    else:
-        st.query_params["ansicht"] = st.session_state["ansicht"]
-
-
-view = st.segmented_control(
-    tr("Ansicht"), list(VIEWS), required=True, key="ansicht", on_change=view_changed,
-    format_func=lambda v: f"{VIEWS[v][1]} {tr(VIEWS[v][0])}", label_visibility="collapsed",
-) or "zeitstrahl"
-
 
 def field_legend() -> None:
     """Farbfelder der Fachgebiete; die Namen in normaler Textfarbe."""
@@ -755,22 +799,9 @@ def show_timeline() -> str | None:
     groups = vis_groups(entries, ("einwohner",) if pop_item else (), vertical=PHONE,
                         population=tl.population, by_field=by_field)
     selected = vis_timeline(items, groups, options, key=f"zeitstrahl:{qid}:{LANG}:{stage}:{state['nonce']}")
-    if PHONE:
-        st.caption(tr(
-            "Zwei Finger: zoomen · Wischen: verschieben · Antippen: Details. Bauwerke: ▶ Beginn, ◀ Ende. "
-            "Punkte = genaues Datum; Balken = Zeitraum; hell und gestrichelt = nur Jahrzehnt oder "
-            "Jahrhundert bekannt. W↗ = Wikipedia. Einwohner antippen für Diagramm und Tabelle."
-        ))
-    else:
+    if not PHONE:
         enable_axis_wheel_zoom()
-        st.caption(tr(
-            "Mausrad: zoomen · Ziehen: verschieben (seitlich) bzw. blättern (hoch/runter) · Klick: Details. "
-            "Punkte = genaues Datum (Tag, Monat, Jahr); Balken = Zeitraum; "
-            "hell und gestrichelt = nur Jahrzehnt oder Jahrhundert bekannt; ausgeblendetes Ende = bis heute. "
-            "Bauwerke: ▶ = Beginn (Gründung/Bau), ◀ = Ende (Abriss/Auflösung). "
-            "Personen: Balken = Zeit am Wohn-/Wirkungsort, wenn bekannt, sonst Lebensdaten. W↗ = Wikipedia. "
-            "Einwohner: Kurve folgt dem Zoom; Werte im Tooltip, Klick für Diagramm und Tabelle."
-        ))
+    st.caption(tr("▶ Beginn · ◀ Ende · Balken = Zeitraum · hell und gestrichelt = unscharf · W↗ = Wikipedia"))
     return selected
 
 

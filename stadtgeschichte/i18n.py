@@ -260,6 +260,12 @@ TEXTS: dict[str, tuple[str, str]] = {
     "Lade Zusammenfassung aus Wikipedia …": ("Loading summary from Wikipedia …", "Wikipedia'dan özet yükleniyor …"),
     "Text: {article} · {license}": ("Text: {article} · {license}", "Metin: {article} · {license}"),
     # --- App: Ansichten
+    "Filter": ("Filters", "Filtreler"),
+    "Darstellung": ("Display", "Görünüm ayarları"),
+    "Bedienung": ("How to use", "Kullanım"),
+    "▶ Beginn · ◀ Ende · Balken = Zeitraum · hell und gestrichelt = unscharf · W↗ = Wikipedia": (
+        "▶ start · ◀ end · bar = period · light and dashed = imprecise · W↗ = Wikipedia",
+        "▶ başlangıç · ◀ bitiş · çubuk = dönem · açık ve kesikli = belirsiz · W↗ = Wikipedia"),
     "Ansicht": ("View", "Görünüm"),
     "Tabelle": ("Table", "Tablo"),
     "Lade Koordinaten aus Wikidata …": ("Loading coordinates from Wikidata …", "Koordinatlar Wikidata'dan yükleniyor …"),

@@ -110,7 +110,7 @@ eine Warnung ins Log. Für dauerhaften Betrieb bitte eine echte Kontakt-URL oder
   **Sportler** erscheinen nicht bei den Personen, sondern nur mit eingeschalteter Kategorie
   *Sport*. Als Sportler gilt, wer laut Wikidata einen Sportler-Beruf hat und bei wem
   mindestens die Hälfte der Berufe zum Sport gehört (auch Trainer und Funktionäre).
-- **Höhe sparen** (Sidebar): Regler „Personen: die bekanntesten“ (Standard 30 von bis zu 100,
+- **Höhe sparen** (Popover „Darstellung“ neben dem Ansicht-Umschalter): Regler „Personen: die bekanntesten“ (Standard 30 von bis zu 100,
   sortiert nach Zahl der Wikipedia-Sprachversionen) und „Bauwerke kompakt“ (Standard an):
   Bauwerke ohne bekanntes Ende als Punkt beim Gründungsjahr statt als Balken bis heute, weil
   vis-timeline jedem Balken über seine ganze Dauer eine eigene Zeile gibt. Tooltip, Details
@@ -142,8 +142,15 @@ eine Warnung ins Log. Für dauerhaften Betrieb bitte eine echte Kontakt-URL oder
   Bibliothek (siehe unten).
 - **Tabelle**: alle Einträge chronologisch, Zeile anklicken für Details. Spalten Europeana
   und DDB enthalten nur direkte Einträge.
-- **Sidebar**: Kategorien, „nur Einträge mit Wikipedia-Artikel“, Zeitraum. Die Filter gelten
-  für Zeitstrahl, Einwohnerkurve, Tabelle und Export.
+- **Sidebar = Filter**: Kategorien, „nur Einträge mit Wikipedia-Artikel“, Einträge der
+  Vorgängersiedlungen, Zeitraum. Die Filter gelten für Zeitstrahl, Karte, Einwohnerkurve,
+  Tabelle und Export. Ein eigener Zeitraum steht in der URL (`?von=1700&bis=1800`) und gilt
+  beim Öffnen des Links; beim Wechsel der Stadt fällt er weg.
+- **Darstellung** (Popover): Handy-Ansicht, Bauwerke kompakt, Zahl der Personen.
+  **Bedienung** (Popover beim Zeitstrahl): Maus- bzw. Fingergesten und Zeichenerklärung; unter
+  dem Zeitstrahl steht nur eine Kurzlegende.
+- **Theme** (`.streamlit/config.toml`): Akzentfarbe aus den Spurfarben, Überschriften mit
+  Serifen, Diagrammfarben wie die Spuren.
 - **Handy-Ansicht** (automatisch bei Handy-Browsern, per Schalter umstellbar): Filter
   aufklappbar über dem Zeitstrahl statt in der Sidebar, Bild zugeklappt, niedrigerer
   Zeitstrahl ohne Tooltips mit hochkant gestellten Spurnamen, Tabelle mit Datum, Eintrag und
