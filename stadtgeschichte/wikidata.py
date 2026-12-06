@@ -51,7 +51,10 @@ PLACEHOLDER_CONTACT = "https://example.org/stadtgeschichte-kontakt"
 # Mit Artikel, wo das Deutsche ihn verlangt ("in der Türkei"). Reihenfolge = Anzeige.
 COUNTRIES: dict[str, str] = {"Q183": "Deutschland", "Q40": "Österreich", "Q35": "Dänemark",
                              "Q142": "Frankreich", "Q38": "Italien", "Q43": "der Türkei"}
-# Wikipedia-Sprachversionen, die die Abfragen holen (Spalten ?dewiki, ?enwiki, …)
+# Landessprache je Land für die Folgeabfrage "lokal" (Türkisch steht in allen Grundabfragen)
+LOCAL_LANGS: dict[str, str] = {"Q35": "da", "Q142": "fr", "Q38": "it"}
+# Wikipedia-Spalten der Zeilen: ?dewiki, ?enwiki, ?trwiki aus den Grundabfragen,
+# ?frwiki, ?itwiki, ?dawiki ergänzt "lokal" (siehe apply_local)
 WIKI_LANGS: tuple[str, ...] = ("de", "en", "tr", *FALLBACK_LANGS)
 # Die Deutsche Digitale Bibliothek lohnt als Suche nur für diese Länder; direkte DDB-Einträge
 # (P13049/P13081) werden immer gezeigt.
@@ -272,20 +275,20 @@ class WikidataClient:
 
 
 _COALESCE_RE = re.compile(r"COALESCE\(([^()]*)\)")
-_LANG_VAR_RE = re.compile(r"\?\w+_(de|mul|en|tr|fr|it|da)")
+_LANG_VAR_RE = re.compile(r"\?\w+_(de|mul|en|tr)")
 
 
 def localize_query(text: str) -> str:
     """Ordnet in ``COALESCE(?l_de, ?l_mul, …)`` die Sprachen nach der aktuellen Sprache.
 
     Die Abfragen sind für Deutsch geschrieben. Sonst steht die gewählte Sprache vorn,
-    gefolgt von "mul" (sprachübergreifender Name) und den übrigen, zuletzt die weiteren
-    Landessprachen (``FALLBACK_LANGS``). Andere Argumente (z. B. ``""``) bleiben am Ende.
+    gefolgt von "mul" (sprachübergreifender Name) und den übrigen. Andere Argumente
+    (z. B. ``""``) bleiben am Ende.
     """
     if get_lang() == "de":
         return text
     first, *rest = LANGUAGE_ORDER[get_lang()]
-    order = (first, "mul", *rest, *FALLBACK_LANGS)
+    order = (first, "mul", *rest)
 
     def reorder(match: re.Match) -> str:
         args = [a.strip() for a in match.group(1).split(",")]
@@ -818,6 +821,90 @@ def fetch_fields(qids: list[str], client: WikidataClient | None = None) -> Sparq
     return SparqlResult(rows=rows, endpoint=res.endpoint, cache=res.cache, seconds=time.monotonic() - started)
 
 
+# --------------------------------------------------------------------------------------
+# Landessprache als Rückfall (Frankreich, Italien, Dänemark)
+# --------------------------------------------------------------------------------------
+# Spalten der Grundabfragen: Item-Variable -> (Label, Beschreibung)
+_ENTITY_COLUMNS = {"item": ("itemLabel", "itemDescription"), "value": ("valueLabel", "valueDescription"),
+                   "pre": ("preLabel", "preDescription"), "series": ("seriesLabel", "")}
+LOCAL_BATCH = 400
+
+
+def local_language(stammdaten: SparqlResult | None) -> str:
+    """Landessprache für die Folgeabfrage "lokal", wenn die Stadt in einem solchen Land liegt."""
+    for row in stammdaten.rows if stammdaten else []:
+        if _v(row, "field") == "P17" and _qid(_v(row, "value")) in LOCAL_LANGS:
+            return LOCAL_LANGS[_qid(_v(row, "value"))]
+    return ""
+
+
+def local_candidates(results: dict[str, SparqlResult]) -> list[str]:
+    """Items, denen in allen Zeilen ein Label oder ein Wikipedia-Artikel (de/en/tr) fehlt."""
+    found: dict[str, list[bool]] = {}  # qid -> [hat Label, hat Wikipedia]
+    for res in results.values():
+        for row in res.rows:
+            for col, (label_col, _desc) in _ENTITY_COLUMNS.items():
+                qid = _qid(_v(row, col))
+                if not QID_RE.match(qid):
+                    continue
+                state = found.setdefault(qid, [False, False])
+                state[0] = state[0] or bool(_v(row, label_col)) and _v(row, label_col) != qid
+                state[1] = state[1] or any(_v(row, f"{lang}wiki") for lang in WIKI_LANGS)
+                break  # je Zeile zählt die erste Item-Spalte (die mit Label und Artikeln)
+    return sorted((q for q, (label, wiki) in found.items() if not (label and wiki)), key=lambda q: int(q[1:]))
+
+
+def fetch_local(qids: list[str], lang: str, client: WikidataClient | None = None) -> SparqlResult:
+    """Label, Beschreibung, Wikipedia-Artikel in ``lang`` für ``qids`` (in Häppchen)."""
+    if lang not in FALLBACK_LANGS:
+        raise ValueError(f"Keine Landessprache: {lang!r}")
+    qids = [q for q in qids if QID_RE.match(q)]
+    if not qids:
+        return SparqlResult(rows=[], endpoint="")
+    client = client or WikidataClient()
+    started, rows, res = time.monotonic(), [], None
+    for i in range(0, len(qids), LOCAL_BATCH):
+        res = client.sparql(load_query("lokal", values=_values(qids[i:i + LOCAL_BATCH]), lang=lang))
+        rows.extend(res.rows)
+    return SparqlResult(rows=rows, endpoint=res.endpoint, cache=res.cache, seconds=time.monotonic() - started)
+
+
+def apply_local(rows: dict[str, list[dict]], local_rows: list[dict]) -> dict[str, list[dict]]:
+    """Fehlende Labels und Beschreibungen aus "lokal" einsetzen, Artikel als ``?frwiki`` usw.
+
+    Liefert neue Zeilen; die Ergebnisse im Cache bleiben unverändert.
+    """
+    local: dict[str, dict] = {}
+    for row in local_rows:
+        info = local.setdefault(_qid(_v(row, "item")), {})
+        for col in ("label", "description", "wiki"):
+            if _v(row, col) and col not in info:
+                info[col] = _v(row, col)
+    if not local:
+        return rows
+    out: dict[str, list[dict]] = {}
+    for name, items in rows.items():
+        new_rows = []
+        for row in items:
+            for col, (label_col, desc_col) in _ENTITY_COLUMNS.items():
+                info = local.get(_qid(_v(row, col)))
+                if col not in row or info is None:
+                    continue
+                row = dict(row)
+                if info.get("label") and not _v(row, label_col):
+                    row[label_col] = {"value": info["label"]}
+                if desc_col and info.get("description") and not _v(row, desc_col):
+                    row[desc_col] = {"value": info["description"]}
+                wiki = info.get("wiki", "")
+                lang = urlparse(wiki).netloc.split(".")[0]
+                if lang in FALLBACK_LANGS:
+                    row[f"{lang}wiki"] = {"value": wiki}
+                break
+            new_rows.append(row)
+        out[name] = new_rows
+    return out
+
+
 MIN_SERIES_EDITIONS = 2
 
 
@@ -1293,6 +1380,8 @@ def build_timeline(qid: str, results: dict[str, SparqlResult], errors: dict[str,
     """Setzt den Zeitstrahl aus den Rohdaten der Kategorien zusammen (offline testbar)."""
     errors = dict(errors or {})
     rows = {name: res.rows for name, res in results.items()}
+    if "lokal" in rows:  # Landessprache als Rückfall (Frankreich, Italien, Dänemark)
+        rows = apply_local(rows, rows.pop("lokal"))
     city, city_entries, st_stats = parse_stammdaten(rows.get("stammdaten", []), qid)
     stats = {"stammdaten": st_stats} if "stammdaten" in rows else {}
     entries: list[Entry] = list(city_entries)

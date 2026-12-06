@@ -216,7 +216,7 @@ def get_loader() -> Loader:
 STEP_TITLES = {
     "serien": "Sportereignisse", "bezirke": "Bauwerke der Stadtbezirke",
     "bauwerke_bezirke": "Bauwerke der Stadtbezirke", "vorgaenger": "Vorgängersiedlungen",
-    "sportler": "Sportler-Erkennung", "felder": "Fachgebiete",
+    "sportler": "Sportler-Erkennung", "felder": "Fachgebiete", "lokal": "Namen in der Landessprache",
 }
 
 
@@ -437,7 +437,8 @@ def error_title(key: str) -> str:
         label = next((lbl for q, lbl, *_ in city.predecessors if q == pre), pre)
         return tr("{title} der Vorgängersiedlung {name}", title=tr(CATEGORIES.get(name, name)), name=label)
     return tr({"vorgaenger": "Vorgängersiedlungen", "sportler": "Sportler-Erkennung",
-               "bauwerke_bezirke": "Bauwerke der Stadtbezirke", "felder": "Fachgebiete"}.get(key, CATEGORIES.get(key, key)))
+               "bauwerke_bezirke": "Bauwerke der Stadtbezirke", "felder": "Fachgebiete",
+               "lokal": "Namen in der Landessprache"}.get(key, CATEGORIES.get(key, key)))
 
 
 # Fehlt eine Kategorie, fehlt ein Teil des Zeitstrahls: Warnung. Folgeabfragen (Fachgebiete,

@@ -106,9 +106,9 @@ def test_helpers_and_default_language():
 
 
 @pytest.mark.parametrize("lang, labels, types", [
-    ("de", "?l_de, ?l_mul, ?l_en, ?l_tr, ?l_fr, ?l_it, ?l_da", "?tl_de, ?tl_en, ?tl_tr, ?tl_fr, ?tl_it, ?tl_da"),
-    ("en", "?l_en, ?l_mul, ?l_de, ?l_tr, ?l_fr, ?l_it, ?l_da", "?tl_en, ?tl_de, ?tl_tr, ?tl_fr, ?tl_it, ?tl_da"),
-    ("tr", "?l_tr, ?l_mul, ?l_en, ?l_de, ?l_fr, ?l_it, ?l_da", "?tl_tr, ?tl_en, ?tl_de, ?tl_fr, ?tl_it, ?tl_da"),
+    ("de", "?l_de, ?l_mul, ?l_en, ?l_tr", "?tl_de, ?tl_en, ?tl_tr"),
+    ("en", "?l_en, ?l_mul, ?l_de, ?l_tr", "?tl_en, ?tl_de, ?tl_tr"),
+    ("tr", "?l_tr, ?l_mul, ?l_en, ?l_de", "?tl_tr, ?tl_en, ?tl_de"),
 ])
 def test_query_label_order(lang, labels, types):
     with use_lang(lang):

@@ -4,7 +4,7 @@
 # Lebensdaten P569/P570 mit Genauigkeit (bester Rang); Wohnsitz/Wirkungsort mit P580/P582.
 SELECT ?item ?itemLabel ?itemDescription ?sitelinks ?born ?died ?lived ?worked
        ?birth ?birthp ?death ?deathp ?rstart ?rstartp ?rend ?rendp ?wstart ?wstartp ?wend ?wendp
-       ?dewiki ?enwiki ?trwiki ?frwiki ?itwiki ?dawiki ?europeana ?ddbPerson ?ddbOrg WHERE {
+       ?dewiki ?enwiki ?trwiki ?europeana ?ddbPerson ?ddbOrg WHERE {
   VALUES ?item { {values} }
   ?item wikibase:sitelinks ?sitelinks .
   OPTIONAL { ?item wdt:P19 wd:{qid} . BIND("1" AS ?born) }
@@ -23,17 +23,11 @@ SELECT ?item ?itemLabel ?itemDescription ?sitelinks ?born ?died ?lived ?worked
   OPTIONAL { ?item rdfs:label ?l_mul . FILTER(LANG(?l_mul) = "mul") }
   OPTIONAL { ?item rdfs:label ?l_en . FILTER(LANG(?l_en) = "en") }
   OPTIONAL { ?item rdfs:label ?l_tr . FILTER(LANG(?l_tr) = "tr") }
-  OPTIONAL { ?item rdfs:label ?l_fr . FILTER(LANG(?l_fr) = "fr") }
-  OPTIONAL { ?item rdfs:label ?l_it . FILTER(LANG(?l_it) = "it") }
-  OPTIONAL { ?item rdfs:label ?l_da . FILTER(LANG(?l_da) = "da") }
   OPTIONAL { ?item schema:description ?d_de . FILTER(LANG(?d_de) = "de") }
   OPTIONAL { ?item schema:description ?d_en . FILTER(LANG(?d_en) = "en") }
   OPTIONAL { ?item schema:description ?d_tr . FILTER(LANG(?d_tr) = "tr") }
-  OPTIONAL { ?item schema:description ?d_fr . FILTER(LANG(?d_fr) = "fr") }
-  OPTIONAL { ?item schema:description ?d_it . FILTER(LANG(?d_it) = "it") }
-  OPTIONAL { ?item schema:description ?d_da . FILTER(LANG(?d_da) = "da") }
-  BIND(COALESCE(?l_de, ?l_mul, ?l_en, ?l_tr, ?l_fr, ?l_it, ?l_da) AS ?itemLabel)
-  BIND(COALESCE(?d_de, ?d_en, ?d_tr, ?d_fr, ?d_it, ?d_da) AS ?itemDescription)
+  BIND(COALESCE(?l_de, ?l_mul, ?l_en, ?l_tr) AS ?itemLabel)
+  BIND(COALESCE(?d_de, ?d_en, ?d_tr) AS ?itemDescription)
   # Archiv-IDs: Europeana-Entität (P7704), DDB-Person (P13049), DDB-Institution (P13081)
   OPTIONAL { ?item wdt:P7704 ?europeana . }
   OPTIONAL { ?item wdt:P13049 ?ddbPerson . }
@@ -41,7 +35,4 @@ SELECT ?item ?itemLabel ?itemDescription ?sitelinks ?born ?died ?lived ?worked
   OPTIONAL { ?dewiki schema:about ?item ; schema:isPartOf <https://de.wikipedia.org/> . }
   OPTIONAL { ?enwiki schema:about ?item ; schema:isPartOf <https://en.wikipedia.org/> . }
   OPTIONAL { ?trwiki schema:about ?item ; schema:isPartOf <https://tr.wikipedia.org/> . }
-  OPTIONAL { ?frwiki schema:about ?item ; schema:isPartOf <https://fr.wikipedia.org/> . }
-  OPTIONAL { ?itwiki schema:about ?item ; schema:isPartOf <https://it.wikipedia.org/> . }
-  OPTIONAL { ?dawiki schema:about ?item ; schema:isPartOf <https://da.wikipedia.org/> . }
 }

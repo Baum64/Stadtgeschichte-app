@@ -154,3 +154,18 @@ def test_small_town_skips_district_search(monkeypatch):
     fake = Fake(monkeypatch, population=[])  # keine Einwohnerzahl
     assert Loader(client=None).job("Q1", (), "de").wait(5)
     assert "bezirke" not in fake.calls
+
+
+def test_local_names_only_for_cities_in_france_italy_denmark(monkeypatch):
+    fake = Fake(monkeypatch)
+    local_calls = []
+    monkeypatch.setattr(loader_module, "fetch_local",
+                        lambda qids, lang, c: local_calls.append(lang) or SparqlResult([], "fake"))
+    job = Loader(client=None).job("Q1", (), "de")
+    assert job.wait(5) and "lokal" not in job.view()[0] and local_calls == []
+
+    france = [{"field": {"value": "P17"}, "value": {"value": "http://www.wikidata.org/entity/Q142"}}]
+    monkeypatch.setattr(loader_module, "fetch_category", lambda q, name, c: SparqlResult(
+        france if name == "stammdaten" else fake.population if name == "einwohner" else [], "fake"))
+    job = Loader(client=None).job("Q2", (), "de")
+    assert job.wait(5) and "lokal" in job.view()[0] and local_calls == ["fr"]

@@ -35,9 +35,12 @@ from .wikidata import (
     fetch_district_buildings,
     fetch_districts,
     fetch_fields,
+    fetch_local,
     fetch_predecessors,
     fetch_series,
     field_candidates,
+    local_candidates,
+    local_language,
     needs_district_search,
     person_candidates,
     predecessor_qids,
@@ -218,10 +221,14 @@ class LoadJob:
     def _run(self) -> None:
         try:
             self._drain()
-            # Zum Schluss, denn beide brauchen alle geladenen Personen, Ereignisse, Bauwerke
+            # Zum Schluss, denn alle drei brauchen alle geladenen Personen, Ereignisse, Bauwerke
             with self._lock:
                 self._add_list("sportler", person_candidates(self._results), fetch_athletes)
                 self._add_list("felder", field_candidates(self._results), fetch_fields)
+                lang = local_language(self._results.get("stammdaten"))
+                if lang:  # Frankreich, Italien, Dänemark: Labels und Artikel in der Landessprache
+                    qids, client = local_candidates(self._results), self._client
+                    self._add("lokal", ("lokal", lang, tuple(qids)), lambda: fetch_local(qids, lang, client))
             self._drain()
         finally:
             with self._lock:

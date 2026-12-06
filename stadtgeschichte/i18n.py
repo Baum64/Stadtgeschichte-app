@@ -22,7 +22,7 @@ LANGUAGE_ORDER: dict[str, tuple[str, ...]] = {
     "tr": ("tr", "en", "de"),
 }
 # Weitere Landessprachen (Frankreich, Italien, Dänemark): nur als Rückfall für Labels,
-# Beschreibungen und Wikipedia-Artikel, nach den Oberflächensprachen.
+# Beschreibungen und Wikipedia-Artikel, nach den Oberflächensprachen (Folgeabfrage "lokal").
 FALLBACK_LANGS: tuple[str, ...] = ("fr", "it", "da")
 
 MONTHS: dict[str, tuple[str, ...]] = {
@@ -243,6 +243,7 @@ TEXTS: dict[str, tuple[str, str]] = {
     "Ohne Zuordnung": ("Unassigned", "Sınıflandırılmamış"),
     "Fachgebiet": ("Field", "Alan"),
     "Fachgebiete": ("Fields", "Alanlar"),
+    "Namen in der Landessprache": ("Names in the local language", "Yerel dildeki adlar"),
     "Fachgebiet: {fields}": ("Field: {fields}", "Alan: {fields}"),
     "Bauwerke der Stadtbezirke": ("Buildings in the city districts", "Şehrin ilçelerindeki yapılar"),
     "{title} der Vorgängersiedlung {name}": (

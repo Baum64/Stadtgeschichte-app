@@ -3,8 +3,7 @@
 Streamlit-App, die die Geschichte einer Stadt in **Deutschland, Österreich, Dänemark,
 Frankreich, Italien oder der Türkei** als Zeitstrahl zeigt – mit Fakten aus
 [Wikidata](https://www.wikidata.org/). Jeder Eintrag verlinkt auf den passenden
-Wikipedia-Artikel (deutsch, sonst englisch, türkisch, französisch, italienisch, dänisch,
-sonst Wikidata).
+Wikipedia-Artikel (deutsch, sonst englisch, türkisch, in der Landessprache, sonst Wikidata).
 Ist ein Datum nur auf Jahrzehnt oder Jahrhundert genau bekannt, erscheint der Eintrag als
 Zeitintervall statt als Punkt.
 
@@ -204,6 +203,7 @@ Snapshots gibt es bisher nur für Deutsch (`--lang de en tr` baut weitere Sprach
 | Personen | `personen_auswahl.rq`, `personen.rq` | Menschen (Q5) mit P19 Geburtsort, P20 Sterbeort, P551 Wohnsitz oder P937 Wirkungsort = Stadt; die 100 mit den meisten Wikipedia-Sprachversionen (`wikibase:sitelinks`); Lebensdaten P569/P570, Zeitraum P580/P582 an P551/P937. Zwei Abfragen: erst die Auswahl, dann die Details per `VALUES` (in einer Abfrage plant Blazegraph die Details schlecht: Wolfenbüttel 60 s Abbruch statt 1,7 s + 6,4 s) |
 | Sportler | `item_klassen.rq`, `klassen_wurzeln.rq` | Folgeabfrage per `VALUES` für alle geladenen Personen: Berufe (P106); Sportler ist, wer einen Beruf unter Sportler Q2066131 hat, „Sport“ sind Berufe unter Sportperson Q50995749 |
 | Fachgebiete | `item_klassen.rq`, `klassen_wurzeln.rq` | Zwei Schritte statt `P279*` je Item: direkte Klassen (P106, P31) aller Items, dann je Klasse die Wurzelklassen aus `felder.py` über `P279*` (aufwärts, `FILTER IN` statt `VALUES`: auf WDQS 2 s statt Abbruch nach 48 s). Das Ergebnis je Klasse bleibt 30 Tage im Datei-Cache, weitere Städte fragen nur unbekannte Klassen ab |
+| Landessprache | `lokal.rq` | Nur Städte in Frankreich, Italien, Dänemark: Label, Beschreibung, Wikipedia-Artikel (`schema:about` + `schema:isPartOf`) in der Landessprache für Items ohne Label oder Artikel (`VALUES`, Häppchen zu 400) |
 | Vorgängersiedlungen | `vorgaenger.rq` | P1365 ersetzt / P155 Vorgänger an der Stadt, umgekehrt P1366 / P156; nur menschliche Siedlungen (P31/P279* Q486972), damit Verwaltungseinheiten wie „Reichsgau Wien“ herausfallen; P571/P576 für den Balken. Der Kette wird bis zu 3 Stufen gefolgt, höchstens 4 Vorgänger; für jeden werden `ereignisse_an`, `ereignisse_in`, `bauwerke`, `personen` geladen |
 | Archive (Stadt, Bauwerke, Personen, Bürgermeister) | `stammdaten.rq`, `bauwerke.rq`, `personen.rq`, `buergermeister.rq` | P7704 Europeana-Entität, P13049 DDB-Person (GND), P13081 DDB-Institution |
 | Suche | `suche.rq` | P17 ∈ erlaubte Länder, Standard {Q183 Deutschland, Q40 Österreich, Q35 Dänemark, Q142 Frankreich, Q38 Italien, Q43 Türkei} (bester Rang, ohne P582), P31/P279* ∈ {Q486972 menschliche Siedlung, Q747074 Gemeinde in Italien, Q484170 Gemeinde in Frankreich} – die beiden Gemeindeklassen hängen in Wikidata nicht unter Siedlung (Bologna, viele französische Orte) |
@@ -211,8 +211,8 @@ Snapshots gibt es bisher nur für Deutsch (`--lang de en tr` baut weitere Sprach
 Datumswerte kommen immer über den vollen Wertknoten (`psv:`/`pqv:` → `wikibase:timeValue`
 und `wikibase:timePrecision`), nie über `wdt:`. Deprecated Statements werden ignoriert, an
 Ereignis- und Bauwerk-Items zählt nur der beste Rang. Labels und Beschreibungen: deutsch, sonst `mul`, sonst
-englisch, sonst türkisch, französisch, italienisch, dänisch, sonst die QID. Wikipedia-Artikel:
-deutsch, englisch, türkisch, französisch, italienisch, dänisch.
+englisch, sonst türkisch, sonst (Frankreich, Italien, Dänemark) Landessprache, sonst die QID.
+Wikipedia-Artikel: deutsch, englisch, türkisch, Landessprache.
 
 ## Länder
 
@@ -226,12 +226,19 @@ countries = ["Q183", "Q40"]   # z. B. nur Deutschland und Österreich
 ```
 
 Ein weiteres Land braucht einen Eintrag in `COUNTRIES` (Name für die Texte, mit Artikel
-wo nötig) und dessen Namen in `i18n.TEXTS`. Landessprachen kommen als Rückfall für Labels,
-Beschreibungen und Wikipedia-Artikel hinzu: Türkisch (auch Oberflächensprache), dazu
-Französisch, Italienisch und Dänisch (`i18n.FALLBACK_LANGS`, nach den Oberflächensprachen).
-Bei Izmir verlinken so 51 von 280 Einträgen auf tr.wikipedia statt auf Wikidata. Die
-Rückfälle gelten für alle Städte; je Sprache sind das drei `OPTIONAL` je Item, die
-Abfragen bleiben dadurch eindeutig (höchstens ein Label je Sprache). Die Stadtsuche nutzt
+wo nötig) und dessen Namen in `i18n.TEXTS`. Die Landessprache dient als Rückfall für Labels,
+Beschreibungen und Wikipedia-Artikel:
+
+- **Türkisch** steht in allen Grundabfragen (auch Oberflächensprache). Bei Izmir verlinken
+  so 51 von 280 Einträgen auf tr.wikipedia statt auf Wikidata.
+- **Französisch, Italienisch, Dänisch** (`LOCAL_LANGS`): eine Folgeabfrage `lokal.rq` am
+  Ende, nur für Städte in diesen Ländern und nur für Items, denen Label oder
+  Wikipedia-Artikel (de/en/tr) fehlen. Colmar: 118 Einträge hätten sonst nur die QID als
+  Namen, 55 verlinken nun auf fr.wikipedia (Abfrage 5 s). Bis sie da ist, stehen dort
+  QIDs. Weitere `OPTIONAL` in allen Grundabfragen hätten jede Stadt gebremst (WDQS,
+  `bauwerke`: Colmar 2,6 s → 11 s, Braunschweig 20 s → Zeitüberschreitung).
+
+Die Stadtsuche nutzt
 `wbsearchentities` in der Oberflächensprache; Orte, die nur ein Label in der Landessprache
 haben, findet man über die QID. Europeana-Suchen gelten für alle Länder, die DDB-Suche nur
 für Deutschland und Österreich.
