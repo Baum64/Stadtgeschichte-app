@@ -76,6 +76,9 @@ if not _log.handlers:
     _log.setLevel(logging.INFO)
 
 CACHE_TTL = 24 * 3600
+# ?debug=1: technische Bedienelemente (z. B. Cache leeren). Nicht für normale Besucher, weil
+# "Daten neu laden" den Cache für alle Sitzungen leert und viele Abfragen auslöst.
+DEBUG = st.query_params.get("debug", "") == "1"
 EXAMPLES = {"Wolfenbüttel": "Q4122", "Steyr": "Q260320", "Mainz": "Q1720", "Izmir": "Q35997"}
 
 
@@ -515,7 +518,7 @@ with filter_box:
     used = sorted({endpoint_name(u) for u in tl.sources.values() if u})
     if used:
         st.caption(tr("Abgefragt über: {names}", names=", ".join(used)))
-    if st.button(tr("Daten neu laden"), help=tr("Cache leeren und alles neu aus Wikidata abfragen")):
+    if DEBUG and st.button(tr("Daten neu laden"), help=tr("Cache leeren und alles neu aus Wikidata abfragen")):
         st.cache_data.clear()
         get_loader().clear()
         st.rerun()
