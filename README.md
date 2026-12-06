@@ -69,13 +69,13 @@ eine Warnung ins Log. Für dauerhaften Betrieb bitte eine echte Kontakt-URL oder
   **Sportereignisse** und **Sportler** stehen in einer eigenen Spur „↳ Sport“ unter den Ereignissen;
   wiederkehrende (z. B. Braunschweig Women's Open 2009, 2010, …) erscheinen als ein Balken
   von der ersten bis zur letzten Ausgabe, die Jahre stehen in der Beschreibung.
-- **Laden in Stufen**: Die Abfragen laufen gleichzeitig (höchstens 3 je Stadt, 5 insgesamt,
-  mehr erlaubt der Wikidata Query Service nicht) im Hintergrund. Sobald Stammdaten,
-  Zugehörigkeit, Personen, Ereignisse und Einwohner da sind, erscheint die Seite; Bauwerke
-  und Folgeabfragen (Bezirke, Vorgänger, Sportler-Erkennung, Fachgebiete) kommen nach, die
-  Seite baut sich dann einmal neu auf. Dauert die erste Gruppe länger als 10 s, wird vorab
-  gezeigt, was schon da ist. Sportler stehen bis dahin noch bei den Personen, und die
-  Farben nach Fachgebiet erscheinen erst am Ende.
+- **Laden in Stufen**: Die Abfragen laufen gleichzeitig (höchstens 4 je Stadt, 5 insgesamt,
+  mehr erlaubt der Wikidata Query Service nicht) im Hintergrund. Sobald die schnellen
+  Abfragen da sind (Stammdaten, Zugehörigkeit, Ereignisse an der Stadt, Einwohner), erscheint
+  der Zeitstrahl; Personen, Ereignisse in der Stadt, Bauwerke und Vorgänger kommen in einem
+  zweiten Schritt, Folgeabfragen (Bezirke, Sportler-Erkennung, Fachgebiete) am Ende. Dauert
+  die erste Gruppe länger als 3 s, wird vorab gezeigt, was schon da ist. Scheitert eine
+  Folgeabfrage, erscheint nur ein Hinweis; fehlt eine ganze Kategorie, eine Warnung.
 - **Nur auf Anfrage geladen**: *Bürgermeister* und *Sport* sind zunächst aus und
   werden erst beim Einschalten in der Sidebar aus Wikidata geladen (danach gecacht). Das
   verkürzt den ersten Aufruf; bei Izmir sind z. B. 48 von 71 Ereignissen Sport.
@@ -147,9 +147,12 @@ stadtgeschichte/http.py         gemeinsame HTTP-Schicht: Datei-Cache (SQLite), D
                                 Retry-After, Protokoll für die Diagnose (ohne Streamlit)
 stadtgeschichte/wikidata.py     SPARQL mit Ausweich-Endpunkten, Suche, Parser je Kategorie
 stadtgeschichte/loader.py       paralleles Laden im Hintergrund in Stufen, Abfrage-Cache
+stadtgeschichte/snapshot.py     mitgelieferte Daten der Beispielstädte (snapshots/*.json.gz)
 stadtgeschichte/timeline.py     to_interval, Entry/Timeline, vis.js-Items, TimelineJS-Export
 stadtgeschichte/queries/*.rq    SPARQL-Abfragen, Platzhalter {qid}
 tests/                          pytest, Fixtures = echte Antworten für Wolfenbüttel und Mainz
+scripts/benchmark.py            Ladezeiten messen (kalt, warm aus Speicher bzw. Datei)
+scripts/build_snapshots.py      Snapshots der Beispielstädte neu bauen
 ```
 
 Jede Kategorie ist eine eigene Abfrage und wird einzeln gecacht, zweistufig: im Speicher
@@ -160,6 +163,28 @@ Einstellungen unter `[cache]` in `secrets.toml` (siehe Vorlage). Gleichzeitige A
 je Host begrenzt (`http.HOST_LIMITS`: WDQS 5, QLever 2, MediaWiki-APIs 2). Schlägt eine fehl,
 erscheint eine Warnung für diese Kategorie, der Rest wird angezeigt. Dasselbe Item aus
 „Ereignisse“ und „Bauwerke“ erscheint nur einmal.
+
+**Veraltete Daten sofort, Erneuerung im Hintergrund:** Ist ein Eintrag im Datei-Cache älter
+als 24 h (aber jünger als 30 Tage), zeigt die App ihn sofort an und fragt im Hintergrund neu
+(je Abfrage nur einmal gleichzeitig). Gelingt das nicht, bleibt der alte Stand. Die
+Oberklassen-Zuordnung für Fachgebiete gilt 30 Tage und wird in Häppchen zu 25 Klassen gefragt;
+was ein Häppchen ergab, bleibt auch dann gespeichert, wenn ein späteres scheitert.
+
+**Snapshots der Beispielstädte:** Für Wolfenbüttel, Steyr, Mainz und Izmir liegen unter
+`stadtgeschichte/snapshots/` vorab geladene Antworten (nur Wikidata, CC0, keine Keys; zusammen
+rund 300 KiB). Die App spielt sie beim Start in den Datei-Cache ein (rund 0,1 s), neuere
+Einträge bleiben. So erscheinen die Beispiele auch direkt nach einem Neuaufbau auf Streamlit
+Cloud sofort und werden dann wie oben im Hintergrund aufgefrischt. Neu bauen, etwa nach einer
+Änderung an den Abfragen (die Schlüssel hängen am Abfragetext):
+
+```bash
+.venv/bin/python scripts/build_snapshots.py            # alle Beispielstädte, Deutsch
+.venv/bin/python scripts/build_snapshots.py Q35997 --merge   # Lücken einer Stadt ergänzen
+```
+
+Das Skript fragt Wikidata wirklich ab und macht Pausen zwischen den Städten. Bei Überlast
+fehlen einzelne Abfragen; `--merge` behält dann den vorhandenen Stand und ergänzt nur.
+Snapshots gibt es bisher nur für Deutsch (`--lang de en tr` baut weitere Sprachen).
 
 ## Wikidata-Properties
 

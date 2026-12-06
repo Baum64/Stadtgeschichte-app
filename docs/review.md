@@ -226,6 +226,7 @@ Europeana/DDB: noch offen, Bildraster startet mit Commons.
 |---|---|---|
 | S1 Absichern | ✔ H4 (`st.iframe`, Versionsgrenzen), M6 (Neu laden nur `?debug=1`), N1 (Loader), M13 (UA-Warnung), N4 (`requirements-dev.txt`, README). Neu: `tests/test_app.py` (App offline per `AppTest`). 378 Tests grün. | `b9f15f0` … |
 | S2 HTTP-Schicht | ✔ `stadtgeschichte/http.py`: `FileCache` (SQLite, TTL, 30 Tage Notreserve, Größenlimit), `CachedClient` (Drosselung je Host, Retry-After mit Host-Sperre, Protokoll, Keys geschwärzt, nie Query-Parameter im Log). `WikidataClient` baut darauf auf; SPARQL-Cache je Abfragetext, endpunktunabhängig. Diagnose je Abfrage im Loader, Bereich „Diagnose“ mit `?debug=1`. Tests laufen nachweislich ohne Netz (`tests/conftest.py`). 407 Tests grün. | siehe `git log` |
+| S3 Schneller erster Eindruck | ✔ (ohne M8, s. u.) **Stufen** neu: Zeitstrahl nach vier schnellen Abfragen (Geduld 3 s statt 10 s), dann Hauptstufe, Folgeabfragen zuletzt; (H1); Folgefehler nur als Hinweis (M10). **Fachgebiete/Sportler** ohne `P279*` je Item: direkte Klassen, dann Oberklassen je Klasse (30 Tage gecacht, Häppchen zu 25) (H3). **Personen** zweistufig: Auswahl, dann Details per `VALUES` (Wolfenbüttel 8 s statt 60-s-Timeout) (H3). **Bezirkssuche** nur ab 100 000 Einwohnern (M9). **Veraltet sofort zeigen**, im Hintergrund erneuern; **Snapshots** der vier Beispielstädte (`scripts/build_snapshots.py`, zusammen ~300 KiB) (H2b). 419 Tests grün. | `48c5127`, `627fc4e`, `6313fe2`, … |
 
 **Messung nach S2** (`scripts/benchmark.py Q4122 Q2773 --no-serial`, 06.12.2026, WDQS und QLever
 stark ausgelastet):
@@ -242,6 +243,28 @@ Folgerung für S3: Was einmal geklappt hat, kommt nach einem Neustart sofort. La
 nur noch Abfragen, die kalt fehlschlugen (Fehler werden absichtlich nicht gecacht). `felder`
 scheitert auf beiden Endpunkten wiederholt (QLever 429/Speicherfehler, WDQS bricht den Stream
 ab), `bauwerke_bezirke` ebenso → M9/M10 sind dringlicher als gedacht.
+
+**Messung nach S3** (06.12.2026, frischer Datei-Cache, nur die Snapshots eingespielt; WDQS
+weiter überlastet, drosselte zwischendurch mit 429):
+
+| Stadt | bis Zeitstrahl | bis komplett | Herkunft |
+|---|---:|---:|---|
+| Wolfenbüttel | 0,01 s | 0,01 s | alles aus dem Snapshot |
+| Mainz | 0,01 s | 0,01 s | alles aus dem Snapshot |
+| Steyr | 0,01 s | 2,5 s | Fachgebiete live (fehlten im Snapshot) |
+| Izmir | 0,01 s | 114 s | Bezirke und Sportler fehlten, live gefragt, scheiterten wieder (Hinweis) |
+
+Einspielen beim Start: 900 Einträge in 0,06 s. Zum Vergleich die Baseline: 8–60 s bis zum
+Zeitstrahl. Für andere Städte gilt die Messung nach S2 (nach einem Aufruf sofort), dazu die
+schnellere erste Stufe; den kalten Vorher/Nachher-Vergleich messe ich in Phase 3 zu einer
+ruhigen Zeit, heute sind die Zahlen von der Last auf WDQS bestimmt.
+
+**M8 (ein Cache für alle Sprachen) zurückgestellt.** Dafür müssten alle elf Abfragen die
+Labels roh ausgeben und die Parser je Sprache auswählen; das berührt jede Kategorie. Nutzen
+heute: Ein Sprachwechsel lädt die Stadt neu (wie vor dem Review), danach liegt sie auch in
+dieser Sprache im Datei-Cache. Für die Beispielstädte lassen sich Snapshots je Sprache bauen
+(`--lang de en tr`). Wieder aufgreifen, falls die englische oder türkische Oberfläche
+häufig genutzt wird.
 
 ### Ursprünglich offene Entscheidungen
 
