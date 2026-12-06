@@ -309,6 +309,24 @@ Quellen werden gemischt, nicht zusammengeführt (dieselbe Datei kommt aus Common
   weg (Fehlermeldung im Raster, andere Quellen laufen weiter).
 - **Themen in „In der Nähe“** und **Commons-Kategorie (P373)** als Bildquelle: nicht umgesetzt.
 
+### Nachtrag 0.3.0 (Wunsch nach S8)
+
+- **Themen statt Fachgebiete:** Die vier Fachgebiete sind aus Oberfläche, Legende, Tooltip und
+  Detailkarte verschwunden; Farbe und Filter folgen den 11 Themen. Damit ist Entscheidung 5
+  (Farbe bei 4–5 Obergruppen) überholt: Lesbar bleibt es, weil verwandte Themen ähnliche Farben
+  haben (Gedächtnisinstitutionen Braun/Ocker/Gold, Politik/Religion Rosa/Violett, Bildung/Sport
+  Grün/Türkis, Wirtschaft Blau). `felder.py` bleibt intern (Sportler-Erkennung, Cache-Schlüssel).
+- **Abwählen statt Auswählen:** Standard sind alle Themen; nur Abweichungen stehen in der URL
+  (`?themen=…`, `-` = keines). Zugehörigkeit, Vorgänger und Einwohner werden nie gefiltert.
+- **Spurreihenfolge:** Zugehörigkeit, Vorgänger, Ereignisse, Sport, Bauwerke, Einwohner, Personen.
+- **Bürgermeister** sind Personen (`kind="buergermeister"`), werden immer geladen und nicht vom
+  Regler „die bekanntesten“ gekürzt. Folge: Wer auch als Person mit der Stadt verbunden ist,
+  erscheint zweimal (Amtszeit und Lebens-/Wirkungszeit).
+- **Scrollleiste rechts:** vis-timeline setzt sie fest links neben die Spurnamen. Die App blendet
+  sie per CSS aus und legt eine eigene Leiste an den rechten Rand, gekoppelt über `scrollTop`.
+  **Nicht im Browser geprüft** (kein Browser hier); bei Problemen fällt nur die rechte Leiste weg,
+  Mausrad und Ziehen funktionieren weiter.
+
 ### Ursprünglich offene Entscheidungen
 
 1. **Paketname:** `stadtgeschichte/` behalten (empfohlen) oder auf `glamsync/` umbenennen?
