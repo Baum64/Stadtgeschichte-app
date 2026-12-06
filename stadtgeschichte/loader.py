@@ -187,7 +187,15 @@ class LoadJob:
             with self._lock:
                 while self._queue and len(self._running) < PARALLEL_PER_JOB:
                     name, key, fn = self._queue.popleft()
-                    self._running[self._queries.submit(key, self.lang, fn)] = name
+                    try:
+                        future = self._queries.submit(key, self.lang, fn)
+                    except Exception as e:  # z. B. Thread-Pool beim Herunterfahren des Prozesses
+                        # Als Fehler vermerken: sonst gälte der Job als fertig ohne Fehler und
+                        # bliebe mit fehlenden Daten 24 h im Cache (mit Fehler: 60 s).
+                        self._finished.add(name)
+                        self._errors[name] = f"{e.__class__.__name__}: {e}"
+                        continue
+                    self._running[future] = name
                 running = list(self._running)
             if not running:
                 return

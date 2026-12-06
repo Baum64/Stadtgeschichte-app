@@ -104,3 +104,16 @@ def test_optional_category_reuses_cached_queries(monkeypatch):
     loader.clear()
     fake.calls.clear()
     assert loader.job("Q1", (), "de").wait(5) and "stammdaten" in fake.calls
+
+
+def test_queries_that_cannot_start_are_errors(monkeypatch):
+    """Lässt sich eine Abfrage nicht starten (z. B. Thread-Pool beim Herunterfahren), darf der
+    Job nicht als "fertig ohne Fehler" gelten, sonst bliebe das Ergebnis 24 h im Cache."""
+    Fake(monkeypatch)
+    loader = Loader(client=None)
+    loader.queries._pool.shutdown()
+    job = loader.job("Q1", (), "de")
+    assert job.wait(5)
+    results, errors, stage = job.view()
+    assert stage == COMPLETE and not results
+    assert set(BASE_ORDER) <= set(errors) and "RuntimeError" in errors["stammdaten"]
