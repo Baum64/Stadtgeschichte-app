@@ -43,7 +43,9 @@ from stadtgeschichte.timeline import (
     vis_population_item,
     year_label,
 )
+from stadtgeschichte import snapshot
 from stadtgeschichte.http import FileCache
+from stadtgeschichte.snapshot import EXAMPLES
 from stadtgeschichte.loader import COMPLETE, WAITING, LoadJob, Loader
 from stadtgeschichte.wikidata import (
     CATEGORIES,
@@ -80,7 +82,6 @@ CACHE_TTL = 24 * 3600
 # ?debug=1: technische Bedienelemente (z. B. Cache leeren). Nicht für normale Besucher, weil
 # "Daten neu laden" den Cache für alle Sitzungen leert und viele Abfragen auslöst.
 DEBUG = st.query_params.get("debug", "") == "1"
-EXAMPLES = {"Wolfenbüttel": "Q4122", "Steyr": "Q260320", "Mainz": "Q1720", "Izmir": "Q35997"}
 
 
 # --------------------------------------------------------------------------------------
@@ -181,7 +182,10 @@ def _file_cache() -> FileCache | None:
 
 @st.cache_resource
 def get_client() -> WikidataClient:
-    return WikidataClient(Config.from_mapping(_secrets()), cache=_file_cache())
+    client = WikidataClient(Config.from_mapping(_secrets()), cache=_file_cache())
+    # Beispielstädte aus dem Repo in den Datei-Cache (einmal je Prozess; neuere Einträge bleiben)
+    snapshot.load_all(client.http.cache)
+    return client
 
 
 # ``lang`` gehört zum Cache-Schlüssel: Namen und Beschreibungen hängen von der Sprache ab.

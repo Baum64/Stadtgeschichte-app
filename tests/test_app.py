@@ -102,3 +102,23 @@ def test_failed_follow_up_is_a_hint_not_a_warning(run_app, monkeypatch):
     assert len(warnings) == 1 and "Personen" in warnings[0]  # Kategorie fehlt: Warnung
     hints = [c.value for c in at.caption if "Gerade nicht verfügbar" in c.value]
     assert hints and "Fachgebiete" in hints[0] and "429" not in hints[0]
+
+
+def test_snapshots_are_seeded_once_at_start(run_app, monkeypatch):
+    from stadtgeschichte import snapshot
+
+    calls = []
+    monkeypatch.setattr(snapshot, "load_all", lambda cache: calls.append(cache) or 0)
+    run_app(qid="Q4122")
+    run_app(qid="Q4122")  # get_client ist gecacht: kein zweites Einspielen
+    assert len(calls) == 1 and calls[0] is not None and calls[0].enabled
+
+
+def test_shipped_snapshots_are_readable_and_cover_the_examples():
+    from stadtgeschichte import snapshot
+
+    for qid in snapshot.EXAMPLES.values():
+        data = snapshot.read(snapshot.SNAPSHOT_DIR / f"{qid}.json.gz")
+        assert data["qid"] == qid and len(data["entries"]) > 10
+        # nur Wikidata-Antworten, keine Keys
+        assert all(len(e) == 4 for e in data["entries"])
