@@ -212,6 +212,8 @@ TEXTS: dict[str, tuple[str, str]] = {
     "{count} Ausgabe(n): {years}": ("{count} edition(s): {years}", "{count} düzenleme: {years}"),
     "wiederkehrende Sportveranstaltung ({count} Ausgaben)": (
         "recurring sports event ({count} editions)", "yinelenen spor etkinliği ({count} düzenleme)"),
+    "wiederkehrende Veranstaltung ({count} Ausgaben)": (
+        "recurring event ({count} editions)", "yinelenen etkinlik ({count} düzenleme)"),
     "Staat: ": ("State: ", "Devlet: "),
     "Hauptstadt von ": ("Capital of ", "Başkentlik: "),
     "geboren hier": ("born here", "burada doğdu"),

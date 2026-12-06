@@ -93,8 +93,11 @@ cp .streamlit/secrets.toml.example .streamlit/secrets.toml
   über den Einträgen und direkt auf der Zeitachse (nach oben hinein, nach unten heraus).
   Ziehen verschiebt seitlich bzw. blättert hoch/runter. Klick zeigt Details.
   **Sportereignisse** und **Sportler** stehen in einer eigenen Spur „↳ Sport“ unter den Ereignissen;
-  wiederkehrende (z. B. Braunschweig Women's Open 2009, 2010, …) erscheinen als ein Balken
-  von der ersten bis zur letzten Ausgabe, die Jahre stehen in der Beschreibung.
+  wiederkehrende (z. B. Braunschweig Women's Open 2009, 2010, …) erscheinen als ein Band
+  von der ersten bis zur letzten Ausgabe, solange die Ausgaben höchstens zwei Jahre
+  auseinanderliegen; nach einer größeren Lücke beginnt ein neues Band, einzelne Ausgaben
+  stehen für sich (Olympia in Paris: 1900, 1924, 2024). Die Jahre stehen in der Beschreibung.
+  Dasselbe gilt für andere jährliche Ereignisse (Champs-Élysées Film Festival 2012–2015).
 - **Laden in Stufen**: Die Abfragen laufen gleichzeitig (höchstens 4 je Stadt, 5 insgesamt,
   mehr erlaubt der Wikidata Query Service nicht) im Hintergrund. Sobald die schnellen
   Abfragen da sind (Stammdaten, Zugehörigkeit, Ereignisse an der Stadt, Einwohner), erscheint
@@ -398,12 +401,15 @@ Abfragen und Darstellung:
 
 - Nur Items mit P131 bzw. P276 **direkt** = Stadt; Items in Ortsteilen fehlen.
 - `LIMIT 300` je Abfrage: Bei Großstädten ist die Auswahl unvollständig und zufällig.
-- **Sportserien** werden am Namen erkannt: Items mit Sport (P641), deren Name vor der
+- **Serien** werden am Namen erkannt: Ereignisse in der Stadt, deren Name ohne die
   Jahreszahl gleich ist („Deutsche Badmintonmeisterschaft 1980 – Herreneinzel“ →
-  „Deutsche Badmintonmeisterschaft“), ab zwei Items. Eine Ausgabe = ein Jahr; Disziplinen
-  zählen als eine Ausgabe. Wikidatas Serienmodell ist uneinheitlich (P179, P3450 oder
-  „Ausgabe ist Instanz der Serie“, Serien teils als Klassen), deshalb dieser Weg. Andere
-  wiederkehrende Ereignisse (Wahlen, Feste) werden nicht zusammengefasst.
+  „Deutsche Badmintonmeisterschaft“, „water polo at the 1971 Mediterranean Games“ → „water
+  polo at the Mediterranean Games“, Saisons wie „2008–09“), ab zwei Items und nur über
+  aufeinanderfolgende Jahre (Lücke höchstens 2 Jahre). Eine Ausgabe = ein Jahr; Disziplinen
+  zählen als eine Ausgabe. Datierte Einzelereignisse („am 7. Juni 1930“, „Vertrag von Paris
+  (1991)“) zählen nicht. Wikidatas Serienmodell ist uneinheitlich (P179, P3450 oder „Ausgabe
+  ist Instanz der Serie“, Serien teils als Klassen), deshalb dieser Weg. Wahlen alle paar
+  Jahre bleiben dadurch einzeln; Ereignisse an der Stadt (P793) werden nie zusammengefasst.
 - **Stadtbezirke** zählen nur für Bauwerke & Institutionen, nicht für Ereignisse und Personen.
   Maßgeblich ist die Verknüpfung in Wikidata: Ankara und Istanbul gelten dort als
   deckungsgleich mit ihrer Provinz, daher zählen auch weit entfernte Bezirke (z. B. Polatlı);

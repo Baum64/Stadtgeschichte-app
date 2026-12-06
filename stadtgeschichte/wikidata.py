@@ -681,23 +681,37 @@ def parse_ereignisse_an(rows: list[dict]) -> tuple[list[Entry], CategoryStats]:
     return entries, _stats(rows, items)
 
 
-_YEAR_RE = re.compile(r"\b(1[0-9]{3}|20[0-9]{2})\b")
+# Jahreszahl einer Ausgabe, auch als Saison ("2008–09", "2009/10")
+_YEAR_RE = re.compile(r"\b(1[0-9]{3}|20[0-9]{2})(?:\s?[–/-]\s?(?:[0-9]{2}|[0-9]{4})\b)?")
+# Einzelereignisse mit Datum oder Jahr in Klammern sind keine Ausgaben einer Serie:
+# "Tötung … am 7. Juni 1930", "assassination attempt … on May 25, 1867", "Vertrag von Paris (1991)"
+_MONTHS = ("januar|februar|märz|april|mai|juni|juli|august|september|oktober|november|dezember|"
+           "january|february|march|may|june|july|october|december")
+_DATED_RE = re.compile(rf"(\d{{1,2}}\.\s*(?:{_MONTHS}|\d{{1,2}}\.)\s*$|(?:{_MONTHS})\s+\d{{1,2}},?\s*$|\(\s*$)",
+                       re.IGNORECASE)
 
 
 def series_stem(label: str) -> str:
-    """Serienname aus dem Namen einer Ausgabe: der Text vor der Jahreszahl.
+    """Serienname aus dem Namen einer Ausgabe: der Name ohne die Jahreszahl.
 
     "Braunschweig Women’s Open 2009" -> "Braunschweig Women’s Open",
-    "Deutsche Badmintonmeisterschaft 1980 – Herreneinzel" -> "Deutsche Badmintonmeisterschaft",
-    "2009 Braunschweig Open" -> "Braunschweig Open". Ohne Jahreszahl: "".
+    "Deutsche Badmintonmeisterschaft 1980 – Herreneinzel" -> "Deutsche Badmintonmeisterschaft"
+    (Disziplin nach dem Gedankenstrich zählt zur selben Ausgabe),
+    "2009 Braunschweig Open" -> "Braunschweig Open",
+    "water polo at the 1971 Mediterranean Games" -> "water polo at the Mediterranean Games".
+    Ohne Jahreszahl oder bei einem datierten Einzelereignis: "".
     """
-    m = _YEAR_RE.search(label or "")
-    if not m:
+    label = label or ""
+    m = _YEAR_RE.search(label)
+    if not m or _DATED_RE.search(label[:m.start()]):
         return ""
-    before = label[:m.start()].strip(" ,–-:(")
-    if before:
-        return before
-    return re.split(r"\s[–-]\s", label[m.end():].strip(" ,–-:)"))[0].strip()
+    before = label[:m.start()].strip(" ,–-:")
+    rest = label[m.end():]
+    # Disziplin oder Teil nach Strich, Schrägstrich oder Komma gehört zur selben Ausgabe
+    after = "" if re.match(r"\s*/", rest) else re.split(r"\s*[–-]\s|,\s", rest)[0].strip(" :")
+    if after.startswith(")"):
+        return ""
+    return re.sub(r"\s+", " ", f"{before} {after}").strip()
 
 
 def _norm(text: str) -> str:
@@ -1048,18 +1062,35 @@ def fetch_place_dates(qids: list[str], client: WikidataClient | None = None) -> 
 
 
 MIN_SERIES_EDITIONS = 2
+# Ausgaben gehören zu einem Band, solange zwischen zwei Jahren höchstens so viele Jahre liegen
+# (jährlich und zweijährlich). Größere Lücken beginnen ein neues Band; was allein bleibt,
+# steht einzeln (Olympische Sommerspiele in Paris: 1900, 1924, 2024 statt 1900–2024).
+MAX_SERIES_GAP = 2
+
+
+def _runs(members: list[tuple["_Item", Entry]]) -> list[list[tuple["_Item", Entry]]]:
+    """Ausgaben nach Jahr, aufgeteilt an Lücken über ``MAX_SERIES_GAP`` Jahren."""
+    members = sorted(members, key=lambda m: m[1].start_year)
+    runs: list[list] = []
+    for m in members:
+        if runs and int(m[1].start_year) - int(runs[-1][-1][1].start_year) <= MAX_SERIES_GAP:
+            runs[-1].append(m)
+        else:
+            runs.append([m])
+    return runs
 
 
 def parse_ereignisse_in(rows: list[dict], series_rows: list[dict] | None = None,
                         group: str = "ereignisse") -> tuple[list[Entry], CategoryStats]:
     """Ereignisse in der Stadt.
 
-    Wiederkehrende Sportereignisse (Item mit Sport P641, mehrere Ausgaben mit gleichem
-    Seriennamen vor der Jahreszahl) werden zu einem Balken von der ersten bis zur letzten
-    Ausgabe zusammengefasst, statt jede Ausgabe einzeln einzutragen.
+    Wiederkehrende Ereignisse (gleicher Name ohne Jahreszahl, z. B. „Braunschweig Women’s Open
+    2009“, „… 2010“) werden zu einem Band von der ersten bis zur letzten Ausgabe zusammengefasst,
+    solange die Ausgaben aufeinander folgen (``MAX_SERIES_GAP``); Sportereignisse wie andere
+    (Filmfestivals, Messen).
     """
     items = _collect(rows, "item", ["p585", "p580", "p582"])
-    sporty = {_v(r, "item") for r in rows if _v(r, "sport")}
+    sporty_qids = {_qid(_v(r, "item")) for r in rows if _v(r, "sport")}
     entries = []
     series: dict[str, list[tuple[_Item, Entry]]] = defaultdict(list)
     for key, it in items.items():
@@ -1073,17 +1104,19 @@ def parse_ereignisse_in(rows: list[dict], series_rows: list[dict] | None = None,
         )
         if not e:
             continue
-        stem = series_stem(it.label) if key in sporty else ""
+        stem = series_stem(it.label)
         if stem:
             series[_norm(stem)].append((it, e))
         else:
             entries.append(e)
     known = _series_info(series_rows or [])
-    for norm, members in series.items():
-        if len(members) < MIN_SERIES_EDITIONS:
-            entries.extend(e for _, e in members)
-            continue
-        entries.append(_series_entry(members, known.get(norm), group))
+    for norm, all_members in series.items():
+        for members in _runs(all_members):
+            if len(members) < MIN_SERIES_EDITIONS:
+                entries.extend(e for _, e in members)
+                continue
+            sport = any(it.qid in sporty_qids for it, _ in members)
+            entries.append(_series_entry(members, known.get(norm), group, sport))
     return entries, _stats(rows, items)
 
 
@@ -1101,7 +1134,8 @@ def _series_info(rows: list[dict]) -> dict[str, dict]:
     return out
 
 
-def _series_entry(members: list[tuple[_Item, Entry]], info: dict | None, group: str = "ereignisse") -> Entry:
+def _series_entry(members: list[tuple[_Item, Entry]], info: dict | None, group: str = "ereignisse",
+                  sport: bool = True) -> Entry:
     members = sorted(members, key=lambda m: m[1].start_year)
     first, last = members[0][1], max((m[1] for m in members), key=lambda e: e.end_year)
     years = sorted({int(e.start_year) for _, e in members})
@@ -1119,11 +1153,14 @@ def _series_entry(members: list[tuple[_Item, Entry]], info: dict | None, group: 
     if len(years) == 1:
         label = f"{label} {year_label(years[0])}"
     e = make_entry(
-        id=f"serie:{qid}", kind="serie", group=group, qid=qid,
+        id=f"serie:{qid}:{years[0]}", kind="serie", group=group, qid=qid,
         label=label, description=tr("{count} Ausgabe(n): {years}", count=len(years), years=shown) + items_note,
         start=DateValue(first.start, PRECISION_YEAR), end=DateValue(last.end or last.start, PRECISION_YEAR),
         open_end=False, wiki_url=url, wikidata_url=f"https://www.wikidata.org/wiki/{qid}",
-        type_label=tr("wiederkehrende Sportveranstaltung ({count} Ausgaben)", count=len(years)),
+        # ein Jahr mit mehreren Einträgen (Disziplinen): Typ der Ausgabe statt „wiederkehrend“
+        type_label=first.type_label if len(years) == 1 else tr(
+            "wiederkehrende Sportveranstaltung ({count} Ausgaben)" if sport
+            else "wiederkehrende Veranstaltung ({count} Ausgaben)", count=len(years)),
         has_wikipedia=has_wp,
     )
     assert e is not None
