@@ -245,6 +245,25 @@ TEXTS: dict[str, tuple[str, str]] = {
     "Fachgebiete": ("Fields", "Alanlar"),
     "Namen in der Landessprache": ("Names in the local language", "Yerel dildeki adlar"),
     "Fachgebiet: {fields}": ("Field: {fields}", "Alan: {fields}"),
+    # --- Themen (segments.py)
+    "Themen": ("Topics", "Konular"),
+    "Themen: {themes}": ("Topics: {themes}", "Konular: {themes}"),
+    "Themen werden noch zugeordnet …": ("Topics are still being assigned …", "Konular henüz atanıyor …"),
+    "Nichts gewählt = alle. Ein Eintrag kann zu mehreren Themen gehören. "
+    "Grundlage: Berufe, Typen und Denkmalstatus in Wikidata.": (
+        "Nothing selected = all. An entry can belong to several topics. "
+        "Based on occupations, types and heritage status in Wikidata.",
+        "Seçim yok = tümü. Bir kayıt birden fazla konuya ait olabilir. "
+        "Dayanak: Wikidata'daki meslekler, türler ve koruma statüsü."),
+    "Architektur & Denkmäler": ("Architecture & monuments", "Mimari ve anıtlar"),
+    "Archive & Urkunden": ("Archives & records", "Arşivler ve belgeler"),
+    "Bibliotheken & Drucke": ("Libraries & printing", "Kütüphaneler ve basılı eserler"),
+    "Museen & Kunst": ("Museums & art", "Müzeler ve sanat"),
+    "Medien (Foto, Film, Ton)": ("Media (photo, film, sound)", "Medya (fotoğraf, film, ses)"),
+    "Politik, Verwaltung, Militär": ("Politics, administration, military", "Siyaset, yönetim, askeriye"),
+    "Wirtschaft & Industrie": ("Economy & industry", "Ekonomi ve sanayi"),
+    "Bildung & Wissenschaft": ("Education & science", "Eğitim ve bilim"),
+    "Sonstiges": ("Other", "Diğer"),
     "Bauwerke der Stadtbezirke": ("Buildings in the city districts", "Şehrin ilçelerindeki yapılar"),
     "{title} der Vorgängersiedlung {name}": (
         "{title} of predecessor settlement {name}", "Önceki yerleşim {name}: {title}"),

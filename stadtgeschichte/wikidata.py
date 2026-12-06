@@ -23,6 +23,15 @@ import requests
 from . import __version__
 from .http import TTL_WIKIDATA, Blocked, CachedClient, FileCache, SourceError, cache_key
 from .felder import FIELD_GROUPS, OCCUPATION_ROOTS, TYPE_ROOTS, parse_fields
+from .segments import (
+    HERITAGE_SEGMENT,
+    OCCUPATION_SEGMENTS,
+    SEGMENT_ROOTS,
+    TYPE_SEGMENTS,
+    entry_segments,
+    parse_segments,
+)
+from .segments import tag as segment_tag
 from .i18n import FALLBACK_LANGS, LANGUAGE_ORDER, capitalize, get_lang, tr
 from .timeline import (
     CategoryStats,
@@ -717,8 +726,8 @@ def person_candidates(results: dict[str, SparqlResult]) -> list[str]:
 
 ATHLETE_ROOT = "Q2066131"  # Sportler
 SPORT_ROOT = "Q50995749"  # Sportperson (auch Trainer, Funktionäre)
-CLASS_ROOTS: tuple[str, ...] = tuple(sorted(set(OCCUPATION_ROOTS) | set(TYPE_ROOTS) | {ATHLETE_ROOT, SPORT_ROOT},
-                                            key=lambda q: int(q[1:])))
+CLASS_ROOTS: tuple[str, ...] = tuple(sorted(set(OCCUPATION_ROOTS) | set(TYPE_ROOTS) | set(SEGMENT_ROOTS)
+                                            | {ATHLETE_ROOT, SPORT_ROOT}, key=lambda q: int(q[1:])))
 CLASS_TTL = 30 * 24 * 3600
 # Klassen je Abfrage. Klein halten: Bei Überlast schafft WDQS 200 Klassen nicht in 60 s, 20 in
 # 1–7 s. Jedes Häppchen landet sofort im Cache, ein neuer Versuch macht beim Rest weiter.
@@ -730,12 +739,12 @@ def _values(qids) -> str:
 
 
 def fetch_item_classes(qids: list[str], client: WikidataClient) -> tuple[SparqlResult, list[tuple[str, str, str]]]:
-    """Direkte Klassen der Items: (Rohergebnis, [(item, "P106"/"P31", Klasse)])."""
+    """Direkte Klassen der Items: (Rohergebnis, [(item, "P106"/"P31"/"P1435", Klasse bzw. Wert)])."""
     res = client.sparql(load_query("item_klassen", values=_values(qids)))
     triples = []
     for row in res.rows:
         item, x, prop = _qid(_v(row, "item")), _qid(_v(row, "x")), _v(row, "prop")
-        if QID_RE.match(item) and QID_RE.match(x) and prop in ("P106", "P31"):
+        if QID_RE.match(item) and QID_RE.match(x) and prop in ("P106", "P31", "P1435"):
             triples.append((item, prop, x))
     return res, triples
 
@@ -835,10 +844,12 @@ def field_candidates(results: dict[str, SparqlResult]) -> list[str]:
 
 
 def fetch_fields(qids: list[str], client: WikidataClient | None = None) -> SparqlResult:
-    """Berufe und Typen der Items, die zu einem Fachgebiet gehören (siehe ``felder.py``).
+    """Fachgebiete (``felder.py``) und Themen (``segments.py``) der Items.
 
     Zeilen wie früher aus felder.rq: item, x (Beruf bzw. Typ), tag (Merkmal der Wurzelklasse;
-    Berufe zählen nur mit ``OCCUPATION_ROOTS``, Typen nur mit ``TYPE_ROOTS``).
+    Berufe zählen nur mit ``OCCUPATION_ROOTS``, Typen nur mit ``TYPE_ROOTS``). Themen als
+    ``tag = "thema:<Schlüssel>"`` (Berufe über ``OCCUPATION_SEGMENTS``, Typen über
+    ``TYPE_SEGMENTS``, Denkmalstatus P1435 immer „architektur“).
     """
     qids = [q for q in qids if QID_RE.match(q)]
     if not qids:
@@ -846,13 +857,20 @@ def fetch_fields(qids: list[str], client: WikidataClient | None = None) -> Sparq
     client = client or WikidataClient()
     started = time.monotonic()
     res, triples = fetch_item_classes(qids, client)
-    roots = class_roots([x for _, _, x in triples], client)
+    roots = class_roots([x for _, prop, x in triples if prop != "P1435"], client)
     rows = []
     for item, prop, x in triples:
+        if prop == "P1435":  # Denkmalstatus: Wert egal
+            rows.append({"item": _uri(item), "x": _uri(x), "tag": {"value": segment_tag(HERITAGE_SEGMENT)}})
+            continue
         table = OCCUPATION_ROOTS if prop == "P106" else TYPE_ROOTS
-        for root in sorted(roots.get(x, ())):
+        themes = OCCUPATION_SEGMENTS if prop == "P106" else TYPE_SEGMENTS
+        tags = set()
+        for root in roots.get(x, ()):
             if root in table:
-                rows.append({"item": _uri(item), "x": _uri(x), "tag": {"value": table[root]}})
+                tags.add(table[root])
+            tags.update(segment_tag(s) for s in themes.get(root, ()))
+        rows.extend({"item": _uri(item), "x": _uri(x), "tag": {"value": t}} for t in sorted(tags))
     return SparqlResult(rows=rows, endpoint=res.endpoint, cache=res.cache, seconds=time.monotonic() - started)
 
 
@@ -1538,6 +1556,12 @@ def build_timeline(qid: str, results: dict[str, SparqlResult], errors: dict[str,
             return dataclasses.replace(e, field=best, fields=everything)
 
         entries = [with_field(e) for e in entries]
+    # Themen (Filter): aus den Klassen, sobald "felder" geladen ist, und fest je Spur.
+    # Stadt-Einträge (Gründung, Ersterwähnung) bleiben ohne und werden immer gezeigt.
+    themes = parse_segments(rows["felder"]) if "felder" in rows else {}
+    entries = [e if e.kind == "stadt" else
+               dataclasses.replace(e, segments=entry_segments(e.group, themes.get(e.qid, ())))
+               for e in entries]
     population: list = []
     if "einwohner" in rows:
         population, stats["einwohner"] = parse_einwohner(rows["einwohner"])

@@ -24,6 +24,7 @@ from dataclasses import dataclass, field
 
 from .felder import FIELD_GROUPS, FIELDS, NO_FIELD_COLOR
 from .i18n import MONTHS, decade_suffix_tr, format_int, get_lang, ordinal_en, tr
+from .segments import OTHER_TITLE, TITLES
 
 # --------------------------------------------------------------------------------------
 # Genauigkeiten
@@ -363,6 +364,11 @@ class Entry:
     # Fachgebiet für die Farbe (Schlüssel aus ``felder.FIELDS``, "" = ohne) und alle Gebiete
     field: str = ""
     fields: tuple[str, ...] = ()
+    segments: tuple[str, ...] = ()  # Themen (segments.py); leer = Sonstiges
+
+    @property
+    def segment_titles(self) -> str:
+        return ", ".join(tr(TITLES[s]) for s in self.segments) or tr(OTHER_TITLE)
 
     @property
     def field_titles(self) -> str:
