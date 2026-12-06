@@ -327,6 +327,21 @@ Quellen werden gemischt, nicht zusammengeführt (dieselbe Datei kommt aus Common
   **Nicht im Browser geprüft** (kein Browser hier); bei Problemen fällt nur die rechte Leiste weg,
   Mausrad und Ziehen funktionieren weiter.
 
+### Nachtrag: EU-27 und Türkei
+
+- **Probeaufruf vorab** (93 Suchen, 28 Länder): In Spanien, Portugal, Rumänien, Schweden,
+  Malta, Zypern und Luxemburg hängen die Städte in Wikidata nicht unter Siedlung (Q486972).
+  Madrid, Sevilla, Évora fanden nur Nebenobjekte, Toledo, Mdina, Schäßburg gar nichts.
+- **Lösung:** Wurzel Gemeinde (Q15284) statt der Einzelklassen für Italien und Frankreich, dazu
+  schwedisch *stad* (Q2261863). Danach fehlte keine Stadt; Laufzeit unverändert.
+- **Nebenwirkung** abgefangen: Gemeinden, in denen ein Treffer davor liegt (P131), fallen weg
+  (15 Fälle im Probeaufruf, z. B. „Gemeinde Stockholm“); der erste Treffer blieb überall gleich.
+- **Landessprachen** je Land, mehrere bei Belgien, Finnland, Luxemburg; die Folgeabfrage
+  „lokal“ läuft je Sprache. Der Cache-Schlüssel für Frankreich, Italien, Dänemark bleibt gleich.
+- **Offen:** Der Zeitstrahl selbst wurde nur für die bisherigen Beispielstädte geprüft;
+  große, neue Städte (Paris, Rom, Madrid) verhalten sich voraussichtlich wie Berlin
+  (Limit von 300 Einträgen je Spur, langer erster Aufruf).
+
 ### Ursprünglich offene Entscheidungen
 
 1. **Paketname:** `stadtgeschichte/` behalten (empfohlen) oder auf `glamsync/` umbenennen?
