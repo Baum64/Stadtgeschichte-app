@@ -1,18 +1,17 @@
 """„In der Nähe“: Wikipedia-Artikel um einen Punkt, mit Jahren aus Wikidata (nach Localpedia).
 
 Idee von Localpedia (https://edjefferson.com/localwiki/): georeferenzierte Wikipedia-Artikel
-im Fußweg-Umkreis, mindestens die 25 nächsten (bis 10 km), höchstens 500. Hier kommt die
+im Umkreis, mindestens die 25 nächsten (bis 10 km), höchstens 500. Hier kommt die
 Zeit dazu: Gründung/Bau und Abriss aus Wikidata, damit die Frage „Was stand hier um 1750?“
 beantwortbar wird.
 
 - Artikel: ``generator=geosearch`` (Radius 10 000 m, Limit 500) mit ``prop=coordinates``
   (``codistancefrompoint`` = Entfernung), ``pageprops`` (QID) und ``description``: ein Aufruf,
   Wolfenbüttel 264 Artikel in 1,7 s (Probeaufruf 06.12.2026). Gefragt wird immer der volle
-  Radius; der Fußweg-Regler filtert danach, so bleibt es ein Aufruf je Mittelpunkt (7 Tage
-  gecacht, Mittelpunkt auf ~10 m gerundet).
+  Radius und danach auf ``RADIUS`` gefiltert: ein Aufruf je Stadt (7 Tage gecacht,
+  Mittelpunkt auf ~10 m gerundet).
 - Jahre: ``naehe_daten.rq`` per ``VALUES`` (P571, P576, P585, P580, P582).
-- Datenschutz: kein Browser-Standort (Entscheidung 6). Mittelpunkt ist die Stadt oder ein
-  eingegebener Ort; er steht nicht in der URL.
+- Datenschutz: kein Browser-Standort (Entscheidung 6). Mittelpunkt ist immer die Stadt.
 """
 
 from __future__ import annotations
@@ -28,8 +27,7 @@ log = logging.getLogger(__name__)
 MAX_RADIUS = 10_000  # Meter, Höchstwert der Geosuche
 LIMIT = 500
 MIN_RESULTS = 25
-# Fußweg in Minuten -> Radius in Metern (≈ 5 km/h)
-WALK_RADII: dict[int, int] = {10: 800, 30: 2500, 60: 5000}
+RADIUS = 2500  # Meter um die Stadt (früher „30 min Fußweg“)
 
 # Epochen für die Farben (nach Beginn), Grenzen einschließlich bis
 EPOCHS: list[tuple[str, int | None, str]] = [
@@ -148,19 +146,3 @@ def within(places: list[Place], radius: float, minimum: int = MIN_RESULTS) -> li
     """Alle im Radius, mindestens aber die ``minimum`` nächsten (Regel von Localpedia)."""
     inside = [p for p in places if p.dist <= radius]
     return inside if len(inside) >= minimum else places[:minimum]
-
-
-def search_places(text: str, lang: str, http: CachedClient, limit: int = 8) -> list[Place]:
-    """Orte mit Koordinaten für einen eingegebenen Namen (Volltextsuche im Wiki der Sprache)."""
-    params = {"action": "query", "format": "json", "formatversion": 2, "generator": "search",
-              "gsrsearch": text, "gsrlimit": limit, "prop": "coordinates|description"}
-    data = http.get_json(wiki_api(lang), params=params, ttl=TTL_IMAGES, source="ortssuche").data
-    pages = sorted(data.get("query", {}).get("pages", []), key=lambda p: p.get("index", 0))
-    out = []
-    for page in pages:
-        coord = (page.get("coordinates") or [{}])[0]
-        if "lat" in coord:
-            title = page.get("title", "")
-            out.append(Place(title, f"https://{lang}.wikipedia.org/wiki/{title.replace(' ', '_')}",
-                             float(coord["lat"]), float(coord["lon"]), 0.0, description=page.get("description", "")))
-    return out

@@ -1267,10 +1267,6 @@ def cached_nearby(lat: float, lon: float, lang: str) -> list[naehe.Place]:
 
 
 @st.cache_data(ttl=7 * CACHE_TTL, show_spinner=False)
-def cached_place_search(text: str, lang: str) -> list[naehe.Place]:
-    return naehe.search_places(text, lang, get_client().http)
-
-
 def circle(center: tuple[float, float], meters: float, steps: int = 72) -> tuple[list[float], list[float]]:
     """Kreis um ``center`` als Linienzug (für die Karte)."""
     lat, lon = center
@@ -1280,46 +1276,12 @@ def circle(center: tuple[float, float], meters: float, steps: int = 72) -> tuple
     return [lat + dlat * math.sin(a) for a in angles], [lon + dlon * math.cos(a) for a in angles]
 
 
-def nearby_center() -> tuple[str, tuple[float, float]] | None:
-    """Mittelpunkt: Stadt oder ein eingegebener Ort. Bleibt in der Sitzung, nie in der URL."""
-    options = ["stadt", "ort"]
-    choice = st.segmented_control(
-        tr("Mittelpunkt"), options, required=True, default="stadt", key="naehe_mitte",
-        format_func=lambda k: city.label if k == "stadt" else tr("Anderer Ort"),
-    )
-    if choice == "stadt":
-        return (city.label, city.coord) if city.coord else None
-    text = st.text_input(tr("Ort suchen"), key="naehe_ort", placeholder=tr("z. B. ein Gebäude, Platz oder Stadtteil"),
-                         help=tr("Gesucht wird in Wikipedia. Der Ort bleibt in dieser Sitzung und steht nicht in der URL."))
-    if not text.strip():
-        return None
-    try:
-        found = cached_place_search(text.strip(), LANG)
-    except SourceError as e:
-        st.warning(tr("Die Ortssuche ist gerade nicht verfügbar. {error}", error=friendly_error(str(e))))
-        return None
-    if not found:
-        st.info(tr("Kein Ort mit Koordinaten gefunden."))
-        return None
-    pick = st.selectbox(tr("Treffer"), range(len(found)), key="naehe_treffer",
-                        format_func=lambda i: " – ".join(x for x in (found[i].title, found[i].description) if x))
-    return found[pick].title, (found[pick].lat, found[pick].lon)
-
-
 def show_nearby() -> str | None:
-    """Wikipedia-Artikel im Fußweg-Umkreis, mit Jahren aus Wikidata (Localpedia-Idee)."""
-    with st.container(horizontal=True, vertical_alignment="bottom", gap="medium"):
-        center = nearby_center()
-        minutes = st.segmented_control(
-            tr("Fußweg"), list(naehe.WALK_RADII), required=True, default=30, key="naehe_minuten",
-            format_func=lambda m: tr("{minutes} min (≈ {distance})", minutes=m,
-                                     distance=naehe.distance_label(naehe.WALK_RADII[m])),
-        )
-    if center is None:
-        if st.session_state.get("naehe_mitte", "stadt") == "stadt":
-            st.info(tr("Für {city} kennt Wikidata keine Koordinaten.", city=city.label))
+    """Wikipedia-Artikel im Umkreis der Stadt, mit Jahren aus Wikidata (Localpedia-Idee)."""
+    if not city.coord:
+        st.info(tr("Für {city} kennt Wikidata keine Koordinaten.", city=city.label))
         return None
-    name, point = center
+    name, point = city.label, city.coord  # Mittelpunkt ist immer die Stadt
     try:
         with st.spinner(tr("Lade Orte aus Wikipedia …")):
             places = cached_nearby(round(point[0], 4), round(point[1], 4), LANG)
@@ -1327,11 +1289,11 @@ def show_nearby() -> str | None:
         st.warning(tr("„In der Nähe“ ist gerade nicht verfügbar. {error}", error=friendly_error(str(e))))
         return None
     places = [p for p in places if p.qid != qid]  # die Stadt selbst ist der Mittelpunkt
-    radius = naehe.WALK_RADII[minutes or 30]
+    radius = naehe.RADIUS
     shown = naehe.within(places, radius)
     dated = [p.start for p in shown if p.start is not None]
     year = None
-    if dated and st.toggle(tr("Was stand hier um …?"), key="naehe_zeit",
+    if dated and st.toggle(tr("Was stand hier um …?"), value=True, key="naehe_zeit",
                            help=tr("Nur Orte mit bekanntem Beginn (Gründung, Bau) und ohne Ende davor.")):
         lo_y, hi_y = min(dated), date.today().year
         if lo_y < hi_y:

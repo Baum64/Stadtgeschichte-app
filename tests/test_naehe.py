@@ -83,18 +83,6 @@ def test_standing_epoch_and_labels():
         assert naehe.distance_label(2500) == "2.5 km" and place("X", 1, None, 1900).years == "until 1900"
 
 
-def test_search_places_keeps_order_and_needs_coordinates(tmp_path):
-    data = {"query": {"pages": [
-        {"title": "Wolfenbüttel", "index": 2, "coordinates": [{"lat": 52.16, "lon": 10.53}]},
-        {"title": "Lessinghaus (Wolfenbüttel)", "index": 1, "coordinates": [{"lat": 52.1636, "lon": 10.5301}],
-         "description": "Museum in Wolfenbüttel"},
-        {"title": "Gotthold Ephraim Lessing", "index": 0},
-    ]}}
-    http, _ = client({API: [Response(data=data)]}, tmp_path)
-    found = naehe.search_places("Lessinghaus Wolfenbüttel", "de", http)
-    assert [p.title for p in found] == ["Lessinghaus (Wolfenbüttel)", "Wolfenbüttel"]
-
-
 def test_translation_keys_are_unique():
     """Doppelte Schlüssel im Wörterbuch überschreiben sich still."""
     tree = ast.parse(Path(naehe.__file__).with_name("i18n.py").read_text(encoding="utf-8"))

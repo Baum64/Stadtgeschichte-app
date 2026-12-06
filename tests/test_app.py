@@ -403,25 +403,20 @@ def test_nearby_view_around_city(run_app, nearby):
     table = at.dataframe[0].value
     assert "Wolfenbüttel" not in list(table["Ort"])  # Mittelpunkt nicht als Treffer
     assert list(table["Ort"][:2]) == ["Marienkirche (Wolfenbüttel)", "Abgerissenes Tor"]
-    assert len(table) == 25  # 30 min = 2,5 km: nur 19 im Radius, also die 25 nächsten
+    # Mittelpunkt immer die Stadt, keine Auswahl für Fußweg oder anderen Ort
+    assert [t.key for t in at.text_input] == ["suchtext"]  # nur die Stadtsuche, keine Ortssuche
+    assert not [b for b in at.get("button_group") if b.label in ("Mittelpunkt", "Fußweg")]
+    assert set(at.query_params) <= {"qid", "ansicht", "lang"}
+    # „Was stand hier um …?“ ist standardmäßig an (1750)
+    assert next(t for t in at.toggle if t.label == "Was stand hier um …?").value is True
     caption = next(c.value for c in at.caption if "im Umkreis von" in c.value)
-    assert "2,5 km" in caption and "Standort wird nicht abgefragt" in caption
-    # „Was stand hier um 1750?“
-    next(t for t in at.toggle if t.label == "Was stand hier um …?").set_value(True).run()
+    assert "2,5 km" in caption and "um 1750" in caption and "Standort wird nicht abgefragt" in caption
     assert set(at.dataframe[0].value["Ort"]) == {"Marienkirche (Wolfenbüttel)", "Schloss Wolfenbüttel",
                                                  "Abgerissenes Tor"}
     next(s for s in at.slider if s.label == "Zeitpunkt (Jahr)").set_value(1900).run()
     assert "Abgerissenes Tor" not in set(at.dataframe[0].value["Ort"])
+    # ausgeschaltet: alle im Umkreis (2,5 km: nur 19 im Radius, also die 25 nächsten)
+    next(t for t in at.toggle if t.label == "Was stand hier um …?").set_value(False).run()
+    assert len(at.dataframe[0].value) == 25
 
 
-def test_nearby_other_place_stays_out_of_url(run_app, nearby, monkeypatch):
-    from stadtgeschichte import naehe
-
-    monkeypatch.setattr(naehe, "search_places", lambda text, lang, http, limit=8: [
-        naehe.Place("Lessinghaus (Wolfenbüttel)", "https://de.wikipedia.org/wiki/Lessinghaus", 52.16363, 10.53011, 0.0)])
-    at = run_app(qid="Q4122", ansicht="naehe")
-    next(b for b in at.get("button_group") if b.label == "Mittelpunkt").set_value("ort").run()
-    at.text_input(key="naehe_ort").input("Lessinghaus").run()
-    assert nearby[-1][:2] == (52.1636, 10.5301)
-    assert set(at.query_params) <= {"qid", "ansicht", "lang"}
-    assert "52.16" not in str(dict(at.query_params))

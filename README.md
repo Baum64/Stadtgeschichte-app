@@ -462,22 +462,21 @@ Raster läuft neu, `st.fragment`). Gesucht wird erst, wenn die Ansicht offen ist
 ## In der Nähe
 
 Die Ansicht **In der Nähe** (`?ansicht=naehe`) übernimmt die Idee von
-[Localpedia](https://edjefferson.com/localwiki/): Wikipedia-Artikel im Fußweg-Umkreis, hier
+[Localpedia](https://edjefferson.com/localwiki/): Wikipedia-Artikel im Umkreis, hier
 mit Zeit.
 
-- **Mittelpunkt**: die Stadt (P625) oder ein anderer Ort, gesucht in Wikipedia. Der Ort
-  bleibt in der Sitzung und steht **nicht in der URL**; der Browser-Standort wird nie
-  abgefragt.
-- **Fußweg** 10 / 30 / 60 min ≈ 800 m / 2,5 km / 5 km; mindestens die 25 nächsten Artikel
-  (bis 10 km), höchstens 500 (Regeln von Localpedia).
+- **Mittelpunkt** ist immer die Stadt (P625); der Browser-Standort wird nie abgefragt.
+- **Umkreis** 2,5 km (`naehe.RADIUS`); mindestens die 25 nächsten Artikel (bis 10 km),
+  höchstens 500 (Regeln von Localpedia).
 - **Daten**: ein Aufruf `generator=geosearch` im Wiki der Oberflächensprache liefert
   Artikel, Koordinaten, Entfernung, QID und Kurzbeschreibung (Wolfenbüttel: 264 Artikel in
   1,7 s); die Jahre (P571, P576, P585, P580, P582) holt `naehe_daten.rq` per `VALUES`.
-  Beides 7 Tage gecacht; gefragt wird immer der volle Radius, der Regler filtert danach.
+  Beides 7 Tage gecacht; gefragt wird immer der volle Radius, gefiltert wird danach.
 - **Karte** mit Kreis um den Mittelpunkt, Punkte gefärbt nach Epoche des Beginns; **Liste**
   nach Entfernung. Klick auf Punkt oder Zeile zeigt die Wikipedia-Zusammenfassung.
-- **„Was stand hier um …?“** (Schalter + Jahresregler): nur Orte, deren Beginn bekannt ist
-  und die im gewählten Jahr nicht schon aufgelöst bzw. abgerissen waren.
+- **„Was stand hier um …?“** (Schalter, **standardmäßig an**, Jahresregler ab 1750): nur Orte,
+  deren Beginn bekannt ist und die im gewählten Jahr nicht schon aufgelöst bzw. abgerissen
+  waren. Ausgeschaltet erscheinen alle Orte im Umkreis.
 - Grenzen: Viele Artikel haben in Wikidata kein Gründungs- oder Baujahr (Wolfenbüttel: 56
   von 264), sie fehlen beim Zeitpunkt. In großen Städten erreicht die Geosuche die 500 schon
   vor 10 km (Mainz: 6 km). Themenfilter wirken hier nicht (keine Klassenabfrage für die
