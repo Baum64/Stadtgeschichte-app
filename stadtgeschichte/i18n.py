@@ -402,4 +402,19 @@ TEXTS: dict[str, tuple[str, str]] = {
     "Daten: {data} ({cc0}), Texte: {texts} ({ccbysa})": (
         "Data: {data} ({cc0}), texts: {texts} ({ccbysa})",
         "Veriler: {data} ({cc0}), metinler: {texts} ({ccbysa})"),
+    "Diagnose": ("Diagnostics", "Tanılama"),
+    "Abfrage": ("Query", "Sorgu"),
+    "Herkunft": ("Origin", "Köken"),
+    "Dauer (s)": ("Duration (s)", "Süre (sn)"),
+    "fertig nach (s)": ("done after (s)", "bitiş (sn)"),
+    "Zeilen": ("Rows", "Satırlar"),
+    "Endpunkt": ("Endpoint", "Uç nokta"),
+    "Letzte Anfragen (ohne Query-Parameter)": (
+        "Recent requests (without query parameters)", "Son istekler (sorgu parametreleri olmadan)"),
+    "Zeit": ("Time", "Zaman"),
+    "Ziel": ("Target", "Hedef"),
+    "Status": ("Status", "Durum"),
+    "Datei-Cache: {count} Einträge, {mib} MiB": (
+        "File cache: {count} entries, {mib} MiB", "Dosya önbelleği: {count} kayıt, {mib} MiB"),
+    "Datei-Cache aus": ("File cache off", "Dosya önbelleği kapalı"),
 }

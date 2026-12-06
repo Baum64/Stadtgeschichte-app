@@ -43,6 +43,7 @@ from stadtgeschichte.timeline import (
     vis_population_item,
     year_label,
 )
+from stadtgeschichte.http import FileCache
 from stadtgeschichte.loader import COMPLETE, WAITING, LoadJob, Loader
 from stadtgeschichte.wikidata import (
     CATEGORIES,
@@ -159,16 +160,28 @@ def enable_axis_wheel_zoom() -> None:
 # --------------------------------------------------------------------------------------
 
 
-def _secrets() -> dict:
+def _secrets(section: str = "wikidata") -> dict:
     try:
-        return dict(st.secrets.get("wikidata", {}))
+        return dict(st.secrets.get(section, {}))
     except Exception:  # keine secrets.toml vorhanden
         return {}
 
 
+def _file_cache() -> FileCache | None:
+    """Datei-Cache laut ``[cache]`` in den Secrets: ``path``, ``max_mb``, ``enabled``.
+
+    Standard: an, ``~/.cache/stadtgeschichte/http.sqlite`` (oder ``$STADTGESCHICHTE_CACHE``),
+    256 MiB. Auf Streamlit Cloud überlebt er Neustarts der App, aber keinen Neuaufbau.
+    """
+    settings = _secrets("cache")
+    if settings.get("enabled", True) is False:
+        return None
+    return FileCache(settings.get("path") or None, max_bytes=int(settings.get("max_mb", 256)) * 1024 * 1024)
+
+
 @st.cache_resource
 def get_client() -> WikidataClient:
-    return WikidataClient(Config.from_mapping(_secrets()))
+    return WikidataClient(Config.from_mapping(_secrets()), cache=_file_cache())
 
 
 # ``lang`` gehört zum Cache-Schlüssel: Namen und Beschreibungen hängen von der Sprache ab.
@@ -521,6 +534,8 @@ with filter_box:
     if DEBUG and st.button(tr("Daten neu laden"), help=tr("Cache leeren und alles neu aus Wikidata abfragen")):
         st.cache_data.clear()
         get_loader().clear()
+        if get_client().http.cache:
+            get_client().http.cache.clear()
         st.rerun()
     st.caption(f"{tr('Stadtgeschichte')} {__version__}")
 
@@ -835,6 +850,31 @@ with st.expander(tr("Datenlage in Wikidata")):
             stat_rows.append(stat_row(tr("↳ Einträge aus {name}", name=pre_label), n, n, "", ""))
     st.dataframe(pd.DataFrame(stat_rows), hide_index=True)
     st.caption(tr("Treffer ohne Datum (z. B. Zugehörigkeiten ohne Beginn/Ende) erscheinen nicht im Zeitstrahl."))
+
+# --- Diagnose (nur mit ?debug=1) -------------------------------------------------------
+
+if DEBUG:
+    with st.expander(tr("Diagnose"), icon=":material/monitor_heart:", expanded=True):
+        st.dataframe(pd.DataFrame([
+            {tr("Abfrage"): step_title(s.name) + f" ({s.name})", tr("Herkunft"): (s.cache or "–") if s.ok else tr("Fehler"),
+             tr("Dauer (s)"): round(s.seconds, 2), tr("fertig nach (s)"): round(s.finished_after, 2),
+             tr("Zeilen"): s.rows, tr("Endpunkt"): endpoint_name(s.endpoint) if s.endpoint else "",
+             tr("Fehler"): s.error}
+            for s in job.diagnostics()
+        ]), hide_index=True)
+        http = get_client().http
+        st.caption(tr("Letzte Anfragen (ohne Query-Parameter)"))
+        st.dataframe(pd.DataFrame([
+            {tr("Zeit"): time.strftime("%H:%M:%S", time.localtime(e.at)), tr("Quelle"): e.source,
+             tr("Ziel"): e.target, tr("Status"): e.status, tr("Herkunft"): e.cache,
+             tr("Dauer (s)"): round(e.seconds, 2), "KiB": round(e.kbytes, 1)}
+            for e in reversed(http.events)
+        ]), hide_index=True)
+        if http.cache and http.cache.enabled:
+            count, size = http.cache.stats()
+            st.caption(tr("Datei-Cache: {count} Einträge, {mib} MiB", count=count, mib=f"{size / 2**20:.1f}"))
+        else:
+            st.caption(tr("Datei-Cache aus"))
 
 # --- Fußzeile -------------------------------------------------------------------------
 

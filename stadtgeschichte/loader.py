@@ -13,6 +13,7 @@ import threading
 import time
 from collections import deque
 from concurrent.futures import FIRST_COMPLETED, Future, ThreadPoolExecutor, wait
+from dataclasses import dataclass
 from typing import Callable
 
 from .i18n import use_lang
@@ -56,6 +57,27 @@ WAITING, EARLY, FIRST, COMPLETE = range(4)
 QUERY_TTL = 24 * 3600
 ERROR_TTL = 60  # Ladevorgänge mit Fehlern früher wiederholen
 
+# Herkunft eines Ergebnisses im Speicher des Prozesses (die übrigen kommen aus http.py)
+MEMORY = "speicher"
+
+
+@dataclass(frozen=True)
+class Step:
+    """Diagnose einer Abfrage im Ladevorgang.
+
+    ``finished_after``: Sekunden ab Start des Jobs bis zum Ergebnis (mit Wartezeit in der
+    Warteschlange); ``seconds``: Dauer der Anfrage selbst (0 aus einem Cache).
+    """
+
+    name: str
+    ok: bool
+    cache: str  # "netz", "datei", "veraltet", "speicher" oder "" (Fehler)
+    seconds: float
+    finished_after: float
+    rows: int
+    endpoint: str
+    error: str = ""
+
 
 class QueryCache:
     """Führt Abfragen in einem gemeinsamen Thread-Pool aus und merkt sich die Ergebnisse.
@@ -70,6 +92,11 @@ class QueryCache:
         self._lock = threading.Lock()
 
     def submit(self, key: tuple, lang: str, fn: Callable[[], SparqlResult]) -> Future:
+        return self.lookup_or_submit(key, lang, fn)[0]
+
+    def lookup_or_submit(self, key: tuple, lang: str, fn: Callable[[], SparqlResult]) -> tuple[Future, bool]:
+        """(Future, ob es schon im Speicher lag bzw. lief)."""
+
         def run() -> SparqlResult:
             with use_lang(lang):  # Namen und Fehlertexte hängen von der Sprache ab
                 return fn()
@@ -82,10 +109,10 @@ class QueryCache:
                 created, future = entry
                 failed = future.done() and future.exception() is not None
                 if not failed and now - created < self.ttl:
-                    return future
+                    return future, True
             future = self._pool.submit(run)
             self._entries[key] = (now, future)
-            return future
+            return future, False
 
     def clear(self) -> None:
         with self._lock:
@@ -107,6 +134,8 @@ class LoadJob:
         self._shown: tuple[dict, dict, int] | None = None
         self._queue: deque[tuple[str, tuple, Callable[[], SparqlResult]]] = deque()
         self._running: dict[Future, str] = {}
+        self._reused: set[str] = set()
+        self._steps: dict[str, Step] = {}
         self.started = time.monotonic()
         self.ended = 0.0
         for name in (*BASE_ORDER, *(n for n in OPTIONAL_CATEGORIES if n in optional)):
@@ -149,6 +178,11 @@ class LoadJob:
             results, errors, stage = self._shown
             return dict(results), dict(errors), stage
 
+    def diagnostics(self) -> list[Step]:
+        """Je Abfrage: Herkunft, Dauer, Treffer, Endpunkt, Fehler (Reihenfolge des Eintreffens)."""
+        with self._lock:
+            return list(self._steps.values())
+
     def progress(self) -> tuple[float, list[str]]:
         """Anteil der bisher bekannten Abfragen, die fertig sind, und die laufenden."""
         with self._lock:
@@ -188,13 +222,16 @@ class LoadJob:
                 while self._queue and len(self._running) < PARALLEL_PER_JOB:
                     name, key, fn = self._queue.popleft()
                     try:
-                        future = self._queries.submit(key, self.lang, fn)
+                        future, reused = self._queries.lookup_or_submit(key, self.lang, fn)
                     except Exception as e:  # z. B. Thread-Pool beim Herunterfahren des Prozesses
                         # Als Fehler vermerken: sonst gälte der Job als fertig ohne Fehler und
                         # bliebe mit fehlenden Daten 24 h im Cache (mit Fehler: 60 s).
                         self._finished.add(name)
                         self._errors[name] = f"{e.__class__.__name__}: {e}"
+                        self._note(name, None, self._errors[name])
                         continue
+                    if reused:
+                        self._reused.add(name)
                     self._running[future] = name
                 running = list(self._running)
             if not running:
@@ -210,13 +247,26 @@ class LoadJob:
             result = future.result()
         except Exception as e:  # ein Fehler darf die übrigen Abfragen nicht stoppen
             message = str(e) if isinstance(e, WikidataError) else f"{e.__class__.__name__}: {e}"
+            self._note(name, None, message)
             if name == "bezirke":
                 self._errors["bauwerke_bezirke"] = message
             elif name != "serien":  # Serien werden auch ohne Serienartikel zusammengefasst
                 self._errors[name] = message
             return
+        self._note(name, result)
         self._results[name] = result
         self._follow_up(name, result)
+
+    def _note(self, name: str, result: SparqlResult | None, error: str = "") -> None:
+        after = time.monotonic() - self.started
+        if result is None:
+            self._steps[name] = Step(name, False, "", 0.0, after, 0, "", error)
+            return
+        reused = name in self._reused
+        self._steps[name] = Step(
+            name, True, MEMORY if reused else (result.cache or ""), 0.0 if reused else result.seconds,
+            after, len(result.rows), result.endpoint,
+        )
 
     def _follow_up(self, name: str, result: SparqlResult) -> None:
         qid, client = self.qid, self._client

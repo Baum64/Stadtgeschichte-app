@@ -117,3 +117,20 @@ def test_queries_that_cannot_start_are_errors(monkeypatch):
     results, errors, stage = job.view()
     assert stage == COMPLETE and not results
     assert set(BASE_ORDER) <= set(errors) and "RuntimeError" in errors["stammdaten"]
+
+
+def test_diagnostics_per_query(monkeypatch):
+    fake = Fake(monkeypatch, fail={"personen"})
+    loader = Loader(client=None)
+    job = loader.job("Q1", (), "de")
+    assert job.wait(5)
+    steps = {s.name: s for s in job.diagnostics()}
+    assert set(BASE_ORDER) <= set(steps)
+    assert not steps["personen"].ok and steps["personen"].error == "kaputt"
+    assert steps["stammdaten"].ok and steps["stammdaten"].endpoint == "fake"
+    fake.calls.clear()
+    again = loader.job("Q1", ("sport",), "de")  # andere Auswahl: neuer Job, Abfragen aus dem Speicher
+    assert again.wait(5)
+    steps = {s.name: s for s in again.diagnostics()}
+    assert steps["stammdaten"].cache == loader_module.MEMORY and steps["stammdaten"].seconds == 0
+    assert steps["sport"].cache != loader_module.MEMORY

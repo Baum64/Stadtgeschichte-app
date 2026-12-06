@@ -68,6 +68,14 @@ def test_city_page_renders(run_app):
     assert not at.warning
 
 
-def test_reload_button_only_with_debug(run_app):
-    assert "Daten neu laden" not in [b.label for b in run_app(qid="Q4122").button]
-    assert "Daten neu laden" in [b.label for b in run_app(qid="Q4122", debug="1").button]
+def test_debug_tools_only_with_debug(run_app):
+    normal = run_app(qid="Q4122")
+    assert "Daten neu laden" not in [b.label for b in normal.button]
+    assert "Diagnose" not in [e.label for e in normal.expander]
+    debug = run_app(qid="Q4122", debug="1")
+    assert "Daten neu laden" in [b.label for b in debug.button]
+    assert "Diagnose" in [e.label for e in debug.expander]
+    panel = next(e for e in debug.expander if e.label == "Diagnose")
+    steps = panel.dataframe[0].value
+    assert "stammdaten" in " ".join(steps["Abfrage"])
+    assert "Fehler" not in set(steps["Herkunft"])  # Fakes liefern ohne Herkunftsangabe
