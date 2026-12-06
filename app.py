@@ -463,6 +463,23 @@ if minor:
 
 # --- Kopf -----------------------------------------------------------------------------
 
+
+def key_facts() -> list[tuple[str, str, str]]:
+    """Kennzahlen für den Kopf: (Bezeichnung, Wert, Hilfetext)."""
+    facts = []
+    for prop, title in (("P1249", "Ersterwähnung"), ("P571", "Gründung")):
+        e = next((e for e in tl.entries if e.id == f"stadt:{prop}:{qid}"), None)
+        if e:
+            facts.append((tr(title), e.date_label, tr("laut Wikidata ({prop})", prop=prop)))
+    if tl.population:
+        _year, value, label = tl.population[-1]
+        facts.append((tr("Einwohner"), format_int(value), tr("Stand: {date}", date=label)))
+    if tl.entries:
+        facts.append((tr("Einträge"), format_int(len(tl.entries)),
+                      tr("Datierte Einträge im Zeitstrahl (alle Kategorien)")))
+    return facts
+
+
 if PHONE:  # Bild zugeklappt, sonst schiebt es den Zeitstrahl eine Bildschirmhöhe nach unten
     head = st.container()
     pic = st.expander(tr("Bild"), icon=":material/image:") if city.image_url else st.container()
@@ -472,6 +489,11 @@ with head:
     st.header(city.label)
     if city.description:
         st.write(city.description)
+    facts = key_facts()
+    if facts:
+        with st.container(horizontal=True, gap="medium"):
+            for label, value, help_text in facts:
+                st.metric(label, value, help=help_text, width="content")
     where = ", ".join([*city.admin_labels, city.country_label] if city.country_label else city.admin_labels)
     if where:
         st.caption(where)

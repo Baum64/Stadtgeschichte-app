@@ -251,6 +251,11 @@ TEXTS: dict[str, tuple[str, str]] = {
     "**{title}** konnte nicht geladen werden. {error}": (
         "**{title}** could not be loaded. {error}", "**{title}** yüklenemedi. {error}"),
     "Erneut versuchen": ("Try again", "Yeniden dene"),
+    "laut Wikidata ({prop})": ("according to Wikidata ({prop})", "Wikidata'ya göre ({prop})"),
+    "Stand: {date}": ("As of {date}", "Tarih: {date}"),
+    "Einträge": ("Entries", "Kayıtlar"),
+    "Datierte Einträge im Zeitstrahl (alle Kategorien)": (
+        "Dated entries in the timeline (all categories)", "Zaman çizelgesindeki tarihli kayıtlar (tüm kategoriler)"),
     "Fragt nur die fehlenden Teile neu ab.": (
         "Only the missing parts are requested again.", "Yalnızca eksik kısımlar yeniden istenir."),
     "Wikidata ist gerade ausgelastet und bittet, etwas zu warten.": (

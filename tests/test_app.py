@@ -77,6 +77,10 @@ def test_city_page_renders(run_app):
     assert at.header[0].value == "Wolfenbüttel"
     assert "Zeitstrahl" in [s.value for s in at.subheader]
     assert not at.warning
+    facts = {m.label: m.value for m in at.metric}
+    assert "Gründung" not in facts  # Wolfenbüttel hat in Wikidata kein P571: keine leere Kennzahl
+    assert "Einwohner" in facts and facts["Einwohner"].replace(".", "").isdigit()
+    assert int(facts["Einträge"].replace(".", "")) > 50
 
 
 def test_debug_tools_only_with_debug(run_app):
