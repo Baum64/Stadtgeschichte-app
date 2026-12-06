@@ -44,7 +44,10 @@ WDQS = "https://query.wikidata.org/sparql"
 QLEVER = "https://qlever.dev/api/wikidata"
 API = "https://www.wikidata.org/w/api.php"
 ENTITY = "http://www.wikidata.org/entity/"
-# Platzhalter, solange in .streamlit/secrets.toml kein [wikidata] contact steht
+# Kontakt im User-Agent (Wikimedia-Richtlinie): das GitHub-Repo der App (Issues).
+# Abweichend in .streamlit/secrets.toml unter [wikidata] contact.
+DEFAULT_CONTACT = "https://github.com/Baum64/Stadtgeschichte-app"
+# Platzhalter aus älteren Vorlagen: gilt nicht als Kontakt (Warnung im Log)
 PLACEHOLDER_CONTACT = "https://example.org/stadtgeschichte-kontakt"
 
 # Erlaubte Länder (P17, bester Rang, ohne Enddatum) mit Namen für die Oberfläche.
@@ -141,7 +144,7 @@ class Config:
 
     app_name: str = "StadtgeschichteApp"
     version: str = __version__
-    contact: str = PLACEHOLDER_CONTACT
+    contact: str = DEFAULT_CONTACT
     sparql_endpoints: tuple[str, ...] = (WDQS, QLEVER)
     countries: tuple[str, ...] = tuple(COUNTRIES)
     api_url: str = API

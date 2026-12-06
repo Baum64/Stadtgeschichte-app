@@ -50,13 +50,17 @@ def test_user_agent_follows_wikimedia_policy():
 
 
 def test_placeholder_contact_is_logged(caplog):
+    from stadtgeschichte.wikidata import PLACEHOLDER_CONTACT
+
     with caplog.at_level("WARNING", logger="stadtgeschichte.wikidata"):
-        WikidataClient(Config(), FakeSession({}))
+        WikidataClient(Config(contact=PLACEHOLDER_CONTACT), FakeSession({}))
     assert "contact" in caplog.text
     caplog.clear()
     with caplog.at_level("WARNING", logger="stadtgeschichte.wikidata"):
         client({})  # echte Kontaktangabe: keine Warnung
+        WikidataClient(Config(), FakeSession({}))  # Standard: GitHub-Repo
     assert not caplog.text
+    assert "github.com/Baum64/Stadtgeschichte-app" in Config().user_agent
 
 
 def test_timeout_is_60_seconds():

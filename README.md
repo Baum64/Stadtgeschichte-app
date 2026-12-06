@@ -28,7 +28,8 @@ Pfad, nie Query-Parameter) und die Größe des Datei-Caches.
 `requirements.txt` enthält nur die Laufzeit-Pakete (für Streamlit Community Cloud), mit
 Obergrenze bei der nächsten Hauptversion; `requirements-dev.txt` ergänzt `pytest`.
 Auf Streamlit Cloud in den *Advanced settings* eine Python-Version ab 3.11 wählen und unter
-*Secrets* den Inhalt der `secrets.toml` (mindestens `[wikidata] contact`) eintragen.
+*Secrets* den Inhalt der `secrets.toml` eintragen (API-Keys; `[wikidata] contact` nur, wenn
+der Kontakt vom Standard abweichen soll).
 
 Ladezeiten messen (ohne Streamlit, fragt Wikidata wirklich ab):
 
@@ -47,14 +48,12 @@ App mit Streamlits `AppTest` gegen diese Antworten laufen):
 ### Konfiguration
 
 Wikimedia verlangt einen [User-Agent mit Kontaktangabe](https://meta.wikimedia.org/wiki/User-Agent_policy).
-Vorlage kopieren und `contact` eintragen:
+Standard ist das GitHub-Repo der App (`DEFAULT_CONTACT` in `stadtgeschichte/wikidata.py`).
+Für API-Keys oder einen anderen Kontakt die Vorlage kopieren und anpassen:
 
 ```bash
 cp .streamlit/secrets.toml.example .streamlit/secrets.toml
 ```
-
-Ohne diese Datei läuft die App mit einem Platzhalter (`https://example.org/…`) und schreibt
-eine Warnung ins Log. Für dauerhaften Betrieb bitte eine echte Kontakt-URL oder E-Mail eintragen.
 
 ## Bedienung
 
