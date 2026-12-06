@@ -342,6 +342,25 @@ Quellen werden gemischt, nicht zusammengeführt (dieselbe Datei kommt aus Common
   große, neue Städte (Paris, Rom, Madrid) verhalten sich voraussichtlich wie Berlin
   (Limit von 300 Einträgen je Spur, langer erster Aufruf).
 
+### Nachtrag: Ukraine, Großstädte, Themen-Legende
+
+- **Ukraine** (Q212, Landessprache Ukrainisch): Probeaufruf mit 16 Suchen (Kiew, Lemberg, Odessa,
+  Charkiw, Czernowitz, Kamjanez-Podilskyj, Schowkwa, Sewastopol, kyrillisch und englisch
+  geschrieben): überall die Stadt an erster Stelle, keine weitere Gemeindeklasse nötig.
+- **Paris, Rom, Madrid kalt** (12/2026, WDQS stark ausgelastet, Drosselung abgewartet):
+
+  | Stadt | erste Ansicht | vollständig | Einträge | nur QID als Name | Artikel in Landessprache |
+  |---|---|---|---|---|---|
+  | Paris | 33 s | 127 s (+ 1 Wiederholung: Personen Zeitüberschreitung) | 808 | 8 | 202 fr |
+  | Rom | 3 s | 20 s (+ Wiederholungen wegen Drosselung) | 834 | 10 | 99 it |
+  | Madrid | 2 s | 52 s | 825 | 35 | 166 es |
+
+  Bauwerke und Ereignisse erreichen bei allen drei das Limit von 300, Personen das von 100.
+  Ohne Drosselung laden sie fehlerfrei; die Landessprache ersetzt fast alle QID-Namen
+  (Paris vorher 115).
+- **Themen-Legende als Filter**, Museen/Archive/Medien zusammengelegt (9 statt 11 Themen).
+  Farben der Pills per CSS über die Pill-Indizes von Streamlit 1.67: **nicht im Browser geprüft**.
+
 ### Ursprünglich offene Entscheidungen
 
 1. **Paketname:** `stadtgeschichte/` behalten (empfohlen) oder auf `glamsync/` umbenennen?
