@@ -54,7 +54,8 @@ def run_app(monkeypatch):
 
     def run(secrets: dict | None = None, **params) -> AppTest:
         at = AppTest.from_file(str(ROOT / "app.py"), default_timeout=30)
-        for section, values in (secrets or {}).items():
+        # Unabhängig von einer lokalen .streamlit/secrets.toml: ohne Keys, außer der Test gibt welche vor
+        for section, values in {"europeana": {"wskey": ""}, **(secrets or {})}.items():
             at.secrets[section] = values
         for key, value in params.items():
             at.query_params[key] = value
@@ -149,7 +150,7 @@ def test_api_key_status_without_revealing_the_key(run_app):
     at = run_app(secrets={"europeana": {"wskey": key}}, qid="Q4122", debug="1")
     panel = next(e for e in at.expander if e.label == "Diagnose")
     captions = " ".join(c.value for c in panel.caption)
-    assert "europeana hinterlegt" in captions and "ddb fehlt" in captions
+    assert "europeana hinterlegt" in captions and "ddb" not in captions
     page = " ".join(str(getattr(el, "value", "")) for el in at.main) + " ".join(c.value for c in at.caption)
     assert key not in page
 
@@ -267,3 +268,78 @@ def test_theme_filter_writes_url_and_other(run_app, monkeypatch):
     assert set(at.dataframe[0].value["Themen"]) - {""} == {"Sonstiges"}
     theme_pills(at).set_value([]).run()
     assert "themen" not in at.query_params
+
+
+def fake_picture(source, n):
+    from stadtgeschichte.sources import Picture
+    return Picture(source, f"{source}{n}", f"{source} Bild {n} [*Titel*]", f"https://thumb/{source}/{n}.jpg",
+                   f"https://objekt/{source}/{n}", "CC BY 4.0", "https://creativecommons.org/licenses/by/4.0/",
+                   provider=f"Datengeber {source}", year="1759", segments=("museen",))
+
+
+@pytest.fixture
+def image_sources(monkeypatch):
+    from stadtgeschichte.sources import Page, commons, ddb, europeana
+
+    calls = []
+
+    def eu(query, key, http, cursor="*", rows=24):
+        calls.append(("europeana", query, cursor, rows, key))
+        start = 0 if cursor == "*" else int(cursor)
+        return Page(tuple(fake_picture("europeana", start + i) for i in range(rows)), 100, str(start + rows),
+                    {"museen": 80, "bibliotheken": 20})
+
+    def dd(query, http, offset=0, rows=24):
+        calls.append(("ddb", query, offset, rows, None))
+        return Page(tuple(fake_picture("ddb", offset + i) for i in range(3)), 3, None, {"bibliotheken": 3})
+
+    monkeypatch.setattr(europeana, "search", eu)
+    monkeypatch.setattr(ddb, "search", dd)
+    monkeypatch.setattr(wikidata, "fetch_images", lambda qids, client=None: {q: f"{q}.jpg" for q in qids[:5]})
+    monkeypatch.setattr(wikipedia, "fetch_image_infos",
+                        lambda files, http, api=None, width=320: {f: IMAGE for f in files})
+    return calls
+
+
+def test_images_view_without_europeana_key(run_app, image_sources):
+    at = run_app(qid="Q4122", ansicht="bilder")
+    pills = next(b for b in at.get("button_group") if b.label == "Quellen")
+    assert pills.value == ["ddb", "commons"]  # Europeana nur mit Key
+    assert {c[0] for c in image_sources} == {"ddb"}
+    query = image_sources[0][1]
+    assert query.terms == ("Wolfenbüttel",) and query.years is None and query.only_images
+    texts = " ".join(m.value for m in at.markdown)
+    assert ":violet-badge[DDB]" in texts and ":green-badge[Commons]" in texts
+    assert "\\[\\*Titel\\*\\]" in texts  # Titel aus fremden Quellen ohne Markdown-Wirkung
+    captions = " ".join(c.value for c in at.caption)
+    assert "Lizenz: [CC BY 4.0]" in captions and "Datengeber ddb" in captions and "Zum Objekt" in captions
+    assert "Deutsche Digitale Bibliothek nach Themen: Bibliotheken & Drucke 3" in captions
+
+
+def test_images_view_with_key_pages_and_themes(run_app, image_sources):
+    at = run_app(secrets={"europeana": {"wskey": "geheim"}}, qid="Q4122", ansicht="bilder", themen="museen",
+                 von="1700", bis="1800")
+    eu = [c for c in image_sources if c[0] == "europeana"]
+    assert eu and eu[0][4] == "geheim" and eu[0][2] == "*" and eu[0][3] == 8  # 24 Bilder auf 3 Quellen
+    query = eu[0][1]
+    assert query.years == (1700, 1800) and query.themes == frozenset({"museen"})
+    shown = sum(":blue-badge[Europeana]" in m.value for m in at.markdown)
+    assert shown == 8
+    next(b for b in at.button if b.label == "Mehr laden").click().run()
+    eu = [c for c in image_sources if c[0] == "europeana"]
+    assert [c[2] for c in eu] == ["*", "8"]  # zweite Seite mit Cursor, DDB ist fertig
+    assert sum(":blue-badge[Europeana]" in m.value for m in at.markdown) == 16
+    assert "geheim" not in " ".join(m.value for m in [*at.markdown, *at.caption])
+
+
+def test_detail_card_opens_images_for_entry(run_app, image_sources):
+    at = run_app(qid="Q4122", ansicht="tabelle")
+    table = at.dataframe[0].value
+    row = next(i for i, cat in enumerate(table["Kategorie"]) if cat.startswith("Bauwerke"))
+    label = table["Eintrag"][row]
+    at.session_state[at.dataframe[0].key] = {"selection": {"rows": [row], "columns": []}}
+    at.run()
+    next(b for b in at.button if b.label == "Bilder dazu").click().run()
+    assert at.query_params["ansicht"] in ("bilder", ["bilder"])
+    query = [c for c in image_sources if c[0] == "ddb"][-1][1]
+    assert label in query.terms and query.years is None

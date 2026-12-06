@@ -62,8 +62,8 @@ cp .streamlit/secrets.toml.example .streamlit/secrets.toml
   damit teilbar.
 - **Kopf**: Name, Beschreibung, Kennzahlen (Ersterwähnung, Gründung, Einwohner mit Stichtag,
   Zahl der Einträge), Links, Stadtbild.
-- **Ansichten** *Zeitstrahl · Karte · Tabelle* (Umschalter über dem Inhalt, in der URL als
-  `?ansicht=karte` bzw. `?ansicht=tabelle`). Die Auswahl eines Eintrags bleibt beim Wechsel
+- **Ansichten** *Zeitstrahl · Karte · Tabelle · Bilder* (Umschalter über dem Inhalt, in der URL als
+  `?ansicht=karte`, `?ansicht=tabelle` bzw. `?ansicht=bilder`, siehe [Bilder](#bilder)). Die Auswahl eines Eintrags bleibt beim Wechsel
   erhalten; Details stehen darunter (Handy: als Overlay).
 - **Karte**: Bauwerke, Ereignisse, Sport und Vorgängersiedlungen mit Koordinaten (P625), Farbe
   nach Kategorie, Klick zeigt Details. Die Koordinaten werden erst beim Öffnen der Karte
@@ -186,6 +186,8 @@ stadtgeschichte/wikidata.py     SPARQL mit Ausweich-Endpunkten, Suche, Parser je
 stadtgeschichte/loader.py       paralleles Laden im Hintergrund in Stufen, Abfrage-Cache
 stadtgeschichte/snapshot.py     mitgelieferte Daten der Beispielstädte (snapshots/*.json.gz)
 stadtgeschichte/wikipedia.py    Wikipedia-Zusammenfassungen, Bildangaben (Lizenz, Urheber)
+stadtgeschichte/segments.py     Themen: Zuordnung aus Wikidata-Klassen, Europeana-Datengebern, DDB-Sparten
+stadtgeschichte/sources/        Bildquellen fürs Raster: europeana.py, ddb.py, commons.py
 stadtgeschichte/timeline.py     to_interval, Entry/Timeline, vis.js-Items, TimelineJS-Export
 stadtgeschichte/queries/*.rq    SPARQL-Abfragen, Platzhalter {qid}
 tests/                          pytest, Fixtures = echte Antworten für Wolfenbüttel und Mainz
@@ -300,9 +302,10 @@ Namen in Anführungszeichen, bei Bauwerken ergänzt um den Ortsnamen
 für eine GND eine Seite hat, garantiert nur P13049; daher keine selbst gebauten
 GND-Links. Ereignisse bekommen nur Wikipedia-Links.
 
-**API-Keys** (für das Bildraster, S6): in `.streamlit/secrets.toml` unter `[europeana]
-wskey` bzw. `[ddb] api_key` (Vorlage: `secrets.toml.example`; auf Streamlit Cloud unter
-„Settings → Secrets“). Die Keys erscheinen nie in Oberfläche, Log oder Fehlermeldungen
+**API-Key** (nur Europeana, für das Bildraster): in `.streamlit/secrets.toml` unter
+`[europeana] wskey` (Vorlage: `secrets.toml.example`; auf Streamlit Cloud unter „Settings →
+Secrets“). Er geht nur als Header `X-Api-Key` an Europeana. Die DDB braucht keinen Key: Laut
+OpenAPI-Beschreibung der API 2.0 ist der Suchindex ohne Anmeldung nutzbar. Der Key erscheint nie in Oberfläche, Log oder Fehlermeldungen
 (`CachedClient.register_secret`); mit `?debug=1` zeigt die Diagnose nur „hinterlegt“ oder
 „fehlt“.
 
@@ -411,14 +414,32 @@ Abfragen und Darstellung:
 - **Einwohner-Spur**: Liegen alle Werte in den letzten Jahrzehnten, ist die Kurve in der
   Gesamtansicht sehr schmal; hineinzoomen.
 
-## Spätere Erweiterung: Bilder
+## Bilder
 
-Historische Bilder aus Europeana, der Deutschen Digitalen Bibliothek und Wikimedia Commons
-lassen sich als weitere Spur ergänzen: in `timeline.GROUPS` eine Gruppe `"bilder"` anlegen,
-eine Quelle schreiben, die `Entry`-Objekte (mit `make_entry`, Jahrzehnt/Jahrhundert als
-`DateValue`) liefert, und sie in `wikidata.build_timeline` bzw. der App neben die
-SPARQL-Kategorien hängen. Lizenz und Quelle gehören dann in `description` bzw. ein eigenes
-Feld. Der TimelineJS-Export kann die Grundlage für eine statische Seite sein.
+Die Ansicht **Bilder** (`?ansicht=bilder`) zeigt ein Raster aus drei Quellen, 24 Bilder je
+Seite, gemischt (je Quelle ein farbiges Badge), „Mehr laden“ holt die nächste Seite (nur das
+Raster läuft neu, `st.fragment`). Gesucht wird erst, wenn die Ansicht offen ist.
+
+| Quelle | Was | Key | Zeitraum | Themen |
+|---|---|---|---|---|
+| Europeana (`sources/europeana.py`) | Search API, `reusability=open`, nur mit Vorschaubild | ja (`[europeana] wskey`) | `qf=YEAR:[…]` | Datengeber (Facette `DATA_PROVIDER`) und `TYPE` |
+| Deutsche Digitale Bibliothek (`sources/ddb.py`) | Suchindex der API 2.0, nur Digitalisate mit offener Lizenz | nein | `begin_time`/`end_time` | Sparten `sec_01`…`sec_07` |
+| Wikimedia Commons (`sources/commons.py`) | Bilder (P18) der Einträge im Zeitstrahl (`bilder.rq`), Lizenz per `imageinfo` | nein | Datum des Eintrags | Themen des Eintrags |
+
+- **Was gesucht wird:** ohne Auswahl die Stadt (mit dem Zeitraum aus der Sidebar, wenn er
+  eingeschränkt ist); mit gewähltem Eintrag gezielt dieser: Epochen (Zugehörigkeit) und die
+  Stadt selbst mit ihrem Zeitraum, Personen nach Namen, Bauwerke und Ereignisse nach Name +
+  Stadt. Die Detailkarte hat dafür den Knopf „Bilder dazu“; im Raster lässt sich zwischen
+  Eintrag und Stadt umschalten.
+- **Nur frei nachnutzbare Bilder:** Public Domain, CC0, CC BY, CC BY-SA. Jedes Bild zeigt
+  Lizenz (mit Link), Datengeber, Jahr bzw. Zeitraum und „Zum Objekt ↗“ (Original beim
+  Datengeber; bei Europeana zusätzlich die Europeana-Seite). Ohne erkennbare Lizenz kein Bild.
+- **Themenfilter** wirkt auch hier (serverseitig über Datengeber bzw. Sparten); unter dem
+  Raster stehen die Trefferzahlen je Thema aus den Facetten von Europeana und DDB.
+- **Nur Bilder** (Schalter, Standard an): ohne Texte wie Drucke und Akten.
+- **Nur Vorschaubilder** (Europeana-Thumbnail-API, DDB-IIIF mit 320 px, Commons `thumburl`);
+  die lädt der Browser direkt von dort. Suchergebnisse bleiben 7 Tage im Datei-Cache, bereinigt
+  auf die angezeigten Felder (Europeana schreibt den Key sonst in Tracking-Parameter).
 
 ## Lizenz
 

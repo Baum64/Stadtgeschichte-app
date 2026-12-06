@@ -264,6 +264,38 @@ TEXTS: dict[str, tuple[str, str]] = {
     "Wirtschaft & Industrie": ("Economy & industry", "Ekonomi ve sanayi"),
     "Bildung & Wissenschaft": ("Education & science", "Eğitim ve bilim"),
     "Sonstiges": ("Other", "Diğer"),
+    # --- Bilder (S6)
+    "Bilder": ("Images", "Görseller"),
+    "Bilder zu": ("Images for", "Görseller"),
+    "{city} im Zeitraum": ("{city} in the period", "Dönemde {city}"),
+    "Quellen": ("Sources", "Kaynaklar"),
+    "Nur Bilder": ("Images only", "Yalnızca görseller"),
+    "Ohne Texte wie Drucke, Akten und Bücher (Europeana, DDB).": (
+        "Without texts such as prints, files and books (Europeana, DDB).",
+        "Baskılar, dosyalar ve kitaplar gibi metinler olmadan (Europeana, DDB)."),
+    "Mindestens eine Quelle wählen.": ("Choose at least one source.", "En az bir kaynak seçin."),
+    "Lade Bilder …": ("Loading images …", "Görseller yükleniyor …"),
+    "Bilder zu {what}. Treffer: {totals}": ("Images for {what}. Results: {totals}",
+                                           "{what} için görseller. Sonuçlar: {totals}"),
+    "{source} ist gerade nicht erreichbar. {error}": ("{source} is not reachable right now. {error}",
+                                                      "{source} şu anda erişilemiyor. {error}"),
+    "Keine frei nutzbaren Bilder für diese Auswahl gefunden.": (
+        "No freely reusable images found for this selection.",
+        "Bu seçim için serbestçe kullanılabilir görsel bulunamadı."),
+    "Mehr laden": ("Load more", "Daha fazla yükle"),
+    "{source} nach Themen: {counts}": ("{source} by topic: {counts}", "Konulara göre {source}: {counts}"),
+    "Zum Objekt ↗": ("To the object ↗", "Nesneye git ↗"),
+    "Lizenz: {license}": ("Licence: {license}", "Lisans: {license}"),
+    "Nur frei nachnutzbare Bilder (Public Domain, CC0, CC BY, CC BY-SA). Lizenz und Datengeber "
+    "stehen bei jedem Bild; „Zum Objekt“ führt zum Original beim Datengeber.": (
+        "Only freely reusable images (public domain, CC0, CC BY, CC BY-SA). Licence and data provider "
+        "are shown with every image; “To the object” leads to the original at the data provider.",
+        "Yalnızca serbestçe yeniden kullanılabilir görseller (kamu malı, CC0, CC BY, CC BY-SA). Lisans ve "
+        "veri sağlayıcı her görselde belirtilir; “Nesneye git” veri sağlayıcıdaki orijinale götürür."),
+    "Bilder dazu": ("Related images", "İlgili görseller"),
+    "Bilder aus Europeana, DDB und Commons zu diesem Eintrag": (
+        "Images from Europeana, DDB and Commons for this entry",
+        "Bu kayıt için Europeana, DDB ve Commons'tan görseller"),
     "Bauwerke der Stadtbezirke": ("Buildings in the city districts", "Şehrin ilçelerindeki yapılar"),
     "{title} der Vorgängersiedlung {name}": (
         "{title} of predecessor settlement {name}", "Önceki yerleşim {name}: {title}"),

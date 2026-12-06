@@ -12,6 +12,8 @@ import json
 import logging
 import math
 import time
+from concurrent.futures import ThreadPoolExecutor
+from datetime import date
 
 import pandas as pd
 import plotly.graph_objects as go
@@ -46,18 +48,23 @@ from stadtgeschichte.timeline import (
     year_label,
 )
 from stadtgeschichte import snapshot
-from stadtgeschichte.http import FileCache
+from stadtgeschichte.http import FileCache, SourceError
 from stadtgeschichte.snapshot import EXAMPLES
 from stadtgeschichte.loader import COMPLETE, WAITING, LoadJob, Loader
 from stadtgeschichte.segments import OTHER, SEGMENTS, TITLES
 from stadtgeschichte.segments import count as count_segments
 from stadtgeschichte.segments import matches as segment_matches
+from stadtgeschichte.sources import ImageQuery, Page, Picture
+from stadtgeschichte.sources import commons as commons_source
+from stadtgeschichte.sources import ddb as ddb_source
+from stadtgeschichte.sources import europeana as europeana_source
 from stadtgeschichte.wikipedia import (
     COMMONS_API,
     TEXT_LICENSE,
     ImageInfo,
     Summary,
     fetch_image_info,
+    fetch_image_infos,
     fetch_summary,
     wiki_api,
 )
@@ -76,6 +83,7 @@ from stadtgeschichte.wikidata import (
     distance_km,
     endpoint_name,
     fetch_coordinates,
+    fetch_images,
     friendly_error,
     search_cities,
 )
@@ -200,7 +208,8 @@ def _file_cache() -> FileCache | None:
 
 
 # Keys der Datenquellen: Abschnitt -> Name des Eintrags in den Secrets
-SOURCE_KEYS = {"europeana": "wskey", "ddb": "api_key"}
+# Die DDB braucht keinen Key mehr (Suchindex der API 2.0, siehe sources/ddb.py)
+SOURCE_KEYS = {"europeana": "wskey"}
 
 
 def source_key(source: str) -> str:
@@ -669,6 +678,7 @@ VIEWS = {
     "zeitstrahl": ("Zeitstrahl", ":material/view_timeline:"),
     "karte": ("Karte", ":material/map:"),
     "tabelle": ("Tabelle", ":material/table_rows:"),
+    "bilder": ("Bilder", ":material/photo_library:"),
 }
 # URL-Abgleich von Hand (?ansicht=karte): bind="query-params" schriebe mit format_func die
 # übersetzte Beschriftung samt Icon in die URL statt des Schlüssels.
@@ -961,7 +971,179 @@ def show_table() -> str | None:
     return df.iloc[rows[0]]["id"] if rows else None
 
 
-selected = {"zeitstrahl": show_timeline, "karte": show_map, "tabelle": show_table}[view]()
+# --- Bilder ---------------------------------------------------------------------------
+
+IMAGE_SOURCES = {"europeana": "Europeana", "ddb": "Deutsche Digitale Bibliothek", "commons": "Wikimedia Commons"}
+SOURCE_BADGES = {"europeana": ("Europeana", "blue"), "ddb": ("DDB", "violet"), "commons": ("Commons", "green")}
+
+
+@st.cache_data(ttl=CACHE_TTL, show_spinner=False)
+def cached_entry_images(qids: tuple[str, ...]) -> dict[str, str]:
+    return fetch_images(list(qids), get_client())
+
+
+def image_query(focus: Entry | None, only_images: bool) -> ImageQuery:
+    """Stadt im gewählten Zeitraum; Epoche/Stadt mit ihrem Zeitraum; sonst gezielt nach dem Eintrag."""
+    themes = frozenset(chosen_themes)
+    if focus is None:
+        years = (int(period[0]), int(period[1])) if tuple(period) != (lo, hi) else None
+        return ImageQuery((city.label,), years, themes, only_images)
+    if focus.kind == "stadt" or focus.group == "zugehoerigkeit":
+        years = (int(focus.start_year), min(int(focus.end_year), date.today().year))
+        return ImageQuery((city.label,), years, themes, only_images)
+    if focus.group in ("personen", "vorgaenger") or city.label.lower() in focus.label.lower():
+        return ImageQuery((focus.label,), None, themes, only_images)
+    return ImageQuery((focus.label, city.label), None, themes, only_images)
+
+
+def load_images(sources: list[str], query: ImageQuery, commons_pool: list[tuple[Entry, str]],
+                tokens: dict, rows: int) -> dict[str, Page | str]:
+    """Je Quelle eine Seite, parallel. Fehler als Text (Alltagssprache) statt Page."""
+    http, eu_key = get_client().http, source_key("europeana")
+
+    def one(source: str) -> Page | str:
+        token = tokens.get(source)
+        try:
+            if source == "europeana":
+                return europeana_source.search(query, eu_key, http, token or "*", rows)
+            if source == "ddb":
+                return ddb_source.search(query, http, token or 0, rows)
+            start = token or 0
+            chunk = commons_pool[start:start + rows]
+            infos = fetch_image_infos([f for _, f in chunk], http)
+            pics = commons_source.pictures([e for e, _ in chunk], {e.qid: f for e, f in chunk}, infos)
+            following = start + rows
+            return Page(tuple(pics), len(commons_pool), following if following < len(commons_pool) else None)
+        except SourceError as e:
+            return friendly_error(http.redact(str(e)))
+
+    with ThreadPoolExecutor(max_workers=len(sources) or 1) as pool:
+        return dict(zip(sources, pool.map(one, sources)))
+
+
+def md_text(text: str) -> str:
+    """Freitext aus fremden Quellen ohne Markdown-Wirkung."""
+    return "".join("\\" + c if c in "\\`*_[]<>#|~$:" else c for c in text)
+
+
+def picture_card(p: Picture) -> None:
+    with st.container(border=True):
+        st.image(p.thumb_url, width="stretch")
+        title = p.title if len(p.title) <= 90 else p.title[:89].rstrip() + "…"
+        st.markdown(f"**{md_text(title)}**")
+        name, color = SOURCE_BADGES[p.source]
+        license_md = md_link(p.license, p.license_url) if p.license_url else md_text(p.license)
+        st.markdown(f":{color}-badge[{name}] :gray-badge[{md_text(p.license)}]")
+        st.caption(" · ".join(x for x in (md_text(p.year), md_text(p.provider), md_text(p.creator)) if x))
+        links = [md_link(tr("Zum Objekt ↗"), p.page_url)]
+        if p.portal_url and p.portal_url != p.page_url:
+            links.append(md_link(f"{name} ↗", p.portal_url))
+        st.caption(" · ".join(links + [tr("Lizenz: {license}", license=license_md)]))
+
+
+def interleave(lists: list[list[Picture]]) -> list[Picture]:
+    """Abwechselnd aus jeder Quelle, damit die Herkunft gemischt ist."""
+    out = []
+    for i in range(max((len(x) for x in lists), default=0)):
+        out.extend(x[i] for x in lists if i < len(x))
+    return out
+
+
+def query_text(q: ImageQuery) -> str:
+    what = " + ".join(f"„{t}“" for t in q.terms)
+    return f"{what}, {year_label(q.years[0])}–{year_label(q.years[1])}" if q.years else what
+
+
+def more_images() -> None:
+    st.session_state["bilder_mehr"] = True
+
+
+@st.fragment
+def image_grid(query: ImageQuery, sources: list[str], commons_pool: list[tuple[Entry, str]]) -> None:
+    """Bildraster: erste Seite beim Öffnen, weitere mit „Mehr laden“ (nur dieser Teil läuft neu)."""
+    signature = repr((qid, query, sources, [f for _, f in commons_pool]))
+    store = st.session_state.get("bilder")
+    if not store or store["signature"] != signature:
+        store = st.session_state["bilder"] = {"signature": signature, "pics": {s: [] for s in sources}, "next": {},
+                                              "total": {}, "counts": {}, "errors": {}, "loaded": False}
+    more = st.session_state.pop("bilder_mehr", False)
+    todo = sources if not store["loaded"] else [s for s in sources if more and store["next"].get(s) is not None]
+    if todo:
+        rows = max(PAGE_ROWS // len(sources), 4)
+        with st.spinner(tr("Lade Bilder …")):
+            results = load_images(todo, query, commons_pool, {s: store["next"].get(s) for s in todo}, rows)
+        for s, res in results.items():
+            if isinstance(res, str):
+                store["errors"][s] = res
+                store["next"][s] = None
+                continue
+            store["pics"][s].extend(res.pictures)
+            store["next"][s] = res.next
+            store["total"][s] = res.total
+            if res.counts:
+                store["counts"][s] = res.counts
+        store["loaded"] = True
+    totals = " · ".join(f"{IMAGE_SOURCES[s]} {format_int(store['total'].get(s, 0))}" for s in sources
+                        if s not in store["errors"])
+    st.caption(tr("Bilder zu {what}. Treffer: {totals}", what=query_text(query), totals=totals or "0"))
+    for s, msg in store["errors"].items():
+        st.caption(tr("{source} ist gerade nicht erreichbar. {error}", source=IMAGE_SOURCES[s], error=msg))
+    pictures = interleave([store["pics"][s] for s in sources])
+    if not pictures:
+        st.info(tr("Keine frei nutzbaren Bilder für diese Auswahl gefunden."))
+    columns = 2 if PHONE else 4
+    for start in range(0, len(pictures), columns):
+        cols = st.columns(columns)
+        for col, p in zip(cols, pictures[start:start + columns]):
+            with col:
+                picture_card(p)
+    if any(store["next"].get(s) is not None for s in sources):
+        st.button(tr("Mehr laden"), icon=":material/expand_more:", on_click=more_images, key="bilder_mehr_knopf")
+    for s in sources:
+        counts = store["counts"].get(s)
+        if counts:
+            parts = [f"{tr(TITLES[k])} {format_int(n)}" for k, n in sorted(counts.items(), key=lambda kv: -kv[1]) if n]
+            st.caption(tr("{source} nach Themen: {counts}", source=IMAGE_SOURCES[s], counts=" · ".join(parts)))
+
+
+PAGE_ROWS = 24
+
+
+def show_images() -> str | None:
+    focus = by_id.get(state["current"] or "")
+    with st.container(horizontal=True, vertical_alignment="center", gap="medium"):
+        if focus is not None:
+            target = st.segmented_control(
+                tr("Bilder zu"), ["eintrag", "stadt"], required=True, default="eintrag", key=f"bildfokus:{focus.id}",
+                format_func=lambda k: focus.label if k == "eintrag" else tr("{city} im Zeitraum", city=city.label),
+            )
+            if target == "stadt":
+                focus = None
+        available = [s for s in IMAGE_SOURCES if s != "europeana" or source_key("europeana")]
+        sources = st.pills(tr("Quellen"), available, selection_mode="multi", default=available, key="bildquellen",
+                           format_func=lambda s: IMAGE_SOURCES[s]) or []
+        only_images = st.toggle(tr("Nur Bilder"), value=True, key="nur_bilder",
+                                help=tr("Ohne Texte wie Drucke, Akten und Bücher (Europeana, DDB)."))
+    if not sources:
+        st.info(tr("Mindestens eine Quelle wählen."))
+        return None
+    query = image_query(focus, only_images)
+    commons_pool: list[tuple[Entry, str]] = []
+    if "commons" in sources:
+        pool = [focus] if focus is not None else [e for e in entries if e.kind != "stadt"]
+        qids = tuple(sorted({e.qid for e in pool if e.qid}))
+        try:
+            files = cached_entry_images(qids) if qids else {}
+        except WikidataError:
+            files = {}
+        commons_pool = [(e, files[e.qid]) for e in pool if e.qid in files]
+    image_grid(query, sources, commons_pool)
+    st.caption(tr("Nur frei nachnutzbare Bilder (Public Domain, CC0, CC BY, CC BY-SA). Lizenz und Datengeber "
+                  "stehen bei jedem Bild; „Zum Objekt“ führt zum Original beim Datengeber."))
+    return None
+
+
+selected = {"zeitstrahl": show_timeline, "karte": show_map, "tabelle": show_table, "bilder": show_images}[view]()
 
 # Welche Auswahl gilt? Die der gezeigten Ansicht, wenn sie sich geändert hat. Beim Wechsel
 # der Ansicht startet deren Widget leer: das ist keine Änderung, die Auswahl bleibt.
@@ -1015,6 +1197,11 @@ def clear_selection() -> None:
     state.update(nonce=state["nonce"] + 1, seen={}, current=None)
 
 
+def open_images() -> None:
+    st.session_state["ansicht"] = "bilder"
+    st.query_params["ansicht"] = "bilder"
+
+
 def entry_detail(e: Entry) -> None:
     extra = tr(" (unscharf)") if e.fuzzy else ""
     st.markdown(tr("**{date}** · Genauigkeit: {precision}", date=e.date_label,
@@ -1046,6 +1233,9 @@ def entry_detail(e: Entry) -> None:
         st.markdown(" · ".join(links))
         if e.links:
             st.markdown(tr("**Archive:** {links}", links=archive_md(e.links)))
+        if view != "bilder":
+            st.button(tr("Bilder dazu"), icon=":material/photo_library:", on_click=open_images,
+                      key=f"bilder_zu:{e.id}", help=tr("Bilder aus Europeana, DDB und Commons zu diesem Eintrag"))
     if side:
         with side:
             image_with_credit(image)
