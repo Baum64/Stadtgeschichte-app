@@ -998,6 +998,20 @@ def fetch_coordinates(qids: list[str], client: WikidataClient | None = None) -> 
     return out
 
 
+def fetch_images(qids: list[str], client: WikidataClient | None = None) -> dict[str, str]:
+    """Dateiname des ersten Bildes (P18) je QID, ohne "File:". In Häppchen, gecacht."""
+    qids = list(dict.fromkeys(q for q in qids if QID_RE.match(q)))
+    client = client or WikidataClient()
+    out: dict[str, str] = {}
+    for i in range(0, len(qids), LOCAL_BATCH):
+        res = client.sparql(load_query("bilder", values=_values(qids[i:i + LOCAL_BATCH])))
+        for row in res.rows:
+            file = unquote(_v(row, "image").rsplit("Special:FilePath/", 1)[-1])
+            if file:
+                out.setdefault(_qid(_v(row, "item")), file)
+    return out
+
+
 MIN_SERIES_EDITIONS = 2
 
 

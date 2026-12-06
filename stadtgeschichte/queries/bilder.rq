@@ -1,0 +1,6 @@
+# Bilder (P18) der Items im Zeitstrahl ({values}), für das Bildraster (Quelle Commons).
+# Erst beim Öffnen der Bilder abgefragt, wie die Koordinaten.
+SELECT ?item ?image WHERE {
+  VALUES ?item { {values} }
+  ?item wdt:P18 ?image .
+}

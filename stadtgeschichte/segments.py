@@ -74,7 +74,7 @@ SEGMENTS: dict[str, Segment] = {
         occupations=("Q33231", "Q2526255", "Q1930187"),  # Fotograf, Filmregisseur, Journalist
         # Fotografie, Film, Kino, Hörfunksender, Rundfunkveranstalter
         types=("Q125191", "Q11424", "Q41253", "Q14350", "Q15265344"),
-        europeana_providers=r"fotothek|photo|film|sound|audiovisual",
+        europeana_providers=r"fotothek|photo|film|sound|audiovisual|media ?librar|mediathek",
         europeana_types=("VIDEO", "SOUND"),
     ),
     "politik": Segment(
@@ -180,8 +180,9 @@ def count(all_segments: list[tuple[str, ...]]) -> Counter:
 # Europeana
 # --------------------------------------------------------------------------------------
 # Reihenfolge = Vorrang bei Datengebern, auf die mehrere Muster passen
-# ("Leipzig University Library": Bibliothek vor Bildung; "Museum of Architecture …": Museum)
-_PROVIDER_ORDER = ("archive", "bibliotheken", "museen", "medien", "architektur", "bildung")
+# ("Leipzig University Library": Bibliothek vor Bildung; "Museum of Architecture …": Museum;
+# "Media library of Art … of Humboldt University": Medien vor Bibliothek, Probeaufruf 06.12.2026)
+_PROVIDER_ORDER = ("archive", "medien", "bibliotheken", "museen", "architektur", "bildung")
 _PROVIDER_RE = {k: re.compile(SEGMENTS[k].europeana_providers, re.IGNORECASE) for k in _PROVIDER_ORDER}
 # Allgemeine Aggregatoren sagen nichts über das Thema („Deutsche Digitale Bibliothek“ ist keine
 # Bibliothek im Sinne des Themas); Fach-Aggregatoren wie „Archives Portal Europe“ dagegen schon

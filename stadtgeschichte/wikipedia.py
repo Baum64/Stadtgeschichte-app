@@ -91,22 +91,16 @@ def fetch_summary(url: str, http: CachedClient) -> Summary | None:
                    image_file=file_name(image) if image else "")
 
 
-def fetch_image_info(file: str, http: CachedClient, api: str = COMMONS_API, width: int = 480) -> ImageInfo | None:
-    """Vorschaubild, Dateiseite, Lizenz, Urheber. None, wenn die Lizenz unbekannt ist."""
-    if not file:
-        return None
-    params = {
-        "action": "query", "titles": f"File:{file}", "prop": "imageinfo", "iiprop": "url|extmetadata",
-        "iiurlwidth": width, "iiextmetadatafilter": "LicenseShortName|LicenseUrl|Artist",
-        "format": "json", "formatversion": 2,
+def _image_params(titles: list[str], width: int) -> dict:
+    return {
+        "action": "query", "titles": "|".join(f"File:{t}" for t in titles), "prop": "imageinfo",
+        "iiprop": "url|extmetadata", "iiurlwidth": width,
+        "iiextmetadatafilter": "LicenseShortName|LicenseUrl|Artist", "format": "json", "formatversion": 2,
     }
-    try:
-        data = http.get_json(api, params=params, ttl=TTL_IMAGES, source="bildinfo").data
-    except SourceError as e:
-        log.info("Bildangaben zu %s nicht verfügbar: %s", file, e)
-        return None
-    pages = data.get("query", {}).get("pages") or [{}]
-    info = (pages[0].get("imageinfo") or [{}])[0]
+
+
+def _image_info(page: dict) -> ImageInfo | None:
+    info = (page.get("imageinfo") or [{}])[0]
     meta = {k: v.get("value", "") for k, v in (info.get("extmetadata") or {}).items()}
     license_name = plain_text(meta.get("LicenseShortName", ""), 60)
     if not license_name or not info.get("thumburl") or not info.get("descriptionurl"):
@@ -116,6 +110,45 @@ def fetch_image_info(file: str, http: CachedClient, api: str = COMMONS_API, widt
         license_url=meta.get("LicenseUrl", "").replace("http://", "https://", 1),
         artist=plain_text(meta.get("Artist", "")),
     )
+
+
+def fetch_image_info(file: str, http: CachedClient, api: str = COMMONS_API, width: int = 480) -> ImageInfo | None:
+    """Vorschaubild, Dateiseite, Lizenz, Urheber. None, wenn die Lizenz unbekannt ist."""
+    if not file:
+        return None
+    try:
+        data = http.get_json(api, params=_image_params([file], width), ttl=TTL_IMAGES, source="bildinfo").data
+    except SourceError as e:
+        log.info("Bildangaben zu %s nicht verfügbar: %s", file, e)
+        return None
+    pages = data.get("query", {}).get("pages") or [{}]
+    return _image_info(pages[0])
+
+
+IMAGE_BATCH = 50  # Höchstzahl Titel je Anfrage der MediaWiki-API
+
+
+def fetch_image_infos(files: list[str], http: CachedClient, api: str = COMMONS_API,
+                      width: int = 320) -> dict[str, ImageInfo]:
+    """Wie ``fetch_image_info`` für viele Dateien, 50 je Anfrage. Ohne Lizenz: fehlt im Ergebnis."""
+    files = list(dict.fromkeys(f for f in files if f))
+    out: dict[str, ImageInfo] = {}
+    for i in range(0, len(files), IMAGE_BATCH):
+        batch = files[i:i + IMAGE_BATCH]
+        try:
+            data = http.get_json(api, params=_image_params(batch, width), ttl=TTL_IMAGES, source="bildinfo").data
+        except SourceError as e:
+            log.info("Bildangaben (%d Dateien) nicht verfügbar: %s", len(batch), e)
+            continue
+        query = data.get("query", {})
+        # Die API vereinheitlicht Titel ("A_b.jpg" -> "A b.jpg"): zurück auf die angefragten Namen
+        renamed = {n.get("to", ""): n.get("from", "") for n in query.get("normalized", [])}
+        for page in query.get("pages", []):
+            title = renamed.get(page.get("title", ""), page.get("title", ""))
+            info = _image_info(page)
+            if info:
+                out[title.split(":", 1)[-1]] = info
+    return out
 
 
 def wiki_api(lang: str) -> str:

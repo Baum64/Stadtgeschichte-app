@@ -105,6 +105,7 @@ def test_entries_get_segments_in_build_timeline():
     ("Deutsche Fotothek", "Deutsche Digitale Bibliothek", "IMAGE", "medien"),
     ("Leipzig University Library", "", "TEXT", "bibliotheken"),  # Bibliothek vor Bildung
     ("Albertina", "", "IMAGE", "museen"),
+    ("Media library of Art and Visual History of Humboldt University of Berlin", "", "IMAGE", "medien"),
     ("Unbekannt e.V.", "Archives Portal Europe", "IMAGE", "archive"),  # Fach-Aggregator als Rückfall
     ("Unbekannt e.V.", "German Digital Library", "IMAGE", OTHER),  # allgemeiner Aggregator zählt nicht
     ("Unbekannt e.V.", "Deutsche Digitale Bibliothek", "TEXT", "bibliotheken"),  # aber TYPE
