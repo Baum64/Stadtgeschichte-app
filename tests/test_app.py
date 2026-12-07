@@ -233,6 +233,10 @@ def test_display_options_in_popover_not_sidebar(run_app):
     assert "Handy-Ansicht" not in [t.label for t in at.sidebar.toggle]
     assert "Handy-Ansicht" in [t.label for t in at.toggle]
     assert any(s.label == "Dichte: Einträge je Spur und Zeitabschnitt" for s in at.select_slider)
+    # Sport filtert man über die Themen; kein Schalter „Nur mit Wikipedia“ mehr
+    labels = [c.label for c in at.checkbox]
+    assert not any("Sport" in label or "Wikipedia" in label for label in labels)
+    assert next(s for s in at.select_slider if s.label.startswith("Dichte")).value == 10
 
 
 
@@ -258,7 +262,8 @@ def test_theme_legend_is_the_filter(run_app, monkeypatch):
     # nur Themen, die in der Stadt vorkommen (mit Trefferzahl); alle gewählt
     offered = list(pills.value)
     assert offered == [k for k in DISPLAY_ORDER if k in offered] and len(pills.options) == len(offered)
-    assert "religion" in offered and "sonstiges" in offered and "sport" not in offered
+    # Sport wird immer geladen und über sein Thema gefiltert
+    assert {"religion", "sonstiges", "sport"} <= set(offered)
     assert pills.options[offered.index("religion")].startswith("Religion · ")
     # Farben je Pill über CSS (Index der Pill -> Themenfarbe)
     css = "".join(h.proto.body for h in full.get("html"))

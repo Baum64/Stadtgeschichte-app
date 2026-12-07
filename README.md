@@ -105,22 +105,21 @@ cp .streamlit/secrets.toml.example .streamlit/secrets.toml
   zweiten Schritt, Folgeabfragen (Bezirke, Sportler-Erkennung, Themen, Bekanntheit) am Ende. Dauert
   die erste Gruppe länger als 3 s, wird vorab gezeigt, was schon da ist. Scheitert eine
   Folgeabfrage, erscheint nur ein Hinweis; fehlt eine ganze Kategorie, eine Warnung.
-- **Nur auf Anfrage geladen**: *Sport* ist zunächst aus und wird erst beim Einschalten in
-  der Sidebar aus Wikidata geladen (danach gecacht). Das
-  verkürzt den ersten Aufruf; bei Izmir sind z. B. 48 von 71 Ereignissen Sport.
+- **Sport** wird immer mitgeladen (bei Izmir sind z. B. 48 von 71 Ereignissen Sport) und
+  hat keinen eigenen Schalter: Ein- und ausgeblendet wird er über das Thema *Sport* in der
+  Legende. Die übrigen Spuren haben weiter Schalter in der Sidebar.
   Alle Einträge haben kompakte Zeilen (12 px Schrift, ~24 px Zeilenhöhe). **W↗** am Eintrag
   öffnet den Wikipedia-Artikel (deutsch, sonst englisch, sonst türkisch) in einem neuen Tab, sofern es
   einen gibt.
 - **Personen**: Balken = Zeit am Wohn- oder Wirkungsort, wenn Wikidata einen Zeitraum kennt,
   sonst die Lebensdaten; Lebende (ohne Sterbedatum, jünger als 110 Jahre) „geb. …“ bis heute.
   Der Bezug zur Stadt (geboren hier, gestorben hier, Wohnort, Wirkungsort) steht als Typ.
-  **Sportler** erscheinen nicht bei den Personen, sondern nur mit eingeschalteter Kategorie
-  *Sport*. Als Sportler gilt, wer laut Wikidata einen Sportler-Beruf hat und bei wem
+  **Sportler** erscheinen nicht bei den Personen, sondern in der Spur *Sport*. Als Sportler gilt, wer laut Wikidata einen Sportler-Beruf hat und bei wem
   mindestens die Hälfte der Berufe zum Sport gehört (auch Trainer und Funktionäre).
 - **Dichte** (Popover „Darstellung“, nur im Zeitstrahl): Die jüngere Geschichte ist in
   Wikidata viel dichter belegt (Mainz: 95 Einträge 1950–1999, 54 vor 1500). Der gewählte
   Zeitraum wird in 20 gleich breite Abschnitte geteilt; je Spur (Ereignisse, Sport, Bauwerke,
-  Personen) und Abschnitt erscheinen höchstens N Einträge (Standard 6, wählbar 3–25 oder
+  Personen) und Abschnitt erscheinen höchstens N Einträge (Standard 10, wählbar 3–25 oder
   alle), die bekanntesten zuerst: nach Zahl der Sitelinks (`wikibase:sitelinks`), dann mit
   Wikipedia-Artikel, dann genauer datiert. Der Rest steht als graue Marke „+N weitere“ im
   Abschnitt, der Tooltip nennt die Namen. Ein Klick darauf setzt den Zeitraum-Filter auf den
@@ -171,7 +170,7 @@ cp .streamlit/secrets.toml.example .streamlit/secrets.toml
   Bibliothek (siehe unten).
 - **Tabelle**: alle Einträge chronologisch, Zeile anklicken für Details. Spalten Europeana
   und DDB enthalten nur direkte Einträge.
-- **Sidebar = Filter**: Themen, Kategorien, „nur Einträge mit Wikipedia-Artikel“, Einträge der
+- **Sidebar = Filter**: Kategorien (ohne Sport, der über sein Thema gefiltert wird), Einträge der
   Vorgängersiedlungen, Zeitraum. Die Filter gelten für Zeitstrahl, Karte, Einwohnerkurve,
   Tabelle und Export. Ein eigener Zeitraum steht in der URL (`?von=1700&bis=1800`) und gilt
   beim Öffnen des Links; beim Wechsel der Stadt fällt er weg.
@@ -255,7 +254,7 @@ Snapshots gibt es bisher nur für Deutsch (`--lang de en tr` baut weitere Sprach
 | Stammdaten | `stammdaten.rq` | P17 Staat, P131 Verwaltungseinheit, P18 Bild, P373 Commons-Kategorie, P625 Koordinate, P2184 Geschichtsartikel, P571 Gründung, P1249 Ersterwähnung |
 | Ereignisse an der Stadt | `ereignisse_an.rq` | P793 signifikantes Ereignis mit Qualifikatoren P585/P580/P582; sonst Datum am Ereignis-Item (P585, P580/P582, P571) |
 | Ereignisse in der Stadt | `ereignisse_in.rq` | Items mit P276 Ort, P131 oder P1001 Zuständigkeit = Stadt und P585/P580/P582; ohne Personen (Q5) und ohne wissenschaftliche Konferenzen/Workshops (Q2020153, Q40444998 samt Unterklassen). Ohne Items mit Sportart (P641) |
-| Sportereignisse (auf Anfrage) | `ereignisse_in.rq` | Dieselbe Abfrage, aber nur Items mit Sportart (P641); Serie (P179, P3450) für das Zusammenfassen wiederkehrender Sportereignisse |
+| Sportereignisse | `ereignisse_in.rq` | Dieselbe Abfrage, aber nur Items mit Sportart (P641); Serie (P179, P3450) für das Zusammenfassen wiederkehrender Sportereignisse |
 | Serien | `serien.rq` | Folgeabfrage per `VALUES` für die P31-/P179-/P3450-Ziele von Sportereignissen: Label und Wikipedia-Artikel der Serie |
 | Bauwerke & Institutionen | `bauwerke.rq` | Items mit P131 = Stadt und P571 Gründung/Bau und/oder P576 Auflösung/Abriss; ohne Personen |
 | Bauwerke der Stadtbezirke | `bezirke.rq`, `bauwerke_bezirke.rq` | Wie oben, aber P131 = Bezirk oder Ortsteil der Stadt. Bezirke: P150 der Stadt, Stadtteile mit P131 = Stadt oder = deckungsgleichem Gebiet (P3403, z. B. Provinz Istanbul), dazu deren Stadtteile. Eigene Grenze von 300, nach Zahl der Wikipedia-Sprachversionen; zuerst über QLever. Erscheinen in der Spur *Bauwerke & Institutionen* |

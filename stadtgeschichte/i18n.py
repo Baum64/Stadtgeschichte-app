@@ -262,9 +262,6 @@ TEXTS: dict[str, tuple[str, str]] = {
     # --- App: Laden
     "Lade Daten aus Wikidata …": ("Loading data from Wikidata …", "Wikidata'dan veriler yükleniyor …"),
     "Sportler-Erkennung": ("Athlete detection", "Sporcu tespiti"),
-    "Sportereignisse und Sportler. Sportler erscheinen nur hier, nicht bei den Personen.": (
-        "Sports events and athletes. Athletes appear only here, not under People.",
-        "Spor etkinlikleri ve sporcular. Sporcular yalnızca burada görünür, Kişiler altında değil."),
     # --- Fachgebiete
     "Wissenschaft & Ingenieurwesen": ("Science & engineering", "Bilim ve mühendislik"),
     "Politik": ("Politics", "Siyaset"),
@@ -444,13 +441,6 @@ TEXTS: dict[str, tuple[str, str]] = {
         "Filters above the timeline instead of in the sidebar, lower timeline, narrower table.",
         "Filtreler kenar çubuğu yerine çizelgenin üstünde; daha alçak çizelge, daha dar tablo."),
     "Kategorien": ("Categories", "Kategoriler"),
-    "Wird erst beim Einschalten aus Wikidata geladen (verkürzt die normale Ladezeit).": (
-        "Loaded from Wikidata only when switched on (shortens the normal loading time).",
-        "Yalnızca açıldığında Wikidata'dan yüklenir (normal yükleme süresini kısaltır)."),
-    "Keine datierten Einträge in Wikidata.": (
-        "No dated entries in Wikidata.", "Wikidata'da tarihli kayıt yok."),
-    "Nur Einträge mit Wikipedia-Artikel": (
-        "Only entries with a Wikipedia article", "Yalnızca Vikipedi maddesi olan kayıtlar"),
     "Einträge der Vorgängersiedlungen": (
         "Entries of predecessor settlements", "Önceki yerleşimlerin kayıtları"),
     "Ereignisse, Bauwerke und Personen von {names}. In Tooltip und Tabelle mit „Vorgänger: …“ markiert.": (
@@ -585,8 +575,6 @@ TEXTS: dict[str, tuple[str, str]] = {
     "mit Datum": ("with date", "tarihli"),
     "Genauigkeiten": ("Precisions", "Hassasiyetler"),
     "Quelle": ("Source", "Kaynak"),
-    "nicht geladen (Schalter in der Sidebar)": (
-        "not loaded (switch in the filters)", "yüklenmedi (filtrelerdeki anahtar)"),
     "↳ Einträge aus {name}": ("↳ Entries from {name}", "↳ {name} kayıtları"),
     "Treffer ohne Datum (z. B. Zugehörigkeiten ohne Beginn/Ende) erscheinen nicht im Zeitstrahl.": (
         "Results without a date (e.g. affiliations without start/end) do not appear in the timeline.",

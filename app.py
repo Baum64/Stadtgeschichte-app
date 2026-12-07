@@ -591,9 +591,8 @@ if check == []:
     ))
     st.stop()
 
-# Optionale Kategorien nur laden, wenn ihr Schalter in der Sidebar an ist (Standard: aus).
-LOAD_KEYS = {name: f"lade:{name}" for name in OPTIONAL_CATEGORIES}
-OPTIONAL = tuple(n for n, key in LOAD_KEYS.items() if st.session_state.get(key, False))
+# Sport wird immer mitgeladen; gefiltert wird über das Thema „Sport“, nicht über die Spur.
+OPTIONAL = tuple(OPTIONAL_CATEGORIES)
 job = get_loader().job(qid, OPTIONAL, LANG)
 wait_for_first_stage(job)
 results, errors, stage = job.view()
@@ -702,20 +701,11 @@ with filter_box:
     st.caption(tr("Kategorien"))
     shown = set()
     for g, title in GROUPS.items():
-        if g in LOAD_KEYS:  # Spur = Kategorie, die erst beim Einschalten geladen wird
-            label = "↳ " + tr(title) if g == "sport" else tr(title)
-            help_text = tr("Wird erst beim Einschalten aus Wikidata geladen "
-                           "(verkürzt die normale Ladezeit).")
-            if g == "sport":
-                help_text = tr("Sportereignisse und Sportler. Sportler erscheinen nur hier, nicht bei den Personen.") + " " + help_text
-            if st.checkbox(label, value=False, key=LOAD_KEYS[g], help=help_text):
-                shown.add(g)
-                if g not in present and complete:
-                    st.caption(tr("Keine datierten Einträge in Wikidata."))
+        if g == "sport":  # kein eigener Schalter: Sport filtert man über die Themen
+            shown.add(g)
         elif g in present and st.checkbox(tr(title), value=True, key=f"grp:{g}"):
             shown.add(g)
     show_pop = bool(tl.population) and st.checkbox(tr("Einwohner"), value=True, key="grp:einwohner")
-    only_wiki = st.checkbox(tr("Nur Einträge mit Wikipedia-Artikel"), value=False, key="nur_wikipedia")
     include_pre = any(e.source and e.group != "vorgaenger" for e in tl.entries) and st.checkbox(
         tr("Einträge der Vorgängersiedlungen"), value=True, key="vorgaenger_eintraege",
         help=tr("Ereignisse, Bauwerke und Personen von {names}. In Tooltip und Tabelle mit „Vorgänger: …“ markiert.",
@@ -826,7 +816,7 @@ def theme_legend_filter() -> None:
 # Dichte im Zeitstrahl: je Spur und Zeitabschnitt (ein Zwanzigstel des Zeitraums) höchstens so
 # viele Einträge, die bekanntesten zuerst; 0 = alle. Karte, Tabelle und Export zeigen alles.
 DENSITY_OPTIONS = (3, 6, 10, 15, 25, 0)
-DENSITY_DEFAULT = 6
+DENSITY_DEFAULT = 10
 density = DENSITY_DEFAULT
 compact_buildings = True
 with st.container(horizontal=True, vertical_alignment="center", gap="small"):
@@ -876,7 +866,6 @@ def visible(e: Entry) -> bool:
     return (
         e.group in shown
         and (include_pre or not e.source or e.group == "vorgaenger")
-        and (e.has_wikipedia or not only_wiki)
         # Themen erst filtern, wenn sie zugeordnet sind (sonst stünde alles unter „Sonstiges“)
         and (all_themes or not tl.has_fields or e.group not in THEMED_GROUPS
              or segment_matches(e.segments, chosen_themes, empty_means_all=False))
@@ -1548,12 +1537,11 @@ with st.expander(tr("Datenlage in Wikidata")):
     stat_rows = []
     for name, title in CATEGORIES.items():
         s = tl.stats.get(name)
-        pending = not complete and name not in tl.errors and (name not in LOAD_KEYS or st.session_state.get(LOAD_KEYS[name]))
+        pending = not complete and name not in tl.errors
         stat_rows.append(stat_row(
             tr(title), s.found if s else None, s.dated if s else None, precision_counts(s) if s else "",
             endpoint_name(tl.sources[name]) if name in tl.sources
-            else (tr("Fehler") if name in tl.errors else tr("wird geladen …") if pending
-                  else tr("nicht geladen (Schalter in der Sidebar)")),
+            else (tr("Fehler") if name in tl.errors else tr("wird geladen …") if pending else ""),
         ))
     if "vorgaenger" in tl.stats:
         s = tl.stats["vorgaenger"]
