@@ -32,13 +32,17 @@ from stadtgeschichte.i18n import (
 from stadtgeschichte.timeline import (
     GROUP_COLORS,
     GROUPS,
+    MORE_PREFIX,
     THEMED_GROUPS,
+    THIN_GROUPS,
     Entry,
     Timeline,
     iso,
     iso_to_ms,
     precision_word,
+    thin_out,
     vis_groups,
+    vis_more_items,
     POPULATION_AXIS_MARGIN,
     POPULATION_ITEM_ID,
     POPULATION_ITEM_MARGIN,
@@ -314,6 +318,7 @@ STEP_TITLES = {
     "serien": "Sportereignisse", "bezirke": "Bauwerke der Stadtbezirke",
     "bauwerke_bezirke": "Bauwerke der Stadtbezirke", "vorgaenger": "Vorgängersiedlungen",
     "sportler": "Sportler-Erkennung", "felder": "Themen", "lokal": "Namen in der Landessprache",
+    "bekanntheit": "Bekanntheit (Wikipedia-Sprachversionen)",
 }
 
 
@@ -818,10 +823,11 @@ def theme_legend_filter() -> None:
     )
 
 
-# Bürgermeister stehen in der Personen-Spur, zählen aber nicht gegen „die bekanntesten“
-persons = sorted((e for e in tl.entries if e.group == "personen" and e.kind != "buergermeister"),
-                 key=lambda e: -e.weight)
-top_persons = {e.id for e in persons}
+# Dichte im Zeitstrahl: je Spur und Zeitabschnitt (ein Zwanzigstel des Zeitraums) höchstens so
+# viele Einträge, die bekanntesten zuerst; 0 = alle. Karte, Tabelle und Export zeigen alles.
+DENSITY_OPTIONS = (3, 6, 10, 15, 25, 0)
+DENSITY_DEFAULT = 6
+density = DENSITY_DEFAULT
 compact_buildings = True
 with st.container(horizontal=True, vertical_alignment="center", gap="small"):
     view = st.segmented_control(
@@ -839,12 +845,15 @@ with st.container(horizontal=True, vertical_alignment="center", gap="small"):
                         "Tooltip, Details und Tabelle zeigen weiter den ganzen Zeitraum. "
                         "Nur Jahrzehnt/Jahrhundert bleibt ein Balken."),
             )
-        if "personen" in shown and len(persons) > 5:
-            n_persons = stable_slider(
-                tr("Personen: die bekanntesten"), f"personen:{qid}", 5, len(persons), min(30, len(persons)),
-                step=5, help=tr("Nach Zahl der Wikipedia-Sprachversionen. Weniger Personen = niedrigere Spur."),
+        if view == "zeitstrahl" and shown & set(THIN_GROUPS):
+            density = st.select_slider(
+                tr("Dichte: Einträge je Spur und Zeitabschnitt"), DENSITY_OPTIONS, value=DENSITY_DEFAULT,
+                key="dichte", format_func=lambda n: str(n) if n else tr("alle"),
+                help=tr("Der Zeitraum wird in 20 gleich breite Abschnitte geteilt. Je Spur und Abschnitt "
+                        "erscheinen die bekanntesten Einträge (nach Zahl der Wikipedia-Sprachversionen), "
+                        "der Rest als „+N weitere“. Ein Klick darauf grenzt den Zeitraum ein: Die "
+                        "Abschnitte werden schmaler, es erscheinen mehr. Karte und Tabelle zeigen alles."),
             )
-            top_persons = {e.id for e in persons[:n_persons]}
     if view == "zeitstrahl":
         with st.popover(tr("Bedienung"), icon=":material/help:"):
             st.markdown(tr(HELP_PHONE if PHONE else HELP_DESKTOP).replace(" · ", "  \n").replace("; ", "  \n"))
@@ -866,7 +875,6 @@ if view in THEMED_VIEWS:
 def visible(e: Entry) -> bool:
     return (
         e.group in shown
-        and (e.group != "personen" or e.kind == "buergermeister" or e.id in top_persons)
         and (include_pre or not e.source or e.group == "vorgaenger")
         and (e.has_wikipedia or not only_wiki)
         # Themen erst filtern, wenn sie zugeordnet sind (sonst stünde alles unter „Sonstiges“)
@@ -906,9 +914,12 @@ def show_timeline() -> str | None:
     end_ms = iso_to_ms(iso(period[1], 12, 31), end_of_day=True)
     span = max(end_ms - start_ms, 365 * 86_400_000)
     pop_item = vis_population_item(tl.population) if show_pop else None
+    # Dichte: nur die bekanntesten je Spur und Abschnitt, die Auswahl bleibt immer sichtbar
+    shown_entries, hidden = thin_out(entries, period[0], period[1] + 1, density, keep={state["current"] or ""})
     # Auf dem Handy niedriger, damit oben/unten Seite zum Weiterscrollen bleibt (Wischen im
     # Zeitstrahl verschiebt den Zeitstrahl, nicht die Seite).
-    height = max(260, min(420 if PHONE else 680, 120 + 24 * len(entries) + (96 if pop_item else 0)))
+    rows = len(shown_entries) + len(hidden)
+    height = max(260, min(420 if PHONE else 680, 120 + 24 * rows + (96 if pop_item else 0)))
     # Sichtbarer Zeitraum über min/max statt start/end: Mit start/end bleibt diese
     # vis-timeline-Version unsichtbar (visibility: hidden), weil das erste
     # "rangechanged" ausbleibt. Ohne start/end passt vis per fit() in [min, max] ein.
@@ -939,20 +950,41 @@ def show_timeline() -> str | None:
         # Die Komponente bringt nur englische Monats- und Tagesnamen mit: sonst Zahlen zeigen.
         options["format"]["minorLabels"].update(month="MM", weekday="D")
         options["format"]["majorLabels"].update(weekday="MM.YYYY", day="MM.YYYY", week="MM.YYYY")
-    by_theme = tl.has_fields and any(e.group in THEMED_GROUPS for e in entries)
-    items = vis_items(entries, compact_buildings, by_theme)
+    by_theme = tl.has_fields and any(e.group in THEMED_GROUPS for e in shown_entries)
+    items = vis_items(shown_entries, compact_buildings, by_theme) + vis_more_items(hidden)
     if pop_item:
         items.insert(0, pop_item)
     if PHONE:
         # Tooltips erscheinen beim Antippen und bleiben dann über den Einträgen stehen;
         # die Details stehen ohnehin unter dem Zeitstrahl.
         items = [{k: v for k, v in it.items() if k != "title"} for it in items]
-    groups = vis_groups(entries, ("einwohner",) if pop_item else (), vertical=PHONE,
+    groups = vis_groups(shown_entries, ("einwohner",) if pop_item else (), vertical=PHONE,
                         population=tl.population, by_theme=by_theme)
     selected = vis_timeline(items, groups, options, key=f"zeitstrahl:{qid}:{LANG}:{stage}:{state['nonce']}")
     enhance_timeline(wheel=not PHONE)
-    st.caption(tr("▶ Beginn · ◀ Ende · Balken = Zeitraum · hell und gestrichelt = unscharf · W↗ = Wikipedia"))
+    legend = tr("▶ Beginn · ◀ Ende · Balken = Zeitraum · hell und gestrichelt = unscharf · W↗ = Wikipedia")
+    if hidden:
+        legend += " · " + tr("+N weitere = weniger bekannte Einträge (Klick grenzt den Zeitraum ein; "
+                             "alle: „Darstellung“ → Dichte)")
+    st.caption(legend)
     return selected
+
+
+def zoom_to_more(marker_id: str) -> None:
+    """Klick auf „+N weitere“: Zeitraum-Filter auf den Abschnitt setzen, neu aufbauen."""
+    try:
+        start, end = (int(x) for x in marker_id.rsplit(":", 2)[1:])
+    except ValueError:
+        return
+    start, end = max(lo, start), min(hi, end)
+    if start >= end:
+        return
+    st.query_params.update(von=str(start), bis=str(end))
+    # Regler neu anlegen: ohne eigene Einstellung gilt der Zeitraum aus der URL
+    st.session_state.pop(f"regler:zeitraum:{qid}", None)
+    st.session_state.pop(f"zeitraum:{qid}:{lo}:{hi}", None)
+    state.update(nonce=state["nonce"] + 1, seen={})
+    st.rerun()
 
 
 @st.cache_data(ttl=CACHE_TTL, show_spinner=False)
@@ -1377,6 +1409,8 @@ def show_nearby() -> str | None:
 
 selected = {"zeitstrahl": show_timeline, "karte": show_map, "tabelle": show_table, "bilder": show_images,
             "naehe": show_nearby}[view]()
+if view == "zeitstrahl" and isinstance(selected, str) and selected.startswith(MORE_PREFIX):
+    zoom_to_more(selected)
 
 # Welche Auswahl gilt? Die der gezeigten Ansicht, wenn sie sich geändert hat. Beim Wechsel
 # der Ansicht startet deren Widget leer: das ist keine Änderung, die Auswahl bleibt.

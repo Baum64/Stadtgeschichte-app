@@ -30,10 +30,12 @@ from .wikidata import (
     WikidataClient,
     WikidataError,
     district_qids,
+    fame_candidates,
     fetch_athletes,
     fetch_category,
     fetch_district_buildings,
     fetch_districts,
+    fetch_fame,
     fetch_fields,
     fetch_local,
     fetch_predecessors,
@@ -221,10 +223,11 @@ class LoadJob:
     def _run(self) -> None:
         try:
             self._drain()
-            # Zum Schluss, denn alle drei brauchen alle geladenen Personen, Ereignisse, Bauwerke
+            # Zum Schluss, denn alle brauchen alle geladenen Personen, Ereignisse, Bauwerke
             with self._lock:
                 self._add_list("sportler", person_candidates(self._results), fetch_athletes)
                 self._add_list("felder", field_candidates(self._results), fetch_fields)
+                self._add_list("bekanntheit", fame_candidates(self._results), fetch_fame)
                 langs = local_languages(self._results.get("stammdaten"))
                 if langs:  # außerhalb DE/AT/IE/TR: Labels und Artikel in der Landessprache
                     qids, client = local_candidates(self._results), self._client

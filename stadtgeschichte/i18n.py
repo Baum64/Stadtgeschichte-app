@@ -274,6 +274,8 @@ TEXTS: dict[str, tuple[str, str]] = {
     "Fachgebiet": ("Field", "Alan"),
     "Fachgebiete": ("Fields", "Alanlar"),
     "Namen in der Landessprache": ("Names in the local language", "Yerel dildeki adlar"),
+    "Bekanntheit (Wikipedia-Sprachversionen)": ("Fame (Wikipedia language versions)",
+                                                 "Tanınırlık (Vikipedi dil sürümleri)"),
     "Fachgebiet: {fields}": ("Field: {fields}", "Alan: {fields}"),
     # --- Themen (segments.py)
     "Themen": ("Topics", "Konular"),
@@ -454,10 +456,28 @@ TEXTS: dict[str, tuple[str, str]] = {
     "Ereignisse, Bauwerke und Personen von {names}. In Tooltip und Tabelle mit „Vorgänger: …“ markiert.": (
         "Events, buildings and people of {names}. Marked “Predecessor: …” in tooltip and table.",
         "{names} olayları, yapıları ve kişileri. İpucunda ve tabloda “Önceki yerleşim: …” diye işaretlenir."),
-    "Personen: die bekanntesten": ("People: the best known", "Kişiler: en tanınanlar"),
-    "Nach Zahl der Wikipedia-Sprachversionen. Weniger Personen = niedrigere Spur.": (
-        "By number of Wikipedia language editions. Fewer people = lower lane.",
-        "Vikipedi dil sürümü sayısına göre. Daha az kişi = daha alçak şerit."),
+    "Dichte: Einträge je Spur und Zeitabschnitt": (
+        "Density: entries per lane and time slice", "Yoğunluk: şerit ve zaman dilimi başına kayıt"),
+    "alle": ("all", "tümü"),
+    "Der Zeitraum wird in 20 gleich breite Abschnitte geteilt. Je Spur und Abschnitt "
+    "erscheinen die bekanntesten Einträge (nach Zahl der Wikipedia-Sprachversionen), "
+    "der Rest als „+N weitere“. Ein Klick darauf grenzt den Zeitraum ein: Die "
+    "Abschnitte werden schmaler, es erscheinen mehr. Karte und Tabelle zeigen alles.": (
+        "The period is split into 20 equal slices. Per lane and slice the best-known entries "
+        "appear (by number of Wikipedia language editions), the rest as “+N more”. Clicking it "
+        "narrows the period: the slices get narrower and more entries appear. Map and table show everything.",
+        "Dönem 20 eşit dilime bölünür. Her şerit ve dilimde en tanınan kayıtlar (Vikipedi dil sürümü "
+        "sayısına göre) görünür, geri kalanı “+N daha” olarak. Tıklamak dönemi daraltır: dilimler "
+        "küçülür, daha fazla kayıt görünür. Harita ve tablo her şeyi gösterir."),
+    "{count} weitere: {lane}, {start}–{end}": (
+        "{count} more: {lane}, {start}–{end}", "{count} daha: {lane}, {start}–{end}"),
+    "Klick: Zeitraum eingrenzen, dann erscheinen mehr": (
+        "Click: narrow the period to see more", "Tıklayın: dönemi daraltın, daha fazlası görünür"),
+    "+{count} weitere": ("+{count} more", "+{count} daha"),
+    "+N weitere = weniger bekannte Einträge (Klick grenzt den Zeitraum ein; "
+    "alle: „Darstellung“ → Dichte)": (
+        "+N more = less-known entries (click narrows the period; all: “Display” → Density)",
+        "+N daha = daha az tanınan kayıtlar (tıklamak dönemi daraltır; tümü: “Görünüm ayarları” → Yoğunluk)"),
     "Bauwerke kompakt (Punkt beim Gründungsjahr)": (
         "Compact buildings (point at founding year)", "Yapılar sıkışık (kuruluş yılında nokta)"),
     "Balken bis heute brauchen je eine eigene Zeile; Punkte teilen sich Zeilen. "

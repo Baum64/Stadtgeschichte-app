@@ -798,6 +798,102 @@ def _wiki_badge(e: Entry) -> str:
     )
 
 
+# --------------------------------------------------------------------------------------
+# Ausdünnen: je Spur und Zeitabschnitt nur die bekanntesten Einträge
+# --------------------------------------------------------------------------------------
+# Die jüngere Geschichte ist in Wikidata viel dichter belegt (Mainz: 95 Einträge 1950–1999,
+# 54 vor 1500). Der Zeitraum wird in gleich breite Abschnitte geteilt; je Spur und Abschnitt
+# bleiben die bekanntesten, der Rest wird zu einer Zählmarke „+N“. Engerer Zeitraum =
+# schmalere Abschnitte = mehr Einträge.
+THIN_GROUPS = ("ereignisse", "sport", "bauwerke", "personen")
+THIN_KEEP_KINDS = ("stadt", "buergermeister")  # Gründung, Ersterwähnung; Bürgermeister-Reihe
+THIN_SLOTS = 20
+MORE_PREFIX = "mehr:"
+
+
+@dataclass(frozen=True)
+class Hidden:
+    """Ausgeblendete Einträge einer Spur in einem Zeitabschnitt [start, end) (Jahre)."""
+
+    group: str
+    start: float
+    end: float
+    entries: tuple[Entry, ...]
+
+    @property
+    def id(self) -> str:
+        return f"{MORE_PREFIX}{self.group}:{self.years[0]}:{self.years[1]}"
+
+    @property
+    def years(self) -> tuple[int, int]:
+        """Ganze Jahre, die der Abschnitt berührt (für den Zeitraum-Filter)."""
+        return math.floor(self.start), max(math.floor(self.start), math.ceil(self.end) - 1)
+
+
+def fame_key(e: Entry) -> tuple:
+    """Bekannteste zuerst: Sitelinks, dann mit Wikipedia-Artikel, dann genauer datiert."""
+    return (-e.weight, not e.has_wikipedia, -e.precision, e.start, e.id)
+
+
+def thin_out(entries: list[Entry], start_year: float, end_year: float, limit: int,
+             keep: frozenset[str] | set[str] = frozenset(), slots: int = THIN_SLOTS) -> tuple[list[Entry], list[Hidden]]:
+    """Je Spur (``THIN_GROUPS``) und Zeitabschnitt höchstens ``limit`` Einträge.
+
+    Abschnitt = Beginn des Eintrags; was vor ``start_year`` beginnt, zählt zum ersten.
+    ``limit <= 0``: alles zeigen. ``keep``: IDs, die immer bleiben (z. B. die Auswahl).
+    Rückgabe: (gezeigte Einträge in der alten Reihenfolge, ausgeblendete je Abschnitt).
+    """
+    if limit <= 0:
+        return list(entries), []
+    width = max((end_year - start_year) / slots, 1.0)
+    buckets: dict[tuple[str, int], list[Entry]] = {}
+    for e in entries:
+        if e.group in THIN_GROUPS and e.kind not in THIN_KEEP_KINDS and e.id not in keep:
+            slot = min(slots - 1, max(0, int((e.start_year - start_year) // width)))
+            buckets.setdefault((e.group, slot), []).append(e)
+    hidden: list[Hidden] = []
+    hidden_ids: set[str] = set()
+    order = list(GROUPS)
+    for (group, slot), items in sorted(buckets.items(), key=lambda kv: (order.index(kv[0][0]), kv[0][1])):
+        if len(items) <= limit:
+            continue
+        rest = sorted(items, key=fame_key)[limit:]
+        hidden_ids.update(e.id for e in rest)
+        hidden.append(Hidden(group, start_year + slot * width, min(end_year, start_year + (slot + 1) * width),
+                             tuple(rest)))
+    return [e for e in entries if e.id not in hidden_ids], hidden
+
+
+MORE_CSS = (
+    ".vis-item.vis-point.mehr{color:#555; font-size:11px; font-style:italic; cursor:zoom-in;}"
+    ".vis-item.vis-dot.mehr{border-color:#999; border-style:dashed;}"
+)
+_MORE_NAMES = 8  # so viele Namen im Tooltip
+
+
+def vis_more_items(hidden: list[Hidden]) -> list[dict]:
+    """Zählmarken „+N“ für ``vis-timeline``, in der Mitte ihres Abschnitts."""
+    items = []
+    for h in hidden:
+        names = [html.escape(e.label) for e in sorted(h.entries, key=fame_key)[:_MORE_NAMES]]
+        if len(h.entries) > _MORE_NAMES:
+            names.append("…")
+        lo, hi = h.years
+        tooltip = (
+            "<b>" + html.escape(tr("{count} weitere: {lane}, {start}–{end}", count=len(h.entries),
+                                   lane=tr(GROUPS.get(h.group, h.group)),
+                                   start=year_label(lo), end=year_label(hi))) + "</b><br>"
+            + "<br>".join(names)
+            + f"<br><span style='color:#777'>{html.escape(tr('Klick: Zeitraum eingrenzen, dann erscheinen mehr'))}</span>"
+        )
+        items.append({
+            "id": h.id, "group": h.group, "type": "point", "start": year_to_ms((h.start + h.end) / 2),
+            "content": tr("+{count} weitere", count=len(h.entries)), "title": tooltip,
+            "className": "mehr", "style": COMPACT_STYLE,
+        })
+    return items
+
+
 POPULATION_ITEM_ID = "einwohner"
 POPULATION_CLASS = "stadt-einwohnerkurve"
 POPULATION_GROUP_CLASS = "stadt-einwohner"
@@ -987,6 +1083,8 @@ def vis_groups(entries: list[Entry], extra: tuple[str, ...] = (), vertical: bool
             group["className"] = POPULATION_GROUP_CLASS
         if group["id"] == "bauwerke":
             group["content"] += f"<style>{BUILDING_CSS}</style>"
+    if groups:  # Zählmarken „+N weitere“
+        groups[0]["content"] += f"<style>{MORE_CSS}</style>"
     if by_theme and groups:
         groups[0]["content"] += f"<style>{THEME_CSS}</style>"
     if vertical and groups:

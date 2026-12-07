@@ -41,7 +41,7 @@ def run_app(monkeypatch):
     monkeypatch.setattr(loader_module, "fetch_category", lambda q, name, c: fixture(f"wolfenbuettel_{name}"))
     monkeypatch.setattr(loader_module, "fetch_series", lambda qids, c: fixture("wolfenbuettel_serien"))
     for attr in ("fetch_predecessors", "fetch_districts", "fetch_district_buildings", "fetch_athletes",
-                 "fetch_fields"):
+                 "fetch_fields", "fetch_fame"):
         monkeypatch.setattr(loader_module, attr, lambda *a: SparqlResult([], "fixture"))
     monkeypatch.setattr(wikidata, "search_cities",
                         lambda text, client=None: [WOLFENBUETTEL] if text.upper() == "Q4122" else [])
@@ -232,7 +232,7 @@ def test_display_options_in_popover_not_sidebar(run_app):
     at = run_app(qid="Q4122")
     assert "Handy-Ansicht" not in [t.label for t in at.sidebar.toggle]
     assert "Handy-Ansicht" in [t.label for t in at.toggle]
-    assert any(s.label == "Personen: die bekanntesten" for s in at.slider)
+    assert any(s.label == "Dichte: Einträge je Spur und Zeitabschnitt" for s in at.select_slider)
 
 
 
@@ -420,3 +420,25 @@ def test_nearby_view_around_city(run_app, nearby):
     assert len(at.dataframe[0].value) == 25
 
 
+
+
+def test_click_on_more_marker_narrows_period(run_app, monkeypatch):
+    """Klick auf „+N weitere“ im Zeitstrahl: Zeitraum-Filter springt auf den Abschnitt."""
+    import streamlit_timeline
+
+    seen = []
+
+    def component(items, groups, options, key, default=None):
+        items = json.loads(items)
+        seen.append(items)
+        markers = [i["id"] for i in items if i["id"].startswith("mehr:")]
+        return markers[0] if markers and len(seen) == 1 else None
+
+    monkeypatch.setattr(streamlit_timeline, "_component_func", component)
+    at = run_app(qid="Q4122")
+    marker = next(i for i in seen[0] if i["id"].startswith("mehr:"))
+    _, _, start, end = marker["id"].split(":")
+    slider = next(s for s in at.slider if s.label == "Zeitraum (Jahre)")
+    assert tuple(slider.value) == (int(start), int(end))
+    assert at.query_params["von"] in (start, [start])
+    assert not at.warning

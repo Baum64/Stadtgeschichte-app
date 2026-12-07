@@ -85,8 +85,8 @@ cp .streamlit/secrets.toml.example .streamlit/secrets.toml
   Technische Meldungen nur in der Diagnose (`?debug=1`).
 - **Zeitstrahl**: Spuren von oben nach unten *Zugehörigkeit* (und Vorgänger), *Ereignisse*
   (darunter *Sport*), *Bauwerke & Institutionen*, *Einwohner*, *Personen*. Bürgermeister haben
-  keine eigene Spur, sie stehen mit dem Typ „Bürgermeister“ bei den Personen und zählen nicht
-  zum Regler „die bekanntesten“. Die senkrechte Scrollleiste sitzt am rechten Rand des
+  keine eigene Spur, sie stehen mit dem Typ „Bürgermeister“ bei den Personen und werden nie
+  ausgedünnt (siehe „Dichte“). Die senkrechte Scrollleiste sitzt am rechten Rand des
   Zeitstrahls (vis-timeline setzt sie links neben die Spurnamen; die App blendet diese aus und
   koppelt eine eigene rechts daran). Punkte = Tag/Monat/Jahr; Balken = Zeitraum; hell und gestrichelt = nur
   Jahrzehnt/Jahrhundert bekannt; nach rechts ausgeblendet = bis heute. **Mausrad zoomt** –
@@ -102,7 +102,7 @@ cp .streamlit/secrets.toml.example .streamlit/secrets.toml
   mehr erlaubt der Wikidata Query Service nicht) im Hintergrund. Sobald die schnellen
   Abfragen da sind (Stammdaten, Zugehörigkeit, Ereignisse an der Stadt, Einwohner), erscheint
   der Zeitstrahl; Personen, Ereignisse in der Stadt, Bauwerke und Vorgänger kommen in einem
-  zweiten Schritt, Folgeabfragen (Bezirke, Sportler-Erkennung, Themen) am Ende. Dauert
+  zweiten Schritt, Folgeabfragen (Bezirke, Sportler-Erkennung, Themen, Bekanntheit) am Ende. Dauert
   die erste Gruppe länger als 3 s, wird vorab gezeigt, was schon da ist. Scheitert eine
   Folgeabfrage, erscheint nur ein Hinweis; fehlt eine ganze Kategorie, eine Warnung.
 - **Nur auf Anfrage geladen**: *Sport* ist zunächst aus und wird erst beim Einschalten in
@@ -117,8 +117,17 @@ cp .streamlit/secrets.toml.example .streamlit/secrets.toml
   **Sportler** erscheinen nicht bei den Personen, sondern nur mit eingeschalteter Kategorie
   *Sport*. Als Sportler gilt, wer laut Wikidata einen Sportler-Beruf hat und bei wem
   mindestens die Hälfte der Berufe zum Sport gehört (auch Trainer und Funktionäre).
-- **Höhe sparen** (Popover „Darstellung“ neben dem Ansicht-Umschalter): Regler „Personen: die bekanntesten“ (Standard 30 von bis zu 100,
-  sortiert nach Zahl der Wikipedia-Sprachversionen) und „Bauwerke kompakt“ (Standard an):
+- **Dichte** (Popover „Darstellung“, nur im Zeitstrahl): Die jüngere Geschichte ist in
+  Wikidata viel dichter belegt (Mainz: 95 Einträge 1950–1999, 54 vor 1500). Der gewählte
+  Zeitraum wird in 20 gleich breite Abschnitte geteilt; je Spur (Ereignisse, Sport, Bauwerke,
+  Personen) und Abschnitt erscheinen höchstens N Einträge (Standard 6, wählbar 3–25 oder
+  alle), die bekanntesten zuerst: nach Zahl der Sitelinks (`wikibase:sitelinks`), dann mit
+  Wikipedia-Artikel, dann genauer datiert. Der Rest steht als graue Marke „+N weitere“ im
+  Abschnitt, der Tooltip nennt die Namen. Ein Klick darauf setzt den Zeitraum-Filter auf den
+  Abschnitt: Die Abschnitte werden schmaler, es erscheinen mehr. Nie ausgedünnt werden
+  Zugehörigkeit, Vorgänger, Gründung/Ersterwähnung, Bürgermeister und der ausgewählte
+  Eintrag. Karte, Tabelle und Export zeigen alles.
+- **Höhe sparen** (Popover „Darstellung“ neben dem Ansicht-Umschalter): „Bauwerke kompakt“ (Standard an):
   Bauwerke ohne bekanntes Ende als Punkt beim Gründungsjahr statt als Balken bis heute, weil
   vis-timeline jedem Balken über seine ganze Dauer eine eigene Zeile gibt. Tooltip, Details
   und Tabelle zeigen weiter den ganzen Zeitraum; Bauwerke mit Beginn und Ende sowie nur auf
@@ -256,6 +265,7 @@ Snapshots gibt es bisher nur für Deutsch (`--lang de en tr` baut weitere Sprach
 | Personen | `personen_auswahl.rq`, `personen.rq` | Menschen (Q5) mit P19 Geburtsort, P20 Sterbeort, P551 Wohnsitz oder P937 Wirkungsort = Stadt; die 100 mit den meisten Wikipedia-Sprachversionen (`wikibase:sitelinks`); Lebensdaten P569/P570, Zeitraum P580/P582 an P551/P937. Zwei Abfragen: erst die Auswahl, dann die Details per `VALUES` (in einer Abfrage plant Blazegraph die Details schlecht: Wolfenbüttel 60 s Abbruch statt 1,7 s + 6,4 s) |
 | Sportler | `item_klassen.rq`, `klassen_wurzeln.rq` | Folgeabfrage per `VALUES` für alle geladenen Personen: Berufe (P106); Sportler ist, wer einen Beruf unter Sportler Q2066131 hat, „Sport“ sind Berufe unter Sportperson Q50995749 |
 | Fachgebiete und Themen | `item_klassen.rq`, `klassen_wurzeln.rq` | Zwei Schritte statt `P279*` je Item: direkte Klassen (P106, P31) und Denkmalstatus (P1435) aller Items, dann je Klasse die Wurzelklassen aus `felder.py` und `segments.py` über `P279*` (aufwärts, `FILTER IN` statt `VALUES`: auf WDQS 2 s statt Abbruch nach 48 s). Das Ergebnis je Klasse bleibt 30 Tage im Datei-Cache, weitere Städte fragen nur unbekannte Klassen ab |
+| Bekanntheit | `bekanntheit.rq` | Folgeabfrage per `VALUES` (Häppchen zu 400) für alle Ereignisse, Sportereignisse, Serien und Bauwerke: `wikibase:sitelinks` als Gewicht für die Dichte im Zeitstrahl (Personen bringen es aus `personen.rq` mit) |
 | Landessprache | `lokal.rq` | Nur Städte außerhalb DE/AT/IE/TR, je Landessprache eine Abfrage (Belgien: nl, dann fr): Label, Beschreibung, Wikipedia-Artikel (`schema:about` + `schema:isPartOf`) in der Landessprache für Items ohne Label oder Artikel (`VALUES`, Häppchen zu 400) |
 | Vorgängersiedlungen | `vorgaenger.rq` | P1365 ersetzt / P155 Vorgänger an der Stadt, umgekehrt P1366 / P156; nur menschliche Siedlungen (P31/P279* Q486972), damit Verwaltungseinheiten wie „Reichsgau Wien“ herausfallen; P571/P576 für den Balken. Der Kette wird bis zu 3 Stufen gefolgt, höchstens 4 Vorgänger; für jeden werden `ereignisse_an`, `ereignisse_in`, `bauwerke`, `personen` geladen |
 | Archive (Stadt, Bauwerke, Personen, Bürgermeister) | `stammdaten.rq`, `bauwerke.rq`, `personen.rq`, `buergermeister.rq` | P7704 Europeana-Entität, P13049 DDB-Person (GND), P13081 DDB-Institution |

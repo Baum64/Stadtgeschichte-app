@@ -908,6 +908,52 @@ def fetch_fields(qids: list[str], client: WikidataClient | None = None) -> Sparq
 
 
 # --------------------------------------------------------------------------------------
+# Bekanntheit (Sitelinks) für die Auswahl „die bekanntesten je Zeitabschnitt“
+# --------------------------------------------------------------------------------------
+# Ohne Stammdaten, Einwohner, Zugehörigkeit, Vorgänger: deren Einträge werden nie ausgedünnt.
+FAME_CATEGORIES = ("ereignisse_an", "ereignisse_in", "sport", "bauwerke", "bauwerke_bezirke", "serien")
+FAME_BATCH = 400
+
+
+def fame_candidates(results: dict[str, SparqlResult]) -> list[str]:
+    """QIDs aller Ereignisse, Sportereignisse, Serien und Bauwerke (auch der Vorgänger).
+
+    Personen nicht: personen.rq liefert die Sitelinks schon mit.
+    """
+    found = {
+        _qid(_v(row, col))
+        for name, res in results.items() if name.split("@", 1)[0] in FAME_CATEGORIES
+        for row in res.rows for col in ("item", "series") if _v(row, col)
+    }
+    return sorted((q for q in found if QID_RE.match(q)), key=lambda q: int(q[1:]))
+
+
+def fetch_fame(qids: list[str], client: WikidataClient | None = None) -> SparqlResult:
+    """Sitelinks je Item (in Häppchen): Zeilen mit ``item`` und ``sitelinks``."""
+    qids = [q for q in qids if QID_RE.match(q)]
+    if not qids:
+        return SparqlResult(rows=[], endpoint="")
+    client = client or WikidataClient()
+    started, rows, res = time.monotonic(), [], None
+    for i in range(0, len(qids), FAME_BATCH):
+        res = client.sparql(load_query("bekanntheit", values=_values(qids[i:i + FAME_BATCH])))
+        rows.extend(res.rows)
+    return SparqlResult(rows=rows, endpoint=res.endpoint, cache=res.cache, seconds=time.monotonic() - started)
+
+
+def parse_fame(rows: list[dict]) -> dict[str, int]:
+    out: dict[str, int] = {}
+    for row in rows:
+        try:
+            value = int(float(_v(row, "sitelinks") or 0))
+        except ValueError:
+            continue
+        qid = _qid(_v(row, "item"))
+        out[qid] = max(out.get(qid, 0), value)
+    return out
+
+
+# --------------------------------------------------------------------------------------
 # Landessprache als Rückfall (Frankreich, Italien, Dänemark)
 # --------------------------------------------------------------------------------------
 # Spalten der Grundabfragen: Item-Variable -> (Label, Beschreibung)
@@ -1668,6 +1714,10 @@ def build_timeline(qid: str, results: dict[str, SparqlResult], errors: dict[str,
             return tuple(link for link in links if link[0] != "DDB-Suche")
         city.links = no_ddb_search(city.links)
         entries = [dataclasses.replace(e, links=no_ddb_search(e.links)) if e.links else e for e in entries]
+    if "bekanntheit" in rows:  # Sitelinks für Ereignisse, Sport, Serien, Bauwerke
+        fame = parse_fame(rows["bekanntheit"])
+        entries = [dataclasses.replace(e, weight=fame[e.qid]) if fame.get(e.qid, 0) > e.weight else e
+                   for e in entries]
     return Timeline(
         city=city,
         entries=merge_duplicates(entries),

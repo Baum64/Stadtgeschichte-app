@@ -1,0 +1,7 @@
+# Bekanntheit der Items aus {values}: Zahl der Sitelinks (Wikipedia-Sprachversionen und
+# Schwesterprojekte). Folgeabfrage für die Auswahl „die bekanntesten je Zeitabschnitt“ im
+# Zeitstrahl; Personen bringen den Wert schon aus personen.rq mit.
+SELECT ?item ?sitelinks WHERE {
+  VALUES ?item { {values} }
+  ?item wikibase:sitelinks ?sitelinks .
+}
