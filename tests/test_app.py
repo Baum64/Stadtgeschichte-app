@@ -289,7 +289,7 @@ def test_theme_legend_is_the_filter(run_app, monkeypatch):
     # Farben je Pill über CSS (Index der Pill -> Themenfarbe)
     css = "".join(h.proto.body for h in full.get("html"))
     i = offered.index("religion")
-    assert f'[id$="-{i}"]::before{{background:{THEME_COLORS["religion"]}' in css
+    assert f':nth-of-type({i + 1})::before{{background:{THEME_COLORS["religion"]}' in css
     at = run_app(qid="Q4122", ansicht="tabelle", themen="religion,quatsch")
     assert theme_pills(at).value == ["religion"]  # Unbekanntes aus der URL wird ignoriert
     table = at.dataframe[0].value

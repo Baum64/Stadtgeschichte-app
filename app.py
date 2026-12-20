@@ -780,10 +780,13 @@ THEMED_VIEWS = ("zeitstrahl", "karte", "tabelle", "bilder")
 def theme_css(offered: list[str]) -> str:
     """Pills der Legende so gefärbt wie die Einträge im Zeitstrahl: gewählt mit Rahmen in der
     Themenfarbe und derselben Tönung (30 %) dahinter, dunkler Text, Farbfeld vor dem Namen;
-    abgewählt weiß, blass, mit leerem Feld. Streamlit vergibt je Pill die id „…-<Index>“, setzt
-    ``data-selected`` an gewählte und färbt diese (auch bei Hover/Fokus) in der Akzentfarbe,
-    daher ``!important`` (Streamlit 1.67)."""
-    pill = '.st-key-themen [data-variant="pills"]'
+    abgewählt weiß, blass, mit leerem Feld.
+
+    Die Pills sind Geschwister-Buttons in der Reihenfolge von ``offered`` und werden über ihre
+    Position gewählt (``:nth-of-type``). Eine id tragen sie im DOM nicht: Streamlit gibt zwar
+    eine an, react-aria entfernt sie (Streamlit 1.67/1.68). Gewählte Pills (``data-selected``)
+    färbt Streamlit auch bei Hover/Fokus in der Akzentfarbe, daher ``!important``."""
+    pill = '.st-key-themen button[data-variant="pills"]'
     css = (f"{pill}::before{{content:'';display:inline-block;width:0.8em;height:0.8em;border-radius:3px;"
            f"margin-right:0.45em;border:1.5px solid;flex:none}}"
            f"{pill}{{color:#222 !important}}"
@@ -792,11 +795,12 @@ def theme_css(offered: list[str]) -> str:
     for i, key in enumerate(offered):
         color = THEME_COLORS[key]
         r, g, b = (int(color[j:j + 2], 16) for j in (1, 3, 5))
-        css += (f'{pill}[id$="-{i}"]{{border-color:{color} !important}}'
-                f'{pill}[id$="-{i}"][data-selected]{{background:rgba({r},{g},{b},0.3) !important}}'
-                f'{pill}[id$="-{i}"][data-selected]:is([data-hovered],[data-focus-visible])'
-                f'{{background:rgba({r},{g},{b},0.45) !important}}'
-                f'{pill}[id$="-{i}"]::before{{background:{color};border-color:{color}}}')
+        nth = f"{pill}:nth-of-type({i + 1})"
+        css += (f"{nth}{{border-color:{color} !important}}"
+                f"{nth}[data-selected]{{background:rgba({r},{g},{b},0.3) !important}}"
+                f"{nth}[data-selected]:is([data-hovered],[data-focus-visible])"
+                f"{{background:rgba({r},{g},{b},0.45) !important}}"
+                f"{nth}::before{{background:{color};border-color:{color}}}")
     return f"<style>{css}</style>"
 
 
