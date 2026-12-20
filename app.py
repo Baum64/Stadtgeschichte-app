@@ -777,18 +777,24 @@ THEMED_VIEWS = ("zeitstrahl", "karte", "tabelle", "bilder")
 
 
 def theme_css(offered: list[str]) -> str:
-    """Pills der Legende in den Themenfarben: Farbfeld vor dem Namen, gewählt farbig hinterlegt,
-    abgewählt blass mit leerem Feld. Streamlit vergibt je Pill die id „…-<Index>“ und setzt
-    ``data-selected`` an gewählte (Streamlit 1.67)."""
+    """Pills der Legende so gefärbt wie die Einträge im Zeitstrahl: gewählt mit Rahmen in der
+    Themenfarbe und derselben Tönung (30 %) dahinter, dunkler Text, Farbfeld vor dem Namen;
+    abgewählt weiß, blass, mit leerem Feld. Streamlit vergibt je Pill die id „…-<Index>“, setzt
+    ``data-selected`` an gewählte und färbt diese (auch bei Hover/Fokus) in der Akzentfarbe,
+    daher ``!important`` (Streamlit 1.67)."""
     pill = '.st-key-themen [data-variant="pills"]'
     css = (f"{pill}::before{{content:'';display:inline-block;width:0.8em;height:0.8em;border-radius:3px;"
-           f"margin-right:0.45em;border:1.5px solid currentColor;flex:none}}"
-           f"{pill}:not([data-selected]){{opacity:0.55}}"
+           f"margin-right:0.45em;border:1.5px solid;flex:none}}"
+           f"{pill}{{color:#222 !important}}"
+           f"{pill}:not([data-selected]){{opacity:0.55;background:#fff !important}}"
            f"{pill}:not([data-selected])::before{{background:transparent !important}}")
     for i, key in enumerate(offered):
         color = THEME_COLORS[key]
-        css += (f'{pill}[id$="-{i}"]{{border-color:{color}}}'
-                f'{pill}[id$="-{i}"][data-selected]{{background:{color}22}}'
+        r, g, b = (int(color[j:j + 2], 16) for j in (1, 3, 5))
+        css += (f'{pill}[id$="-{i}"]{{border-color:{color} !important}}'
+                f'{pill}[id$="-{i}"][data-selected]{{background:rgba({r},{g},{b},0.3) !important}}'
+                f'{pill}[id$="-{i}"][data-selected]:is([data-hovered],[data-focus-visible])'
+                f'{{background:rgba({r},{g},{b},0.45) !important}}'
                 f'{pill}[id$="-{i}"]::before{{background:{color};border-color:{color}}}')
     return f"<style>{css}</style>"
 
