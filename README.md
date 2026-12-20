@@ -72,6 +72,10 @@ cp .streamlit/secrets.toml.example .streamlit/secrets.toml
   50 km von der Stadt entfernt gelten als falsch zugeordnet und fehlen. Kartenkacheln:
   CARTO (Daten © OpenStreetMap-Mitwirkende), die lädt der Browser beim Öffnen der Karte von
   dort.
+  Dazu, nur auf der Karte und blasser, **Bauwerke ohne Datum**: Objekte mit P131 = Stadt und
+  Koordinaten, aber ohne P571/P576 (z. B. ein Friedhof ohne Gründungsjahr). Gezeigt werden
+  nur die mit einem Thema (Denkmalstatus, Kirche, Schule, Museum …), also keine Flüsse,
+  Wälder, Ortsteile oder Straßen; der Themenfilter gilt auch für sie.
 - **Details** zu einem Eintrag: Datum mit Genauigkeit, Kategorie, Typ, Wikidata-Beschreibung,
   dazu die **Wikipedia-Zusammenfassung** (REST `page/summary` des verlinkten Artikels, also
   in der Oberflächensprache, sonst Englisch usw.) mit Quellenangabe (CC BY-SA 4.0) und das
@@ -257,6 +261,7 @@ Snapshots gibt es bisher nur für Deutsch (`--lang de en tr` baut weitere Sprach
 | Sportereignisse | `ereignisse_in.rq` | Dieselbe Abfrage, aber nur Items mit Sportart (P641); Serie (P179, P3450) für das Zusammenfassen wiederkehrender Sportereignisse |
 | Serien | `serien.rq` | Folgeabfrage per `VALUES` für die P31-/P179-/P3450-Ziele von Sportereignissen: Label und Wikipedia-Artikel der Serie |
 | Bauwerke & Institutionen | `bauwerke.rq` | Items mit P131 = Stadt und P571 Gründung/Bau und/oder P576 Auflösung/Abriss; ohne Personen |
+| Bauwerke ohne Datum (nur Karte) | `bauwerke_undatiert.rq` | Items mit P131 = Stadt und P625 Koordinate, ohne P571/P576 und ohne Personen; höchstens 500, nach Zahl der Wikipedia-Sprachversionen; zuerst über QLever (WDQS brach oft ab). Läuft im Hintergrund mit den Kategorien; gezeigt nur Items mit Thema aus *Fachgebiete und Themen* |
 | Bauwerke der Stadtbezirke | `bezirke.rq`, `bauwerke_bezirke.rq` | Wie oben, aber P131 = Bezirk oder Ortsteil der Stadt. Bezirke: P150 der Stadt, Stadtteile mit P131 = Stadt oder = deckungsgleichem Gebiet (P3403, z. B. Provinz Istanbul), dazu deren Stadtteile. Eigene Grenze von 300, nach Zahl der Wikipedia-Sprachversionen; zuerst über QLever. Erscheinen in der Spur *Bauwerke & Institutionen* |
 | Zugehörigkeit | `zugehoerigkeit.rq` | P131 und P17 der Stadt, P1376 „Hauptstadt von“ und umgekehrt P36, jeweils mit P580/P582 |
 | Bürgermeister (auf Anfrage) | `buergermeister.rq` | P6 der Stadt, oder P39 bei Personen, deren Position P1001 = Stadt hat und Unterklasse von Bürgermeister (Q30185) ist; mit P580/P582. Viele Städte pflegen beides (Izmir: 43 Statements für 21 Personen): überlappende oder bis zu einem Jahr auseinanderliegende Amtszeiten derselben Person werden zusammengeführt, je Rand mit dem genauesten Datum |

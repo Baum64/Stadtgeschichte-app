@@ -319,6 +319,7 @@ STEP_TITLES = {
     "bauwerke_bezirke": "Bauwerke der Stadtbezirke", "vorgaenger": "Vorgängersiedlungen",
     "sportler": "Sportler-Erkennung", "felder": "Themen", "lokal": "Namen in der Landessprache",
     "bekanntheit": "Bekanntheit (Wikipedia-Sprachversionen)",
+    "bauwerke_undatiert": "Bauwerke ohne Datum (Karte)",
 }
 
 
@@ -882,6 +883,10 @@ def visible(e: Entry) -> bool:
 
 entries = [e for e in tl.sorted_entries() if visible(e)]
 by_id = {e.id: e for e in entries}
+# Nur auf der Karte: Bauwerke ohne Datum (Spur und Themen wie oben, ohne Zeitraum)
+undated = [(e, p) for e, p in tl.undated
+           if e.group in shown and (all_themes or segment_matches(e.segments, chosen_themes, empty_means_all=False))]
+undated_by_id = {e.id: e for e, _ in undated}
 state = st.session_state.setdefault(f"auswahl:{qid}", {"nonce": 0, "current": None, "seen": {}, "view": None})
 # Zeitstrahl, Karte und Tabelle werden je Ladestufe neu aufgebaut (sonst zeigte eine
 # ausgewählte Tabellenzeile danach auf einen anderen Eintrag). Die Auswahl selbst bleibt.
@@ -995,40 +1000,45 @@ def map_zoom(points: list[tuple[float, float]]) -> float:
 
 
 def show_map() -> str | None:
-    if empty_hint():
+    if not undated and empty_hint():
         return None
     placed = [e for e in entries if e.group in MAP_GROUPS and e.qid]
-    if not placed:
+    center = city.coord
+    near = [(e, p) for e, p in undated if not center or distance_km(center, p) <= MAP_RADIUS_KM]
+    if not placed and not near:
         st.info(tr("Keine Einträge mit Ort für die gewählten Filter."))
         return None
     try:
         with st.spinner(tr("Lade Koordinaten aus Wikidata …")):
-            coords = cached_coordinates(tuple(sorted({e.qid for e in placed})))
+            coords = cached_coordinates(tuple(sorted({e.qid for e in placed}))) if placed else {}
     except WikidataError as e:
         st.warning(tr("Die Karte ist gerade nicht verfügbar. {error}", error=friendly_error(str(e))))
         return None
-    center = city.coord
     points = [(e, coords[e.qid]) for e in placed if e.qid in coords
               and (not center or distance_km(center, coords[e.qid]) <= MAP_RADIUS_KM)]
-    if not points:
+    if not points and not near:
         st.info(tr("Für die gewählten Einträge kennt Wikidata keine Koordinaten."))
         return None
     fig = go.Figure()
-    for group in MAP_GROUPS:
-        members = [(e, p) for e, p in points if e.group == group]
+    layers = [(tr(GROUPS[g]), [(e, p) for e, p in points if e.group == g], GROUP_COLORS.get(g, "#555555"), 11, 0.85)
+              for g in MAP_GROUPS]
+    # Ohne Datum: kleiner und blasser, damit die datierten Einträge vorn bleiben
+    layers.append((tr("Bauwerke ohne Datum"), near, GROUP_COLORS["bauwerke"], 8, 0.45))
+    for name, members, color, size, opacity in layers:
         if not members:
             continue
         fig.add_trace(go.Scattermap(
             lat=[p[0] for _, p in members], lon=[p[1] for _, p in members], mode="markers",
-            marker={"size": 11, "color": GROUP_COLORS.get(group, "#555555"), "opacity": 0.85},
-            name=tr(GROUPS[group]), customdata=[e.id for e, _ in members],
+            marker={"size": size, "color": color, "opacity": opacity},
+            name=name, customdata=[e.id for e, _ in members],
             text=[f"{html.escape(e.label)}<br>{html.escape(e.date_label)}" for e, _ in members],
             hovertemplate="%{text}<extra></extra>",
         ))
-    middle = center or (sum(p[0] for _, p in points) / len(points), sum(p[1] for _, p in points) / len(points))
+    every = [p for _, p in points + near]
+    middle = center or (sum(p[0] for p in every) / len(every), sum(p[1] for p in every) / len(every))
     fig.update_layout(
         map={"style": "carto-positron", "center": {"lat": middle[0], "lon": middle[1]},
-             "zoom": map_zoom([p for _, p in points] + ([center] if center else []))},
+             "zoom": map_zoom(every + ([center] if center else []))},
         height=380 if PHONE else 560, margin={"l": 0, "r": 0, "t": 0, "b": 0},
         legend={"orientation": "h", "yanchor": "bottom", "y": 0.01, "xanchor": "left", "x": 0.01,
                 "bgcolor": "rgba(255,255,255,0.8)"},
@@ -1037,7 +1047,9 @@ def show_map() -> str | None:
                             config={"displaylogo": False, "scrollZoom": not PHONE, "displayModeBar": not PHONE})
     st.caption(tr("{shown} von {total} Einträgen mit Ort haben Koordinaten in Wikidata (P625). "
                   "Punkt anklicken für Details. Kartendaten: © OpenStreetMap-Mitwirkende, © CARTO.",
-                  shown=len(points), total=len(placed)))
+                  shown=len(points), total=len(placed))
+               + (" " + tr("Dazu {count} Bauwerke ohne Gründungs- oder Abrissdatum (blasse Punkte), "
+                           "die im Zeitstrahl fehlen.", count=len(near)) if near else ""))
     chosen = event.selection.points if event and event.selection else []
     if chosen:
         data = chosen[0].get("customdata")
@@ -1416,7 +1428,7 @@ if state["view"] != view:
 if view in state["seen"] and selected != state["seen"][view]:
     state["current"] = selected
 state["seen"][view] = selected
-current = by_id.get(state["current"] or "")
+current = by_id.get(state["current"] or "") or (undated_by_id.get(state["current"] or "") if view == "karte" else None)
 population_selected = state["current"] == POPULATION_ITEM_ID and bool(tl.population)
 
 # --- Einwohner im Detail ---------------------------------------------------------------
@@ -1465,9 +1477,13 @@ def open_images() -> None:
 
 
 def entry_detail(e: Entry) -> None:
-    extra = tr(" (unscharf)") if e.fuzzy else ""
-    st.markdown(tr("**{date}** · Genauigkeit: {precision}", date=e.date_label,
-                   precision=precision_word(e.precision)) + extra)
+    if not e.start:  # Bauwerk ohne Datum, nur auf der Karte
+        st.markdown(tr("**Ohne Datum:** Wikidata kennt weder Gründung/Bau (P571) noch Abriss/Auflösung "
+                       "(P576), daher nur auf der Karte."))
+    else:
+        extra = tr(" (unscharf)") if e.fuzzy else ""
+        st.markdown(tr("**{date}** · Genauigkeit: {precision}", date=e.date_label,
+                       precision=precision_word(e.precision)) + extra)
     meta = " · ".join(x for x in (e.group_title, e.type_label) if x)
     st.caption(meta)
     if e.kind != "stadt" and tl.has_fields:

@@ -41,7 +41,7 @@ def run_app(monkeypatch):
     monkeypatch.setattr(loader_module, "fetch_category", lambda q, name, c: fixture(f"wolfenbuettel_{name}"))
     monkeypatch.setattr(loader_module, "fetch_series", lambda qids, c: fixture("wolfenbuettel_serien"))
     for attr in ("fetch_predecessors", "fetch_districts", "fetch_district_buildings", "fetch_athletes",
-                 "fetch_fields", "fetch_fame"):
+                 "fetch_fields", "fetch_fame", "fetch_undated"):
         monkeypatch.setattr(loader_module, attr, lambda *a: SparqlResult([], "fixture"))
     monkeypatch.setattr(wikidata, "search_cities",
                         lambda text, client=None: [WOLFENBUETTEL] if text.upper() == "Q4122" else [])
@@ -180,6 +180,27 @@ def test_map_view_loads_coordinates_only_when_opened(run_app, monkeypatch):
     assert chart, "Karte fehlt"
     caption = next(c.value for c in at.caption if "Koordinaten in Wikidata" in c.value)
     assert "OpenStreetMap" in caption
+
+
+def test_map_shows_undated_buildings_only_on_the_map(run_app, monkeypatch):
+    uri = lambda q: {"value": f"http://www.wikidata.org/entity/{q}"}
+    undated = [{"item": uri("Q142842486"), "itemLabel": {"value": "Hauptfriedhof Wolfenbüttel"},
+                "coord": {"value": "Point(10.55108 52.16218)"}},
+               {"item": uri("Q18816477"), "itemLabel": {"value": "Oker in Wolfenbüttel"},
+                "coord": {"value": "Point(10.53 52.16)"}}]
+    monkeypatch.setattr(loader_module, "fetch_undated", lambda qid, c: SparqlResult(undated, "fixture"))
+    monkeypatch.setattr(loader_module, "fetch_fields", lambda qids, c=None: SparqlResult(
+        [{"item": uri("Q142842486"), "x": uri("Q39614"), "tag": {"value": "thema:architektur"}}], "fixture"))
+    monkeypatch.setattr(wikidata, "fetch_coordinates", lambda qids, client=None: {})
+    at = run_app(qid="Q4122", ansicht="karte")
+    figure = json.loads(at.get("plotly_chart")[0].proto.spec)
+    traces = {t["name"]: t for t in figure["data"]}
+    assert list(traces) == ["Bauwerke ohne Datum"]  # der Fluss hat kein Thema
+    assert traces["Bauwerke ohne Datum"]["customdata"] == ["undatiert:Q142842486"]
+    assert any("1 Bauwerke ohne Gründungs- oder Abrissdatum" in c.value for c in at.caption)
+    # nicht in der Tabelle (die zeigt nur datierte Einträge)
+    table = run_app(qid="Q4122", ansicht="tabelle").dataframe[0].value
+    assert not table.apply(lambda row: row.astype(str).str.contains("Hauptfriedhof").any(), axis=1).any()
 
 
 def test_view_switch_writes_url(run_app):

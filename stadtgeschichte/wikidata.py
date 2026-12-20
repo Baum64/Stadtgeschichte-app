@@ -863,11 +863,13 @@ def athlete_qids(rows: list[dict]) -> set[str]:
 
 
 # Kategorien, deren Items ein Fachgebiet bekommen (auch für Vorgängersiedlungen, "…@Q1")
-FIELD_CATEGORIES = ("personen", "ereignisse_an", "ereignisse_in", "bauwerke", "bauwerke_bezirke")
+FIELD_CATEGORIES = ("personen", "ereignisse_an", "ereignisse_in", "bauwerke", "bauwerke_bezirke",
+                    "bauwerke_undatiert")
 
 
 def field_candidates(results: dict[str, SparqlResult]) -> list[str]:
-    """QIDs aller geladenen Personen, Ereignisse und Bauwerke (ohne Sport, der steht fest)."""
+    """QIDs aller geladenen Personen, Ereignisse und Bauwerke (ohne Sport, der steht fest),
+    auch der undatierten Bauwerke für die Karte (ohne Thema werden sie nicht gezeigt)."""
     found = {
         _qid(_v(row, "item"))
         for name, res in results.items() if name.split("@", 1)[0] in FIELD_CATEGORIES
@@ -1081,6 +1083,43 @@ def fetch_coordinates(qids: list[str], client: WikidataClient | None = None) -> 
             if point:
                 out.setdefault(_qid(_v(row, "item")), point)
     return out
+
+
+def fetch_undated(qid: str, client: WikidataClient | None = None) -> SparqlResult:
+    """Undatierte Objekte der Stadt mit Koordinaten (nur für die Karte, bauwerke_undatiert.rq).
+
+    QLever zuerst: WDQS brach mit dieser Abfrage oft ab oder brauchte 20–30 s.
+    """
+    client = client or WikidataClient()
+    return client.sparql(load_query("bauwerke_undatiert", qid=qid.upper()), prefer=QLEVER)
+
+
+def parse_undated(rows: list[dict], themes: dict[str, tuple[str, ...]], skip: set[str] = frozenset(),
+                  city_label: str = "") -> list[tuple[Entry, tuple[float, float]]]:
+    """Undatierte Bauwerke als (Eintrag, (lat, lon)) für die Karte, ohne Datum (``start=""``).
+
+    Nur Items mit mindestens einem Thema aus ihren Klassen bzw. dem Denkmalstatus (``themes``
+    aus ``parse_segments``): So bleiben Kirchen, Friedhöfe, Schulen, Baudenkmäler, nicht aber
+    Flüsse, Wälder, Ortsteile oder Straßen. ``skip``: QIDs, die schon im Zeitstrahl stehen.
+    """
+    items = _collect(rows, "item", [])
+    coords: dict[str, tuple[float, float]] = {}
+    for row in rows:
+        point = parse_point(_v(row, "coord"))
+        if point:
+            coords.setdefault(_qid(_v(row, "item")), point)
+    out = []
+    for it in items.values():
+        if it.qid in skip or it.qid not in coords or not themes.get(it.qid):
+            continue
+        e = Entry(
+            id=f"undatiert:{it.qid}", kind="bauwerk", group="bauwerke", start="", end=None,
+            precision=0, date_label=tr("ohne Datum"), links=it.archive_links(city_label),
+            segments=entry_segments("bauwerke", themes[it.qid], "bauwerk"), start_known=False,
+            **it.entry_kwargs(),
+        )
+        out.append((e, coords[it.qid]))
+    return sorted(out, key=lambda x: x[0].label.casefold())
 
 
 def fetch_images(qids: list[str], client: WikidataClient | None = None) -> dict[str, str]:
@@ -1718,9 +1757,20 @@ def build_timeline(qid: str, results: dict[str, SparqlResult], errors: dict[str,
         fame = parse_fame(rows["bekanntheit"])
         entries = [dataclasses.replace(e, weight=fame[e.qid]) if fame.get(e.qid, 0) > e.weight else e
                    for e in entries]
+    undated: list = []
+    if "bauwerke_undatiert" in rows and "felder" in rows:  # nur für die Karte, Themen nötig
+        try:
+            undated = parse_undated(rows["bauwerke_undatiert"], themes, {e.qid for e in entries if e.qid},
+                                    city_label=city.label if city.label != qid else "")
+        except Exception as e:
+            errors["bauwerke_undatiert"] = tr("Antwort nicht auswertbar ({error})",
+                                              error=f"{e.__class__.__name__}: {e}")
+        if city.country_qid and city.country_qid not in DDB_COUNTRIES:
+            undated = [(dataclasses.replace(e, links=no_ddb_search(e.links)), p) for e, p in undated]
     return Timeline(
         city=city,
         entries=merge_duplicates(entries),
+        undated=undated,
         population=population,
         has_fields="felder" in rows,
         errors=errors,
@@ -1785,6 +1835,10 @@ def get_timeline(
         results["sportler"] = fetch_athletes(person_candidates(results), client)
     except WikidataError as e:
         errors["sportler"] = str(e)
+    try:
+        results["bauwerke_undatiert"] = fetch_undated(qid, client)
+    except WikidataError as e:
+        errors["bauwerke_undatiert"] = str(e)
     try:
         results["felder"] = fetch_fields(field_candidates(results), client)
     except WikidataError as e:

@@ -369,6 +369,17 @@ TEXTS: dict[str, tuple[str, str]] = {
         "Images from Europeana, DDB and Commons for this entry",
         "Bu kayıt için Europeana, DDB ve Commons'tan görseller"),
     "Bauwerke der Stadtbezirke": ("Buildings in the city districts", "Şehrin ilçelerindeki yapılar"),
+    "Bauwerke ohne Datum (Karte)": ("Undated buildings (map)", "Tarihsiz yapılar (harita)"),
+    "Bauwerke ohne Datum": ("Undated buildings", "Tarihsiz yapılar"),
+    "ohne Datum": ("undated", "tarihsiz"),
+    "**Ohne Datum:** Wikidata kennt weder Gründung/Bau (P571) noch Abriss/Auflösung (P576), daher nur auf der Karte.": (
+        "**Undated:** Wikidata has neither inception (P571) nor dissolution/demolition (P576), so it appears on the map only.",
+        "**Tarihsiz:** Wikidata'da ne kuruluş/yapım (P571) ne de yıkım/kapanış (P576) tarihi var, bu yüzden yalnızca haritada.",
+    ),
+    "Dazu {count} Bauwerke ohne Gründungs- oder Abrissdatum (blasse Punkte), die im Zeitstrahl fehlen.": (
+        "Plus {count} buildings without a founding or demolition date (pale dots), not shown on the timeline.",
+        "Ayrıca kuruluş veya yıkım tarihi olmayan {count} yapı (soluk noktalar); zaman çizelgesinde yok.",
+    ),
     "{title} der Vorgängersiedlung {name}": (
         "{title} of predecessor settlement {name}", "Önceki yerleşim {name}: {title}"),
     "**{title}** konnte nicht geladen werden. {error}": (

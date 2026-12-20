@@ -536,6 +536,8 @@ class Timeline:
     stats: dict[str, CategoryStats] = field(default_factory=dict)
     sources: dict[str, str] = field(default_factory=dict)
     has_fields: bool = False  # Fachgebiete geladen (sonst Farben je Spur)
+    # Nur für die Karte: Bauwerke ohne Datum mit (lat, lon), nicht im Zeitstrahl (``start=""``)
+    undated: list[tuple[Entry, tuple[float, float]]] = field(default_factory=list)
 
     def sorted_entries(self) -> list[Entry]:
         return sorted(self.entries, key=lambda e: (e.start_year, e.end_year, e.label))

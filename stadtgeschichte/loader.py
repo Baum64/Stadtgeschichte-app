@@ -1,7 +1,8 @@
 """Paralleles Laden im Hintergrund, damit die App in Stufen anzeigen kann.
 
-Ein ``LoadJob`` lädt alles für eine Stadt: die Kategorien gleichzeitig, Folgeabfragen
-(Bezirke, Vorgänger, Sportler, Fachgebiete), sobald ihre Voraussetzungen da sind. Stufen:
+Ein ``LoadJob`` lädt alles für eine Stadt: die Kategorien gleichzeitig, dazu die undatierten
+Bauwerke für die Karte, Folgeabfragen (Bezirke, Vorgänger, Sportler, Fachgebiete), sobald ihre
+Voraussetzungen da sind. Stufen:
 
 - ``EARLY``: Stammdaten sind da und ``FIRST_STAGE_PATIENCE`` ist vorbei (Kopf der Seite).
 - ``FIRST``: die schnellen Kategorien in ``FIRST_STAGE`` (Zugehörigkeit, Ereignisse an der
@@ -39,6 +40,7 @@ from .wikidata import (
     fetch_fields,
     fetch_local,
     fetch_predecessors,
+    fetch_undated,
     fetch_series,
     field_candidates,
     local_candidates,
@@ -158,6 +160,8 @@ class LoadJob:
                 self._add(name, (name, qid), lambda: fetch_predecessors(qid, client))
             else:
                 self._add_category(name, qid, name)
+        # Nur für die Karte; zählt nicht zu den Stufen, muss aber vor den Themen fertig sein
+        self._add("bauwerke_undatiert", ("bauwerke_undatiert", qid), lambda: fetch_undated(qid, client))
         threading.Thread(target=self._run, name=f"laden-{qid}", daemon=True).start()
 
     # -- Zustand für die Oberfläche ------------------------------------------------------

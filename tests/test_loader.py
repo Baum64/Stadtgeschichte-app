@@ -23,7 +23,8 @@ class Fake:
         monkeypatch.setattr(loader_module, "fetch_category", lambda q, name, c: self.run(name))
         for name, attr in (("vorgaenger", "fetch_predecessors"), ("bezirke", "fetch_districts"),
                            ("bauwerke_bezirke", "fetch_district_buildings"), ("sportler", "fetch_athletes"),
-                           ("felder", "fetch_fields"), ("bekanntheit", "fetch_fame"), ("serien", "fetch_series")):
+                           ("felder", "fetch_fields"), ("bekanntheit", "fetch_fame"), ("serien", "fetch_series"),
+                           ("bauwerke_undatiert", "fetch_undated")):
             monkeypatch.setattr(loader_module, attr, lambda *a, name=name: self.run(name))
 
     def run(self, name):
@@ -55,7 +56,8 @@ def test_first_stage_does_not_wait_for_slow_buildings(monkeypatch):
     results, errors, stage = job.view()
     assert stage == COMPLETE and not errors
     # Folgeabfragen: Bezirke wegen weniger Bauwerke, Sportler und Fachgebiete zum Schluss
-    assert {*BASE_ORDER, "bezirke", "bauwerke_bezirke", "sportler", "felder", "bekanntheit"} == set(results)
+    assert {*BASE_ORDER, "bauwerke_undatiert", "bezirke", "bauwerke_bezirke", "sportler", "felder",
+            "bekanntheit"} == set(results)
     assert set(fake.calls[-3:]) == {"sportler", "felder", "bekanntheit"}
 
 

@@ -1,0 +1,41 @@
+# Nur für die Karte: Objekte mit P131 = Stadt {qid} und Koordinaten (P625), aber ohne
+# P571 (Gründung/Bau) und P576 (Abriss/Auflösung), also nicht im Zeitstrahl (z. B. ein
+# Friedhof ohne Gründungsjahr). Keine Personen (Q5). Bei mehr als 500 zählen die mit den
+# meisten Wikipedia-Sprachversionen. Was kein Thema hat (Flüsse, Wälder, Ortsteile, Straßen),
+# sortiert die App danach aus (wikidata.parse_undated mit den Themen aus fetch_fields).
+# OPTIONAL + !BOUND statt MINUS: Mit MINUS { ?item wdt:P571 … } brach WDQS nach 60 s ab
+# (Wolfenbüttel, 20.12.2026); QLever braucht so 0,3 s und wird bevorzugt.
+SELECT ?item ?itemLabel ?itemDescription ?type ?typeLabel ?coord
+       ?dewiki ?enwiki ?trwiki ?europeana ?ddbPerson ?ddbOrg WHERE {
+  {
+    SELECT ?item (SAMPLE(?c) AS ?coord) (MAX(?s) AS ?sitelinks) WHERE {
+      ?item wdt:P131 wd:{qid} .
+      ?item wdt:P625 ?c .
+      OPTIONAL { ?item wdt:P571 ?a . }
+      OPTIONAL { ?item wdt:P576 ?b . }
+      FILTER(!BOUND(?a) && !BOUND(?b))
+      MINUS { ?item wdt:P31 wd:Q5 . }
+      ?item wikibase:sitelinks ?s .
+    } GROUP BY ?item ORDER BY DESC(?sitelinks) ?item LIMIT 500
+  }
+  OPTIONAL { ?item wdt:P31 ?type .
+             OPTIONAL { ?type rdfs:label ?tl_de . FILTER(LANG(?tl_de) = "de") }
+             OPTIONAL { ?type rdfs:label ?tl_en . FILTER(LANG(?tl_en) = "en") }
+             OPTIONAL { ?type rdfs:label ?tl_tr . FILTER(LANG(?tl_tr) = "tr") } }
+  BIND(COALESCE(?tl_de, ?tl_en, ?tl_tr) AS ?typeLabel)
+  OPTIONAL { ?item rdfs:label ?l_de . FILTER(LANG(?l_de) = "de") }
+  OPTIONAL { ?item rdfs:label ?l_mul . FILTER(LANG(?l_mul) = "mul") }
+  OPTIONAL { ?item rdfs:label ?l_en . FILTER(LANG(?l_en) = "en") }
+  OPTIONAL { ?item rdfs:label ?l_tr . FILTER(LANG(?l_tr) = "tr") }
+  OPTIONAL { ?item schema:description ?d_de . FILTER(LANG(?d_de) = "de") }
+  OPTIONAL { ?item schema:description ?d_en . FILTER(LANG(?d_en) = "en") }
+  OPTIONAL { ?item schema:description ?d_tr . FILTER(LANG(?d_tr) = "tr") }
+  BIND(COALESCE(?l_de, ?l_mul, ?l_en, ?l_tr) AS ?itemLabel)
+  BIND(COALESCE(?d_de, ?d_en, ?d_tr) AS ?itemDescription)
+  OPTIONAL { ?item wdt:P7704 ?europeana . }
+  OPTIONAL { ?item wdt:P13049 ?ddbPerson . }
+  OPTIONAL { ?item wdt:P13081 ?ddbOrg . }
+  OPTIONAL { ?dewiki schema:about ?item ; schema:isPartOf <https://de.wikipedia.org/> . }
+  OPTIONAL { ?enwiki schema:about ?item ; schema:isPartOf <https://en.wikipedia.org/> . }
+  OPTIONAL { ?trwiki schema:about ?item ; schema:isPartOf <https://tr.wikipedia.org/> . }
+}
