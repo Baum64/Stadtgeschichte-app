@@ -361,6 +361,16 @@ Quellen werden gemischt, nicht zusammengeführt (dieselbe Datei kommt aus Common
 - **Themen-Legende als Filter**, Museen/Archive/Medien zusammengelegt (9 statt 11 Themen).
   Farben der Pills per CSS über die Pill-Indizes von Streamlit 1.67: **nicht im Browser geprüft**.
 
+### Nachtrag: ganz Europa und Nordafrika
+
+- **23 weitere Länder** (52 insgesamt): übriges Europa samt Russland und Vereinigtem Königreich, dazu
+  Ägypten, Algerien, Libyen, Marokko, Tunesien; immer das ganze Land. Ohne Südkaukasus.
+- **Probeaufruf** (85 Suchen in den neuen Ländern): keine weitere Gemeindeklasse nötig. Ausnahmen: „Brest“
+  zeigt zuerst Frankreich, „Serravalle“ (San Marino) nur italienische Orte, Peja steht in Wikidata
+  gleichrangig unter Kosovo und Serbien.
+- **Zehn neue Landessprachen**; im Maghreb Französisch vor Arabisch. Norwegen: Wikipedia `no`, Labels `nb`.
+- **Offen:** Vollständige Zeitstrahlen der neuen Länder wurden nicht geladen, nur Suche und Landessprache.
+
 ### Ursprünglich offene Entscheidungen
 
 1. **Paketname:** `stadtgeschichte/` behalten (empfohlen) oder auf `glamsync/` umbenennen?

@@ -59,28 +59,48 @@ DEFAULT_CONTACT = "https://github.com/Baum64/Stadtgeschichte-app"
 # Platzhalter aus älteren Vorlagen: gilt nicht als Kontakt (Warnung im Log)
 PLACEHOLDER_CONTACT = "https://example.org/stadtgeschichte-kontakt"
 
-# Erlaubte Länder (P17, bester Rang, ohne Enddatum): die EU-27, die Türkei und die Ukraine, mit Namen für
-# die Oberfläche. Mit Artikel, wo das Deutsche ihn verlangt ("in der Türkei", "in den
-# Niederlanden"). Reihenfolge = Anzeige; QIDs per Probeaufruf geprüft (12/2026).
-COUNTRIES: dict[str, str] = {
+# Erlaubte Länder (P17, bester Rang, ohne Enddatum) mit Namen für die Oberfläche: Europa, die Türkei und
+# die Länder an der Mittelmeerküste Nordafrikas (jeweils das ganze Land). Mit Artikel, wo das Deutsche
+# ihn verlangt ("in der Türkei", "in den Niederlanden"). Reihenfolge = Anzeige; QIDs per Probeaufruf
+# geprüft (12/2026).
+_EU: dict[str, str] = {
     "Q183": "Deutschland", "Q40": "Österreich", "Q31": "Belgien", "Q219": "Bulgarien", "Q35": "Dänemark",
     "Q191": "Estland", "Q33": "Finnland", "Q142": "Frankreich", "Q41": "Griechenland", "Q27": "Irland",
     "Q38": "Italien", "Q224": "Kroatien", "Q211": "Lettland", "Q37": "Litauen", "Q32": "Luxemburg",
     "Q233": "Malta", "Q55": "den Niederlanden", "Q36": "Polen", "Q45": "Portugal", "Q218": "Rumänien",
     "Q34": "Schweden", "Q214": "der Slowakei", "Q215": "Slowenien", "Q29": "Spanien", "Q213": "Tschechien",
-    "Q28": "Ungarn", "Q229": "Zypern", "Q43": "der Türkei", "Q212": "der Ukraine",
+    "Q28": "Ungarn", "Q229": "Zypern",
 }
-EU_COUNTRIES = frozenset(COUNTRIES) - {"Q43", "Q212"}
+_EUROPE_NON_EU: dict[str, str] = {
+    "Q222": "Albanien", "Q228": "Andorra", "Q184": "Belarus", "Q225": "Bosnien und Herzegowina",
+    "Q189": "Island", "Q1246": "dem Kosovo", "Q347": "Liechtenstein", "Q217": "der Republik Moldau",
+    "Q235": "Monaco", "Q236": "Montenegro", "Q221": "Nordmazedonien", "Q20": "Norwegen", "Q159": "Russland",
+    "Q238": "San Marino", "Q39": "der Schweiz", "Q403": "Serbien", "Q43": "der Türkei", "Q212": "der Ukraine",
+    "Q237": "der Vatikanstadt", "Q145": "dem Vereinigten Königreich",
+}
+_NORTH_AFRICA: dict[str, str] = {
+    "Q79": "Ägypten", "Q262": "Algerien", "Q1016": "Libyen", "Q1028": "Marokko", "Q948": "Tunesien",
+}
+COUNTRIES: dict[str, str] = {**_EU, **_EUROPE_NON_EU, **_NORTH_AFRICA}
+EU_COUNTRIES = frozenset(_EU)
 # Landessprachen je Land für die Folgeabfrage "lokal", in dieser Reihenfolge. Deutsch, Englisch
-# und Türkisch stehen in allen Grundabfragen (Österreich, Irland ohne eigene Sprache; Irisch
-# bringt kaum Artikel). Mehrsprachige Länder: alle Amtssprachen mit nennenswerter Wikipedia.
+# und Türkisch stehen in allen Grundabfragen (Österreich, Liechtenstein, Irland und das Vereinigte
+# Königreich ohne eigene Sprache; Irisch und Walisisch bringen kaum Artikel). Mehrsprachige Länder: alle
+# Amtssprachen mit nennenswerter Wikipedia. Im Maghreb Französisch vor Arabisch: verbreitet und für
+# Leser der Oberfläche (de/en/tr) lesbar.
 LOCAL_LANGS: dict[str, tuple[str, ...]] = {
     "Q31": ("nl", "fr"), "Q219": ("bg",), "Q35": ("da",), "Q191": ("et",), "Q33": ("fi", "sv"),
     "Q142": ("fr",), "Q41": ("el",), "Q38": ("it",), "Q224": ("hr",), "Q211": ("lv",), "Q37": ("lt",),
     "Q32": ("lb", "fr"), "Q233": ("mt",), "Q55": ("nl",), "Q36": ("pl",), "Q45": ("pt",), "Q218": ("ro",),
     "Q34": ("sv",), "Q214": ("sk",), "Q215": ("sl",), "Q29": ("es",), "Q213": ("cs",), "Q28": ("hu",),
-    "Q229": ("el",), "Q212": ("uk",),
+    "Q229": ("el",),
+    "Q222": ("sq",), "Q228": ("ca",), "Q184": ("be", "ru"), "Q225": ("bs", "hr", "sr"), "Q189": ("is",),
+    "Q1246": ("sq", "sr"), "Q217": ("ro",), "Q235": ("fr",), "Q236": ("sr",), "Q221": ("mk",), "Q20": ("no",),
+    "Q159": ("ru",), "Q238": ("it",), "Q39": ("fr", "it"), "Q403": ("sr",), "Q212": ("uk",), "Q237": ("it",),
+    "Q79": ("ar",), "Q262": ("fr", "ar"), "Q1016": ("ar",), "Q1028": ("fr", "ar"), "Q948": ("fr", "ar"),
 }
+# Sprachcode der Labels, wo er vom Namen der Wikipedia abweicht: no.wikipedia.org, Labels in "nb"
+LABEL_LANGS = {"no": "nb"}
 # Wikipedia-Spalten der Zeilen: ?dewiki, ?enwiki, ?trwiki aus den Grundabfragen,
 # ?frwiki, ?plwiki usw. ergänzt "lokal" (siehe apply_local)
 WIKI_LANGS: tuple[str, ...] = ("de", "en", "tr", *FALLBACK_LANGS)
@@ -90,12 +110,14 @@ DDB_COUNTRIES = {"Q183", "Q40"}
 
 
 def countries_phrase(countries=None, conj: str = "oder") -> str:
-    """"der EU oder der Türkei" bzw. "Deutschland, Österreich oder der Türkei" für "… in {phrase}"."""
+    """"Europa, der Türkei oder Nordafrika" bzw. "Deutschland, Österreich oder der Türkei" für "… in {phrase}"."""
     countries = tuple(countries or COUNTRIES)
-    if set(countries) == set(COUNTRIES):  # 29 Namen wären zu lang
-        return tr("der EU, der Türkei und der Ukraine" if conj == "und" else "der EU, der Türkei oder der Ukraine")
+    if set(countries) == set(COUNTRIES):  # über 50 Namen wären zu lang
+        return tr("Europa, der Türkei und Nordafrika" if conj == "und" else "Europa, der Türkei oder Nordafrika")
     names = [tr(COUNTRIES.get(q, q)) for q in countries]
     return names[0] if len(names) == 1 else ", ".join(names[:-1]) + f" {tr(conj)} " + names[-1]
+
+
 QID_RE = re.compile(r"^[Qq][1-9]\d*$")
 
 # Abfragen (Dateiname ohne .rq) mit deutschem Titel, in Ladereihenfolge.
@@ -956,7 +978,7 @@ def parse_fame(rows: list[dict]) -> dict[str, int]:
 
 
 # --------------------------------------------------------------------------------------
-# Landessprache als Rückfall (Frankreich, Italien, Dänemark)
+# Landessprache als Rückfall (LOCAL_LANGS)
 # --------------------------------------------------------------------------------------
 # Spalten der Grundabfragen: Item-Variable -> (Label, Beschreibung)
 _ENTITY_COLUMNS = {"item": ("itemLabel", "itemDescription"), "value": ("valueLabel", "valueDescription"),
@@ -1004,7 +1026,8 @@ def fetch_local(qids: list[str], langs: str | tuple[str, ...], client: WikidataC
     started, rows, res = time.monotonic(), [], None
     for lang in langs:
         for i in range(0, len(qids), LOCAL_BATCH):
-            res = client.sparql(load_query("lokal", values=_values(qids[i:i + LOCAL_BATCH]), lang=lang))
+            res = client.sparql(load_query("lokal", values=_values(qids[i:i + LOCAL_BATCH]), lang=lang,
+                                           label_lang=LABEL_LANGS.get(lang, lang)))
             rows.extend(res.rows)
     return SparqlResult(rows=rows, endpoint=res.endpoint, cache=res.cache, seconds=time.monotonic() - started)
 
@@ -1498,7 +1521,7 @@ def search_cities(text: str, client: WikidataClient | None = None) -> list[City]
 
     Freitext geht an ``wbsearchentities`` (de, 20 Treffer), die Treffer werden per SPARQL
     auf P17 ∈ erlaubte Länder (Standard: ``COUNTRIES``) und P31/P279* menschliche Siedlung
-    bzw. Gemeinde in Italien/Frankreich gefiltert.
+    bzw. Gemeinde gefiltert.
     Eine QID (z. B. ``Q4122``) wird direkt geprüft.
     """
     text = (text or "").strip()
@@ -1655,7 +1678,7 @@ def build_timeline(qid: str, results: dict[str, SparqlResult], errors: dict[str,
     """Setzt den Zeitstrahl aus den Rohdaten der Kategorien zusammen (offline testbar)."""
     errors = dict(errors or {})
     rows = {name: res.rows for name, res in results.items()}
-    if "lokal" in rows:  # Landessprache als Rückfall (Frankreich, Italien, Dänemark)
+    if "lokal" in rows:  # Landessprache als Rückfall (LOCAL_LANGS)
         rows = apply_local(rows, rows.pop("lokal"))
     city, city_entries, st_stats = parse_stammdaten(rows.get("stammdaten", []), qid)
     stats = {"stammdaten": st_stats} if "stammdaten" in rows else {}

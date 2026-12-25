@@ -21,11 +21,12 @@ LANGUAGE_ORDER: dict[str, tuple[str, ...]] = {
     "en": ("en", "de", "tr"),
     "tr": ("tr", "en", "de"),
 }
-# Weitere Landessprachen der EU-Länder und der Ukraine (wikidata.LOCAL_LANGS): nur als Rückfall für Labels,
+# Weitere Landessprachen der erlaubten Länder (wikidata.LOCAL_LANGS): nur als Rückfall für Labels,
 # Beschreibungen und Wikipedia-Artikel, nach den Oberflächensprachen (Folgeabfrage "lokal").
 # Reihenfolge: grob nach Größe der Wikipedia.
 FALLBACK_LANGS: tuple[str, ...] = ("fr", "it", "es", "pl", "nl", "pt", "sv", "cs", "hu", "fi", "ro", "el",
-                                   "da", "bg", "sk", "hr", "lt", "sl", "et", "lv", "lb", "mt", "uk")
+                                   "da", "bg", "sk", "hr", "lt", "sl", "et", "lv", "lb", "mt", "uk",
+                                   "ru", "ar", "no", "ca", "sr", "bs", "sq", "mk", "be", "is")
 
 MONTHS: dict[str, tuple[str, ...]] = {
     "de": ("Januar", "Februar", "März", "April", "Mai", "Juni",
@@ -124,8 +125,31 @@ TEXTS: dict[str, tuple[str, str]] = {
     "Ungarn": ("Hungary", "Macaristan"),
     "Zypern": ("Cyprus", "Kıbrıs"),
     "der Ukraine": ("Ukraine", "Ukrayna"),
-    "der EU, der Türkei oder der Ukraine": ("the EU, Turkey or Ukraine", "AB, Türkiye veya Ukrayna"),
-    "der EU, der Türkei und der Ukraine": ("the EU, Turkey and Ukraine", "AB, Türkiye ve Ukrayna"),
+    "Albanien": ("Albania", "Arnavutluk"),
+    "Andorra": ("Andorra", "Andorra"),
+    "Belarus": ("Belarus", "Belarus"),
+    "Bosnien und Herzegowina": ("Bosnia and Herzegovina", "Bosna-Hersek"),
+    "Island": ("Iceland", "İzlanda"),
+    "dem Kosovo": ("Kosovo", "Kosova"),
+    "Liechtenstein": ("Liechtenstein", "Lihtenştayn"),
+    "der Republik Moldau": ("Moldova", "Moldova"),
+    "Monaco": ("Monaco", "Monako"),
+    "Montenegro": ("Montenegro", "Karadağ"),
+    "Nordmazedonien": ("North Macedonia", "Kuzey Makedonya"),
+    "Norwegen": ("Norway", "Norveç"),
+    "Russland": ("Russia", "Rusya"),
+    "San Marino": ("San Marino", "San Marino"),
+    "der Schweiz": ("Switzerland", "İsviçre"),
+    "Serbien": ("Serbia", "Sırbistan"),
+    "der Vatikanstadt": ("Vatican City", "Vatikan"),
+    "dem Vereinigten Königreich": ("the United Kingdom", "Birleşik Krallık"),
+    "Ägypten": ("Egypt", "Mısır"),
+    "Algerien": ("Algeria", "Cezayir"),
+    "Libyen": ("Libya", "Libya"),
+    "Marokko": ("Morocco", "Fas"),
+    "Tunesien": ("Tunisia", "Tunus"),
+    "Europa, der Türkei oder Nordafrika": ("Europe, Turkey or North Africa", "Avrupa, Türkiye veya Kuzey Afrika"),
+    "Europa, der Türkei und Nordafrika": ("Europe, Turkey and North Africa", "Avrupa, Türkiye ve Kuzey Afrika"),
     "und": ("and", "ve"),
     "oder": ("or", "veya"),
     # --- Datumsangaben

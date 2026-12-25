@@ -1,5 +1,5 @@
 """Landessprache als Rückfall: Folgeabfrage "lokal" für Städte außerhalb des deutschen, englischen
-und türkischen Sprachraums (EU-Länder)."""
+und türkischen Sprachraums."""
 
 from stadtgeschichte.wikidata import (
     ENTITY,
@@ -60,7 +60,7 @@ def test_every_country_language_is_a_fallback():
     used = {lang for langs in LOCAL_LANGS.values() for lang in langs}
     assert used == set(FALLBACK_LANGS) and len(FALLBACK_LANGS) == len(set(FALLBACK_LANGS))
     # ohne eigene Sprache: deutsch-, englisch-, türkischsprachig
-    assert set(COUNTRIES) - set(LOCAL_LANGS) == {"Q183", "Q40", "Q27", "Q43"}
+    assert set(COUNTRIES) - set(LOCAL_LANGS) == {"Q183", "Q40", "Q27", "Q43", "Q145", "Q347"}
 
 
 def test_candidates_lack_label_or_article():
@@ -86,7 +86,7 @@ def test_timeline_links_local_wikipedia():
 
 
 def test_query_and_language_check():
-    q = load_query("lokal", values="wd:Q100", lang="it")
+    q = load_query("lokal", values="wd:Q100", lang="it", label_lang="it")
     assert 'FILTER(LANG(?label) = "it")' in q and "<https://it.wikipedia.org/>" in q
 
     class Client:
@@ -103,6 +103,9 @@ def test_query_and_language_check():
     c.queries.clear()
     fetch_local(["Q1"], ("nl", "fr"), c)  # Belgien: erst Niederländisch, dann Französisch
     assert ['"nl"' in q for q in c.queries] == [True, False] and '"fr"' in c.queries[1]
+    c.queries.clear()
+    fetch_local(["Q1"], "no", c)  # Norwegen: no.wikipedia.org, Labels und Beschreibungen in "nb"
+    assert c.queries[0].count('= "nb"') == 2 and "<https://no.wikipedia.org/>" in c.queries[0]
     import pytest
     with pytest.raises(ValueError):
         fetch_local(["Q1"], "de\" } DROP", c)

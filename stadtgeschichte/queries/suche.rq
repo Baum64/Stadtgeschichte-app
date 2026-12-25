@@ -1,5 +1,5 @@
 # Stadtsuche: Kandidaten aus wbsearchentities ({values}) auf Siedlungen in den erlaubten
-# Ländern ({countries}, Standard: EU-27 und Türkei) filtern.
+# Ländern ({countries}, Standard: COUNTRIES in wikidata.py) filtern.
 # Land über das Statement mit bestem Rang und ohne Enddatum (P582), damit z. B. Breslau
 # (früher Deutschland, heute Polen) nicht als deutsche Stadt erscheint.
 SELECT DISTINCT ?item ?itemLabel ?itemDescription ?country ?countryLabel ?admin ?adminLabel WHERE {

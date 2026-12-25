@@ -61,13 +61,15 @@ def test_search_finds_izmir_in_turkey():
 
 
 def test_country_config():
-    assert len(COUNTRIES) == 29 and len(EU_COUNTRIES) == 27 and not {"Q43", "Q212"} & EU_COUNTRIES
-    assert tuple(COUNTRIES)[:2] == ("Q183", "Q40") and tuple(COUNTRIES)[-2:] == ("Q43", "Q212")
+    assert len(COUNTRIES) == 52 and len(EU_COUNTRIES) == 27 and not {"Q43", "Q212"} & EU_COUNTRIES
+    assert tuple(COUNTRIES)[:2] == ("Q183", "Q40") and {"Q43", "Q212", "Q145", "Q39"} <= set(COUNTRIES)
+    # Mittelmeerküste Nordafrikas: Ägypten, Algerien, Libyen, Marokko, Tunesien
+    assert tuple(COUNTRIES)[-5:] == ("Q79", "Q262", "Q1016", "Q1028", "Q948")
     assert Config().countries == tuple(COUNTRIES)
     assert Config.from_mapping({"countries": ["Q183", "q40", "kaputt"]}).countries == ("Q183", "Q40")
-    # alle 29: Sammelbegriff statt Liste
-    assert countries_phrase() == "der EU, der Türkei oder der Ukraine"
-    assert countries_phrase(list(reversed(COUNTRIES)), conj="und") == "der EU, der Türkei und der Ukraine"
+    # alle: Sammelbegriff statt Liste
+    assert countries_phrase() == "Europa, der Türkei oder Nordafrika"
+    assert countries_phrase(list(reversed(COUNTRIES)), conj="und") == "Europa, der Türkei und Nordafrika"
     assert countries_phrase(["Q212"]) == "der Ukraine"
     assert countries_phrase(["Q183", "Q40", "Q43"], conj="und") == "Deutschland, Österreich und der Türkei"
     assert countries_phrase(["Q55", "Q214"]) == "den Niederlanden oder der Slowakei"

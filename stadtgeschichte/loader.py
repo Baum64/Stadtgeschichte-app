@@ -233,7 +233,7 @@ class LoadJob:
                 self._add_list("felder", field_candidates(self._results), fetch_fields)
                 self._add_list("bekanntheit", fame_candidates(self._results), fetch_fame)
                 langs = local_languages(self._results.get("stammdaten"))
-                if langs:  # außerhalb DE/AT/IE/TR: Labels und Artikel in der Landessprache
+                if langs:  # Länder aus LOCAL_LANGS: Labels und Artikel in der Landessprache
                     qids, client = local_candidates(self._results), self._client
                     self._add("lokal", ("lokal", ",".join(langs), tuple(qids)),
                               lambda: fetch_local(qids, langs, client))

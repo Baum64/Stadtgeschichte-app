@@ -1,7 +1,7 @@
 # Stadtgeschichte
 
-Streamlit-App, die die Geschichte einer Stadt in **der EU (alle 27 Länder), der Türkei oder der Ukraine**
-als Zeitstrahl zeigt – mit Fakten aus
+Streamlit-App, die die Geschichte einer Stadt in **Europa, der Türkei oder an der
+Mittelmeerküste Nordafrikas** (52 Länder, siehe [Länder](#länder)) als Zeitstrahl zeigt – mit Fakten aus
 [Wikidata](https://www.wikidata.org/). Jeder Eintrag verlinkt auf den passenden
 Wikipedia-Artikel (deutsch, sonst englisch, türkisch, in der Landessprache, sonst Wikidata).
 Ist ein Datum nur auf Jahrzehnt oder Jahrhundert genau bekannt, erscheint der Eintrag als
@@ -270,21 +270,30 @@ Snapshots gibt es bisher nur für Deutsch (`--lang de en tr` baut weitere Sprach
 | Sportler | `item_klassen.rq`, `klassen_wurzeln.rq` | Folgeabfrage per `VALUES` für alle geladenen Personen: Berufe (P106); Sportler ist, wer einen Beruf unter Sportler Q2066131 hat, „Sport“ sind Berufe unter Sportperson Q50995749 |
 | Fachgebiete und Themen | `item_klassen.rq`, `klassen_wurzeln.rq` | Zwei Schritte statt `P279*` je Item: direkte Klassen (P106, P31) und Denkmalstatus (P1435) aller Items, dann je Klasse die Wurzelklassen aus `felder.py` und `segments.py` über `P279*` (aufwärts, `FILTER IN` statt `VALUES`: auf WDQS 2 s statt Abbruch nach 48 s). Das Ergebnis je Klasse bleibt 30 Tage im Datei-Cache, weitere Städte fragen nur unbekannte Klassen ab |
 | Bekanntheit | `bekanntheit.rq` | Folgeabfrage per `VALUES` (Häppchen zu 400) für alle Ereignisse, Sportereignisse, Serien und Bauwerke: `wikibase:sitelinks` als Gewicht für die Dichte im Zeitstrahl (Personen bringen es aus `personen.rq` mit) |
-| Landessprache | `lokal.rq` | Nur Städte außerhalb DE/AT/IE/TR, je Landessprache eine Abfrage (Belgien: nl, dann fr): Label, Beschreibung, Wikipedia-Artikel (`schema:about` + `schema:isPartOf`) in der Landessprache für Items ohne Label oder Artikel (`VALUES`, Häppchen zu 400) |
+| Landessprache | `lokal.rq` | Nur Städte in Ländern aus `LOCAL_LANGS` (alle außer DE/AT/LI/IE/GB/TR), je Landessprache eine Abfrage (Belgien: nl, dann fr): Label, Beschreibung, Wikipedia-Artikel (`schema:about` + `schema:isPartOf`) in der Landessprache für Items ohne Label oder Artikel (`VALUES`, Häppchen zu 400) |
 | Vorgängersiedlungen | `vorgaenger.rq` | P1365 ersetzt / P155 Vorgänger an der Stadt, umgekehrt P1366 / P156; nur menschliche Siedlungen (P31/P279* Q486972), damit Verwaltungseinheiten wie „Reichsgau Wien“ herausfallen; P571/P576 für den Balken. Der Kette wird bis zu 3 Stufen gefolgt, höchstens 4 Vorgänger; für jeden werden `ereignisse_an`, `ereignisse_in`, `bauwerke`, `personen` geladen |
 | Archive (Stadt, Bauwerke, Personen, Bürgermeister) | `stammdaten.rq`, `bauwerke.rq`, `personen.rq`, `buergermeister.rq` | P7704 Europeana-Entität, P13049 DDB-Person (GND), P13081 DDB-Institution |
-| Suche | `suche.rq` | P17 ∈ erlaubte Länder, Standard EU-27, Türkei und Ukraine (bester Rang, ohne P582), P31/P279* ∈ {Q486972 menschliche Siedlung, Q15284 Gemeinde, Q2261863 schwedische *stad*} – die Gemeindeklassen vieler Länder hängen in Wikidata nicht unter Siedlung (Bologna, Madrid, Toledo, Évora, Schäßburg, Mdina), *stad* unter keinem von beiden (Visby). Eine Gemeinde, in der ein Treffer davor liegt (P131), fällt weg („Gemeinde Stockholm“ neben Stockholm) |
+| Suche | `suche.rq` | P17 ∈ erlaubte Länder, Standard 52 Länder in Europa und Nordafrika, siehe [Länder](#länder) (bester Rang, ohne P582), P31/P279* ∈ {Q486972 menschliche Siedlung, Q15284 Gemeinde, Q2261863 schwedische *stad*} – die Gemeindeklassen vieler Länder hängen in Wikidata nicht unter Siedlung (Bologna, Madrid, Toledo, Évora, Schäßburg, Mdina), *stad* unter keinem von beiden (Visby). Eine Gemeinde, in der ein Treffer davor liegt (P131), fällt weg („Gemeinde Stockholm“ neben Stockholm) |
 
 Datumswerte kommen immer über den vollen Wertknoten (`psv:`/`pqv:` → `wikibase:timeValue`
 und `wikibase:timePrecision`), nie über `wdt:`. Deprecated Statements werden ignoriert, an
 Ereignis- und Bauwerk-Items zählt nur der beste Rang. Labels und Beschreibungen: deutsch, sonst `mul`, sonst
-englisch, sonst türkisch, sonst Landessprache (außerhalb DE/AT/IE/TR), sonst die QID.
+englisch, sonst türkisch, sonst Landessprache (außerhalb DE/AT/LI/IE/GB/TR), sonst die QID.
 Wikipedia-Artikel: deutsch, englisch, türkisch, Landessprache.
 
 ## Länder
 
-Erlaubt sind standardmäßig die 27 EU-Länder, die Türkei und die Ukraine (`COUNTRIES` in
-`stadtgeschichte/wikidata.py`; in den Texten „in der EU, der Türkei oder der Ukraine“). Abweichend in
+Erlaubt sind standardmäßig 52 Länder (`COUNTRIES` in `stadtgeschichte/wikidata.py`; in den Texten
+„in Europa, der Türkei oder Nordafrika“):
+
+- **EU**: alle 27 Länder.
+- **Übriges Europa**: Albanien, Andorra, Belarus, Bosnien und Herzegowina, Island, Kosovo, Liechtenstein,
+  Moldau, Monaco, Montenegro, Nordmazedonien, Norwegen, Russland, San Marino, Schweiz, Serbien, Türkei,
+  Ukraine, Vatikanstadt, Vereinigtes Königreich.
+- **Mittelmeerküste Nordafrikas**: Ägypten, Algerien, Libyen, Marokko, Tunesien.
+
+Es zählt immer das ganze Land, also auch Luxor, Marrakesch oder Wladiwostok. Nicht dabei sind die Länder
+des Südkaukasus (Armenien, Aserbaidschan, Georgien). Abweichend in
 `.streamlit/secrets.toml`:
 
 ```toml
@@ -301,21 +310,26 @@ Beschreibungen und Wikipedia-Artikel:
 
 - **Türkisch** steht in allen Grundabfragen (auch Oberflächensprache). Bei Izmir verlinken
   so 51 von 280 Einträgen auf tr.wikipedia statt auf Wikidata.
-- **Die übrigen EU-Sprachen und Ukrainisch** (`LOCAL_LANGS`, z. B. Französisch, Polnisch, Griechisch;
+- **Alle übrigen Landessprachen** (`LOCAL_LANGS`, z. B. Französisch, Polnisch, Russisch, Arabisch;
   Belgien Niederländisch und Französisch, Finnland Finnisch und Schwedisch, Luxemburg
-  Luxemburgisch und Französisch): eine Folgeabfrage `lokal.rq` je Sprache am Ende, nur für
+  Luxemburgisch und Französisch, Algerien, Marokko und Tunesien Französisch und Arabisch; Norwegen: Artikel
+  aus `no.wikipedia.org`, Labels in `nb`, siehe `LABEL_LANGS`): eine Folgeabfrage `lokal.rq` je Sprache am Ende, nur für
   Städte in diesen Ländern und nur für Items, denen Label oder Wikipedia-Artikel (de/en/tr)
   fehlen. Colmar: 118 Einträge hätten sonst nur die QID als Namen, 55 verlinken nun auf
   fr.wikipedia (Abfrage 5 s). Bis sie da ist, stehen dort QIDs. Weitere `OPTIONAL` in allen
   Grundabfragen hätten jede Stadt gebremst (WDQS, `bauwerke`: Colmar 2,6 s → 11 s,
-  Braunschweig 20 s → Zeitüberschreitung). Österreich und Irland brauchen keine.
+  Braunschweig 20 s → Zeitüberschreitung). Österreich, Liechtenstein, Irland und das
+  Vereinigte Königreich brauchen keine.
 
 Die Stadtsuche nutzt `wbsearchentities` in der Oberflächensprache. Im Probeaufruf (12/2026,
-93 Suchen, je Land eine große, eine mittlere und eine kleine Stadt) fand sie in allen
-28 Ländern die Stadt, auch über deutsche Namen (Krumau, Schäßburg, Kaschau) und in
+93 Suchen, je Land eine große, eine mittlere und eine kleine Stadt) fand sie in der EU und der
+Türkei überall die Stadt, auch über deutsche Namen (Krumau, Schäßburg, Kaschau) und in
 Landesschrift (Θεσσαλονίκη, Копривщица, Kőszeg). Die Ukraine (16 Suchen, auch Київ, Львів,
 Ужгород und Schreibweisen wie Lemberg, Czernowitz, Kyiv) fand ebenso überall die Stadt;
-Sewastopol zählt wie in Wikidata (bester Rang P17) zur Ukraine. Gleichnamige Orte anderer Länder können
+Sewastopol zählt wie in Wikidata (bester Rang P17) zur Ukraine. Für die 23
+Länder der Erweiterung auf ganz Europa und Nordafrika (85 Suchen, auch Казань, الإسكندرية) stand die Stadt
+bis auf drei Fälle vorn: „Brest“ ist zuerst das französische, „Serravalle“ zeigt nur italienische Orte, und
+Peja führt Wikidata gleichrangig unter Kosovo und Serbien. Gleichnamige Orte anderer Länder können
 vorn stehen („Eger“ ist auch Cheb, „Melnik“ auch Mělník). Europeana-Suchen gelten für alle
 Länder, die DDB-Suche nur für Deutschland und Österreich.
 
