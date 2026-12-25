@@ -60,7 +60,7 @@ DEFAULT_CONTACT = "https://github.com/Baum64/Stadtgeschichte-app"
 PLACEHOLDER_CONTACT = "https://example.org/stadtgeschichte-kontakt"
 
 # Erlaubte Länder (P17, bester Rang, ohne Enddatum) mit Namen für die Oberfläche: Europa samt Südkaukasus, die Türkei und
-# die Länder an der Mittelmeerküste Nordafrikas (jeweils das ganze Land). Mit Artikel, wo das Deutsche
+# die Länder an der Mittelmeerküste Nordafrikas (jeweils das ganze Land), dazu Kanada, Indien, Korea, Japan. Mit Artikel, wo das Deutsche
 # ihn verlangt ("in der Türkei", "in den Niederlanden"). Reihenfolge = Anzeige; QIDs per Probeaufruf
 # geprüft (12/2026).
 _EU: dict[str, str] = {
@@ -82,7 +82,10 @@ _EUROPE_NON_EU: dict[str, str] = {
 _NORTH_AFRICA: dict[str, str] = {
     "Q79": "Ägypten", "Q262": "Algerien", "Q1016": "Libyen", "Q1028": "Marokko", "Q948": "Tunesien",
 }
-COUNTRIES: dict[str, str] = {**_EU, **_EUROPE_NON_EU, **_NORTH_AFRICA}
+_OVERSEAS: dict[str, str] = {
+    "Q16": "Kanada", "Q668": "Indien", "Q884": "Südkorea", "Q423": "Nordkorea", "Q17": "Japan",
+}
+COUNTRIES: dict[str, str] = {**_EU, **_EUROPE_NON_EU, **_NORTH_AFRICA, **_OVERSEAS}
 EU_COUNTRIES = frozenset(_EU)
 # Landessprachen je Land für die Folgeabfrage "lokal", in dieser Reihenfolge. Deutsch, Englisch
 # und Türkisch stehen in allen Grundabfragen (Österreich, Liechtenstein, Irland und das Vereinigte
@@ -100,6 +103,7 @@ LOCAL_LANGS: dict[str, tuple[str, ...]] = {
     "Q159": ("ru",), "Q238": ("it",), "Q39": ("fr", "it"), "Q403": ("sr",), "Q212": ("uk",), "Q237": ("it",),
     "Q399": ("hy",), "Q227": ("az",), "Q230": ("ka",),
     "Q79": ("ar",), "Q262": ("fr", "ar"), "Q1016": ("ar",), "Q1028": ("fr", "ar"), "Q948": ("fr", "ar"),
+    "Q16": ("fr",), "Q668": ("hi",), "Q884": ("ko",), "Q423": ("ko",), "Q17": ("ja",),
 }
 # Sprachcode der Labels, wo er vom Namen der Wikipedia abweicht: no.wikipedia.org, Labels in "nb"
 LABEL_LANGS = {"no": "nb"}
@@ -112,10 +116,11 @@ DDB_COUNTRIES = {"Q183", "Q40"}
 
 
 def countries_phrase(countries=None, conj: str = "oder") -> str:
-    """"Europa, der Türkei oder Nordafrika" bzw. "Deutschland, Österreich oder der Türkei" für "… in {phrase}"."""
+    """"Europa, der Türkei, Nordafrika, Kanada, Indien, Korea oder Japan" bzw. "Deutschland, Österreich oder der Türkei" für "… in {phrase}"."""
     countries = tuple(countries or COUNTRIES)
     if set(countries) == set(COUNTRIES):  # über 50 Namen wären zu lang
-        return tr("Europa, der Türkei und Nordafrika" if conj == "und" else "Europa, der Türkei oder Nordafrika")
+        return tr("Europa, der Türkei, Nordafrika, Kanada, Indien, Korea und Japan" if conj == "und"
+                  else "Europa, der Türkei, Nordafrika, Kanada, Indien, Korea oder Japan")
     names = [tr(COUNTRIES.get(q, q)) for q in countries]
     return names[0] if len(names) == 1 else ", ".join(names[:-1]) + f" {tr(conj)} " + names[-1]
 

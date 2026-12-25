@@ -274,7 +274,7 @@ def test_parse_search_drops_municipality_containing_earlier_hit():
 
 def test_search_accepts_municipalities():
     q = load_query("suche", values="wd:Q2807", countries="wd:Q29")
-    assert "FILTER(?siedlung IN (wd:Q486972, wd:Q15284, wd:Q2261863))" in q
+    assert "FILTER(?siedlung IN (wd:Q486972, wd:Q15284, wd:Q2261863, wd:Q6754979))" in q
 
 # --- Export und Darstellung -----------------------------------------------------------
 

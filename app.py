@@ -1,5 +1,5 @@
-"""Stadtgeschichte – Streamlit-App: Geschichte einer Stadt in Europa, der Türkei
-oder Nordafrika als Zeitstrahl mit Fakten aus Wikidata.
+"""Stadtgeschichte – Streamlit-App: Geschichte einer Stadt in Europa, der Türkei,
+Nordafrika, Kanada, Indien, Korea oder Japan als Zeitstrahl mit Fakten aus Wikidata.
 
 Start: ``streamlit run app.py``
 """

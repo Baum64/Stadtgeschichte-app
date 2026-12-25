@@ -1,7 +1,7 @@
 # Stadtgeschichte
 
-Streamlit-App, die die Geschichte einer Stadt in **Europa, der Türkei oder an der
-Mittelmeerküste Nordafrikas** (55 Länder, siehe [Länder](#länder)) als Zeitstrahl zeigt – mit Fakten aus
+Streamlit-App, die die Geschichte einer Stadt in **Europa, der Türkei, an der
+Mittelmeerküste Nordafrikas, in Kanada, Indien, Korea oder Japan** (60 Länder, siehe [Länder](#länder)) als Zeitstrahl zeigt – mit Fakten aus
 [Wikidata](https://www.wikidata.org/). Jeder Eintrag verlinkt auf den passenden
 Wikipedia-Artikel (deutsch, sonst englisch, türkisch, in der Landessprache, sonst Wikidata).
 Ist ein Datum nur auf Jahrzehnt oder Jahrhundert genau bekannt, erscheint der Eintrag als
@@ -273,7 +273,7 @@ Snapshots gibt es bisher nur für Deutsch (`--lang de en tr` baut weitere Sprach
 | Landessprache | `lokal.rq` | Nur Städte in Ländern aus `LOCAL_LANGS` (alle außer DE/AT/LI/IE/GB/TR), je Landessprache eine Abfrage (Belgien: nl, dann fr): Label, Beschreibung, Wikipedia-Artikel (`schema:about` + `schema:isPartOf`) in der Landessprache für Items ohne Label oder Artikel (`VALUES`, Häppchen zu 400) |
 | Vorgängersiedlungen | `vorgaenger.rq` | P1365 ersetzt / P155 Vorgänger an der Stadt, umgekehrt P1366 / P156; nur menschliche Siedlungen (P31/P279* Q486972), damit Verwaltungseinheiten wie „Reichsgau Wien“ herausfallen; P571/P576 für den Balken. Der Kette wird bis zu 3 Stufen gefolgt, höchstens 4 Vorgänger; für jeden werden `ereignisse_an`, `ereignisse_in`, `bauwerke`, `personen` geladen |
 | Archive (Stadt, Bauwerke, Personen, Bürgermeister) | `stammdaten.rq`, `bauwerke.rq`, `personen.rq`, `buergermeister.rq` | P7704 Europeana-Entität, P13049 DDB-Person (GND), P13081 DDB-Institution |
-| Suche | `suche.rq` | P17 ∈ erlaubte Länder, Standard 55 Länder in Europa und Nordafrika, siehe [Länder](#länder) (bester Rang, ohne P582), P31/P279* ∈ {Q486972 menschliche Siedlung, Q15284 Gemeinde, Q2261863 schwedische *stad*} – die Gemeindeklassen vieler Länder hängen in Wikidata nicht unter Siedlung (Bologna, Madrid, Toledo, Évora, Schäßburg, Mdina), *stad* unter keinem von beiden (Visby). Eine Gemeinde, in der ein Treffer davor liegt (P131), fällt weg („Gemeinde Stockholm“ neben Stockholm) |
+| Suche | `suche.rq` | P17 ∈ erlaubte Länder, Standard 60 Länder, siehe [Länder](#länder) (bester Rang, ohne P582), P31/P279* ∈ {Q486972 menschliche Siedlung, Q15284 Gemeinde, Q2261863 schwedische *stad*, Q6754979 nordkoreanische Stadt mit Sonderstatus} – die Gemeindeklassen vieler Länder hängen in Wikidata nicht unter Siedlung (Bologna, Madrid, Toledo, Évora, Schäßburg, Mdina), *stad* (Visby) und Q6754979 (Kaesŏng) unter keinem von beiden. Eine Gemeinde, in der ein Treffer davor liegt (P131), fällt weg („Gemeinde Stockholm“ neben Stockholm) |
 
 Datumswerte kommen immer über den vollen Wertknoten (`psv:`/`pqv:` → `wikibase:timeValue`
 und `wikibase:timePrecision`), nie über `wdt:`. Deprecated Statements werden ignoriert, an
@@ -283,8 +283,8 @@ Wikipedia-Artikel: deutsch, englisch, türkisch, Landessprache.
 
 ## Länder
 
-Erlaubt sind standardmäßig 55 Länder (`COUNTRIES` in `stadtgeschichte/wikidata.py`; in den Texten
-„in Europa, der Türkei oder Nordafrika“):
+Erlaubt sind standardmäßig 60 Länder (`COUNTRIES` in `stadtgeschichte/wikidata.py`; in den Texten
+„in Europa, der Türkei, Nordafrika, Kanada, Indien, Korea oder Japan“):
 
 - **EU**: alle 27 Länder.
 - **Übriges Europa**: Albanien, Andorra, Belarus, Bosnien und Herzegowina, Island, Kosovo, Liechtenstein,
@@ -292,6 +292,7 @@ Erlaubt sind standardmäßig 55 Länder (`COUNTRIES` in `stadtgeschichte/wikidat
   Ukraine, Vatikanstadt, Vereinigtes Königreich.
 - **Südkaukasus**: Armenien, Aserbaidschan, Georgien (in den Texten unter „Europa“).
 - **Mittelmeerküste Nordafrikas**: Ägypten, Algerien, Libyen, Marokko, Tunesien.
+- **Außerdem**: Kanada, Indien, Südkorea, Nordkorea, Japan.
 
 Es zählt immer das ganze Land, also auch Luxor, Marrakesch oder Wladiwostok. Abweichend in
 `.streamlit/secrets.toml`:
@@ -312,7 +313,7 @@ Beschreibungen und Wikipedia-Artikel:
   so 51 von 280 Einträgen auf tr.wikipedia statt auf Wikidata.
 - **Alle übrigen Landessprachen** (`LOCAL_LANGS`, z. B. Französisch, Polnisch, Russisch, Arabisch;
   Belgien Niederländisch und Französisch, Finnland Finnisch und Schwedisch, Luxemburg
-  Luxemburgisch und Französisch, Algerien, Marokko und Tunesien Französisch und Arabisch; Norwegen: Artikel
+  Luxemburgisch und Französisch, Algerien, Marokko und Tunesien Französisch und Arabisch, Kanada Französisch, Indien nur Hindi; Norwegen: Artikel
   aus `no.wikipedia.org`, Labels in `nb`, siehe `LABEL_LANGS`): eine Folgeabfrage `lokal.rq` je Sprache am Ende, nur für
   Städte in diesen Ländern und nur für Items, denen Label oder Wikipedia-Artikel (de/en/tr)
   fehlen. Colmar: 118 Einträge hätten sonst nur die QID als Namen, 55 verlinken nun auf
@@ -331,7 +332,9 @@ Länder der Erweiterung auf ganz Europa und Nordafrika (85 Suchen, auch Каза
 bis auf drei Fälle vorn: „Brest“ ist zuerst das französische, „Serravalle“ zeigt nur italienische Orte, und
 Peja führt Wikidata gleichrangig unter Kosovo und Serbien. Im Südkaukasus (16 Suchen, auch Երևան, თბილისი)
 stand die Stadt immer vorn; Sochumi zählt wie in Wikidata zu Georgien, Stepanakert (Chankendi) zu
-Aserbaidschan. Gleichnamige Orte anderer Länder können
+Aserbaidschan. In Kanada, Indien, Korea und Japan (34 Suchen, auch 京都市, 서울, दिल्ली) stand die Stadt vorn,
+außer bei „Hampi“ (zweiter Treffer nach Hampigny); „Goa“ ist ein Bundesstaat und wird nicht gefunden.
+Gleichnamige Orte anderer Länder können
 vorn stehen („Eger“ ist auch Cheb, „Melnik“ auch Mělník). Europeana-Suchen gelten für alle
 Länder, die DDB-Suche nur für Deutschland und Österreich.
 

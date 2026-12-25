@@ -372,6 +372,15 @@ Quellen werden gemischt, nicht zusammengeführt (dieselbe Datei kommt aus Common
 - **Dreizehn neue Landessprachen**; im Maghreb Französisch vor Arabisch. Norwegen: Wikipedia `no`, Labels `nb`.
 - **Offen:** Vollständige Zeitstrahlen der neuen Länder wurden nicht geladen, nur Suche und Landessprache.
 
+### Nachtrag: Kanada, Indien, Korea, Japan
+
+- **Fünf weitere Länder** (60 insgesamt), Süd- und Nordkorea getrennt. Neue Landessprachen Japanisch,
+  Koreanisch, Hindi; Kanada mit Französisch.
+- **Probeaufruf** (34 Suchen): Kaesŏng fehlte, weil die Klasse Q6754979 nicht unter Siedlung hängt; ergänzt.
+- **London, Kairo, Tiflis kalt geladen**: erste Ansicht 1–5 s, vollständig 141 s, 82 s (+ Wiederholung nach
+  Zeitüberschreitung der Landessprache), 23 s; 768, 613 und 486 Einträge.
+- **Offen:** Zeitstrahlen der fünf neuen Länder wurden nicht geladen.
+
 ### Ursprünglich offene Entscheidungen
 
 1. **Paketname:** `stadtgeschichte/` behalten (empfohlen) oder auf `glamsync/` umbenennen?

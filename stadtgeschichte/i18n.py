@@ -27,7 +27,7 @@ LANGUAGE_ORDER: dict[str, tuple[str, ...]] = {
 FALLBACK_LANGS: tuple[str, ...] = ("fr", "it", "es", "pl", "nl", "pt", "sv", "cs", "hu", "fi", "ro", "el",
                                    "da", "bg", "sk", "hr", "lt", "sl", "et", "lv", "lb", "mt", "uk",
                                    "ru", "ar", "no", "ca", "sr", "bs", "sq", "mk", "be", "is",
-                                   "hy", "az", "ka")
+                                   "hy", "az", "ka", "ja", "ko", "hi")
 
 MONTHS: dict[str, tuple[str, ...]] = {
     "de": ("Januar", "Februar", "März", "April", "Mai", "Juni",
@@ -152,8 +152,17 @@ TEXTS: dict[str, tuple[str, str]] = {
     "Libyen": ("Libya", "Libya"),
     "Marokko": ("Morocco", "Fas"),
     "Tunesien": ("Tunisia", "Tunus"),
-    "Europa, der Türkei oder Nordafrika": ("Europe, Turkey or North Africa", "Avrupa, Türkiye veya Kuzey Afrika"),
-    "Europa, der Türkei und Nordafrika": ("Europe, Turkey and North Africa", "Avrupa, Türkiye ve Kuzey Afrika"),
+    "Kanada": ("Canada", "Kanada"),
+    "Indien": ("India", "Hindistan"),
+    "Südkorea": ("South Korea", "Güney Kore"),
+    "Nordkorea": ("North Korea", "Kuzey Kore"),
+    "Japan": ("Japan", "Japonya"),
+    "Europa, der Türkei, Nordafrika, Kanada, Indien, Korea oder Japan": (
+        "Europe, Turkey, North Africa, Canada, India, Korea or Japan",
+        "Avrupa, Türkiye, Kuzey Afrika, Kanada, Hindistan, Kore veya Japonya"),
+    "Europa, der Türkei, Nordafrika, Kanada, Indien, Korea und Japan": (
+        "Europe, Turkey, North Africa, Canada, India, Korea and Japan",
+        "Avrupa, Türkiye, Kuzey Afrika, Kanada, Hindistan, Kore ve Japonya"),
     "und": ("and", "ve"),
     "oder": ("or", "veya"),
     # --- Datumsangaben

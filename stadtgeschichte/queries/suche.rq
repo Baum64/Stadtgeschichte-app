@@ -10,9 +10,10 @@ SELECT DISTINCT ?item ?itemLabel ?itemDescription ?country ?countryLabel ?admin 
   # Siedlung (Q486972) oder Gemeinde (Q15284): Die Gemeinde-Klassen vieler Länder hängen in
   # Wikidata nicht unter Siedlung (Italien, Frankreich, Spanien, Portugal, Rumänien, Malta,
   # Zypern, Luxemburg: Bologna, Madrid, Toledo, Évora, Schäßburg, Mdina haben nur diese Klasse).
-  # Schwedisch "stad" (Q2261863) hängt unter keinem von beiden (Visby). Probeaufruf 12/2026.
+  # Schwedisch "stad" (Q2261863) hängt unter keinem von beiden (Visby), ebenso
+  # "special-level city in North Korea" (Q6754979: Kaesŏng). Probeaufruf 12/2026.
   ?item wdt:P31/wdt:P279* ?siedlung .
-  FILTER(?siedlung IN (wd:Q486972, wd:Q15284, wd:Q2261863))
+  FILTER(?siedlung IN (wd:Q486972, wd:Q15284, wd:Q2261863, wd:Q6754979))
   OPTIONAL {
     ?item p:P131 ?as . ?as ps:P131 ?admin ; a wikibase:BestRank .
     OPTIONAL { ?admin rdfs:label ?al_de . FILTER(LANG(?al_de) = "de") }
