@@ -61,8 +61,8 @@ def test_search_finds_izmir_in_turkey():
 
 
 def test_country_config():
-    assert len(COUNTRIES) == 52 and len(EU_COUNTRIES) == 27 and not {"Q43", "Q212"} & EU_COUNTRIES
-    assert tuple(COUNTRIES)[:2] == ("Q183", "Q40") and {"Q43", "Q212", "Q145", "Q39"} <= set(COUNTRIES)
+    assert len(COUNTRIES) == 55 and len(EU_COUNTRIES) == 27 and not {"Q43", "Q212"} & EU_COUNTRIES
+    assert tuple(COUNTRIES)[:2] == ("Q183", "Q40") and {"Q43", "Q212", "Q145", "Q39", "Q399", "Q227", "Q230"} <= set(COUNTRIES)
     # Mittelmeerküste Nordafrikas: Ägypten, Algerien, Libyen, Marokko, Tunesien
     assert tuple(COUNTRIES)[-5:] == ("Q79", "Q262", "Q1016", "Q1028", "Q948")
     assert Config().countries == tuple(COUNTRIES)

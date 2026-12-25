@@ -26,7 +26,8 @@ LANGUAGE_ORDER: dict[str, tuple[str, ...]] = {
 # Reihenfolge: grob nach Größe der Wikipedia.
 FALLBACK_LANGS: tuple[str, ...] = ("fr", "it", "es", "pl", "nl", "pt", "sv", "cs", "hu", "fi", "ro", "el",
                                    "da", "bg", "sk", "hr", "lt", "sl", "et", "lv", "lb", "mt", "uk",
-                                   "ru", "ar", "no", "ca", "sr", "bs", "sq", "mk", "be", "is")
+                                   "ru", "ar", "no", "ca", "sr", "bs", "sq", "mk", "be", "is",
+                                   "hy", "az", "ka")
 
 MONTHS: dict[str, tuple[str, ...]] = {
     "de": ("Januar", "Februar", "März", "April", "Mai", "Juni",
@@ -127,6 +128,9 @@ TEXTS: dict[str, tuple[str, str]] = {
     "der Ukraine": ("Ukraine", "Ukrayna"),
     "Albanien": ("Albania", "Arnavutluk"),
     "Andorra": ("Andorra", "Andorra"),
+    "Armenien": ("Armenia", "Ermenistan"),
+    "Aserbaidschan": ("Azerbaijan", "Azerbaycan"),
+    "Georgien": ("Georgia", "Gürcistan"),
     "Belarus": ("Belarus", "Belarus"),
     "Bosnien und Herzegowina": ("Bosnia and Herzegovina", "Bosna-Hersek"),
     "Island": ("Iceland", "İzlanda"),

@@ -59,7 +59,7 @@ DEFAULT_CONTACT = "https://github.com/Baum64/Stadtgeschichte-app"
 # Platzhalter aus älteren Vorlagen: gilt nicht als Kontakt (Warnung im Log)
 PLACEHOLDER_CONTACT = "https://example.org/stadtgeschichte-kontakt"
 
-# Erlaubte Länder (P17, bester Rang, ohne Enddatum) mit Namen für die Oberfläche: Europa, die Türkei und
+# Erlaubte Länder (P17, bester Rang, ohne Enddatum) mit Namen für die Oberfläche: Europa samt Südkaukasus, die Türkei und
 # die Länder an der Mittelmeerküste Nordafrikas (jeweils das ganze Land). Mit Artikel, wo das Deutsche
 # ihn verlangt ("in der Türkei", "in den Niederlanden"). Reihenfolge = Anzeige; QIDs per Probeaufruf
 # geprüft (12/2026).
@@ -72,7 +72,8 @@ _EU: dict[str, str] = {
     "Q28": "Ungarn", "Q229": "Zypern",
 }
 _EUROPE_NON_EU: dict[str, str] = {
-    "Q222": "Albanien", "Q228": "Andorra", "Q184": "Belarus", "Q225": "Bosnien und Herzegowina",
+    "Q222": "Albanien", "Q228": "Andorra", "Q399": "Armenien", "Q227": "Aserbaidschan", "Q184": "Belarus",
+    "Q225": "Bosnien und Herzegowina", "Q230": "Georgien",
     "Q189": "Island", "Q1246": "dem Kosovo", "Q347": "Liechtenstein", "Q217": "der Republik Moldau",
     "Q235": "Monaco", "Q236": "Montenegro", "Q221": "Nordmazedonien", "Q20": "Norwegen", "Q159": "Russland",
     "Q238": "San Marino", "Q39": "der Schweiz", "Q403": "Serbien", "Q43": "der Türkei", "Q212": "der Ukraine",
@@ -97,6 +98,7 @@ LOCAL_LANGS: dict[str, tuple[str, ...]] = {
     "Q222": ("sq",), "Q228": ("ca",), "Q184": ("be", "ru"), "Q225": ("bs", "hr", "sr"), "Q189": ("is",),
     "Q1246": ("sq", "sr"), "Q217": ("ro",), "Q235": ("fr",), "Q236": ("sr",), "Q221": ("mk",), "Q20": ("no",),
     "Q159": ("ru",), "Q238": ("it",), "Q39": ("fr", "it"), "Q403": ("sr",), "Q212": ("uk",), "Q237": ("it",),
+    "Q399": ("hy",), "Q227": ("az",), "Q230": ("ka",),
     "Q79": ("ar",), "Q262": ("fr", "ar"), "Q1016": ("ar",), "Q1028": ("fr", "ar"), "Q948": ("fr", "ar"),
 }
 # Sprachcode der Labels, wo er vom Namen der Wikipedia abweicht: no.wikipedia.org, Labels in "nb"
