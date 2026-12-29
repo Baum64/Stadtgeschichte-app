@@ -6,7 +6,7 @@
 # OPTIONAL + !BOUND statt MINUS: Mit MINUS { ?item wdt:P571 … } brach WDQS nach 60 s ab
 # (Wolfenbüttel, 20.12.2026); QLever braucht so 0,3 s und wird bevorzugt.
 SELECT ?item ?itemLabel ?itemDescription ?type ?typeLabel ?coord
-       ?dewiki ?enwiki ?trwiki ?europeana ?ddbPerson ?ddbOrg WHERE {
+       ?dewiki ?enwiki ?trwiki ?europeana ?ddbPerson ?ddbOrg ?ddbItem WHERE {
   {
     SELECT ?item (SAMPLE(?c) AS ?coord) (MAX(?s) AS ?sitelinks) WHERE {
       ?item wdt:P131 wd:{qid} .
@@ -35,6 +35,7 @@ SELECT ?item ?itemLabel ?itemDescription ?type ?typeLabel ?coord
   OPTIONAL { ?item wdt:P7704 ?europeana . }
   OPTIONAL { ?item wdt:P13049 ?ddbPerson . }
   OPTIONAL { ?item wdt:P13081 ?ddbOrg . }
+  OPTIONAL { ?item wdt:P4948 ?ddbItem . }
   OPTIONAL { ?dewiki schema:about ?item ; schema:isPartOf <https://de.wikipedia.org/> . }
   OPTIONAL { ?enwiki schema:about ?item ; schema:isPartOf <https://en.wikipedia.org/> . }
   OPTIONAL { ?trwiki schema:about ?item ; schema:isPartOf <https://tr.wikipedia.org/> . }

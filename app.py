@@ -1101,7 +1101,7 @@ def show_table() -> str | None:
                 help=tr("Europeana-Seite, wenn Wikidata die Europeana-ID (P7704) kennt")),
             "DDB": st.column_config.LinkColumn(
                 "DDB", display_text=tr("Eintrag ↗"),
-                help=tr("Deutsche Digitale Bibliothek, wenn Wikidata die DDB-ID (P13049/P13081) kennt")),
+                help=tr("Deutsche Digitale Bibliothek, wenn Wikidata die DDB-ID (P13049/P13081/P4948) kennt")),
             COL_ARTICLE: st.column_config.LinkColumn(
                 COL_ARTICLE, help=tr("Wikipedia deutsch, sonst englisch, sonst türkisch, sonst Wikidata"),
                 display_text=r"https://(?:www\.)?([a-z]+\.wiki[a-z]+)\.org",

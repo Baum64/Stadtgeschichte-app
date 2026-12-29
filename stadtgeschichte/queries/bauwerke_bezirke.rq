@@ -3,7 +3,7 @@
 # Wikipedia-Sprachversionen. Eigene Abfrage, damit die Bezirke den Einträgen mit
 # P131 = Stadt keine Plätze wegnehmen.
 SELECT ?item ?itemLabel ?itemDescription ?type ?typeLabel
-       ?p571 ?p571p ?p576 ?p576p ?dewiki ?enwiki ?trwiki ?europeana ?ddbPerson ?ddbOrg WHERE {
+       ?p571 ?p571p ?p576 ?p576p ?dewiki ?enwiki ?trwiki ?europeana ?ddbPerson ?ddbOrg ?ddbItem WHERE {
   {
     SELECT DISTINCT ?item ?sitelinks WHERE {
       VALUES ?district { {values} }
@@ -31,10 +31,12 @@ SELECT ?item ?itemLabel ?itemDescription ?type ?typeLabel
   OPTIONAL { ?item schema:description ?d_tr . FILTER(LANG(?d_tr) = "tr") }
   BIND(COALESCE(?l_de, ?l_mul, ?l_en, ?l_tr) AS ?itemLabel)
   BIND(COALESCE(?d_de, ?d_en, ?d_tr) AS ?itemDescription)
-  # Archiv-IDs: Europeana-Entität (P7704), DDB-Person (P13049), DDB-Institution (P13081)
+  # Archiv-IDs: Europeana-Entität (P7704), DDB-Person (P13049), DDB-Institution (P13081),
+  # DDB-Objekt (P4948, vor allem Baudenkmäler)
   OPTIONAL { ?item wdt:P7704 ?europeana . }
   OPTIONAL { ?item wdt:P13049 ?ddbPerson . }
   OPTIONAL { ?item wdt:P13081 ?ddbOrg . }
+  OPTIONAL { ?item wdt:P4948 ?ddbItem . }
   OPTIONAL { ?dewiki schema:about ?item ; schema:isPartOf <https://de.wikipedia.org/> . }
   OPTIONAL { ?enwiki schema:about ?item ; schema:isPartOf <https://en.wikipedia.org/> . }
   OPTIONAL { ?trwiki schema:about ?item ; schema:isPartOf <https://tr.wikipedia.org/> . }

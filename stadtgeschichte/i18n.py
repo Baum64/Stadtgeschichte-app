@@ -604,9 +604,9 @@ TEXTS: dict[str, tuple[str, str]] = {
     "Europeana-Seite, wenn Wikidata die Europeana-ID (P7704) kennt": (
         "Europeana page, if Wikidata has the Europeana ID (P7704)",
         "Wikidata'da Europeana kimliği (P7704) varsa Europeana sayfası"),
-    "Deutsche Digitale Bibliothek, wenn Wikidata die DDB-ID (P13049/P13081) kennt": (
-        "German Digital Library, if Wikidata has the DDB ID (P13049/P13081)",
-        "Wikidata'da DDB kimliği (P13049/P13081) varsa Alman Dijital Kütüphanesi"),
+    "Deutsche Digitale Bibliothek, wenn Wikidata die DDB-ID (P13049/P13081/P4948) kennt": (
+        "German Digital Library, if Wikidata has the DDB ID (P13049/P13081/P4948)",
+        "Wikidata'da DDB kimliği (P13049/P13081/P4948) varsa Alman Dijital Kütüphanesi"),
     "Wikipedia deutsch, sonst englisch, sonst türkisch, sonst Wikidata": (
         "English Wikipedia, otherwise German, otherwise Turkish, otherwise Wikidata",
         "Türkçe Vikipedi, yoksa İngilizce, yoksa Almanca, yoksa Wikidata"),

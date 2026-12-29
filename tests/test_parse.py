@@ -415,12 +415,27 @@ def test_person_archive_links(wolfenbuettel):
     assert by_label(wolfenbuettel, "Schlacht bei Wolfenbüttel").links == ()
 
 
+def test_building_ddb_item_from_row():
+    from stadtgeschichte.wikidata import _Item
+    item = _Item("Q116523174")
+    item.add_row({"itemLabel": {"value": "Fachwerkhaus Marktstraße 11"},
+                  "ddbItem": {"value": "YTGDNV3VMH7LST3YKKJ4RBZPRNAIF4NN"}}, [])
+    assert dict(item.archive_links("Bensheim"))["DDB"].endswith("/item/YTGDNV3VMH7LST3YKKJ4RBZPRNAIF4NN")
+
+
 def test_archive_links_rules():
     from stadtgeschichte.wikidata import archive_links
     assert archive_links("Gotthold Ephraim Lessing", europeana="agent/base/59996", ddb_person="118572121") == (
         ("Europeana", "https://data.europeana.eu/agent/base/59996"),
         ("DDB", "https://www.deutsche-digitale-bibliothek.de/person/gnd/118572121"),
     )
+    item = "YTGDNV3VMH7LST3YKKJ4RBZPRNAIF4NN"
+    item_url = "https://www.deutsche-digitale-bibliothek.de/item/" + item
+    # DDB-Objekt (P4948) ersetzt die Suche; eine Institution geht vor
+    assert dict(archive_links("X", ddb_item=item)).get("DDB") == item_url
+    assert "DDB-Suche" not in dict(archive_links("X", ddb_item=item))
+    assert dict(archive_links("X", ddb_org="ABC", ddb_item=item))["DDB"].endswith("/organization/ABC")
+    assert "DDB" not in dict(archive_links("X", ddb_item="../x"))
     assert archive_links("Q123") == ()  # ohne Label keine Suche
     assert archive_links("X", search=False) == ()
     # ungültige IDs werden nicht in URLs eingesetzt

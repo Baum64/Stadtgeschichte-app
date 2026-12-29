@@ -272,7 +272,7 @@ Snapshots gibt es bisher nur für Deutsch (`--lang de en tr` baut weitere Sprach
 | Bekanntheit | `bekanntheit.rq` | Folgeabfrage per `VALUES` (Häppchen zu 400) für alle Ereignisse, Sportereignisse, Serien und Bauwerke: `wikibase:sitelinks` als Gewicht für die Dichte im Zeitstrahl (Personen bringen es aus `personen.rq` mit) |
 | Landessprache | `lokal.rq` | Nur Städte in Ländern aus `LOCAL_LANGS` (alle außer DE/AT/LI/IE/GB/TR), je Landessprache eine Abfrage (Belgien: nl, dann fr): Label, Beschreibung, Wikipedia-Artikel (`schema:about` + `schema:isPartOf`) in der Landessprache für Items ohne Label oder Artikel (`VALUES`, Häppchen zu 400) |
 | Vorgängersiedlungen | `vorgaenger.rq` | P1365 ersetzt / P155 Vorgänger an der Stadt, umgekehrt P1366 / P156; nur menschliche Siedlungen (P31/P279* Q486972), damit Verwaltungseinheiten wie „Reichsgau Wien“ herausfallen; P571/P576 für den Balken. Der Kette wird bis zu 3 Stufen gefolgt, höchstens 4 Vorgänger; für jeden werden `ereignisse_an`, `ereignisse_in`, `bauwerke`, `personen` geladen |
-| Archive (Stadt, Bauwerke, Personen, Bürgermeister) | `stammdaten.rq`, `bauwerke.rq`, `personen.rq`, `buergermeister.rq` | P7704 Europeana-Entität, P13049 DDB-Person (GND), P13081 DDB-Institution |
+| Archive (Stadt, Bauwerke, Personen, Bürgermeister) | `stammdaten.rq`, `bauwerke.rq`, `personen.rq`, `buergermeister.rq` | P7704 Europeana-Entität, P13049 DDB-Person (GND), P13081 DDB-Institution, P4948 DDB-Objekt (nur Bauwerke) |
 | Suche | `suche.rq` | P17 ∈ erlaubte Länder, Standard 60 Länder, siehe [Länder](#länder) (bester Rang, ohne P582), P31/P279* ∈ {Q486972 menschliche Siedlung, Q15284 Gemeinde, Q2261863 schwedische *stad*, Q6754979 nordkoreanische Stadt mit Sonderstatus} – die Gemeindeklassen vieler Länder hängen in Wikidata nicht unter Siedlung (Bologna, Madrid, Toledo, Évora, Schäßburg, Mdina), *stad* (Visby) und Q6754979 (Kaesŏng) unter keinem von beiden. Eine Gemeinde, in der ein Treffer davor liegt (P131), fällt weg („Gemeinde Stockholm“ neben Stockholm) |
 
 Datumswerte kommen immer über den vollen Wertknoten (`psv:`/`pqv:` → `wikibase:timeValue`
@@ -348,9 +348,11 @@ Direkte Links nur, wenn Wikidata die ID kennt, gebildet mit den offiziellen Form
 | P7704 Europeana-Entität | `https://data.europeana.eu/<id>` (leitet auf die Sammlungsseite weiter) |
 | P13049 DDB-Person (GND) | `https://www.deutsche-digitale-bibliothek.de/person/gnd/<id>` |
 | P13081 DDB-Institution | `https://www.deutsche-digitale-bibliothek.de/organization/<id>` |
+| P4948 DDB-Objekt (nur Bauwerke) | `https://www.deutsche-digitale-bibliothek.de/item/<id>` |
 
-Diese IDs sind selten (Wolfenbüttel: Stadt → Europeana, Herzog August Bibliothek →
-Europeana und DDB). Sonst gibt es eine als „Suche“ gekennzeichnete Volltextsuche nach dem
+Diese IDs sind meist selten (Wolfenbüttel: Stadt → Europeana, Herzog August Bibliothek →
+Europeana und DDB). Ausnahme ist P4948 bei hessischen Baudenkmälern (Gießen: rund 900). Kennt
+Wikidata mehrere DDB-IDs, gilt Institution vor Person vor Objekt. Sonst gibt es eine als „Suche“ gekennzeichnete Volltextsuche nach dem
 Namen in Anführungszeichen, bei Bauwerken ergänzt um den Ortsnamen
 (`"Große Schule" Wolfenbüttel`). Die DDB-Suche erscheint nur für Städte in Deutschland und
 Österreich (`DDB_COUNTRIES`); direkte DDB-Einträge immer. Die GND (P227) wäre häufiger vorhanden, aber dass die DDB

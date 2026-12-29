@@ -497,13 +497,15 @@ def archive_links(
     europeana: str = "",
     ddb_person: str = "",
     ddb_org: str = "",
+    ddb_item: str = "",
     search: bool = True,
 ) -> tuple[tuple[str, str], ...]:
     """Links zu Europeana und Deutscher Digitaler Bibliothek.
 
     Direkte Links nur, wenn Wikidata die ID kennt (Formatter-URLs der Properties):
     P7704 -> ``data.europeana.eu/<id>``, P13049 -> ``/person/gnd/<id>``,
-    P13081 -> ``/organization/<id>``. Sonst (mit ``search``) eine Volltextsuche nach dem
+    P13081 -> ``/organization/<id>``, P4948 -> ``/item/<id>`` (Objekt, vor allem
+    Baudenkmäler; nur in den Bauwerke-Abfragen). Sonst (mit ``search``) eine Volltextsuche nach dem
     Namen in Anführungszeichen, bei Bauwerken ergänzt um den Ortsnamen (``context``).
     Namen sind "Europeana"/"DDB" für direkte Links und "Europeana-Suche"/"DDB-Suche".
     """
@@ -519,6 +521,8 @@ def archive_links(
         links.append(("DDB", f"{DDB}/organization/{ddb_org}"))
     elif ddb_person and re.fullmatch(r"[0-9X-]+", ddb_person, re.I):
         links.append(("DDB", f"{DDB}/person/gnd/{ddb_person}"))
+    elif ddb_item and re.fullmatch(r"[0-9A-Z]{32}", ddb_item):
+        links.append(("DDB", f"{DDB}/item/{ddb_item}"))
     elif searchable:
         links.append(("DDB-Suche", DDB_SEARCH + quote(query)))
     return tuple(links)
@@ -550,7 +554,7 @@ class _Item:
             d = _date(row, col, col + "p")
             if d:
                 self.dates[col].add(d)
-        for col in ("europeana", "ddbPerson", "ddbOrg"):
+        for col in ("europeana", "ddbPerson", "ddbOrg", "ddbItem"):
             if _v(row, col):
                 self.extra.setdefault(col, _v(row, col))
 
@@ -558,6 +562,7 @@ class _Item:
         return archive_links(
             self.label or self.qid, context=context, europeana=self.extra.get("europeana", ""),
             ddb_person=self.extra.get("ddbPerson", ""), ddb_org=self.extra.get("ddbOrg", ""),
+            ddb_item=self.extra.get("ddbItem", ""),
         )
 
     def entry_kwargs(self) -> dict:
