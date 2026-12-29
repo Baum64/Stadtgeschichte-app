@@ -30,10 +30,12 @@ from .wikidata import (
     SparqlResult,
     WikidataClient,
     WikidataError,
+    ddb_item_candidates,
     district_qids,
     fame_candidates,
     fetch_athletes,
     fetch_category,
+    fetch_ddb_items,
     fetch_district_buildings,
     fetch_districts,
     fetch_fame,
@@ -232,6 +234,9 @@ class LoadJob:
                 self._add_list("sportler", person_candidates(self._results), fetch_athletes)
                 self._add_list("felder", field_candidates(self._results), fetch_fields)
                 self._add_list("bekanntheit", fame_candidates(self._results), fetch_fame)
+                ddb_ids = ddb_item_candidates(self._results)
+                if ddb_ids:  # nur bestätigte DDB-Objekte werden verlinkt
+                    self._add_list("ddb_objekte", ddb_ids, fetch_ddb_items)
                 langs = local_languages(self._results.get("stammdaten"))
                 if langs:  # Länder aus LOCAL_LANGS: Labels und Artikel in der Landessprache
                     qids, client = local_candidates(self._results), self._client

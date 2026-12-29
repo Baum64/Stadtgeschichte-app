@@ -44,6 +44,8 @@ OPEN_LICENSE_URLS = (
 )
 IMAGE_TYPE = "mediatype_002"
 FIELDS = "id,label,title,preview_store,license,dataprovider_fct,begin_time,end_time,sector_fct,caption_2"
+ITEM_ID_RE = re.compile(r"[0-9A-Z]{32}")
+ID_BATCH = 100  # IDs je Anfrage (GET, rund 4 KB URL)
 _THUMB_RE = re.compile(r'<thumbnail href="([0-9a-fA-F-]{20,})"')
 _CREATOR_RE = re.compile(r"Urheber\*in:\s*([^/;]+)")
 
@@ -107,6 +109,22 @@ def _parse(data: dict) -> dict:
         key = SECTORS.get(code, OTHER)
         counts[key] = counts.get(key, 0) + int(n)
     return {"total": int(response.get("numFound", 0)), "pictures": pictures, "counts": counts}
+
+
+def existing_items(ids: list[str], http: CachedClient) -> set[str]:
+    """Welche Objekt-IDs die DDB noch kennt (in Häppchen, gecacht).
+
+    IDs aus Wikidata (P4948) können tot sein: Liefert ein Datengeber neu, vergibt die DDB
+    mitunter neue IDs, die alte Objektseite antwortet dann mit 404.
+    """
+    ids = sorted({i for i in ids if ITEM_ID_RE.fullmatch(i)})
+    found: set[str] = set()
+    for i in range(0, len(ids), ID_BATCH):
+        batch = ids[i:i + ID_BATCH]
+        params = {"q": "id:(" + " OR ".join(batch) + ")", "fl": "id", "rows": len(batch), "wt": "json"}
+        found.update(fetch_cached(http, ("ddb-ids", params), API, params,
+                                  lambda data: [d["id"] for d in data["response"]["docs"]], source="ddb"))
+    return found
 
 
 def search(query: ImageQuery, http: CachedClient, offset: int = 0, rows: int = PAGE_SIZE) -> Page:

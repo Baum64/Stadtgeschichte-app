@@ -407,6 +407,7 @@ TEXTS: dict[str, tuple[str, str]] = {
         "Bu kayıt için Europeana, DDB ve Commons'tan görseller"),
     "Bauwerke der Stadtbezirke": ("Buildings in the city districts", "Şehrin ilçelerindeki yapılar"),
     "Bauwerke ohne Datum (Karte)": ("Undated buildings (map)", "Tarihsiz yapılar (harita)"),
+    "Prüfung der DDB-Links": ("Checking the DDB links", "DDB bağlantılarının denetimi"),
     "Bauwerke ohne Datum": ("Undated buildings", "Tarihsiz yapılar"),
     "ohne Datum": ("undated", "tarihsiz"),
     "**Ohne Datum:** Wikidata kennt weder Gründung/Bau (P571) noch Abriss/Auflösung (P576), daher nur auf der Karte.": (

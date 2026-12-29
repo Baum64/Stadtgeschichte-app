@@ -320,6 +320,7 @@ STEP_TITLES = {
     "sportler": "Sportler-Erkennung", "felder": "Themen", "lokal": "Namen in der Landessprache",
     "bekanntheit": "Bekanntheit (Wikipedia-Sprachversionen)",
     "bauwerke_undatiert": "Bauwerke ohne Datum (Karte)",
+    "ddb_objekte": "Prüfung der DDB-Links",
 }
 
 

@@ -186,3 +186,13 @@ def test_retry_drops_only_finished_jobs_with_errors(monkeypatch):
     # nur die fehlgeschlagene Abfrage ging neu hinaus, der Rest kam aus dem Speicher
     assert fake.calls[calls:] == ["personen"]
     assert not loader.retry("Q1", (), "de")  # ohne Fehler: nichts zu tun
+
+
+def test_ddb_items_are_checked_only_if_present(monkeypatch):
+    fake, asked = Fake(monkeypatch), []
+    item = [{"item": {"value": "http://www.wikidata.org/entity/Q5"}, "ddbItem": {"value": "A" * 32}}]
+    monkeypatch.setattr(loader_module, "fetch_undated", lambda *a: SparqlResult(item, "fake"))
+    monkeypatch.setattr(loader_module, "fetch_ddb_items", lambda ids, c: asked.append(ids) or SparqlResult([], "ddb"))
+    job = Loader(client=None).job("Q1", (), "de")
+    assert job.wait(5) and asked == [["A" * 32]] and "ddb_objekte" in job.view()[0]
+    assert "ddb_objekte" not in fake.calls

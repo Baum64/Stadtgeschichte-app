@@ -423,6 +423,19 @@ def test_building_ddb_item_from_row():
     assert dict(item.archive_links("Bensheim"))["DDB"].endswith("/item/YTGDNV3VMH7LST3YKKJ4RBZPRNAIF4NN")
 
 
+def test_only_confirmed_ddb_items_are_linked():
+    good, dead = "A" * 32, "YTGDNV3VMH7LST3YKKJ4RBZPRNAIF4NN"
+    row = lambda q, i: {"item": {"value": f"http://www.wikidata.org/entity/{q}"}, "itemLabel": {"value": q + " Haus"},
+                        "p571": {"value": "1800-01-01T00:00:00Z"}, "p571p": {"value": "9"}, "ddbItem": {"value": i}}
+    data = {"bauwerke": SparqlResult([row("Q1", good), row("Q2", dead)], "")}
+    checked = {**data, "ddb_objekte": SparqlResult([{"id": {"value": good}}], "")}
+    links = {e.qid: dict(e.links) for e in build_timeline("Q4122", checked).entries}
+    assert links["Q1"]["DDB"].endswith("/item/" + good) and "DDB-Suche" not in links["Q1"]
+    assert "DDB" not in links["Q2"] and "DDB-Suche" in links["Q2"]
+    # ohne Prüfung (noch nicht fertig oder gescheitert): nur die Suche
+    assert all("DDB" not in dict(e.links) for e in build_timeline("Q4122", data).entries)
+
+
 def test_archive_links_rules():
     from stadtgeschichte.wikidata import archive_links
     assert archive_links("Gotthold Ephraim Lessing", europeana="agent/base/59996", ddb_person="118572121") == (

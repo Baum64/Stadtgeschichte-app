@@ -977,6 +977,36 @@ def fetch_fame(qids: list[str], client: WikidataClient | None = None) -> SparqlR
     return SparqlResult(rows=rows, endpoint=res.endpoint, cache=res.cache, seconds=time.monotonic() - started)
 
 
+def ddb_item_candidates(results: dict[str, SparqlResult]) -> list[str]:
+    """Alle DDB-Objekt-IDs (P4948) der geladenen Bauwerke, auch der undatierten."""
+    return sorted({_v(row, "ddbItem") for res in results.values() for row in res.rows if _v(row, "ddbItem")})
+
+
+def fetch_ddb_items(ids: list[str], client: WikidataClient | None = None) -> SparqlResult:
+    """Die IDs, zu denen es in der DDB noch eine Objektseite gibt: Zeilen mit ``id``."""
+    from .sources import ddb
+
+    client = client or WikidataClient()
+    started = time.monotonic()
+    try:
+        found = ddb.existing_items(ids, client.http)
+    except (SourceError, KeyError, TypeError) as e:
+        raise WikidataError(f"DDB: {e}") from None
+    return SparqlResult(rows=[{"id": {"value": i}} for i in sorted(found)], endpoint=ddb.API,
+                        seconds=time.monotonic() - started)
+
+
+def _confirmed_ddb_items(rows: dict[str, list[dict]]) -> dict[str, list[dict]]:
+    """Entfernt DDB-Objekt-IDs, die die DDB nicht bestätigt hat (``ddb_objekte``): Manche IDs in
+    Wikidata führen auf 404. Ohne (oder vor) der Prüfung bleibt es bei der Suche."""
+    known = {_v(row, "id") for row in rows.get("ddb_objekte", [])}
+    return {
+        name: [{k: v for k, v in row.items() if k != "ddbItem"}
+               if _v(row, "ddbItem") and _v(row, "ddbItem") not in known else row for row in found]
+        for name, found in rows.items()
+    }
+
+
 def parse_fame(rows: list[dict]) -> dict[str, int]:
     out: dict[str, int] = {}
     for row in rows:
@@ -1689,7 +1719,7 @@ def parse_vorgaenger(rows: list[dict], city_label: str = ""):
 def build_timeline(qid: str, results: dict[str, SparqlResult], errors: dict[str, str] | None = None) -> Timeline:
     """Setzt den Zeitstrahl aus den Rohdaten der Kategorien zusammen (offline testbar)."""
     errors = dict(errors or {})
-    rows = {name: res.rows for name, res in results.items()}
+    rows = _confirmed_ddb_items({name: res.rows for name, res in results.items()})
     if "lokal" in rows:  # Landessprache als Rückfall (LOCAL_LANGS)
         rows = apply_local(rows, rows.pop("lokal"))
     city, city_entries, st_stats = parse_stammdaten(rows.get("stammdaten", []), qid)
@@ -1878,4 +1908,10 @@ def get_timeline(
         results["felder"] = fetch_fields(field_candidates(results), client)
     except WikidataError as e:
         errors["felder"] = str(e)
+    ddb_ids = ddb_item_candidates(results)
+    if ddb_ids:
+        try:
+            results["ddb_objekte"] = fetch_ddb_items(ddb_ids, client)
+        except WikidataError as e:
+            errors["ddb_objekte"] = str(e)
     return build_timeline(qid, results, errors)

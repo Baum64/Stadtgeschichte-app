@@ -352,7 +352,13 @@ Direkte Links nur, wenn Wikidata die ID kennt, gebildet mit den offiziellen Form
 
 Diese IDs sind meist selten (Wolfenbüttel: Stadt → Europeana, Herzog August Bibliothek →
 Europeana und DDB). Ausnahme ist P4948 bei hessischen Baudenkmälern (Gießen: rund 900). Kennt
-Wikidata mehrere DDB-IDs, gilt Institution vor Person vor Objekt. Sonst gibt es eine als „Suche“ gekennzeichnete Volltextsuche nach dem
+Wikidata mehrere DDB-IDs, gilt Institution vor Person vor Objekt.
+
+P4948 kann veraltet sein (29.12.2026: 235 von 24.530 IDs an Bauwerken fehlen im DDB-Index, außerhalb
+Hessens oft die Mehrheit). Deshalb prüft die App die IDs einer Stadt gebündelt im Suchindex der DDB
+(`ddb.existing_items`, Schritt `ddb_objekte`) und verlinkt nur bestätigte.
+
+Sonst gibt es eine als „Suche“ gekennzeichnete Volltextsuche nach dem
 Namen in Anführungszeichen, bei Bauwerken ergänzt um den Ortsnamen
 (`"Große Schule" Wolfenbüttel`). Die DDB-Suche erscheint nur für Städte in Deutschland und
 Österreich (`DDB_COUNTRIES`); direkte DDB-Einträge immer. Die GND (P227) wäre häufiger vorhanden, aber dass die DDB

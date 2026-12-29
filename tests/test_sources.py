@@ -215,3 +215,12 @@ def test_fetch_images_from_p18():
 
 def test_page_default():
     assert Page().pictures == () and Page().next is None
+
+
+def test_ddb_existing_items_in_batches_and_cached(tmp_path):
+    ids = [f"{i:032d}" for i in range(ddb.ID_BATCH + 1)]
+    http, session = client({ddb.API: [Response(200, {"response": {"docs": [{"id": ids[0]}]}}),
+                                      Response(200, {"response": {"docs": []}})]}, tmp_path)
+    assert ddb.existing_items([*ids, "../x"], http) == {ids[0]}
+    assert ddb.existing_items(ids, http) == {ids[0]}  # aus dem Cache: keine weitere Anfrage
+    assert len(session.calls) == 2
